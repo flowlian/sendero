@@ -1302,9 +1302,8 @@
     },
     "card": {
       "name": "Julian · sendero bike trails",
-      "greeting": "Hola! Ich bin in diesen Bergen aufgewachsen und plane jede Reise persönlich. Frag mich, was Du wissen willst – oder erzähl mir, was für eine Reise Dir vorschwebt.",
+      "greeting": "Hola! Lass uns Deine nächste Reise in meine Heimat planen.",
       "cta": "Chat starten",
-      "hint": "Öffnet WhatsApp. Ich lese jede Nachricht selbst.",
       "close": "Schließen"
     },
     "message": {
