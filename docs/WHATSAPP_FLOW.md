@@ -10,30 +10,20 @@ the WhatsApp Business app so the first reply feels personal.
 1. A round river-green button sits bottom-right on every page. It appears once the
    cookie banner has been answered (both use the bottom edge).
 2. Tapping it opens a welcome card: Julian's portrait, a two-sentence greeting, and
-   two choices.
-3. **Ask a question** opens WhatsApp with the message already typed, naming the page
-   the visitor came from, e.g. *"Hola Julian! Ich habe mir gerade die Anfrageseite auf
-   Deiner Website angesehen und habe eine Frage:"*. Pages that aren't mapped in
-   `pageKeyFor` get the plain *"Hola Julian! Ich habe eine Frage:"*.
-4. **Request a trip** opens WhatsApp with a short template that mirrors the `/anfragen`
-   form, so the first message already holds what's needed:
-
-   ```
-   Hola Julian! Ich möchte eine Reise anfragen.
-   Wann ungefähr:
-   Wie viele Personen:
-   Mein Fahrniveau:
-   ```
+   one **Chat starten** button.
+3. The button opens WhatsApp with a general opening line already typed, the same on
+   every page: *"Hi! Ich würde gerne mehr über eure Raderlebnisse in Kolumbien
+   erfahren. 🚲⛰️🍃"*
 
 Everything is in the visitor's language (`whatsapp` namespace in `messages/*.json`).
 The number lives in `lib/contact.ts` (`WHATSAPP_NUMBER`). The contact page uses it too.
 
 **PostHog events:** `whatsapp_widget_opened { path }` and
-`whatsapp_chat_started { intent: 'question' | 'trip', path }`. Compare the two to see
+`whatsapp_chat_started { path }`. Compare the two to see
 how many people open the card and then actually start a chat.
 
 **Privacy:** the `datenschutz` page has a WhatsApp section. No data goes to Meta until
-the visitor taps a choice. *Have the lawyer check this text along with the AGB.*
+the visitor taps the button. *Have the lawyer check this text along with the AGB.*
 
 ## In the WhatsApp Business app
 
@@ -71,18 +61,17 @@ Type `/` in a chat to insert them. Keep one per language.
 ### Labels
 Sort every new chat as soon as you read it:
 
-- **Frage / Question**: started with "Ask a question"
-- **Reiseanfrage / Trip request**: started with "Request a trip"
+- **Website**: opened with the website's line ("Hi! Ich würde gerne mehr über eure
+  Raderlebnisse in Kolumbien erfahren. 🚲⛰️🍃" or its EN/ES version)
+- **Reiseanfrage / Trip request**: once it's clear they want to come along
 - **Angebot gesendet / Offer sent**
 - **Gebucht / Booked**
 
-Since the opening line of the pre-typed message is different for each choice, you can
-tell them apart at a glance.
+Every chat from the website starts with the same line, so you can spot them at a
+glance. Whether it's a question or a trip request becomes clear in the first reply.
 
 ## Changing things
 
 - **Different number:** edit `WHATSAPP_NUMBER` in `lib/contact.ts`.
-- **New page name in the question message:** add the route to `PAGE_PREFIXES` in the
-  widget and a `whatsapp.pages.<key>` string in all three `messages/*.json` files.
-- **Copy:** `whatsapp.card.*` (welcome card) and `whatsapp.message.*` (pre-typed text).
+- **Copy:** `whatsapp.card.*` (welcome card) and `whatsapp.message.opening` (pre-typed text).
   Write each language with the same intent, not word for word.

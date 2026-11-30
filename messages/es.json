@@ -1303,24 +1303,12 @@
     "card": {
       "name": "Julian · sendero bike trails",
       "greeting": "¡Hola! Crecí en estas montañas y planeo cada viaje personalmente. Pregúntame lo que quieras, o cuéntame qué viaje tienes en mente.",
-      "ask": "Hacer una pregunta",
-      "trip": "Pedir un viaje",
+      "cta": "Iniciar chat",
       "hint": "Abre WhatsApp. Leo cada mensaje yo mismo.",
       "close": "Cerrar"
     },
     "message": {
-      "question": "¡Hola Julian! Tengo una pregunta: ",
-      "questionOnPage": "¡Hola Julian! Estaba mirando {page} de tu sitio web y tengo una pregunta: ",
-      "trip": "¡Hola Julian! Quiero planear un viaje.\nMás o menos cuándo: \nCuántas personas: \nMi nivel en la bici: "
-    },
-    "pages": {
-      "home": "la página de inicio",
-      "anfragen": "la página de solicitud de viaje",
-      "mtbReisen": "el viaje MTB",
-      "trails": "los senderos",
-      "faq": "las preguntas frecuentes",
-      "about": "la página sobre mí",
-      "contact": "la página de contacto"
+      "opening": "¡Hola! Me gustaría saber más sobre sus experiencias en bici en Colombia. 🚲⛰️🍃"
     }
   },
   "cookieBanner": {

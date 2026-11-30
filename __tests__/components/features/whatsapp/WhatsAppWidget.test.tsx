@@ -7,9 +7,10 @@
  */
 
 import React from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
+import posthog from 'posthog-js';
 import userEvent from '@testing-library/user-event';
-import { WhatsAppWidget, pageKeyFor } from '@/components/features/whatsapp/WhatsAppWidget';
+import { WhatsAppWidget } from '@/components/features/whatsapp/WhatsAppWidget';
 import { STORAGE_KEY, CONSENT_EVENT } from '@/components/features/cookie-consent/CookieBanner';
 import de from '@/messages/de.json';
 
@@ -61,7 +62,7 @@ describe('WhatsAppWidget', () => {
     expect(screen.getByRole('button', { name: copy.button.ariaLabel })).toBeInTheDocument();
   });
 
-  it('opens the welcome card and focuses the first choice', async () => {
+  it('opens the welcome card and focuses the chat link', async () => {
     renderReady();
     const toggle = screen.getByRole('button', { name: copy.button.ariaLabel });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -71,28 +72,37 @@ describe('WhatsAppWidget', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('dialog', { name: copy.card.name })).toBeVisible();
     expect(screen.getByText(copy.card.greeting)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: copy.card.ask })).toHaveFocus();
+    expect(screen.getByRole('link', { name: copy.card.cta })).toHaveFocus();
   });
 
-  it('pre-types the question with the current page and the trip template', async () => {
+  it('offers one chat link with the general opening line', async () => {
     renderReady();
     await userEvent.click(screen.getByRole('button', { name: copy.button.ariaLabel }));
 
-    const ask = screen.getByRole('link', { name: copy.card.ask });
-    const trip = screen.getByRole('link', { name: copy.card.trip });
+    const links = within(screen.getByRole('dialog', { name: copy.card.name })).getAllByRole('link');
+    expect(links).toHaveLength(1);
 
-    expect(ask).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/4917631470193\?text=/));
-    expect(ask).toHaveAttribute('target', '_blank');
-    expect(textOf(ask)).toBe(copy.message.questionOnPage.replace('{page}', copy.pages.anfragen));
-    expect(textOf(trip)).toBe(copy.message.trip);
+    const [cta] = links;
+    expect(cta).toHaveAccessibleName(copy.card.cta);
+    expect(cta).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/4917631470193\?text=/));
+    expect(cta).toHaveAttribute('target', '_blank');
+    expect(textOf(cta)).toBe(copy.message.opening);
   });
 
-  it('uses the plain question on pages it cannot name', async () => {
+  it('uses the same opening line on every page', async () => {
     mockPathname = '/impressum';
     renderReady();
     await userEvent.click(screen.getByRole('button', { name: copy.button.ariaLabel }));
 
-    expect(textOf(screen.getByRole('link', { name: copy.card.ask }))).toBe(copy.message.question);
+    expect(textOf(screen.getByRole('link', { name: copy.card.cta }))).toBe(copy.message.opening);
+  });
+
+  it('tracks the chat start with the current path', async () => {
+    renderReady();
+    await userEvent.click(screen.getByRole('button', { name: copy.button.ariaLabel }));
+    await userEvent.click(screen.getByRole('link', { name: copy.card.cta }));
+
+    expect(posthog.capture).toHaveBeenCalledWith('whatsapp_chat_started', { path: '/anfragen' });
   });
 
   it('closes on Escape and returns focus to the button', async () => {
@@ -114,18 +124,5 @@ describe('WhatsAppWidget', () => {
     await userEvent.click(document.body);
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-  });
-});
-
-describe('pageKeyFor', () => {
-  it.each([
-    ['/', 'home'],
-    ['/anfragen', 'anfragen'],
-    ['/trails/sendero-del-tigre', 'trails'],
-    ['/mtb-reisen/9-tage', 'mtbReisen'],
-    ['/faqs', null],
-    ['/impressum', null],
-  ])('%s → %s', (pathname, key) => {
-    expect(pageKeyFor(pathname)).toBe(key);
   });
 });
