@@ -21,13 +21,13 @@ describe('whatsapp translation keys', () => {
     ['en', enMessages],
     ['de', deMessages],
     ['es', esMessages],
-  ])('%s has non-empty strings and a {page} placeholder', (_, messages) => {
+  ])('%s has non-empty strings and a plain opening line', (_, messages) => {
     keysOf(messages.whatsapp).forEach((path) => {
       const value = path.split('.').reduce<unknown>((node, key) => (node as Record<string, unknown>)[key], messages.whatsapp);
       expect(typeof value).toBe('string');
       expect((value as string).trim().length).toBeGreaterThan(0);
     });
-    expect(messages.whatsapp.message.questionOnPage).toContain('{page}');
+    expect(messages.whatsapp.message.opening).not.toMatch(/[{}]/);
     expect(messages.datenschutz.whatsappText.trim().length).toBeGreaterThan(0);
   });
 });

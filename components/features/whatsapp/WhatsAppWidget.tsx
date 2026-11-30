@@ -12,34 +12,16 @@ import { STORAGE_KEY, CONSENT_EVENT } from '@/components/features/cookie-consent
 
 const PORTRAIT_SRC = '/images/anfragen/julian-portrait.jpg';
 
-type PageKey = 'home' | 'anfragen' | 'mtbReisen' | 'trails' | 'faq' | 'about' | 'contact';
-
-const PAGE_PREFIXES: [string, PageKey][] = [
-  ['/anfragen', 'anfragen'],
-  ['/mtb-reisen', 'mtbReisen'],
-  ['/trails', 'trails'],
-  ['/faq', 'faq'],
-  ['/about', 'about'],
-  ['/contact', 'contact'],
-];
-
-/** Maps a locale-less pathname to a page we can name in the pre-typed message */
-export function pageKeyFor(pathname: string): PageKey | null {
-  if (pathname === '/' || pathname === '') return 'home';
-  const match = PAGE_PREFIXES.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-  return match ? match[1] : null;
-}
-
-const choiceBase =
+const ctaBase =
   'flex h-[42px] w-full items-center justify-center rounded-component-button px-6 text-caption font-medium uppercase leading-tight tracking-[0.06em] transition-[color,background-color,scale] duration-fast ease-out-strong motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2';
 
 /**
  * WhatsApp welcome widget
  *
- * Floating button on every page that opens a short welcome from Julian with
- * two ways in: ask a question or request a trip. Each opens WhatsApp with a
- * message already typed in the visitor's language. Stays hidden until the
- * cookie banner has been answered, since both share the bottom edge.
+ * Floating button on every page that opens a short welcome from Julian and
+ * one way in: a WhatsApp chat with a general opening line already typed in
+ * the visitor's language. Stays hidden until the cookie banner has been
+ * answered, since both share the bottom edge.
  */
 export function WhatsAppWidget() {
   const t = useTranslations('whatsapp');
@@ -49,7 +31,7 @@ export function WhatsAppWidget() {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const firstChoiceRef = useRef<HTMLAnchorElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
   const cardId = useId();
   const titleId = useId();
 
@@ -62,7 +44,7 @@ export function WhatsAppWidget() {
 
   useEffect(() => {
     if (!open) return;
-    firstChoiceRef.current?.focus();
+    ctaRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -84,11 +66,6 @@ export function WhatsAppWidget() {
 
   if (!ready) return null;
 
-  const pageKey = pageKeyFor(pathname);
-  const questionText = pageKey
-    ? t('message.questionOnPage', { page: t(`pages.${pageKey}`) })
-    : t('message.question');
-
   const toggle = () => {
     if (!open) posthog.capture('whatsapp_widget_opened', { path: pathname });
     setOpen((value) => !value);
@@ -99,8 +76,8 @@ export function WhatsAppWidget() {
     toggleRef.current?.focus();
   };
 
-  const startChat = (intent: 'question' | 'trip') => {
-    posthog.capture('whatsapp_chat_started', { intent, path: pathname });
+  const startChat = () => {
+    posthog.capture('whatsapp_chat_started', { path: pathname });
     setOpen(false);
   };
 
@@ -140,27 +117,16 @@ export function WhatsAppWidget() {
 
         <p className="mt-4 text-sm leading-relaxed text-foreground">{t('card.greeting')}</p>
 
-        <div className="mt-5 flex flex-col gap-2">
-          <a
-            ref={firstChoiceRef}
-            href={buildWhatsAppUrl(questionText)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => startChat('question')}
-            className={`${choiceBase} border border-primary-500 text-primary-500 hover:bg-primary-500/10`}
-          >
-            {t('card.ask')}
-          </a>
-          <a
-            href={buildWhatsAppUrl(t('message.trip'))}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => startChat('trip')}
-            className={`${choiceBase} bg-primary-500 text-accent-400 hover:bg-river-forest`}
-          >
-            {t('card.trip')}
-          </a>
-        </div>
+        <a
+          ref={ctaRef}
+          href={buildWhatsAppUrl(t('message.opening'))}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={startChat}
+          className={`${ctaBase} mt-5 bg-primary-500 text-accent-400 hover:bg-river-forest`}
+        >
+          {t('card.cta')}
+        </a>
 
         <p className="mt-4 text-center text-xs text-silver">{t('card.hint')}</p>
       </div>

@@ -1239,24 +1239,12 @@
     "card": {
       "name": "Julian · sendero bike trails",
       "greeting": "Hola! Ich bin in diesen Bergen aufgewachsen und plane jede Reise persönlich. Frag mich, was Du wissen willst – oder erzähl mir, was für eine Reise Dir vorschwebt.",
-      "ask": "Eine Frage stellen",
-      "trip": "Reise anfragen",
+      "cta": "Chat starten",
       "hint": "Öffnet WhatsApp. Ich lese jede Nachricht selbst.",
       "close": "Schließen"
     },
     "message": {
-      "question": "Hola Julian! Ich habe eine Frage: ",
-      "questionOnPage": "Hola Julian! Ich habe mir gerade {page} auf Deiner Website angesehen und habe eine Frage: ",
-      "trip": "Hola Julian! Ich möchte eine Reise anfragen.\nWann ungefähr: \nWie viele Personen: \nMein Fahrniveau: "
-    },
-    "pages": {
-      "home": "die Startseite",
-      "anfragen": "die Anfrageseite",
-      "mtbReisen": "die MTB-Reise",
-      "trails": "die Trails",
-      "faq": "die FAQ",
-      "about": "die Über-mich-Seite",
-      "contact": "die Kontaktseite"
+      "opening": "Hi! Ich würde gerne mehr über eure Raderlebnisse in Kolumbien erfahren. 🚲⛰️🍃"
     }
   },
   "cookieBanner": {
