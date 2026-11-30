@@ -9,8 +9,8 @@ the WhatsApp Business app so the first reply feels personal.
 
 1. A round river-green button sits bottom-right on every page. It appears once the
    cookie banner has been answered (both use the bottom edge).
-2. Tapping it opens a welcome card: Julian's portrait, a two-sentence greeting, and
-   one **Chat starten** button.
+2. Tapping it opens a welcome card: Julian's portrait next to one line (*"Hola! Lass
+   uns Deine nächste Reise in meine Heimat planen."*) and one **Chat starten** button.
 3. The button opens WhatsApp with a general opening line already typed, the same on
    every page: *"Hi! Ich würde gerne mehr über eure Raderlebnisse in Kolumbien
    erfahren. 🚲⛰️🍃"*

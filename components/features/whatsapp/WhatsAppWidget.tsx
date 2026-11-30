@@ -10,7 +10,7 @@ import { usePathname } from '@/lib/i18n/routing';
 import { buildWhatsAppUrl } from '@/lib/contact';
 import { STORAGE_KEY, CONSENT_EVENT } from '@/components/features/cookie-consent/CookieBanner';
 
-const PORTRAIT_SRC = '/images/anfragen/julian-portrait.jpg';
+const PORTRAIT_SRC = '/images/whatsapp/julian-avatar.jpg';
 
 const ctaBase =
   'flex h-[42px] w-full items-center justify-center rounded-component-button px-6 text-caption font-medium uppercase leading-tight tracking-[0.06em] transition-[color,background-color,scale] duration-fast ease-out-strong motion-safe:active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2';
@@ -18,7 +18,7 @@ const ctaBase =
 /**
  * WhatsApp welcome widget
  *
- * Floating button on every page that opens a short welcome from Julian and
+ * Floating button on every page that opens a one-line welcome from Julian and
  * one way in: a WhatsApp chat with a general opening line already typed in
  * the visitor's language. Stays hidden until the cookie banner has been
  * answered, since both share the bottom edge.
@@ -33,7 +33,7 @@ export function WhatsAppWidget() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const ctaRef = useRef<HTMLAnchorElement>(null);
   const cardId = useId();
-  const titleId = useId();
+  const textId = useId();
 
   useEffect(() => {
     const check = () => setReady(Boolean(localStorage.getItem(STORAGE_KEY)));
@@ -86,14 +86,15 @@ export function WhatsAppWidget() {
       <div
         id={cardId}
         role="dialog"
-        aria-labelledby={titleId}
+        aria-label={t('card.name')}
+        aria-describedby={textId}
         aria-hidden={!open}
         inert={!open}
         className={`absolute bottom-[72px] right-0 w-[min(320px,calc(100vw-48px))] origin-bottom-right rounded-md border border-gray-300 bg-white p-5 shadow-lg transition-[opacity,scale] duration-200 ease-out-strong motion-reduce:transition-opacity ${
           open ? 'scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0 motion-reduce:scale-100'
         }`}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex items-start gap-3">
           <Image
             src={PORTRAIT_SRC}
             alt=""
@@ -102,8 +103,8 @@ export function WhatsAppWidget() {
             sizes="40px"
             className="h-10 w-10 shrink-0 rounded-full object-cover"
           />
-          <p id={titleId} className="min-w-0 flex-1 text-sm font-bold text-foreground">
-            {t('card.name')}
+          <p id={textId} className="min-w-0 flex-1 text-sm leading-relaxed text-foreground">
+            {t('card.greeting')}
           </p>
           <button
             type="button"
@@ -115,8 +116,6 @@ export function WhatsAppWidget() {
           </button>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-foreground">{t('card.greeting')}</p>
-
         <a
           ref={ctaRef}
           href={buildWhatsAppUrl(t('message.opening'))}
@@ -127,8 +126,6 @@ export function WhatsAppWidget() {
         >
           {t('card.cta')}
         </a>
-
-        <p className="mt-4 text-center text-xs text-silver">{t('card.hint')}</p>
       </div>
 
       <button

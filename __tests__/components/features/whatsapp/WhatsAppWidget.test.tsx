@@ -70,8 +70,12 @@ describe('WhatsAppWidget', () => {
     await userEvent.click(toggle);
 
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('dialog', { name: copy.card.name })).toBeVisible();
-    expect(screen.getByText(copy.card.greeting)).toBeInTheDocument();
+    const dialog = screen.getByRole('dialog', { name: copy.card.name });
+    expect(dialog).toBeVisible();
+    expect(dialog).toHaveAccessibleDescription(copy.card.greeting);
+    expect(within(dialog).getByText(copy.card.greeting)).toBeInTheDocument();
+    expect(within(dialog).queryByText(copy.card.name)).not.toBeInTheDocument();
+    expect(within(dialog).queryByText(/Öffnet WhatsApp/)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: copy.card.cta })).toHaveFocus();
   });
 
