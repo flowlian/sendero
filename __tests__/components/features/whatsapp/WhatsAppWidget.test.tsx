@@ -88,7 +88,7 @@ describe('WhatsAppWidget', () => {
 
     const [cta] = links;
     expect(cta).toHaveAccessibleName(copy.card.cta);
-    expect(cta).toHaveAttribute('href', expect.stringMatching(/^https:\/\/wa\.me\/4917631470193\?text=/));
+    expect(cta).toHaveAttribute('href', expect.stringMatching(/^https:\/\/api\.whatsapp\.com\/send\?phone=4917631470193&text=/));
     expect(cta).toHaveAttribute('target', '_blank');
     expect(textOf(cta)).toBe(copy.message.opening);
   });
