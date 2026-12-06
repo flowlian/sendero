@@ -31,9 +31,6 @@ test.describe('Landing Page & Email Capture', () => {
     // Hero intro section
     await expect(page.getByText(/let go\. colombia is waiting\./i)).toBeVisible();
 
-    // Hero prompt + request-trip CTA
-    await expect(page.getByText(/would you like to join us/i)).toBeVisible();
-
     // Next trip section: request-trip CTA + email capture
     await expect(page.getByRole('heading', { name: /your next trip/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /^stay informed$/i })).toBeVisible();

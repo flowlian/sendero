@@ -65,7 +65,7 @@ describe('HomePage section flow', () => {
     const { container } = render(<HomePage />);
     const hero = container.querySelector('.hero-section') as HTMLElement;
 
-    expect(within(hero).getByText('prompt')).toBeInTheDocument();
+    expect(within(hero).queryByText('prompt')).not.toBeInTheDocument();
     expect(within(hero).getByRole('link', { name: 'requestCta' })).toHaveAttribute('href', '/anfragen');
     expect(within(hero).queryByTestId('bottom-email')).not.toBeInTheDocument();
 
