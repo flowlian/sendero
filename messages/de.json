@@ -788,6 +788,8 @@
     "rightsText2": "Zur Ausübung Deiner Rechte genügt eine E-Mail an:",
     "cookiesTitle": "Cookies",
     "cookiesText": "Diese Website verwendet Analyse-Cookies (Vercel Analytics und PostHog), um zu verstehen, wie Besucher unsere Website nutzen, und um Ihr Erlebnis zu verbessern. Ihre Cookie-Einstellungen können Sie über das Banner verwalten, das bei Ihrem ersten Besuch angezeigt wird.",
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "Unsere Website verlinkt auf WhatsApp, einen Dienst der WhatsApp Ireland Limited (Meta). Beim Besuch unserer Seiten werden keine Daten an WhatsApp übertragen. Erst wenn Sie auf einen WhatsApp-Button tippen, öffnet sich die App oder WhatsApp Web; ab dann gilt die Datenschutzerklärung von WhatsApp. Was Sie uns schreiben, nutzen wir nur, um Ihre Frage zu beantworten oder Ihre Reise zu planen.",
     "changesTitle": "Änderungen dieser Datenschutzerklärung",
     "changesText": "Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen, um sie an rechtliche Anforderungen oder Änderungen unserer Leistungen anzupassen."
   },
@@ -1229,6 +1231,20 @@
       ]
     },
     "lastUpdated": "Stand: 23.11.2026"
+  },
+  "whatsapp": {
+    "button": {
+      "ariaLabel": "Schreib Julian auf WhatsApp"
+    },
+    "card": {
+      "name": "Julian · sendero bike trails",
+      "greeting": "Hola! Lass uns Deine nächste Reise in meine Heimat planen.",
+      "cta": "Chat starten",
+      "close": "Schließen"
+    },
+    "message": {
+      "opening": "Hi! Ich würde gerne mehr über eure Raderlebnisse in Kolumbien erfahren. 🚲⛰️🍃"
+    }
   },
   "cookieBanner": {
     "text": "Wir nutzen Cookies, um zu verstehen, wie Du unsere Seite verwendest – und sie für Dich besser zu machen.",

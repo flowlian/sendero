@@ -788,6 +788,8 @@
     "rightsText2": "Para ejercer tus derechos, basta con enviar un correo electrónico a:",
     "cookiesTitle": "Cookies",
     "cookiesText": "Este sitio web utiliza cookies de análisis (Vercel Analytics y PostHog) para entender cómo los visitantes usan nuestro sitio y mejorar tu experiencia. Puedes gestionar tus preferencias de cookies mediante el banner que aparece en tu primera visita.",
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "Nuestro sitio web enlaza a WhatsApp, un servicio de WhatsApp Ireland Limited (Meta). Mientras navegas por nuestras páginas no se envía ningún dato a WhatsApp. Solo cuando tocas un botón de WhatsApp se abre la app o WhatsApp Web, y desde ese momento aplica la política de privacidad de WhatsApp. Lo que nos escribes lo usamos únicamente para responder tu pregunta o planear tu viaje.",
     "changesTitle": "Cambios en esta política de privacidad",
     "changesText": "Nos reservamos el derecho de adaptar esta política de privacidad cuando sea necesario para cumplir con los requisitos legales o los cambios en nuestros servicios."
   },
@@ -1229,6 +1231,20 @@
       ]
     },
     "lastUpdated": "Versión: 23 de noviembre de 2026"
+  },
+  "whatsapp": {
+    "button": {
+      "ariaLabel": "Escríbele a Julian por WhatsApp"
+    },
+    "card": {
+      "name": "Julian · sendero bike trails",
+      "greeting": "¡Hola! Planeemos juntos tu próximo viaje a mi tierra.",
+      "cta": "Iniciar chat",
+      "close": "Cerrar"
+    },
+    "message": {
+      "opening": "¡Hola! Me gustaría saber más sobre sus experiencias en bici en Colombia. 🚲⛰️🍃"
+    }
   },
   "cookieBanner": {
     "text": "Usamos cookies para entender cómo usas el sitio y seguir mejorándolo.",

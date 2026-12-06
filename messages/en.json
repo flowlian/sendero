@@ -788,6 +788,8 @@
     "rightsText2": "To exercise your rights, simply send an email to:",
     "cookiesTitle": "Cookies",
     "cookiesText": "This website uses analytics cookies (Vercel Analytics and PostHog) to understand how visitors use our site and to improve your experience. You can manage your cookie preferences using the banner shown on your first visit.",
+    "whatsappTitle": "WhatsApp",
+    "whatsappText": "Our website links to WhatsApp, a service of WhatsApp Ireland Limited (Meta). No data is sent to WhatsApp while you browse our pages. Only when you tap a WhatsApp button does the app or WhatsApp Web open, and from then on WhatsApp's own privacy policy applies. We use what you write to us only to answer your question or plan your trip.",
     "changesTitle": "Changes to this Privacy Policy",
     "changesText": "We reserve the right to adapt this privacy policy as necessary to comply with legal requirements or changes to our services."
   },
@@ -1229,6 +1231,20 @@
       ]
     },
     "lastUpdated": "Last updated: November 23, 2026"
+  },
+  "whatsapp": {
+    "button": {
+      "ariaLabel": "Chat with Julian on WhatsApp"
+    },
+    "card": {
+      "name": "Julian · sendero bike trails",
+      "greeting": "Hola! Let's plan your next trip to the place I call home.",
+      "cta": "Start a chat",
+      "close": "Close"
+    },
+    "message": {
+      "opening": "Hi! I'd love to hear more about your bike adventures in Colombia. 🚲⛰️🍃"
+    }
   },
   "cookieBanner": {
     "text": "We use cookies to understand how you use our site and make it better.",
