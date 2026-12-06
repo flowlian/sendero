@@ -75,12 +75,7 @@ export default function HomePage() {
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 text-center px-6 sm:px-10 lg:px-16">
             <HeroTitle title={tHero('title')} />
             {/* Trip inquiry CTA */}
-            <div className="flex w-full flex-col items-center gap-6">
-              <p className="text-h3 font-light leading-8 tracking-wide text-white">
-                {tHero('prompt')}
-              </p>
-              <RequestTripCta label={tNextTrips('requestCta')} source="home_hero" />
-            </div>
+            <RequestTripCta label={tNextTrips('requestCta')} source="home_hero" />
           </div>
         </section>
 
