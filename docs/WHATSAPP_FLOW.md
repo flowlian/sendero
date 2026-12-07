@@ -32,20 +32,28 @@ Replace anything in `[brackets]` with real figures before saving.
 
 ### Greeting message
 *Send to: everyone who writes for the first time, or after 14 days without contact.*
-WhatsApp allows only one greeting, so it covers all three languages in a few lines:
+WhatsApp allows only one greeting and can't pick a language by phone number, so it
+comes in German first (for DACH numbers) and English underneath (for everyone else).
+The question at the end gets the conversation going while they wait for a reply:
 
-> Hola! 🌿 This is Julian from sendero bike trails – thanks for writing. I read every
-> message myself and reply as soon as I'm back from the trail.
-> Danke für Deine Nachricht – ich melde mich persönlich bei Dir.
-> ¡Gracias por escribir! Te respondo personalmente muy pronto.
+> Hola! 🌿 Julian hier, von sendero bike trails. Danke für Deine Nachricht – ich
+> antworte Dir persönlich. Erzähl mir gern schon mal, wann Du ungefähr reisen möchtest.
+>
+> Hola! 🌿 Julian here, from sendero bike trails. Thanks for your message – I'll reply
+> personally. Feel free to tell me roughly when you'd like to travel.
+
+A greeting picked by country code (+49/+43/+41/+423 → German, everything else →
+English) would need the WhatsApp Cloud API with coexistence and a webhook on the site.
+Not built; worth it only once there are many chats.
 
 ### Away message
 *Send: outside your business hours (set the schedule that fits Berlin + Colombia).*
 
-> Hola! I'm probably out in the mountains right now 🚲 I've got your message and
-> I'll answer personally soon.
-> Gerade bin ich unterwegs – ich antworte Dir bald.
-> Ahora estoy en la montaña – te escribo pronto.
+> Hola! Gerade bin ich wohl draußen in den Bergen 🚲 Deine Nachricht ist angekommen –
+> ich antworte Dir persönlich, sobald ich zurück bin.
+>
+> Hola! I'm probably out in the mountains right now 🚲 Your message got through – I'll
+> reply personally as soon as I'm back.
 
 ### Quick replies
 Type `/` in a chat to insert them. Keep one per language.
