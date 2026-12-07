@@ -51,7 +51,7 @@ export async function GET() {
   out.push('');
   out.push(`URL: ${localizedUrl(LOCALE, '/about')}`);
   out.push('');
-  for (const section of ['philosophy', 'region', 'partners'] as const) {
+  for (const section of ['berlin', 'andes', 'journey'] as const) {
     out.push(`### ${clean(tAbout(`sections.${section}.heading`))}`);
     out.push('');
     out.push(clean(tAbout(`sections.${section}.content`)));
