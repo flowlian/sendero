@@ -965,7 +965,8 @@ git push origin development
 - Waitlist data goes to Google Sheets only (not Supabase)
 - The old Trails pages (`/trails`, `/trails/sendero-del-tigre`) are outdated: `next.config.ts`
   redirects them to the home page (308) and they are left out of the sitemap and `llms*.txt`.
-  On `development`/`main` the old About is redirected too; this branch keeps the rewritten About.
+  On `development`/`main` the old About and FAQ are redirected too; this branch keeps the rewritten
+  About and the restructured FAQ.
 
 ### Technical Notes
 
