@@ -13,6 +13,7 @@ export async function GET() {
   const tAbout = await getTranslations({ locale: LOCALE, namespace: 'aboutPage' });
   const tContact = await getTranslations({ locale: LOCALE, namespace: 'contactPage' });
   const tAnfragen = await getTranslations({ locale: LOCALE, namespace: 'anfragenPage' });
+  const tTrip = await getTranslations({ locale: LOCALE, namespace: 'mtbReisen.seo' });
 
   const lines: string[] = [];
 
@@ -32,6 +33,7 @@ export async function GET() {
 
   lines.push('## Core pages');
   lines.push(`- [Home](${siteUrl}/${LOCALE}): ${tMeta('description')}`);
+  lines.push(`- [${tTrip('title')}](${siteUrl}/${LOCALE}/mtb-reisen): ${tTrip('description')}`);
   lines.push(`- [Request a trip](${siteUrl}/${LOCALE}/anfragen): ${tAnfragen('description')}`);
   lines.push(`- [About](${siteUrl}/${LOCALE}/about): ${tAbout('description')}`);
   lines.push(`- [FAQ](${siteUrl}/${LOCALE}/faq): ${tFaq('subtitle')}`);
