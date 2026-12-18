@@ -10,7 +10,6 @@ type RouteEntry = {
 
 const STATIC_ROUTES: RouteEntry[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
-  { path: '/faq', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/datenschutz', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/impressum', priority: 0.3, changeFrequency: 'yearly' },

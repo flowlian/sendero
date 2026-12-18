@@ -27,17 +27,18 @@ describe('sitemap()', () => {
     expect(entry!.alternates!.languages!['x-default']).toBe('https://example.com/de');
   });
 
-  it('includes static routes like /faq and /contact', () => {
+  it('includes static routes like /contact and /impressum', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
-    expect(urls).toContain('https://example.com/de/faq');
+    expect(urls).toContain('https://example.com/de/impressum');
     expect(urls).toContain('https://example.com/en/contact');
   });
 
-  it('leaves out the retired About and Trails pages', () => {
+  it('leaves out the retired About, Trails and FAQ pages', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
     expect(urls.some((u) => u.includes('/about'))).toBe(false);
     expect(urls.some((u) => u.includes('/trails'))).toBe(false);
+    expect(urls.some((u) => u.includes('/faq'))).toBe(false);
   });
 });
