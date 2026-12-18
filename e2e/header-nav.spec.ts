@@ -14,7 +14,6 @@ const routes = [
   '/contact',
   '/thank-you',
   '/datenschutz',
-  '/faq',
   '/impressum',
   '/agb',
   '/anfragen',

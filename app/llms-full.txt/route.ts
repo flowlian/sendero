@@ -1,22 +1,10 @@
 import { getTranslations } from 'next-intl/server';
-import { getSiteUrl, localizedUrl } from '@/lib/seo/canonical';
+import { getSiteUrl } from '@/lib/seo/canonical';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400;
 
 const LOCALE = 'en';
-
-const FAQ_SECTIONS = [
-  'safety',
-  'weather',
-  'fitness',
-  'transport',
-  'gear',
-  'insurance',
-  'payments',
-] as const;
-
-type QA = { question: string; answer: string };
 
 function clean(text: string): string {
   return text
@@ -30,7 +18,6 @@ export async function GET() {
   const tMeta = await getTranslations({ locale: LOCALE, namespace: 'metadata' });
   const tHero = await getTranslations({ locale: LOCALE, namespace: 'hero' });
   const tHeroIntro = await getTranslations({ locale: LOCALE, namespace: 'heroIntro' });
-  const tFaq = await getTranslations({ locale: LOCALE, namespace: 'faqPage' });
 
   const out: string[] = [];
 
@@ -51,26 +38,6 @@ export async function GET() {
   out.push(clean(tHeroIntro('subheading')));
   out.push(clean(tHeroIntro('subtitle')));
   out.push('');
-
-  out.push('## Frequently asked questions');
-  out.push('');
-  out.push(`URL: ${localizedUrl(LOCALE, '/faq')}`);
-  out.push('');
-
-  for (const sectionKey of FAQ_SECTIONS) {
-    const heading = clean(tFaq(`sections.${sectionKey}.title`));
-    out.push(`### ${heading}`);
-    out.push('');
-    const questions = tFaq.raw(`sections.${sectionKey}.questions`) as QA[] | undefined;
-    if (Array.isArray(questions)) {
-      for (const qa of questions) {
-        out.push(`**Q: ${clean(qa.question)}**`);
-        out.push('');
-        out.push(`A: ${clean(qa.answer)}`);
-        out.push('');
-      }
-    }
-  }
 
   out.push('## Contact');
   out.push('');

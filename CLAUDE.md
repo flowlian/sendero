@@ -963,7 +963,7 @@ git push origin development
 
 - No user authentication (by design - public forms + optional password gate)
 - Waitlist data goes to Google Sheets only (not Supabase)
-- The old About and Trails pages (`/about`, `/trails`, `/trails/sendero-del-tigre`) are outdated:
+- The old About, Trails and FAQ pages (`/about`, `/trails`, `/trails/sendero-del-tigre`, `/faq`) are outdated:
   `next.config.ts` redirects them to the home page (308) and they are left out of the sitemap
   and `llms*.txt`. The page code stays in the repo until they are replaced.
 

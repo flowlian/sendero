@@ -9,7 +9,6 @@ const LOCALE = 'en';
 export async function GET() {
   const siteUrl = getSiteUrl();
   const tMeta = await getTranslations({ locale: LOCALE, namespace: 'metadata' });
-  const tFaq = await getTranslations({ locale: LOCALE, namespace: 'faqPage' });
   const tContact = await getTranslations({ locale: LOCALE, namespace: 'contactPage' });
   const tAnfragen = await getTranslations({ locale: LOCALE, namespace: 'anfragenPage' });
 
@@ -32,7 +31,6 @@ export async function GET() {
   lines.push('## Core pages');
   lines.push(`- [Home](${siteUrl}/${LOCALE}): ${tMeta('description')}`);
   lines.push(`- [Request a trip](${siteUrl}/${LOCALE}/anfragen): ${tAnfragen('description')}`);
-  lines.push(`- [FAQ](${siteUrl}/${LOCALE}/faq): ${tFaq('subtitle')}`);
   lines.push(`- [Contact](${siteUrl}/${LOCALE}/contact): ${tContact('description')}`);
   lines.push('');
 
