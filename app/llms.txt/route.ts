@@ -11,20 +11,27 @@ export async function GET() {
   const tMeta = await getTranslations({ locale: LOCALE, namespace: 'metadata' });
   const tFaq = await getTranslations({ locale: LOCALE, namespace: 'faqPage' });
   const tContact = await getTranslations({ locale: LOCALE, namespace: 'contactPage' });
+  const tAnfragen = await getTranslations({ locale: LOCALE, namespace: 'anfragenPage' });
 
   const lines: string[] = [];
 
-  lines.push(`# Sendero Bike Trails`);
+  lines.push(`# sendero bike trails`);
   lines.push('');
   lines.push(`> ${tMeta('description')}`);
   lines.push('');
   lines.push(
-    'Sendero offers beginner-friendly hike & bike tours through Colombia\'s Coffee Region (Eje Cafetero), based in Pereira. Tours are guided, eco-conscious, and designed for travelers new to cycling adventures.'
+    [
+      "sendero bike trails takes you on a mountain bike journey through the Colombian Andes, along ancient paths you won't find in any guidebook.",
+      'Past colorful villages, through misty cloud forests and along lush fruit plantations.',
+      'Planned for small groups and with great attention to detail, our trips cover 20–35 km a day through ever-changing landscapes, at an easy pace that leaves time to really get to know the land and its people.',
+      'sendero bike trails is run by locals who grew up in these mountains, and every trip is carried by the local community: guides from the region, host families and the villages along the way.',
+    ].join(' ')
   );
   lines.push('');
 
   lines.push('## Core pages');
   lines.push(`- [Home](${siteUrl}/${LOCALE}): ${tMeta('description')}`);
+  lines.push(`- [Request a trip](${siteUrl}/${LOCALE}/anfragen): ${tAnfragen('description')}`);
   lines.push(`- [FAQ](${siteUrl}/${LOCALE}/faq): ${tFaq('subtitle')}`);
   lines.push(`- [Contact](${siteUrl}/${LOCALE}/contact): ${tContact('description')}`);
   lines.push('');

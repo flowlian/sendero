@@ -34,7 +34,7 @@ export async function GET() {
 
   const out: string[] = [];
 
-  out.push(`# Sendero Bike Trails — Full Reference`);
+  out.push(`# sendero bike trails — Full Reference`);
   out.push('');
   out.push(`> ${tMeta('description')}`);
   out.push('');
@@ -43,7 +43,7 @@ export async function GET() {
   out.push(`Default locale: de`);
   out.push('');
 
-  out.push('## What Sendero is');
+  out.push('## What sendero bike trails is');
   out.push('');
   out.push(clean(tHero('title')));
   out.push('');
