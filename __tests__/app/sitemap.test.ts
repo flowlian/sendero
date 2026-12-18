@@ -27,7 +27,7 @@ describe('sitemap()', () => {
     expect(entry!.alternates!.languages!['x-default']).toBe('https://example.com/de');
   });
 
-  it('includes static routes like /anfragen, /about, /faq and /contact', () => {
+  it('includes static routes like /anfragen, /mtb-reisen, /about, /faq and /contact', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
     expect(urls).toContain('https://example.com/en/about');
@@ -35,6 +35,8 @@ describe('sitemap()', () => {
     expect(urls).toContain('https://example.com/en/contact');
     expect(urls).toContain('https://example.com/de/anfragen');
     expect(urls).toContain('https://example.com/es/anfragen');
+    expect(urls).toContain('https://example.com/de/mtb-reisen');
+    expect(urls).toContain('https://example.com/en/mtb-reisen');
   });
 
   it('leaves out the retired Trails pages', () => {
