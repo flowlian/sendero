@@ -37,7 +37,7 @@ export function Footer() {
             </div>
             <div className="flex items-center gap-[25px]">
               <a
-                href="https://www.instagram.com/sendero_bike_trails/"
+                href="https://www.instagram.com/sendero.bike.trails/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('social.instagram')}

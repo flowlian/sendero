@@ -106,7 +106,7 @@ export default function ContactPage() {
                         {t('contactInfo.instagram.label')}
                       </p>
                       <a
-                        href="https://www.instagram.com/sendero_bike_trails/"
+                        href="https://www.instagram.com/sendero.bike.trails/"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-body text-primary-600 hover:text-primary-700 transition-colors hover:underline"

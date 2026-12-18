@@ -13,8 +13,6 @@ const locales = ['en', 'de', 'es'] as const;
 
 const routes = [
   '',
-  '/trails',
-  '/trails/sendero-del-tigre',
   '/contact',
   '/thank-you',
   '/datenschutz',

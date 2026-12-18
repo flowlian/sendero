@@ -963,7 +963,9 @@ git push origin development
 
 - No user authentication (by design - public forms + optional password gate)
 - Waitlist data goes to Google Sheets only (not Supabase)
-- Only one trail detail page exists (Sendero del Tigre)
+- The old Trails pages (`/trails`, `/trails/sendero-del-tigre`) are outdated: `next.config.ts`
+  redirects them to the home page (308) and they are left out of the sitemap and `llms*.txt`.
+  On `development`/`main` the old About is redirected too; this branch keeps the rewritten About.
 
 ### Technical Notes
 

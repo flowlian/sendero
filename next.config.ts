@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
         destination: '/mtb-reisen',
         permanent: true,
       },
+      // The old Trails pages are outdated: send visitors (and search engines) to the home page.
+      { source: '/:locale(de|en|es)/trails', destination: '/:locale', permanent: true },
+      { source: '/:locale(de|en|es)/trails/:path*', destination: '/:locale', permanent: true },
+      { source: '/trails', destination: '/', permanent: true },
+      { source: '/trails/:path*', destination: '/', permanent: true },
     ];
   },
 
