@@ -4,8 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
 import { ContactForm } from '@/components/features/contact/ContactForm';
-import { Link } from '@/lib/i18n/routing';
-import { Mail, MessageCircle, HelpCircle } from 'lucide-react';
+import { Mail, MessageCircle } from 'lucide-react';
 import { FaInstagram } from 'react-icons/fa6';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
@@ -121,24 +120,6 @@ export default function ContactPage() {
                     <p className="text-body text-muted-foreground">
                       {t('contactInfo.responseTime')}
                     </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* FAQ Link Card */}
-              <div className="rounded-lg border border-border bg-accent-50 p-6 shadow-md md:p-8">
-                <div className="flex items-start gap-4">
-                  <HelpCircle className="mt-1 h-5 w-5 flex-shrink-0 text-primary-600" />
-                  <div>
-                    <p className="text-body mb-2 font-medium text-foreground">
-                      {t('faqLink.text')}
-                    </p>
-                    <Link
-                      href="/faq"
-                      className="text-body text-primary-600 hover:text-primary-700 transition-colors font-semibold hover:underline"
-                    >
-                      {t('faqLink.linkText')} →
-                    </Link>
                   </div>
                 </div>
               </div>
