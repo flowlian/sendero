@@ -25,6 +25,18 @@ const nextConfig: NextConfig = {
   // Reverse-proxy PostHog through /ingest to avoid ad-blockers and keep events in-domain.
   // Targets EU region for GDPR compliance.
   skipTrailingSlashRedirect: true,
+
+  // The old About and Trails pages are outdated: send visitors (and search engines) to the home page.
+  async redirects() {
+    return [
+      { source: '/:locale(de|en|es)/about', destination: '/:locale', permanent: true },
+      { source: '/:locale(de|en|es)/trails', destination: '/:locale', permanent: true },
+      { source: '/:locale(de|en|es)/trails/:path*', destination: '/:locale', permanent: true },
+      { source: '/about', destination: '/', permanent: true },
+      { source: '/trails', destination: '/', permanent: true },
+      { source: '/trails/:path*', destination: '/', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       {

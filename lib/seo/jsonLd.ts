@@ -15,7 +15,7 @@ export function organizationSchema() {
     url: siteUrl,
     logo: `${siteUrl}/Logo_Dark.png`,
     email: 'info@senderobiketrails.com',
-    sameAs: ['https://www.instagram.com/sendero_bike_trails/'],
+    sameAs: ['https://www.instagram.com/sendero.bike.trails/'],
   };
 }
 
