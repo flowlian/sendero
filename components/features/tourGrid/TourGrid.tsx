@@ -4,9 +4,13 @@ import { useState, useEffect, useRef } from 'react';
 import posthog from 'posthog-js';
 
 const BACKGROUND_POSITION: Record<string, string> = {
-  cafe:  '15% 35%',
-  cacao: '85% 45%',
-  agua:  '15% 35%',
+  tigre:    '85% center',
+  cacao:    '30% center',
+  agua:     '40% center',
+  cafe:     '15% 35%',
+  volcan:   '65% center',
+  guadua:   '55% center',
+  luminoso: '60% center',
 };
 
 const PATH_SVG: Record<string, string> = {
