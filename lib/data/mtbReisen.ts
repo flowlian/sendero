@@ -44,12 +44,12 @@ export const mtbReise: MtbReisenTrip = {
     { key: 'arrival', distanceKm: 0, elevationGainM: 0, image: '/images/anfragen/gallery-finca.jpg' },
     // TODO(image): Sendero del Tigre – bamboo-lined trail and fruit orchards
     { key: 'tigre', distanceKm: 15, elevationGainM: 130, image: '/images/mtb-reisen/cta-alto-de-letras.jpg' },
-    // TODO(image): Sendero del Café – quiet country road through the UNESCO coffee landscape
-    { key: 'cafe', distanceKm: 22, elevationGainM: 273, image: '/images/anfragen/gallery-gastgeber.jpg' },
-    // TODO(image): Sendero del Agua – river crossing / bridge in the cloud forest near La Florida
-    { key: 'agua', distanceKm: 32, elevationGainM: 750, image: '/images/anfragen/gallery-nebelwald.jpg' },
     // TODO(image): Sendero del Cacao – hands holding an opened cacao pod
     { key: 'cacao', distanceKm: 18, elevationGainM: 315, nineDaysOnly: true, image: '/images/mtb-reisen/gallery-2.jpg' },
+    // TODO(image): Sendero del Agua – river crossing / bridge in the cloud forest near La Florida
+    { key: 'agua', distanceKm: 32, elevationGainM: 750, image: '/images/anfragen/gallery-nebelwald.jpg' },
+    // TODO(image): Sendero del Café – quiet country road through the UNESCO coffee landscape
+    { key: 'cafe', distanceKm: 22, elevationGainM: 273, image: '/images/anfragen/gallery-gastgeber.jpg' },
     // TODO(image): Sendero del Volcán – wax palms with the volcano behind
     { key: 'volcan', distanceKm: 23, elevationGainM: 658, image: '/images/anfragen/hero-poster.jpg' },
     // TODO(image): Sendero del Oro – Quimbaya gold piece or old connecting road near Armenia

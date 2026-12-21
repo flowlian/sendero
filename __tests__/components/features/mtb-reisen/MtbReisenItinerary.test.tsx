@@ -44,7 +44,8 @@ describe('MtbReisenItinerary', () => {
 
     expect(dayCards()).toHaveLength(9);
     expect(cardFor('Ankommen')).toHaveTextContent('Tag 1');
-    expect(cardFor('Sendero del Cacao')).toHaveTextContent('Tag 5');
+    expect(cardFor('Sendero del Cacao')).toHaveTextContent('Tag 3');
+    expect(cardFor('Sendero del Café')).toHaveTextContent('Tag 5');
     expect(cardFor('Sendero del Páramo')).toHaveTextContent('Tag 8');
     expect(cardFor('Abreise')).toHaveTextContent('Tag 9');
   });
