@@ -1,10 +1,10 @@
-import { validateBookingForm, parseRequestMonths } from '@/lib/utils/bookingValidation';
+import { validateBookingForm, parseRequestDates } from '@/lib/utils/bookingValidation';
 import type { BookingFormData } from '@/lib/types/database';
 
 const valid: BookingFormData = {
   firstName: 'Anna',
   email: 'anna@example.de',
-  months: ['2027-03', '2027-04'],
+  months: ['2027-04-08', '2027-04-22'],
   travelers: '1',
   level: 'intermediate-light',
   message: 'Schwarz, bitte.',
@@ -31,9 +31,10 @@ describe('validateBookingForm', () => {
     expect(validateBookingForm({ ...valid, email: 'anna@' })).toEqual([{ field: 'email', message: 'emailInvalid' }]);
   });
 
-  it('rejects unknown months and flexible combined with months', () => {
-    expect(fields({ ...valid, months: ['2027-11' as never] })).toEqual(['months']);
-    expect(fields({ ...valid, months: ['flexible', '2027-04'] })).toEqual(['months']);
+  it('rejects unknown dates and flexible combined with dates', () => {
+    expect(fields({ ...valid, months: ['2027-04' as never] })).toEqual(['months']);
+    expect(fields({ ...valid, months: ['2027-04-09' as never] })).toEqual(['months']);
+    expect(fields({ ...valid, months: ['flexible', '2027-04-22'] })).toEqual(['months']);
     expect(fields({ ...valid, months: ['flexible'] })).toEqual([]);
   });
 
@@ -48,14 +49,14 @@ describe('validateBookingForm', () => {
   });
 });
 
-describe('parseRequestMonths', () => {
-  it('keeps valid months and drops unknown ones', () => {
-    expect(parseRequestMonths('2027-04')).toEqual(['2027-04']);
-    expect(parseRequestMonths('2027-03,2027-11,2027-03')).toEqual(['2027-03']);
-    expect(parseRequestMonths(null)).toEqual([]);
+describe('parseRequestDates', () => {
+  it('keeps tour start dates and drops anything else', () => {
+    expect(parseRequestDates('2027-04-22')).toEqual(['2027-04-22']);
+    expect(parseRequestDates('2027-04-08,2027-04,2027-04-08')).toEqual(['2027-04-08']);
+    expect(parseRequestDates(null)).toEqual([]);
   });
 
   it('lets flexible win', () => {
-    expect(parseRequestMonths('2027-04,flexible')).toEqual(['flexible']);
+    expect(parseRequestDates('2027-04-22,flexible')).toEqual(['flexible']);
   });
 });

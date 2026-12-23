@@ -101,7 +101,7 @@
   },
   "nextTrips": {
     "heading": "Tu próximo viaje",
-    "continuesText": "En marzo, abril y mayo de 2027 te esperan nuevos y emocionantes senderos.",
+    "continuesText": "Siete fechas en primavera y otoño de 2027 te esperan.",
     "requestCta": "Solicitar viaje",
     "waitlistCta": "Mantenerme informado"
   },
@@ -1287,14 +1287,11 @@
         "emailInvalid": "Por favor escribe un correo electrónico válido."
       },
       "hints": {
-        "months": "Cada mes salen dos grupos – uno en la primera semana y otro en la segunda.",
+        "months": "Cada viaje dura nueve días, de jueves a viernes.",
         "travelers": "¿Viajas solo? Con mucho gusto – pronto serás parte del grupo.",
         "level": "¿No estás seguro? Déjalo abierto – lo descubrimos juntos."
       },
       "months": {
-        "2027-03": "Marzo 2027",
-        "2027-04": "Abril 2027",
-        "2027-05": "Mayo 2027",
         "flexible": "Soy flexible"
       },
       "travelers": {
@@ -1345,20 +1342,20 @@
       "heading": "Lo que te espera",
       "items": [
         {
-          "caption": "Senderos por el bosque de niebla",
-          "alt": "Niebla entre el bosque de montaña"
+          "caption": "Senderos que no salen en ninguna guía",
+          "alt": "Tres ciclistas en un camino destapado entre monsteras y palmas"
         },
         {
-          "caption": "Café directo de la finca",
-          "alt": "Café y desayuno en la terraza de una finca"
+          "caption": "Paradas que saben a guanábana",
+          "alt": "Un ciclista fotografía una montaña de guanábanas en una finca"
         },
         {
-          "caption": "Anfitriones que no olvidarás",
-          "alt": "Puesto de frutas al borde de la carretera con dos ciclistas atrás"
+          "caption": "Hospitalidad, vaso a vaso",
+          "alt": "Un guía le sirve algo de tomar a un ciclista al borde del camino"
         },
         {
-          "caption": "Grupos pequeños, días grandes",
-          "alt": "Grupo pequeño con bicicletas de montaña en un camino destapado"
+          "caption": "A tu ritmo, con una sonrisa de oreja a oreja",
+          "alt": "Una ciclista sonriente en su bici de montaña, con otro ciclista detrás"
         }
       ]
     }
