@@ -89,9 +89,9 @@ test.describe('Header logo link and "Deine Reise" link', () => {
 });
 
 const requestNavLabel: Record<(typeof locales)[number], string> = {
-  en: "Let's ride!",
-  de: "Los geht's!",
-  es: '¡Vámonos!',
+  en: 'Request',
+  de: 'Anfragen',
+  es: 'Solicitar',
 };
 
 test.describe('Header "Anfragen" link', () => {
@@ -136,9 +136,9 @@ test.describe('Mobile menu', () => {
   };
 
   const anfragenLabel: Record<(typeof locales)[number], string> = {
-    en: "Let's ride!",
-    de: "Los geht's!",
-    es: '¡Vámonos!',
+    en: 'Request',
+    de: 'Anfragen',
+    es: 'Solicitar',
   };
 
   test.beforeEach(async ({ page }) => {

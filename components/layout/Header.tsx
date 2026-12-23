@@ -8,12 +8,19 @@ import { Link } from '@/lib/i18n/routing';
 import { locales } from '@/lib/i18n/config';
 import LanguageSwitcher, { localeLabels, useSwitchLocale } from '@/components/LanguageSwitcher';
 import { Container } from '@/components/ui/Container';
+import { RequestTripCta } from '@/components/RequestTripCta';
 
-/** Header links, shared by the desktop nav and the mobile menu. */
+/**
+ * Header links, shared by the desktop nav and the mobile menu. On the bar
+ * itself the trip request is a button (`RequestTripCta`), not a text link.
+ */
 const navItems = [
   { href: '/mtb-reisen', labelKey: 'nav.mtbReisen' },
   { href: '/anfragen', labelKey: 'nav.buchen' },
 ] as const;
+
+/** Text links on the bar: everything except the trip request. */
+const barNavItems = navItems.filter((item) => item.href !== '/anfragen');
 
 interface HeaderProps {
   /** Translucent bar while at the top of the page, for hero media. */
@@ -97,19 +104,24 @@ export function Header({ overlay = false }: HeaderProps) {
               </span>
             </Link>
 
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-3 md:gap-8">
               {/* Nav */}
-              <nav className="hidden md:flex items-center gap-6" aria-label={t('ariaLabel')}>
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
-                  >
-                    {t(item.labelKey)}
-                  </Link>
-                ))}
-              </nav>
+              {barNavItems.length > 0 && (
+                <nav className="hidden md:flex items-center gap-6" aria-label={t('ariaLabel')}>
+                  {barNavItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
+                    >
+                      {t(item.labelKey)}
+                    </Link>
+                  ))}
+                </nav>
+              )}
+
+              {/* Trip request: the main CTA, visible at every breakpoint */}
+              <RequestTripCta label={t('nav.buchen')} source="header" size="compact" />
 
               {/* Language Switcher */}
               <div className="hidden md:block">
