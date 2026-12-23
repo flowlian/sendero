@@ -68,6 +68,10 @@ jest.mock('@/components/features/preise/PreiseSection', () => ({
   PreiseSection: () => <div data-testid="preise-section" />,
 }));
 
+jest.mock('@/components/features/tripFaq/TripFaqSection', () => ({
+  TripFaqSection: () => <div data-testid="trip-faq-section" />,
+}));
+
 jest.mock('@/components/seo/JsonLd', () => ({
   JsonLd: () => null,
 }));
@@ -104,18 +108,20 @@ describe('HomePage section flow', () => {
     expect(within(waitlist).getByTestId('bottom-email')).toBeInTheDocument();
   });
 
-  it('places the sendero blocks, Casa Tacay and Preise & Termine between the tour grid and the waitlist section', () => {
+  it('places the sendero blocks, Casa Tacay, Preise & Termine and the trip FAQ between the tour grid and the waitlist section', () => {
     const { container } = render(<HomePage />);
     const grid = screen.getByTestId('tour-grid');
     const senderos = screen.getByTestId('senderos-section');
     const casa = screen.getByTestId('casa-tacay-section');
     const preise = screen.getByTestId('preise-section');
+    const faq = screen.getByTestId('trip-faq-section');
     const waitlist = container.querySelector('#waitlist') as HTMLElement;
     const FOLLOWING = 4;
 
     expect(grid.compareDocumentPosition(senderos) & FOLLOWING).toBeTruthy();
     expect(senderos.compareDocumentPosition(casa) & FOLLOWING).toBeTruthy();
     expect(casa.compareDocumentPosition(preise) & FOLLOWING).toBeTruthy();
-    expect(preise.compareDocumentPosition(waitlist) & FOLLOWING).toBeTruthy();
+    expect(preise.compareDocumentPosition(faq) & FOLLOWING).toBeTruthy();
+    expect(faq.compareDocumentPosition(waitlist) & FOLLOWING).toBeTruthy();
   });
 });

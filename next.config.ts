@@ -37,6 +37,12 @@ const nextConfig: NextConfig = {
       { source: '/trails', destination: '/', permanent: true },
       { source: '/trails/:path*', destination: '/', permanent: true },
       { source: '/faq', destination: '/', permanent: true },
+      // The MTB Reisen page was replaced by the home page. Temporary (307) on purpose:
+      // browsers don't cache it, so it can be removed later without leftovers.
+      { source: '/:locale(de|en|es)/mtb-reisen', destination: '/:locale', permanent: false },
+      { source: '/:locale(de|en|es)/mtb-reisen-7-tage', destination: '/:locale', permanent: false },
+      { source: '/mtb-reisen', destination: '/', permanent: false },
+      { source: '/mtb-reisen-7-tage', destination: '/', permanent: false },
     ];
   },
   async rewrites() {

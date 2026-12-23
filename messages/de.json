@@ -882,11 +882,52 @@
         "Kaffeeverkostung",
         "Malworkshop",
         "Vogelbeobachtung",
-        "Einzelzimmer",
+        "Einzelzimmer (+300 €)",
         "Professionelle Fotobegleitung",
         "Eine Extranacht in den Termales (heiße Quellen)"
       ]
     }
+  },
+  "tripFaq": {
+    "heading": "Fragen zur Reise",
+    "items": [
+      {
+        "question": "Ist das etwas für mich?",
+        "paragraphs": [
+          "Wenn Du Freude an Bewegung hast, ja. Du solltest ein paar Stunden entspannt im Sattel sitzen können – ohne Leistungsdruck, aber mit Lust auf kleine Herausforderungen. Ein Mountainbike-Profi musst Du nicht sein: Wenn Du sicher Rad fährst und Dich auf Schotter, Waldwegen und unbefestigten Pfaden wohlfühlst, bringst Du alles mit.",
+          "Die Reise ist für Menschen gemacht, die Landschaft und Begegnungen genauso suchen wie Kilometer, gern in kleiner Gruppe unterwegs sind und abends lieber an einen vertrauten Ort zurückkehren als in ein neues Hotel. Wenn Du Bestzeiten und lange Trail-Abfahrten suchst oder jede Nacht woanders schlafen möchtest, wirst Du mit einer anderen Reise glücklicher."
+        ]
+      },
+      {
+        "question": "Wie sicher ist die Region?",
+        "paragraphs": [
+          "Die Berge rund um Pereira gehören zu den stabilsten Regionen Kolumbiens. Wir bewegen uns in einem Netzwerk aus Partnern, Familien und Guides, die ich persönlich kenne. Ich begleite jede Reise persönlich, auf Deutsch, dazu mein lokaler Partner, zertifizierter Bike-Guide und Mechaniker. Auf den Touren weiter weg von der Casa Tacay fährt ein Begleitfahrzeug mit.",
+          "Am ersten Tag gibt es ein Sicherheitsbriefing. Unsere Guides sind in Erster Hilfe geschult, wir folgen einem Notfallprotokoll und haben Satellitenkommunikation dabei. Und schaffst Du eine Tour einmal nicht, passen wir die Strecke an: Unterwegs steigst Du ins Begleitfahrzeug, und rund um die Casa Tacay ist das Haus nie weit. Niemand bleibt zurück."
+        ]
+      },
+      {
+        "question": "Wo und wie wohne ich während der Reise?",
+        "paragraphs": [
+          "In der Casa Tacay, einem Familienhaus in den Bergen bei Pereira. Hier beginnt jeder Tourentag und hier endet er auch: Du packst Deinen Koffer einmal aus und erst bei der Abreise wieder ein.",
+          "Alle Zimmer haben ein eigenes Bad, im Haus gibt es WLAN. Reist Du allein und möchtest ein Einzelzimmer, kostet das 300 € Aufpreis. Ist die Casa Tacay zu Deinem Termin belegt, finden wir für Dich eine Unterkunft auf gleichem Niveau."
+        ]
+      },
+      {
+        "question": "Kann ich die Reise privat buchen?",
+        "paragraphs": [
+          "Ja. Mit Freunden, Familie oder Deinem Verein plane ich Deine eigene Reise – zu Deinem Termin und in Deinem Tempo. Dauer, Strecken und Programm stimmen wir gemeinsam ab.",
+          "Und das zu jeder Jahreszeit: In den Anden nahe am Äquator gibt es keinen Winter, das Klima bleibt das ganze Jahr mild, meist zwischen 16 und 24 °C."
+        ]
+      },
+      {
+        "question": "Wie viele Mitreisende sind pro Termin dabei?",
+        "paragraphs": [
+          "Mindestens 5 und höchstens 8. Dazu komme ich, unser Guide, der zugleich Mechaniker und Fahrer ist, und ein zweiter Fahrer. Klein genug, um aufeinander zu achten, und groß genug für lange Abende am gemeinsamen Tisch."
+        ]
+      }
+    ],
+    "ctaQuestion": "Deine Frage ist nicht dabei?",
+    "ctaLink": "Schreib mir."
   },
   "trailsMap": {
     "heading": "Unser Streckennetz",

@@ -882,11 +882,52 @@
         "Cata de café",
         "Taller de pintura",
         "Avistamiento de aves",
-        "Habitación individual",
+        "Habitación individual (+300 €)",
         "Acompañamiento de fotógrafo profesional",
         "Una noche extra en los termales"
       ]
     }
+  },
+  "tripFaq": {
+    "heading": "Preguntas sobre el viaje",
+    "items": [
+      {
+        "question": "¿Es este viaje para mí?",
+        "paragraphs": [
+          "Si te gusta moverte, sí. Deberías poder estar unas horas cómodo sobre la bici – sin presión de rendimiento, pero con ganas de pequeños retos. No necesitas ser profesional del mountain bike: si montas con seguridad y te sientes a gusto en gravilla, caminos de bosque y senderos destapados, tienes todo lo necesario.",
+          "El viaje está pensado para quien busca paisajes y encuentros tanto como kilómetros, disfruta viajar en grupo pequeño y prefiere volver cada tarde a un lugar conocido en vez de llegar a un hotel nuevo. Si buscas marcas personales y largos descensos de trail, o quieres dormir cada noche en un lugar distinto, otro viaje te hará más feliz."
+        ]
+      },
+      {
+        "question": "¿Qué tan segura es la región?",
+        "paragraphs": [
+          "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Nos movemos dentro de una red de socios, familias y guías que conozco personalmente. Acompaño personalmente cada viaje, junto a mi socio local, guía de bicicleta certificado y mecánico. En las rutas más lejos de la Casa Tacay nos sigue un vehículo de apoyo.",
+          "El primer día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital. Y si alguna ruta se te hace mucho, la adaptamos: lejos de casa te subes al vehículo de apoyo, y cerca de la Casa Tacay la casa nunca queda lejos. Nadie se queda atrás."
+        ]
+      },
+      {
+        "question": "¿Dónde y cómo me alojo durante el viaje?",
+        "paragraphs": [
+          "En la Casa Tacay, una casa familiar en la montaña cerca de Pereira. Aquí empieza cada día de ruta y aquí termina: deshaces la maleta una vez y solo la vuelves a hacer al despedirte.",
+          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si la Casa Tacay no tiene disponibilidad en tus fechas, te buscamos un alojamiento del mismo nivel."
+        ]
+      },
+      {
+        "question": "¿Puedo reservar el viaje en privado?",
+        "paragraphs": [
+          "Sí. Con amigos, familia o tu club, planeo tu propio viaje – en tus fechas y a tu ritmo. La duración, las rutas y el programa los definimos juntos.",
+          "Y en cualquier época del año: cerca de la línea del ecuador, los Andes no tienen invierno y el clima es templado todo el año, casi siempre entre 16 y 24 °C."
+        ]
+      },
+      {
+        "question": "¿Cuántas personas viajan en cada salida?",
+        "paragraphs": [
+          "Mínimo 5 y máximo 8. Además voy yo, nuestro guía, que también es mecánico y conductor, y un segundo conductor. Lo bastante pequeño para cuidarnos entre todos y lo bastante grande para largas noches alrededor de la misma mesa."
+        ]
+      }
+    ],
+    "ctaQuestion": "¿Tu pregunta no está aquí?",
+    "ctaLink": "Escríbeme."
   },
   "trailsMap": {
     "heading": "Nuestra Red de Rutas",

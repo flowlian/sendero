@@ -179,6 +179,61 @@ describe('Accordion Component', () => {
       expect(trigger).toHaveAttribute('aria-expanded');
     });
 
+    it('puts each trigger in a heading and wires it to its panel', () => {
+      render(
+        <Accordion type="multiple">
+          <AccordionItem value="item-1">
+            <AccordionTrigger headingLevel={4}>Question 1</AccordionTrigger>
+            <AccordionContent>Answer 1</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      );
+
+      const heading = screen.getByRole('heading', { level: 4, name: 'Question 1' });
+      const trigger = screen.getByRole('button', { name: 'Question 1' });
+      expect(heading).toContainElement(trigger);
+
+      const panelId = trigger.getAttribute('aria-controls');
+      const panel = document.getElementById(panelId as string);
+      expect(panel).toHaveAttribute('role', 'region');
+      expect(panel).toHaveAttribute('aria-labelledby', trigger.id);
+    });
+
+    it('defaults to an h3 heading', () => {
+      render(
+        <Accordion type="multiple">
+          <AccordionItem value="item-1">
+            <AccordionTrigger>Question 1</AccordionTrigger>
+            <AccordionContent>Answer 1</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      );
+
+      expect(screen.getByRole('heading', { level: 3, name: 'Question 1' })).toBeInTheDocument();
+    });
+
+    it('makes closed panels inert so Tab skips links inside them', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <Accordion type="multiple">
+          <AccordionItem value="item-1">
+            <AccordionTrigger>Question 1</AccordionTrigger>
+            <AccordionContent>
+              <a href="/x">Hidden link</a>
+            </AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Question 1' });
+      const panel = document.getElementById(trigger.getAttribute('aria-controls') as string);
+      expect(panel).toHaveAttribute('inert');
+
+      await user.click(trigger);
+      expect(panel).not.toHaveAttribute('inert');
+    });
+
     it('should be keyboard navigable', async () => {
       const user = userEvent.setup();
 

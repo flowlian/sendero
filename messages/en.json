@@ -882,11 +882,52 @@
         "Coffee tasting",
         "Painting workshop",
         "Birdwatching",
-        "Single room",
+        "Single room (+€300)",
         "Professional photographer along the way",
         "An extra night at the hot springs (termales)"
       ]
     }
+  },
+  "tripFaq": {
+    "heading": "Questions about the trip",
+    "items": [
+      {
+        "question": "Is this trip for me?",
+        "paragraphs": [
+          "If you enjoy being active, yes. You should be able to sit comfortably in the saddle for a few hours – no pressure to perform, but up for small challenges. You don't need to be a mountain bike pro: if you ride confidently and feel at ease on gravel, forest tracks and unpaved trails, you have everything you need.",
+          "The trip is made for people who are after landscapes and encounters as much as kilometres, who enjoy a small group, and who'd rather come home to one familiar place each evening than check into a new hotel. If you're chasing personal bests and long trail descents, or want to sleep somewhere new every night, another trip will make you happier."
+        ]
+      },
+      {
+        "question": "How safe is the region?",
+        "paragraphs": [
+          "The mountains around Pereira are among the most stable regions in Colombia. We move within a network of partners, families and guides I know personally. I guide every trip myself, together with my local partner, a certified bike guide and mechanic. On the rides further from Casa Tacay, a support vehicle comes along.",
+          "There's a safety briefing on day one. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication. And if a ride is ever too much, we adjust the route: further out, you hop into the support vehicle; around Casa Tacay, home is never far. Nobody gets left behind."
+        ]
+      },
+      {
+        "question": "Where and how do I stay during the trip?",
+        "paragraphs": [
+          "At Casa Tacay, a family home in the mountains near Pereira. Every riding day starts here and ends here too: you unpack once and only pack again when you leave.",
+          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should Casa Tacay be full on your dates, we'll find you accommodation of the same standard."
+        ]
+      },
+      {
+        "question": "Can I book the trip privately?",
+        "paragraphs": [
+          "Yes. For friends, family or your club, I'll plan your own trip – on your dates and at your pace. We shape the length, routes and programme together.",
+          "And in any season: close to the equator, the Andes have no winter, and the climate stays mild all year, usually between 16 and 24 °C."
+        ]
+      },
+      {
+        "question": "How many riders join each departure?",
+        "paragraphs": [
+          "At least 5 and at most 8. Then there's me, our guide, who is also mechanic and driver, and a second driver. Small enough to look out for each other, big enough for long evenings around one table."
+        ]
+      }
+    ],
+    "ctaQuestion": "Your question isn't here?",
+    "ctaLink": "Write to me."
   },
   "trailsMap": {
     "heading": "Our Trail Network",

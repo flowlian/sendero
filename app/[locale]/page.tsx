@@ -14,6 +14,7 @@ import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 import { SenderosSection } from '@/components/features/senderos/SenderosSection';
 import { CasaTacaySection } from '@/components/features/casaTacay/CasaTacaySection';
 import { PreiseSection } from '@/components/features/preise/PreiseSection';
+import { TripFaqSection } from '@/components/features/tripFaq/TripFaqSection';
 import { senderos, cardHref } from '@/lib/data/senderos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
@@ -156,6 +157,7 @@ export default function HomePage() {
         <SenderosSection />
         <CasaTacaySection />
         <PreiseSection />
+        <TripFaqSection />
 
         {/* Next Trips + Waitlist Section - Bottom of Page */}
         <ScrollReveal delay={200}>

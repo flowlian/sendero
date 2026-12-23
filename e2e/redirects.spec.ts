@@ -2,6 +2,7 @@
  * E2E Tests: retired pages redirect to the home page
  *
  * The old About, Trails and FAQ pages are outdated, so next.config.ts sends them to home with a 308.
+ * The MTB Reisen page was replaced by the home page; it redirects with a temporary 307.
  */
 
 import { test, expect } from '@playwright/test';
@@ -32,6 +33,20 @@ test.describe('Retired pages redirect to home', () => {
       const response = await request.get(from, { maxRedirects: 0 });
       expect(response.status()).toBe(308);
       expect(response.headers()['location']).toBe('/');
+    });
+  }
+
+  for (const [from, to] of [
+    ['/de/mtb-reisen', '/de'],
+    ['/en/mtb-reisen', '/en'],
+    ['/es/mtb-reisen-7-tage', '/es'],
+    ['/mtb-reisen', '/'],
+    ['/mtb-reisen-7-tage', '/'],
+  ]) {
+    test(`${from} redirects temporarily to ${to}`, async ({ request }) => {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status()).toBe(307);
+      expect(response.headers()['location']).toBe(to);
     });
   }
 });

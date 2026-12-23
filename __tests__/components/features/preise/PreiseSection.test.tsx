@@ -97,6 +97,6 @@ describe('PreiseSection', () => {
     expect(screen.getByText('Reiseversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
     const addons = screen.getByRole('heading', { name: 'Extras nach Absprache' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(7);
-    expect(within(addons).getByText('Einzelzimmer')).toBeInTheDocument();
+    expect(within(addons).getByText('Einzelzimmer (+300 €)')).toBeInTheDocument();
   });
 });

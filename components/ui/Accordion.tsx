@@ -1,13 +1,15 @@
 'use client';
 
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 /**
  * Accordion Component
  *
- * An accessible accordion component following WAI-ARIA guidelines.
- * Supports single or multiple item expansion.
+ * An accessible accordion following the WAI-ARIA accordion pattern: each trigger
+ * is a button inside a heading, wired to its panel with aria-controls, and each
+ * open panel is a labelled region. Closed panels are inert, so Tab never lands
+ * on something hidden. Supports single or multiple item expansion.
  *
  * @example
  * ```tsx
@@ -131,6 +133,10 @@ export function Accordion({
 // Context for AccordionItem to pass value to children
 interface AccordionItemContextValue {
   value: string;
+  /** id of the trigger button, labels the panel */
+  triggerId: string;
+  /** id of the panel, controlled by the trigger */
+  contentId: string;
 }
 
 const AccordionItemContext = createContext<AccordionItemContextValue | undefined>(undefined);
@@ -150,11 +156,14 @@ export interface AccordionItemProps {
 export function AccordionItem({ value, children, className = '' }: AccordionItemProps) {
   const { openItems } = useAccordionContext();
   const isOpen = openItems.includes(value);
+  const baseId = useId();
 
   return (
-    <AccordionItemContext.Provider value={{ value }}>
+    <AccordionItemContext.Provider
+      value={{ value, triggerId: `${baseId}-trigger`, contentId: `${baseId}-content` }}
+    >
       <div
-        className={`rounded-lg border border-border bg-white overflow-hidden ${className}`.trim()}
+        className={`rounded-lg border border-gray-300 bg-white overflow-hidden ${className}`.trim()}
         data-state={isOpen ? 'open' : 'closed'}
       >
         {children}
@@ -170,9 +179,12 @@ export interface AccordionTriggerProps {
 
   /** Additional CSS classes */
   className?: string;
+
+  /** Heading level wrapping the button; match the page outline. Default 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
 }
 
-export function AccordionTrigger({ children, className = '' }: AccordionTriggerProps) {
+export function AccordionTrigger({ children, className = '', headingLevel = 3 }: AccordionTriggerProps) {
   const context = useAccordionContext();
 
   // Get the value from parent AccordionItem
@@ -181,33 +193,38 @@ export function AccordionTrigger({ children, className = '' }: AccordionTriggerP
     throw new Error('AccordionTrigger must be used within an AccordionItem');
   }
 
-  const { value } = itemElement;
+  const { value, triggerId, contentId } = itemElement;
   const isOpen = context.openItems.includes(value);
+  const Heading = `h${headingLevel}` as const;
 
   return (
-    <button
-      type="button"
-      aria-expanded={isOpen}
-      className={`
-        flex w-full items-center justify-between gap-4 px-6 py-4 text-left
-        transition-colors duration-200
-        hover:bg-muted/40
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
-        ${className}
-      `.trim()}
-      onClick={() => context.toggleItem(value)}
-    >
-      <span className="text-body font-medium text-foreground">
-        {children}
-      </span>
-      <ChevronDown
+    <Heading className="m-0">
+      <button
+        type="button"
+        id={triggerId}
+        aria-expanded={isOpen}
+        aria-controls={contentId}
         className={`
-          h-5 w-5 flex-shrink-0 text-muted-foreground transition-transform duration-200
-          ${isOpen ? 'rotate-180' : ''}
+          flex w-full items-center justify-between gap-4 px-6 py-4 text-left
+          transition-colors duration-200 motion-reduce:transition-none
+          hover:bg-muted/40
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
+          ${className}
         `.trim()}
-        aria-hidden="true"
-      />
-    </button>
+        onClick={() => context.toggleItem(value)}
+      >
+        <span className="text-body font-medium text-foreground">
+          {children}
+        </span>
+        <ChevronDown
+          className={`
+            h-5 w-5 flex-shrink-0 text-gray-700 transition-transform duration-200 motion-reduce:transition-none
+            ${isOpen ? 'rotate-180' : ''}
+          `.trim()}
+          aria-hidden="true"
+        />
+      </button>
+    </Heading>
   );
 }
 
@@ -229,19 +246,24 @@ export function AccordionContent({ children, className = '' }: AccordionContentP
     throw new Error('AccordionContent must be used within an AccordionItem');
   }
 
-  const { value } = itemElement;
+  const { value, triggerId, contentId } = itemElement;
   const isOpen = context.openItems.includes(value);
 
+  // Closed panels stay in the DOM for the height transition, so `inert` keeps
+  // them out of the tab order and the accessibility tree.
   return (
     <div
+      id={contentId}
+      role="region"
+      aria-labelledby={triggerId}
+      inert={!isOpen}
       className={`
-        overflow-hidden transition-all duration-200
+        overflow-hidden transition-all duration-200 motion-reduce:transition-none
         ${isOpen ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}
       `.trim()}
-      aria-hidden={!isOpen}
     >
       <div className={`px-6 pb-4 pt-2 ${className}`.trim()}>
-        <div className="text-body text-muted-foreground">
+        <div className="text-body text-foreground">
           {children}
         </div>
       </div>
