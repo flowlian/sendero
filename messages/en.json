@@ -8,7 +8,7 @@
       "about": "About",
       "howItWorks": "How It Works",
       "trails": "Trails",
-      "buchen": "Let's ride!"
+      "buchen": "Request"
     },
     "mobileMenu": {
       "toggle": "Toggle navigation menu",
@@ -37,9 +37,9 @@
     "discoverTrails": "DISCOVER TRAILS"
   },
   "heroIntro": {
-    "heading": "Let go. Colombia is waiting.",
-    "subheading": "7–9 days. Small groups. Ancient paths",
-    "subtitle": "Embark on a multi-day mountain bike journey through mountain landscapes, coffee culture and tropical trails. Guided, curated, unmistakable."
+    "heading": "Colombia is waiting for you.",
+    "subheading": "9 days. Small groups. Ancient paths.",
+    "subtitle": "Experience one-of-a-kind mountain bike tours of 20 to 35 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
   },
   "howItWorks": {
     "heading": "How It Works",
@@ -468,7 +468,7 @@
   "metadata": {
     "title": "Cycling experiences through Colombia's Andean forests",
     "description": "Mountain bike journeys through the Colombian Andes: ancient paths, misty cloud forests and colorful villages. Small groups, 20–35 km a day, run by locals.",
-    "siteName": "sendero bike trails | 7–9 Days ⋄ Small Groups ⋄ Ancient Paths",
+    "siteName": "sendero bike trails | 9 Days ⋄ Small Groups ⋄ Ancient Paths",
     "keywords": "mountain bike colombia, mtb trips colombia, colombian andes bike tours, multi-day mountain bike trips, pereira mountain bike, cloud forest bike tours"
   },
   "trails": {

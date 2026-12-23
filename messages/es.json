@@ -8,7 +8,7 @@
       "about": "Acerca de",
       "howItWorks": "Cómo Funciona",
       "trails": "Senderos",
-      "buchen": "¡Vámonos!"
+      "buchen": "Solicitar"
     },
     "mobileMenu": {
       "toggle": "Alternar menú de navegación",
@@ -37,9 +37,9 @@
     "discoverTrails": "DESCUBRIR SENDEROS"
   },
   "heroIntro": {
-    "heading": "Déjate llevar. Colombia te espera.",
-    "subheading": "7–9 días. Grupos pequeños. Senderos ancestrales",
-    "subtitle": "Embárcate en un viaje de mountain bike de varios días por paisajes montañosos, cultura cafetera y senderos tropicales. Guiado, curado, inconfundible."
+    "heading": "Colombia te espera.",
+    "subheading": "9 días. Grupos pequeños. Senderos ancestrales.",
+    "subtitle": "Vive recorridos únicos en mountain bike de 20 a 35 km, con temperaturas agradables de 16 a 24 °C durante todo el año. Guiados, curados, inconfundibles."
   },
   "howItWorks": {
     "heading": "Cómo Funciona",
@@ -468,7 +468,7 @@
   "metadata": {
     "title": "Experiencias en bicicleta por los Bosques Andinos Colombianos",
     "description": "Viajes en bicicleta de montaña por los Andes colombianos: caminos ancestrales, bosques de niebla y pueblos llenos de color. Grupos pequeños, 20–35 km al día, con gente local.",
-    "siteName": "sendero bike trails | 7–9 Días ⋄ Grupos Pequeños ⋄ Senderos Antiguos",
+    "siteName": "sendero bike trails | 9 Días ⋄ Grupos Pequeños ⋄ Senderos Antiguos",
     "keywords": "bicicleta de montaña colombia, viajes mtb colombia, andes colombianos en bicicleta, viajes de varios días en bicicleta de montaña, pereira mtb, bosque de niebla en bicicleta"
   },
   "trails": {

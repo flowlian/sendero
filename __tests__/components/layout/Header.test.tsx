@@ -17,7 +17,7 @@ jest.mock('next-intl', () => ({
   useLocale: () => 'de',
   useTranslations: () => (key: string) => {
     const translations: Record<string, string> = {
-      'nav.buchen': "Los geht's!",
+      'nav.buchen': 'Anfragen',
       'mobileMenu.toggle': 'Navigationsmenü umschalten',
       'mobileMenu.ariaLabel': 'Mobile Navigation',
       'mobileMenu.language': 'Sprache',
@@ -46,6 +46,24 @@ jest.mock('@/lib/i18n/routing', () => ({
   usePathname: () => '/anfragen',
 }));
 
+describe('Header request button', () => {
+  beforeAll(() => {
+    window.matchMedia = jest.fn().mockReturnValue({
+      matches: false,
+      addEventListener: jest.fn(),
+      removeEventListener: jest.fn(),
+    });
+  });
+
+  it('shows "Anfragen" as a CTA pill on the bar, not as a desktop nav text link', () => {
+    render(<Header />);
+
+    const header = within(screen.getByRole('banner'));
+    expect(header.getByRole('link', { name: 'Anfragen' })).toHaveAttribute('href', '/anfragen');
+    expect(header.getAllByRole('link', { name: 'Anfragen' })).toHaveLength(1);
+  });
+});
+
 describe('Header mobile menu', () => {
   beforeAll(() => {
     window.matchMedia = jest.fn().mockReturnValue({
@@ -72,7 +90,7 @@ describe('Header mobile menu', () => {
 
     expect(toggle()).toHaveAttribute('aria-expanded', 'true');
     const nav = within(menu()!);
-    expect(nav.getByRole('link', { name: "Los geht's!" })).toHaveAttribute('href', '/anfragen');
+    expect(nav.getByRole('link', { name: 'Anfragen' })).toHaveAttribute('href', '/anfragen');
     expect(document.body.style.overflow).toBe('hidden');
   });
 
@@ -85,7 +103,7 @@ describe('Header mobile menu', () => {
     expect(document.body.style.overflow).toBe('');
 
     fireEvent.click(toggle());
-    fireEvent.click(within(menu()!).getByRole('link', { name: "Los geht's!" }));
+    fireEvent.click(within(menu()!).getByRole('link', { name: 'Anfragen' }));
     expect(menu()).not.toBeInTheDocument();
   });
 
