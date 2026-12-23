@@ -11,9 +11,16 @@ import ScrollReveal from '@/components/ScrollReveal';
 import BottomEmailCapture from '@/components/BottomEmailCapture';
 import { RequestTripCta } from '@/components/RequestTripCta';
 import { TourGrid } from '@/components/features/tourGrid/TourGrid';
+import { SenderosSection } from '@/components/features/senderos/SenderosSection';
+import { CasaTacaySection } from '@/components/features/casaTacay/CasaTacaySection';
+import { PreiseSection } from '@/components/features/preise/PreiseSection';
+import { senderos, cardHref } from '@/lib/data/senderos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
+
+// Rebuild daily so tour dates that have started drop out of Preise & Termine
+export const revalidate = 86400;
 
 export async function generateMetadata({
   params,
@@ -36,6 +43,12 @@ export async function generateMetadata({
   };
 }
 
+/** Card descriptions are "Kicker. One-liner."; the card shows the one-liner. */
+function oneLiner(description: string): string {
+  const cut = description.indexOf('. ');
+  return cut === -1 ? description : description.slice(cut + 2);
+}
+
 export default function HomePage() {
   const locale = useLocale();
   const tHero = useTranslations('hero');
@@ -49,7 +62,7 @@ export default function HomePage() {
     { name: tHeader('brandName'), path: '' },
   ]);
   // ItemList of all surfaced tours so AI/SEO crawlers can discover trail names.
-  const tourCardKeys = ['tigre', 'cacao', 'agua', 'cafe', 'volcan', 'oro', 'guadua', 'luminoso'];
+  const tourCardKeys = senderos.map((s) => s.key);
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -72,10 +85,25 @@ export default function HomePage() {
           <HeroVideo />
 
           {/* Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 text-center px-6 sm:px-10 lg:px-16">
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 text-center px-6 sm:px-10 lg:px-16">
             <HeroTitle title={tHero('title')} />
-            {/* Trip inquiry CTA */}
-            <RequestTripCta label={tNextTrips('requestCta')} source="home_hero" />
+            {/* Trip in a nutshell; sentences stack on mobile */}
+            <p className="text-h2 font-light text-white max-w-heading">
+              {tHeroIntro('subheading')
+                .split(/\.\s+/)
+                .filter(Boolean)
+                .map((sentence, i, arr) => {
+                  const trimmed = sentence.trim();
+                  const needsPeriod = !trimmed.endsWith('.');
+                  return (
+                    <span key={i} className="block sm:inline">
+                      {trimmed}
+                      {needsPeriod ? '.' : ''}
+                      {i < arr.length - 1 ? ' ' : ''}
+                    </span>
+                  );
+                })}
+            </p>
           </div>
         </section>
 
@@ -83,27 +111,9 @@ export default function HomePage() {
         <ScrollReveal>
           <section className="self-stretch bg-foreground py-20">
             <Container className="flex flex-col items-center justify-center gap-8">
-              <div className="text-center max-w-heading flex flex-col gap-2">
-                <h2 className="text-h2 font-bold text-white">
-                  {tHeroIntro('heading')}
-                </h2>
-                <p className="text-h2 font-light text-white">
-                  {tHeroIntro('subheading')
-                    .split(/\.\s+/)
-                    .filter(Boolean)
-                    .map((sentence, i, arr) => {
-                      const trimmed = sentence.trim();
-                      const needsPeriod = !trimmed.endsWith('.');
-                      return (
-                        <span key={i} className="block sm:inline">
-                          {trimmed}
-                          {needsPeriod ? '.' : ''}
-                          {i < arr.length - 1 ? ' ' : ''}
-                        </span>
-                      );
-                    })}
-                </p>
-              </div>
+              <h2 className="text-h2 font-bold text-white text-center max-w-heading">
+                {tHeroIntro('heading')}
+              </h2>
               <svg width="72" height="16" viewBox="0 0 72 16" fill="none" aria-hidden="true" className="text-accent-400">
                 <path
                   d="M2 10 C10 2, 18 14, 26 10 C34 6, 42 2, 50 10 C58 14, 66 6, 70 10"
@@ -127,100 +137,25 @@ export default function HomePage() {
           <section className="bg-gray-100 py-16 md:py-24">
             <Container>
               <TourGrid
-                cards={[
-                  {
-                    id: 'tigre',
-                    title: tTourGrid('cards.tigre.name'),
-                    imageSrc: '/tours/sendero-tigre.webp',
-                    imageAlt: tTourGrid('cards.tigre.name'),
-                    description: tTourGrid('cards.tigre.description'),
-                    distance: tTourGrid('cards.tigre.distance'),
-                    difficulty: tTourGrid('cards.tigre.difficulty'),
-                    elevation: tTourGrid('cards.tigre.elevation'),
-                    elevationGain: tTourGrid('cards.tigre.elevationGain'),
-                  },
-                  {
-                    id: 'cacao',
-                    title: tTourGrid('cards.cacao.name'),
-                    imageSrc: '/tours/sendero_cacao.webp',
-                    imageAlt: tTourGrid('cards.cacao.name'),
-                    description: tTourGrid('cards.cacao.description'),
-                    distance: tTourGrid('cards.cacao.distance'),
-                    difficulty: tTourGrid('cards.cacao.difficulty'),
-                    elevation: tTourGrid('cards.cacao.elevation'),
-                    elevationGain: tTourGrid('cards.cacao.elevationGain'),
-                  },
-                  {
-                    id: 'agua',
-                    title: tTourGrid('cards.agua.name'),
-                    imageSrc: '/tours/sendero_agua.webp',
-                    imageAlt: tTourGrid('cards.agua.name'),
-                    description: tTourGrid('cards.agua.description'),
-                    distance: tTourGrid('cards.agua.distance'),
-                    difficulty: tTourGrid('cards.agua.difficulty'),
-                    elevation: tTourGrid('cards.agua.elevation'),
-                    elevationGain: tTourGrid('cards.agua.elevationGain'),
-                  },
-                  {
-                    id: 'cafe',
-                    title: tTourGrid('cards.cafe.name'),
-                    imageSrc: '/tours/sendero_cafe.webp',
-                    imageAlt: tTourGrid('cards.cafe.name'),
-                    description: tTourGrid('cards.cafe.description'),
-                    distance: tTourGrid('cards.cafe.distance'),
-                    difficulty: tTourGrid('cards.cafe.difficulty'),
-                    elevation: tTourGrid('cards.cafe.elevation'),
-                    elevationGain: tTourGrid('cards.cafe.elevationGain'),
-                  },
-                  {
-                    id: 'volcan',
-                    title: tTourGrid('cards.volcan.name'),
-                    imageSrc: '/tours/sendero_volcan.webp',
-                    imageAlt: tTourGrid('cards.volcan.name'),
-                    description: tTourGrid('cards.volcan.description'),
-                    distance: tTourGrid('cards.volcan.distance'),
-                    difficulty: tTourGrid('cards.volcan.difficulty'),
-                    elevation: tTourGrid('cards.volcan.elevation'),
-                    elevationGain: tTourGrid('cards.volcan.elevationGain'),
-                  },
-                  {
-                    id: 'oro',
-                    title: tTourGrid('cards.oro.name'),
-                    imageSrc: '/tours/sendero_oro.webp',
-                    imageAlt: tTourGrid('cards.oro.name'),
-                    description: tTourGrid('cards.oro.description'),
-                    distance: tTourGrid('cards.oro.distance'),
-                    difficulty: tTourGrid('cards.oro.difficulty'),
-                    elevation: tTourGrid('cards.oro.elevation'),
-                    elevationGain: tTourGrid('cards.oro.elevationGain'),
-                  },
-                  {
-                    id: 'guadua',
-                    title: tTourGrid('cards.guadua.name'),
-                    imageSrc: '/tours/sendero_guadua.webp',
-                    imageAlt: tTourGrid('cards.guadua.name'),
-                    description: tTourGrid('cards.guadua.description'),
-                    distance: tTourGrid('cards.guadua.distance'),
-                    difficulty: tTourGrid('cards.guadua.difficulty'),
-                    elevation: tTourGrid('cards.guadua.elevation'),
-                    elevationGain: tTourGrid('cards.guadua.elevationGain'),
-                  },
-                  {
-                    id: 'luminoso',
-                    title: tTourGrid('cards.luminoso.name'),
-                    imageSrc: '/tours/sendero_luminoso.webp',
-                    imageAlt: tTourGrid('cards.luminoso.name'),
-                    description: tTourGrid('cards.luminoso.description'),
-                    distance: tTourGrid('cards.luminoso.distance'),
-                    difficulty: tTourGrid('cards.luminoso.difficulty'),
-                    elevation: tTourGrid('cards.luminoso.elevation'),
-                    elevationGain: tTourGrid('cards.luminoso.elevationGain'),
-                  },
-                ]}
+                cards={senderos.map((s) => ({
+                  id: s.key,
+                  title: tTourGrid(`cards.${s.key}.name`),
+                  subtitle: oneLiner(tTourGrid(`cards.${s.key}.description`)),
+                  imageSrc: s.cardImage,
+                  imageAlt: tTourGrid(`cards.${s.key}.name`),
+                  imagePosition: s.cardFocus,
+                  href: cardHref(s),
+                }))}
               />
             </Container>
           </section>
         </ScrollReveal>
+
+        {/* Sendero detail blocks: the grid cards above link into them. Not wrapped
+            in ScrollReveal: its transform/opacity would fight the sticky stages. */}
+        <SenderosSection />
+        <CasaTacaySection />
+        <PreiseSection />
 
         {/* Next Trips + Waitlist Section - Bottom of Page */}
         <ScrollReveal delay={200}>

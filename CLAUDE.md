@@ -399,7 +399,7 @@ const t = useTranslations('form');
 
 **English (EN):**
 - Primary language and default
-- US English spelling and conventions
+- UK English spelling and conventions (travelling, colour, organise, autumn; dates "8 Apr 2027")
 - Source of truth for all translations
 
 ---

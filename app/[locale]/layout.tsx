@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'website',
       url: alternates.canonical,
       siteName: t('siteName'),
-      locale: locale === 'en' ? 'en_US' : locale === 'de' ? 'de_DE' : 'es_ES',
+      locale: locale === 'en' ? 'en_GB' : locale === 'de' ? 'de_DE' : 'es_ES',
       images: ogImages,
     },
     twitter: {

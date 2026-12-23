@@ -8,10 +8,17 @@ import { Link } from '@/lib/i18n/routing';
 import { locales } from '@/lib/i18n/config';
 import LanguageSwitcher, { localeLabels, useSwitchLocale } from '@/components/LanguageSwitcher';
 import { Container } from '@/components/ui/Container';
+import { RequestTripCta } from '@/components/RequestTripCta';
 
-/** Header links, shared by the desktop nav and the mobile menu. */
+/**
+ * Header links, shared by the desktop nav and the mobile menu. On the bar
+ * itself the trip request is a button (`RequestTripCta`), not a text link.
+ */
 const navItems = [
-  { href: '/anfragen', labelKey: 'nav.buchen' },
+  // Home page section; the object form keeps the locale prefix and adds the hash
+  { id: 'senderos', href: { pathname: '/', hash: 'senderos' }, labelKey: 'nav.senderos' },
+  { id: 'preise', href: { pathname: '/', hash: 'preise' }, labelKey: 'nav.preise' },
+  { id: 'anfragen', href: '/anfragen', labelKey: 'nav.buchen' },
 ] as const;
 
 interface HeaderProps {
@@ -96,12 +103,12 @@ export function Header({ overlay = false }: HeaderProps) {
               </span>
             </Link>
 
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-3 md:gap-8">
               {/* Nav */}
               <nav className="hidden md:flex items-center gap-6" aria-label={t('ariaLabel')}>
-                {navItems.map((item) => (
+                {navItems.filter((item) => item.id !== 'anfragen').map((item) => (
                   <Link
-                    key={item.href}
+                    key={item.id}
                     href={item.href}
                     className="text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
                   >
@@ -109,6 +116,9 @@ export function Header({ overlay = false }: HeaderProps) {
                   </Link>
                 ))}
               </nav>
+
+              {/* Trip request: the main CTA, visible at every breakpoint */}
+              <RequestTripCta label={t('nav.buchen')} source="header" size="compact" />
 
               {/* Language Switcher */}
               <div className="hidden md:block">
@@ -144,7 +154,7 @@ export function Header({ overlay = false }: HeaderProps) {
           <nav className="flex flex-col gap-6 pt-8" aria-label={t('mobileMenu.ariaLabel')}>
             {navItems.map((item) => (
               <Link
-                key={item.href}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="text-h3 text-foreground transition-colors hover:text-primary-500"

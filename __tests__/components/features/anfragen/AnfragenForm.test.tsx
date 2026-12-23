@@ -12,6 +12,16 @@ import userEvent from '@testing-library/user-event';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
 import de from '@/messages/de.json';
 
+// Pin "today" before the first tour so every date is offered, whenever the suite runs
+jest.mock('@/lib/data/termine', () => {
+  const actual = jest.requireActual('@/lib/data/termine');
+  return { ...actual, requestableTermine: () => actual.requestableTermine('2027-01-01') };
+});
+
+const D1 = '08.04. – 16.04.2027';
+const D2 = '22.04. – 30.04.2027';
+const D3 = '06.05. – 14.05.2027';
+
 jest.mock('next-intl', () => {
   const messages = require('@/messages/de.json');
   const resolve = (path: string): unknown =>
@@ -77,23 +87,23 @@ describe('AnfragenForm', () => {
     expect(screen.getByRole('link', { name: form.legal.privacy })).toHaveAttribute('href', '/datenschutz');
   });
 
-  it('makes "Ich bin flexibel" exclusive with the months', async () => {
+  it('makes "Ich bin flexibel" exclusive with the dates', async () => {
     const user = userEvent.setup();
     render(<AnfragenForm />);
 
-    await user.click(screen.getByRole('button', { name: form.months['2027-03'] }));
-    await user.click(screen.getByRole('button', { name: form.months['2027-04'] }));
-    expect(pressed(form.months['2027-03'])).toBe('true');
-    expect(pressed(form.months['2027-04'])).toBe('true');
+    await user.click(screen.getByRole('button', { name: D1 }));
+    await user.click(screen.getByRole('button', { name: D2 }));
+    expect(pressed(D1)).toBe('true');
+    expect(pressed(D2)).toBe('true');
 
     await user.click(screen.getByRole('button', { name: form.months.flexible }));
     expect(pressed(form.months.flexible)).toBe('true');
-    expect(pressed(form.months['2027-03'])).toBe('false');
-    expect(pressed(form.months['2027-04'])).toBe('false');
+    expect(pressed(D1)).toBe('false');
+    expect(pressed(D2)).toBe('false');
 
-    await user.click(screen.getByRole('button', { name: form.months['2027-05'] }));
+    await user.click(screen.getByRole('button', { name: D3 }));
     expect(pressed(form.months.flexible)).toBe('false');
-    expect(pressed(form.months['2027-05'])).toBe('true');
+    expect(pressed(D3)).toBe('true');
   });
 
   it('selects a single travelers value and toggles it off on re-click', async () => {
@@ -109,11 +119,11 @@ describe('AnfragenForm', () => {
     expect(pressed('3')).toBe('false');
   });
 
-  it('prefills months from ?monat=', async () => {
-    window.history.replaceState({}, '', '/de/anfragen?monat=2027-04');
+  it('prefills the date from ?termin=', async () => {
+    window.history.replaceState({}, '', '/de/anfragen?termin=2027-04-22');
     render(<AnfragenForm />);
 
-    await waitFor(() => expect(pressed(form.months['2027-04'])).toBe('true'));
+    await waitFor(() => expect(pressed(D2)).toBe('true'));
   });
 
   it('focuses the first invalid field and does not submit', async () => {
@@ -143,7 +153,7 @@ describe('AnfragenForm', () => {
 
     await user.type(screen.getByLabelText(form.labels.firstName), 'Anna Maria');
     await user.type(screen.getByLabelText(form.labels.email), 'anna@example.de');
-    await user.click(screen.getByRole('button', { name: form.months['2027-04'] }));
+    await user.click(screen.getByRole('button', { name: D2 }));
     await user.click(screen.getByRole('button', { name: form.travelers['1'] }));
     await user.click(screen.getByRole('button', { name: form.levels.beginner.title }));
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
@@ -156,7 +166,7 @@ describe('AnfragenForm', () => {
     expect(JSON.parse(init.body)).toEqual({
       firstName: 'Anna Maria',
       email: 'anna@example.de',
-      months: ['2027-04'],
+      months: ['2027-04-22'],
       travelers: '1',
       level: 'beginner',
       message: '',

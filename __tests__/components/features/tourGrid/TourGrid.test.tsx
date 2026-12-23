@@ -39,15 +39,20 @@ describe('TourGrid', () => {
     expect(container.textContent).toContain('Tigre');
   });
 
-  it('renders the hover overlay text from the description prop', () => {
-    render(<TourGrid cards={cards} />);
-    expect(screen.getByText('Scenic and accessible rural loops')).toBeInTheDocument();
+  it('shows the one-liner under the title, with no hover overlay', () => {
+    render(<TourGrid cards={[{ ...cards[0], subtitle: 'Organic Farm Lunch.' }]} />);
     expect(screen.getByText('Organic Farm Lunch.')).toBeInTheDocument();
+    expect(screen.queryByText('Scenic and accessible rural loops')).not.toBeInTheDocument();
   });
 
   it('renders a 2-column grid container', () => {
     const { container } = render(<TourGrid cards={cards} />);
     const grid = container.querySelector('.grid');
     expect(grid).toHaveClass('grid-cols-1', 'md:grid-cols-2', 'gap-8');
+  });
+
+  it('links a card into its detail block when it has an href', () => {
+    render(<TourGrid cards={[{ ...cards[0], href: '#sendero-tigre' }]} />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', '#sendero-tigre');
   });
 });

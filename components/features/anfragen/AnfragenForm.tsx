@@ -9,13 +9,13 @@ import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Link } from '@/lib/i18n/routing';
 import { isValidEmail } from '@/lib/utils/validation';
-import { parseRequestMonths } from '@/lib/utils/bookingValidation';
+import { parseRequestDates } from '@/lib/utils/bookingValidation';
+import { formatTerminRange, requestableTermine } from '@/lib/data/termine';
 import {
-  REQUEST_MONTHS,
   RIDING_LEVELS,
   TRAVELER_OPTIONS,
   type BookingFormData,
-  type RequestMonth,
+  type RequestDate,
   type RidingLevel,
   type Travelers,
 } from '@/lib/types/database';
@@ -32,7 +32,7 @@ export function AnfragenForm() {
 
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [months, setMonths] = useState<RequestMonth[]>([]);
+  const [months, setMonths] = useState<RequestDate[]>([]);
   const [travelers, setTravelers] = useState<Travelers[]>([]);
   const [level, setLevel] = useState<RidingLevel[]>([]);
   const [message, setMessage] = useState('');
@@ -48,9 +48,9 @@ export function AnfragenForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Optional prefill from trip cards, e.g. /anfragen?monat=2027-04
+  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-08
   useEffect(() => {
-    const prefill = parseRequestMonths(new window.URLSearchParams(window.location.search).get('monat'));
+    const prefill = parseRequestDates(new window.URLSearchParams(window.location.search).get('termin'));
     if (prefill.length > 0) setMonths(prefill);
   }, []);
 
@@ -60,8 +60,9 @@ export function AnfragenForm() {
     successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [submitted]);
 
-  const monthOptions: ChipOption<RequestMonth>[] = [
-    ...REQUEST_MONTHS.map((value) => ({ value, label: t(`months.${value}`) })),
+  // Upcoming dates that aren't sold out, as localized ranges
+  const monthOptions: ChipOption<RequestDate>[] = [
+    ...requestableTermine().map((termin) => ({ value: termin.start, label: formatTerminRange(termin, locale) })),
     { value: 'flexible', label: t('months.flexible'), exclusive: true },
   ];
 

@@ -1,9 +1,9 @@
 import {
-  REQUEST_MONTHS,
+  REQUEST_DATES,
   RIDING_LEVELS,
   TRAVELER_OPTIONS,
   type BookingFormData,
-  type RequestMonth,
+  type RequestDate,
   type RidingLevel,
   type Travelers,
 } from '@/lib/types/database';
@@ -15,20 +15,20 @@ export type { ValidationError };
 export const MAX_MESSAGE_LENGTH = 5000;
 
 /**
- * Validates a single request month value (including "flexible")
+ * Validates a single requested tour date (a start date from termine.ts, or "flexible")
  */
-export function isValidRequestMonth(value: unknown): value is RequestMonth {
-  return value === 'flexible' || (REQUEST_MONTHS as readonly unknown[]).includes(value);
+export function isValidRequestDate(value: unknown): value is RequestDate {
+  return value === 'flexible' || (REQUEST_DATES as readonly unknown[]).includes(value);
 }
 
 /**
- * Parses a `?monat=` query value (e.g. "2027-04" or "2027-03,2027-04") into a valid
- * month selection. Unknown values are dropped; "flexible" wins over specific months.
+ * Parses a `?termin=` query value (e.g. "2027-04-08" or "2027-04-08,2027-05-06") into a
+ * valid date selection. Unknown values are dropped; "flexible" wins over specific dates.
  */
-export function parseRequestMonths(raw: string | null | undefined): RequestMonth[] {
-  const months = (raw ?? '').split(',').map((m) => m.trim()).filter(isValidRequestMonth);
-  if (months.includes('flexible')) return ['flexible'];
-  return Array.from(new Set(months));
+export function parseRequestDates(raw: string | null | undefined): RequestDate[] {
+  const dates = (raw ?? '').split(',').map((m) => m.trim()).filter(isValidRequestDate);
+  if (dates.includes('flexible')) return ['flexible'];
+  return Array.from(new Set(dates));
 }
 
 /**
@@ -64,7 +64,7 @@ export function validateBookingForm(data: Partial<BookingFormData>): ValidationE
   }
 
   if (data.months !== undefined) {
-    if (!Array.isArray(data.months) || !data.months.every(isValidRequestMonth)) {
+    if (!Array.isArray(data.months) || !data.months.every(isValidRequestDate)) {
       errors.push({ field: 'months', message: 'monthsInvalid' });
     } else if (data.months.includes('flexible') && data.months.length > 1) {
       errors.push({ field: 'months', message: 'monthsInvalid' });

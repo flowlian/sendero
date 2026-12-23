@@ -8,7 +8,9 @@
       "about": "Acerca de",
       "howItWorks": "Cómo Funciona",
       "trails": "Senderos",
-      "buchen": "¡Vámonos!"
+      "buchen": "Solicitar",
+      "senderos": "Los senderos",
+      "preise": "Precios y fechas"
     },
     "mobileMenu": {
       "toggle": "Alternar menú de navegación",
@@ -37,9 +39,9 @@
     "discoverTrails": "DESCUBRIR SENDEROS"
   },
   "heroIntro": {
-    "heading": "Déjate llevar. Colombia te espera.",
-    "subheading": "7–9 días. Grupos pequeños. Senderos ancestrales",
-    "subtitle": "Embárcate en un viaje de mountain bike de varios días por paisajes montañosos, cultura cafetera y senderos tropicales. Guiado, curado, inconfundible."
+    "heading": "Colombia te espera.",
+    "subheading": "9 días. Grupos pequeños. Senderos ancestrales.",
+    "subtitle": "Vive recorridos únicos en mountain bike de 20 a 35 km, con temperaturas agradables de 16 a 24 °C durante todo el año. Guiados, curados, inconfundibles."
   },
   "howItWorks": {
     "heading": "Cómo Funciona",
@@ -101,7 +103,7 @@
   },
   "nextTrips": {
     "heading": "Tu próximo viaje",
-    "continuesText": "En marzo, abril y mayo de 2027 te esperan nuevos y emocionantes senderos.",
+    "continuesText": "Siete fechas en primavera y otoño de 2027 te esperan.",
     "requestCta": "Solicitar viaje",
     "waitlistCta": "Mantenerme informado"
   },
@@ -468,7 +470,7 @@
   "metadata": {
     "title": "Experiencias en bicicleta por los Bosques Andinos Colombianos",
     "description": "Viajes en bicicleta de montaña por los Andes colombianos: caminos ancestrales, bosques de niebla y pueblos llenos de color. Grupos pequeños, 20–35 km al día, con gente local.",
-    "siteName": "sendero bike trails | 7–9 Días ⋄ Grupos Pequeños ⋄ Senderos Antiguos",
+    "siteName": "sendero bike trails | 9 Días ⋄ Grupos Pequeños ⋄ Senderos Antiguos",
     "keywords": "bicicleta de montaña colombia, viajes mtb colombia, andes colombianos en bicicleta, viajes de varios días en bicicleta de montaña, pereira mtb, bosque de niebla en bicicleta"
   },
   "trails": {
@@ -668,76 +670,222 @@
     "cards": {
       "tigre": {
         "name": "Sendero del Tigre",
-        "description": "Panorama pintoresco. Eco-agricultura de cerca.",
-        "distance": "20 km",
-        "elevation": "1.400 m s. n. m.",
-        "elevationGain": "320",
-        "difficulty": "Fácil"
+        "description": "Panorama pintoresco. Eco-agricultura de cerca."
       },
       "cafe": {
         "name": "Sendero del Café",
-        "description": "Paisaje cafetero. En las raíces del café colombiano.",
-        "distance": "27 km",
-        "elevation": "1.600 m s. n. m.",
-        "elevationGain": "520",
-        "difficulty": "Moderado"
+        "description": "Paisaje cafetero. En las raíces del café colombiano."
       },
       "agua": {
         "name": "Sendero del Agua",
-        "description": "Ríos de montaña y bosques nublados. Cerca de historias antiguas.",
-        "distance": "30 km",
-        "elevation": "1.800 m s. n. m.",
-        "elevationGain": "640",
-        "difficulty": "Moderado"
+        "description": "Ríos de montaña y bosques nublados. Cerca de historias antiguas."
       },
       "cacao": {
         "name": "Sendero del Cacao",
-        "description": "Tierra fértil. Cacao y chocolate como nunca los has probado.",
-        "distance": "37 km",
-        "elevation": "900 m s. n. m.",
-        "elevationGain": "450",
-        "difficulty": "Moderado"
+        "description": "Tierra fértil. Cacao y chocolate como nunca los has probado."
       },
       "volcan": {
         "name": "Sendero del Volcán",
-        "description": "Tierra volcánica. Palmas y montañas – los gigantes de Colombia.",
-        "distance": "45 km",
-        "elevation": "2.600 m s. n. m.",
-        "elevationGain": "1.200",
-        "difficulty": "Difícil"
+        "description": "Tierra volcánica. Palmas y montañas – los gigantes de Colombia."
       },
       "paramo": {
         "name": "Sendero del Páramo",
-        "description": "El techo de los Andes. Páramo – un ecosistema único.",
-        "distance": "32 km",
-        "elevation": "3.400 m s. n. m.",
-        "elevationGain": "1.800",
-        "difficulty": "Difícil"
+        "description": "El techo de los Andes. Páramo – un ecosistema único."
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Bosques dorados de guadua. El sonido del atardecer.",
-        "distance": "20 km",
-        "elevation": "1.300 m s. n. m.",
-        "elevationGain": "240",
-        "difficulty": "Fácil"
+        "description": "Bosques dorados de guadua. El sonido del atardecer."
       },
       "oro": {
         "name": "Sendero del Oro",
-        "description": "Pueblos coloridos. Historia, cultura, vida cotidiana, gente.",
-        "distance": "38 km",
-        "elevation": "1.550 m s. n. m.",
-        "elevationGain": "580",
-        "difficulty": "Moderado"
+        "description": "Pueblos coloridos. Historia, cultura, vida cotidiana, gente."
       },
       "luminoso": {
         "name": "Sendero Luminoso",
-        "description": "Colinas suaves. Las luces de la noche.",
-        "distance": "32 km",
-        "elevation": "1.200 m s. n. m.",
-        "elevationGain": "280",
-        "difficulty": "Fácil"
+        "description": "Colinas suaves. Las luces de la noche."
       }
+    }
+  },
+  "senderos": {
+    "sectionLabel": "Los senderos",
+    "rideHeading": "La rodada",
+    "experienceHeading": "La experiencia",
+    "difficulty": {
+      "easy": "Fácil",
+      "moderate": "Moderado",
+      "hard": "Difícil"
+    },
+    "facts": {
+      "distance": "Distancia",
+      "ascent": "Ascenso",
+      "descent": "Descenso",
+      "difficulty": "Dificultad"
+    },
+    "carousel": {
+      "carousel": "carrusel",
+      "slide": "foto",
+      "previous": "Foto anterior",
+      "next": "Foto siguiente",
+      "position": "Foto {n} de {total}"
+    },
+    "profile": "Perfil de elevación: de {min} a {max} m en {km} km",
+    "profileTitle": "Perfil de altura",
+    "stats": {
+      "ascent": "Ascenso",
+      "descent": "Descenso",
+      "highest": "Punto más alto",
+      "lowest": "Punto más bajo"
+    },
+    "blocks": {
+      "tigre": {
+        "ride": "Una primera rodada suave para encontrar tu ritmo. Tras 35 minutos en carro, caminos planos atraviesan cultivos de frutas, valles de palmas y senderos enmarcados por monsteras gigantes, mientras las montañas verdes se abren poco a poco a tu alrededor.",
+        "experience": "Una parada en un mirador que quita el aliento y luego la Finca Ganday, la finca orgánica de la familia de Patricio, nuestro guía. Caminas entre plátanos y caña, pruebas un caldo a fuego lento y terminas con nibs de cacao, café y una hamaca.",
+        "images": {
+          "01": "Ciclistas en un camino destapado entre monsteras gigantes y palmas",
+          "02": "Una persona pasa en bici junto a una hilera de palmas altas, con vacas pastando cerca",
+          "03": "El grupo rueda por un camino rural sombreado bajo árboles grandes",
+          "04": "Una persona rueda por el borde frondoso del camino, con el grupo detrás",
+          "05": "Ciclistas en un camino de tierra junto a un lago, con colinas verdes al fondo",
+          "06": "Una ciclista sonriente con casco blanco, con palmas detrás",
+          "07": "El grupo se reúne en una caseta roja antes de salir",
+          "08": "Un guía sirve una bebida a una ciclista durante una parada",
+          "09": "Guanábanas recién cosechadas, apiladas bajo un techo de la finca",
+          "10": "Una persona fotografía un montón de guanábanas en la finca",
+          "11": "Una mujer en la puerta de la casa de la finca",
+          "12": "Un almuerzo casero servido sobre hojas de plátano bajo un techo de guadua",
+          "13": "El grupo almuerza bajo un techo de guadua",
+          "14": "Manos sosteniendo una mazorca de cacao abierta con su pulpa blanca",
+          "15": "Dos personas descansan en hamacas después del almuerzo"
+        }
+      },
+      "cacao": {
+        "ride": "Una ruta corta, divertida y con fuerza, que sale directamente de Casa Tacay. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día.",
+        "experience": "En la Finca El Turpial, Pierre y Ana te llevan de la semilla de cacao a tu propia barra de chocolate. Almuerzo en un sitio al borde de la carretera y, en la noche, historias alrededor del fuego con música y empanadas."
+      },
+      "agua": {
+        "ride": "El ciclismo corre por las venas de Colombia, y los domingos son de la bici de montaña. Tras 40 minutos en carro, subimos a los bosques de niebla de La Florida, siguiendo ríos y senderos sinuosos, cruzando quebradas y puentes entre vegetación espesa y, de vez en cuando, algún encuentro con la fauna.",
+        "experience": "Paradas espontáneas para jugos recién exprimidos de frutas cuyo nombre apenas puedes pronunciar. El almuerzo es un fiambre, comida tradicional de montaña, escondido entre los árboles de una reserva natural al pie del Parque Nacional de los Nevados."
+      },
+      "volcan": {
+        "ride": "Desde Salento (1.800 m) subimos en carro hasta el Alto de La Línea (3.240 m) y rodamos por La Carbonera, un valle de alta montaña con palmas de cera imponentes, algunas de 60 metros, y vista a los volcanes en todas las direcciones. Un largo descenso te trae de vuelta hacia Salento.",
+        "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una cascada y una tarde libre en Salento, entre sus calles de colores y sus tienditas."
+      },
+      "oro": {
+        "ride": "Un recorrido circular desde Casa Tacay por Arabia, Betulia y Altagracia. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en territorio Quimbaya.",
+        "experience": "En el camino aprendes sobre los Quimbaya y su orfebrería. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo."
+      },
+      "guadua": {
+        "ride": "Una rodada suave de cierre desde Casa Tacay hasta el Balneario Sucre, por caminos tranquilos entre guaduales espesos, el bambú gigante de la región.",
+        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida en Casa Tacay con comida andina peruana."
+      },
+      "luminoso": {
+        "ride": "Una rodada corta desde Casa Tacay cuando cae la luz. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja.",
+        "experience": "Al anochecer el valle se vuelve otro lugar. Primero las ranas, luego los grillos, después todo el bosque. Las luciérnagas titilan entre los árboles. Apagamos las luces y escuchamos."
+      }
+    }
+  },
+  "casaTacay": {
+    "headingName": "Casa Tacay:",
+    "headingRest": "tu casa en la montaña",
+    "intro": "Casa Tacay es nuestra base en la montaña. Es donde duermes entre rodadas y también es un hogar familiar, que las personas que viven allí abren a nuestro grupo. El día de descanso se convierte en un lugar para desconectarte y recargar energía.",
+    "unwind": "Tu cama, tu propio baño, tu silencio. Desempacas una vez y te quedas ocho noches. Pájaros en la mañana, una mesa larga en la noche. Ropa limpia, sin que tengas que pensarlo.",
+    "activities": {
+      "yoga": {
+        "title": "Yoga y respiración",
+        "text": "Yoga y respiración en la mañana, con el canto de los pájaros de fondo."
+      },
+      "tasting": {
+        "title": "Cata de café",
+        "text": "Una cata de café: cómo crece, cómo se procesa, cómo sabe."
+      },
+      "painting": {
+        "title": "Taller de pintura con café",
+        "text": "Un taller de pintura en la tarde, con el café como color."
+      },
+      "birds": {
+        "title": "Avistamiento de aves",
+        "text": "Avistamiento de aves en una caminata tranquila por la finca."
+      }
+    }
+  },
+  "preise": {
+    "sectionLabel": "Precios y fechas",
+    "heading": "Precios y fechas",
+    "card": {
+      "meta": "9 días · 8 noches · 6 a 7 rodadas",
+      "price": "desde 3.890 € por persona",
+      "sevenDay": "También es posible una versión de 7 días."
+    },
+    "dates": {
+      "heading": "Fechas 2027",
+      "spring": "Primavera",
+      "autumn": "Otoño",
+      "status": {
+        "available": "cupos disponibles",
+        "few": "Pocos cupos",
+        "soldOut": "Agotado"
+      },
+      "request": "Reservar",
+      "requestLabel": "Reservar {range}",
+      "from": "del",
+      "to": "al"
+    },
+    "included": {
+      "heading": "Qué incluye",
+      "groups": [
+        {
+          "title": "Alojamiento y comidas",
+          "items": [
+            "Habitación doble con baño privado",
+            "Desayuno diario",
+            "Traslados al aeropuerto desde y hasta Pereira",
+            "Lavadora",
+            "Wifi"
+          ]
+        },
+        {
+          "title": "Bici y movilidad",
+          "items": [
+            "Bicicleta de montaña equipada y equipo de bici",
+            "Acompañamiento en las rodadas y traslados",
+            "Soporte técnico de bici en el camino",
+            "Casco",
+            "Bebidas y snacks"
+          ]
+        },
+        {
+          "title": "Experiencias y cultura",
+          "items": [
+            "Comidas seleccionadas (6 cenas, 5 almuerzos)",
+            "Degustaciones regionales",
+            "Acercamiento a oficios locales y saberes tradicionales, del café al cacao",
+            "Paquete de bienvenida personal"
+          ]
+        }
+      ]
+    },
+    "excluded": {
+      "heading": "No incluye",
+      "items": [
+        "Vuelos hacia y desde Pereira",
+        "Seguro de viaje (obligatorio)",
+        "Comidas y bebidas no mencionadas (p. ej. en cafés o restaurantes)",
+        "Gastos personales",
+        "Planeación individual del viaje antes y después",
+        "Bebidas alcohólicas"
+      ]
+    },
+    "addons": {
+      "heading": "Extras, a convenir",
+      "items": [
+        "Yoga",
+        "Cata de café",
+        "Taller de pintura",
+        "Avistamiento de aves",
+        "Habitación individual",
+        "Acompañamiento de fotógrafo profesional",
+        "Una noche extra en los termales"
+      ]
     }
   },
   "trailsMap": {
@@ -1287,14 +1435,11 @@
         "emailInvalid": "Por favor escribe un correo electrónico válido."
       },
       "hints": {
-        "months": "Cada mes salen dos grupos – uno en la primera semana y otro en la segunda.",
+        "months": "Cada viaje dura nueve días, de jueves a viernes.",
         "travelers": "¿Viajas solo? Con mucho gusto – pronto serás parte del grupo.",
         "level": "¿No estás seguro? Déjalo abierto – lo descubrimos juntos."
       },
       "months": {
-        "2027-03": "Marzo 2027",
-        "2027-04": "Abril 2027",
-        "2027-05": "Mayo 2027",
         "flexible": "Soy flexible"
       },
       "travelers": {

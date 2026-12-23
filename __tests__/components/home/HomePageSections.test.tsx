@@ -56,17 +56,31 @@ jest.mock('@/components/features/tourGrid/TourGrid', () => ({
   TourGrid: () => <div data-testid="tour-grid" />,
 }));
 
+jest.mock('@/components/features/senderos/SenderosSection', () => ({
+  SenderosSection: () => <div data-testid="senderos-section" />,
+}));
+
+jest.mock('@/components/features/casaTacay/CasaTacaySection', () => ({
+  CasaTacaySection: () => <div data-testid="casa-tacay-section" />,
+}));
+
+jest.mock('@/components/features/preise/PreiseSection', () => ({
+  PreiseSection: () => <div data-testid="preise-section" />,
+}));
+
 jest.mock('@/components/seo/JsonLd', () => ({
   JsonLd: () => null,
 }));
 
 describe('HomePage section flow', () => {
-  it('renders the request-trip CTA in the video hero, before the tour grid', () => {
+  it('renders the trip summary under the headline in the video hero, before the tour grid', () => {
     const { container } = render(<HomePage />);
     const hero = container.querySelector('.hero-section') as HTMLElement;
 
-    expect(within(hero).queryByText('prompt')).not.toBeInTheDocument();
-    expect(within(hero).getByRole('link', { name: 'requestCta' })).toHaveAttribute('href', '/anfragen');
+    expect(within(hero).getByRole('heading', { level: 1, name: 'title' })).toBeInTheDocument();
+    expect(within(hero).getByText('subheading.')).toBeInTheDocument();
+    // The trip request CTA lives in the header now
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
     expect(within(hero).queryByTestId('bottom-email')).not.toBeInTheDocument();
 
     const tourGrid = screen.getByTestId('tour-grid');
@@ -88,5 +102,20 @@ describe('HomePage section flow', () => {
 
     expect(within(waitlist).getByRole('link', { name: 'requestCta' })).toHaveAttribute('href', '/anfragen');
     expect(within(waitlist).getByTestId('bottom-email')).toBeInTheDocument();
+  });
+
+  it('places the sendero blocks, Casa Tacay and Preise & Termine between the tour grid and the waitlist section', () => {
+    const { container } = render(<HomePage />);
+    const grid = screen.getByTestId('tour-grid');
+    const senderos = screen.getByTestId('senderos-section');
+    const casa = screen.getByTestId('casa-tacay-section');
+    const preise = screen.getByTestId('preise-section');
+    const waitlist = container.querySelector('#waitlist') as HTMLElement;
+    const FOLLOWING = 4;
+
+    expect(grid.compareDocumentPosition(senderos) & FOLLOWING).toBeTruthy();
+    expect(senderos.compareDocumentPosition(casa) & FOLLOWING).toBeTruthy();
+    expect(casa.compareDocumentPosition(preise) & FOLLOWING).toBeTruthy();
+    expect(preise.compareDocumentPosition(waitlist) & FOLLOWING).toBeTruthy();
   });
 });
