@@ -7,7 +7,14 @@ jest.mock('next-intl', () => ({
 }));
 
 jest.mock('@/components/features/senderos/SenderoCarousel', () => ({
-  SenderoCarousel: ({ name }: { name: string }) => <div data-testid="carousel">{name}</div>,
+  SenderoCarousel: ({ name, images }: { name: string; images: { src: string; alt: string }[] }) => (
+    <div data-testid="carousel">
+      {name}
+      {images.map((img) => (
+        <img key={img.src} src={img.src} alt={img.alt} />
+      ))}
+    </div>
+  ),
 }));
 
 jest.mock('next/image', () => ({
@@ -26,6 +33,8 @@ describe('CasaTacaySection', () => {
     expect(section).toHaveAttribute('id', 'casa-tacay');
     expect(container.querySelector('img[src="/Hero Newsletter.png"]')).toBeNull();
     expect(screen.getByTestId('carousel')).toHaveTextContent('Casa Tacay');
+    // The house itself, in its own colours (no overlay)
+    expect(screen.getByRole('img', { name: 'casaTacay.photoAlt' })).toHaveAttribute('src', '/images/casa-tacay/01.webp');
     const intro = screen.getByText('casaTacay.intro');
     expect(intro.parentElement).toBe(screen.getByText('casaTacay.unwind').parentElement);
     expect(intro.parentElement?.querySelector('h3')).toBeNull();

@@ -85,25 +85,29 @@ export default function HomePage() {
           {/* Background Video */}
           <HeroVideo />
 
-          {/* Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 text-center px-6 sm:px-10 lg:px-16">
+          {/* Content: sits at the optical centre, a little above the geometric middle
+              (the bold title outweighs the subline, so dead centre reads low) */}
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5 px-6 pb-[10svh] text-center sm:px-10 lg:px-16">
             <HeroTitle title={tHero('title')} />
-            {/* Trip in a nutshell; sentences stack on mobile */}
-            <p className="text-h2 font-light text-white max-w-heading">
+            {/* Trip in a nutshell: "9 Tage | Kleine Gruppen | Uralte Pfade" (screen readers hear the sentences) */}
+            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg font-bold text-white">
               {tHeroIntro('subheading')
-                .split(/\.\s+/)
+                .split(/\.\s*/)
+                .map((part) => part.trim())
                 .filter(Boolean)
-                .map((sentence, i, arr) => {
-                  const trimmed = sentence.trim();
-                  const needsPeriod = !trimmed.endsWith('.');
-                  return (
-                    <span key={i} className="block sm:inline">
-                      {trimmed}
-                      {needsPeriod ? '.' : ''}
-                      {i < arr.length - 1 ? ' ' : ''}
+                .map((part, i) => (
+                  <span key={part} className="contents">
+                    {i > 0 && (
+                      <span aria-hidden="true" className="font-light text-white/70">
+                        |
+                      </span>
+                    )}
+                    <span>
+                      {part}
+                      <span className="sr-only">.</span>
                     </span>
-                  );
-                })}
+                  </span>
+                ))}
             </p>
           </div>
         </section>

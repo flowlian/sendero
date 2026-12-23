@@ -26,7 +26,7 @@ export function RequestTripCta({ label, source, termin, ariaLabel, size = 'defau
         href={href}
         aria-label={ariaLabel}
         onClick={track}
-        className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-component-button bg-primary-500 px-4 text-[11px] font-medium uppercase leading-none tracking-[0.06em] text-accent-400 transition-colors hover:bg-river-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+        className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded-component-button bg-primary-500 px-4 text-[11px] font-medium uppercase leading-none tracking-[0.06em] text-accent-400 transition-colors hover:bg-lava active:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
       >
         {label}
       </Link>

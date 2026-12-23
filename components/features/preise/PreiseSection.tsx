@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
-import { RequestTripCta } from '@/components/RequestTripCta';
-import { formatTerminDate, formatTerminRange, upcomingTermine, type Season, type TerminStatus } from '@/lib/data/termine';
+import { upcomingTermine } from '@/lib/data/termine';
+import { TermineView } from './TermineView';
 
 /** Hash of the section, used by the header nav */
 export const PREISE_ANCHOR = 'preise';
@@ -13,15 +13,6 @@ const INCLUDED_PHOTOS = ['06', '08', '09', '12', '14', '15'].map((n) => ({
   src: `/images/senderos/tigre/${n}.webp`,
   altKey: n,
 }));
-
-const SEASONS: Season[] = ['spring', 'autumn'];
-
-/** Status under the button: green while places are free, oro when few are left, grey when sold out */
-const STATUS_STYLE: Record<TerminStatus, string> = {
-  available: 'text-landscape-verde-musgo',
-  few: 'text-secondary-oro-600',
-  soldOut: 'text-gray-700',
-};
 
 interface IncludedGroup {
   title: string;
@@ -47,7 +38,6 @@ function Bullets({ items, className = '' }: { items: string[]; className?: strin
 export function PreiseSection() {
   const t = useTranslations('preise');
   const tTigre = useTranslations('senderos.blocks.tigre.images');
-  const locale = useLocale();
   const dates = upcomingTermine();
 
   const groups = t.raw('included.groups') as IncludedGroup[];
@@ -81,67 +71,13 @@ export function PreiseSection() {
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.sevenDay')}</p>
           </article>
 
-          {/* Dates 2027, by season */}
-          <div className="flex flex-col gap-5">
-            <h3 className="sr-only">{t('dates.heading')}</h3>
-            {SEASONS.map((season) => {
-              const list = dates.filter((d) => d.season === season);
-              if (list.length === 0) return null;
-              return (
-                <div key={season}>
-                  <h4 className="text-sm font-bold uppercase tracking-[0.08em] text-gray-700">{t(`dates.${season}`)}</h4>
-                  <ul className="mt-2 divide-y divide-foreground/15 border-y border-foreground/15">
-                    {list.map((termin) => {
-                      const range = formatTerminRange(termin, locale);
-                      return (
-                        <li key={termin.start} className="flex items-center justify-between gap-4 py-3">
-                          <p className="text-base tabular-nums">
-                            <span className="text-gray-700">{t('dates.from')}</span>{' '}
-                            <strong className="font-bold">{formatTerminDate(termin.start, locale)}</strong>{' '}
-                            <span className="text-gray-700">{t('dates.to')}</span>{' '}
-                            <strong className="font-bold">{formatTerminDate(termin.end, locale)}</strong>
-                          </p>
-                          <div className="flex shrink-0 flex-col items-end gap-1">
-                            {termin.status !== 'soldOut' && (
-                              <RequestTripCta
-                                size="compact"
-                                label={t('dates.request')}
-                                ariaLabel={t('dates.requestLabel', { range })}
-                                source="home_preise_date"
-                                termin={termin.start}
-                              />
-                            )}
-                            <p className={`text-sm font-bold leading-5 ${STATUS_STYLE[termin.status]}`}>
-                              {t(`dates.status.${termin.status}`)}
-                            </p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+          {/* Dates 2027: a list by season, or a calendar */}
+          <TermineView termine={dates} />
         </div>
 
-        {/* What's included: a grid of photos, then the two lists side by side */}
+        {/* What's included, then a grid of photos */}
         <div className="mt-20 md:mt-28">
-          <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8">
-            {INCLUDED_PHOTOS.map((photo) => (
-              <li key={photo.src} className="relative aspect-square overflow-hidden bg-gray-200">
-                <Image
-                  src={photo.src}
-                  alt={tTigre(photo.altKey)}
-                  fill
-                  sizes="(min-width: 1280px) 363px, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover"
-                />
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-12 grid items-start gap-x-8 gap-y-12 md:mt-14 md:grid-cols-2">
+          <div className="grid items-start gap-x-8 gap-y-12 md:grid-cols-2">
             <div>
               <h3 className="text-h3 font-bold">{t('included.heading')}</h3>
               <div className="mt-6 flex flex-col gap-6">
@@ -155,11 +91,24 @@ export function PreiseSection() {
             </div>
             <div>
               <h3 className="text-h3 font-bold">{t('excluded.heading')}</h3>
-              <Bullets items={excluded} className="mt-6 text-gray-700" />
+              <Bullets items={excluded} className="mt-6" />
               <h3 className="mt-12 text-h3 font-bold">{t('addons.heading')}</h3>
               <Bullets items={addons} className="mt-6" />
             </div>
           </div>
+          <ul className="mt-16 grid grid-cols-2 gap-4 md:mt-20 md:grid-cols-3 md:gap-8">
+            {INCLUDED_PHOTOS.map((photo) => (
+              <li key={photo.src} className="relative aspect-square overflow-hidden bg-gray-200">
+                <Image
+                  src={photo.src}
+                  alt={tTigre(photo.altKey)}
+                  fill
+                  sizes="(min-width: 1280px) 363px, (min-width: 768px) 33vw, 50vw"
+                  className="object-cover"
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

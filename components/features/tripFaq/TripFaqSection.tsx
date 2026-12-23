@@ -1,7 +1,9 @@
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/Accordion';
-import { Link } from '@/lib/i18n/routing';
+
+/** Julian answers questions himself */
+const CONTACT_EMAIL = 'julian@senderobiketrails.com';
 
 /** Hash of the section */
 export const TRIP_FAQ_ANCHOR = 'fragen';
@@ -14,7 +16,7 @@ interface TripFaqItem {
 /**
  * Trip FAQ below Preise & Termine: the questions people ask before they request
  * a trip. Questions are h3 buttons under the section's h2, answers open in
- * place (several at once), and the closing line leads to the request form.
+ * place (several at once), and the closing line opens an email to Julian.
  */
 export function TripFaqSection() {
   const t = useTranslations('tripFaq');
@@ -34,7 +36,7 @@ export function TripFaqSection() {
         <Accordion type="multiple" className="mt-10 max-w-heading">
           {items.map((item, index) => (
             <AccordionItem key={item.question} value={`${index}`}>
-              <AccordionTrigger headingLevel={3}>{item.question}</AccordionTrigger>
+              <AccordionTrigger headingLevel={3} icon="plus">{item.question}</AccordionTrigger>
               <AccordionContent>
                 <div className="flex flex-col gap-4">
                   {item.paragraphs.map((paragraph) => (
@@ -50,9 +52,9 @@ export function TripFaqSection() {
 
         <p className="mt-10 max-w-text text-base leading-[26px]">
           {t('ctaQuestion')}{' '}
-          <Link href="/anfragen" className="text-primary-500 underline hover:text-river-forest">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary-500 underline hover:text-river-forest">
             {t('ctaLink')}
-          </Link>
+          </a>
         </p>
       </Container>
     </section>

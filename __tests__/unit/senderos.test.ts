@@ -7,7 +7,7 @@ import {
   trailPathSrc,
   CASA_TACAY_REST_DAY_ANCHOR,
 } from '@/lib/data/senderos';
-import { buildRouteProfile, parseTrackPoints, resolveFigures } from '@/lib/senderos/gpx';
+import { buildRouteMap, buildRouteProfile, parseTrackPoints, pointAtKm, resolveFigures } from '@/lib/senderos/gpx';
 import { formatKm, formatNumber } from '@/lib/senderos/format';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +26,15 @@ describe('sendero data', () => {
     expect(senderos.map((s) => s.key)).toEqual([
       'tigre', 'cacao', 'agua', 'cafe', 'volcan', 'oro', 'guadua', 'luminoso',
     ]);
+  });
+
+  it('uses the palm avenue on the Tigre card, out of its carousel, and swaps Oro and Luminoso photos', () => {
+    const tigre = senderos.find((s) => s.key === 'tigre')!;
+    expect(tigre.cardImage).toBe('/images/senderos/tigre/02.webp');
+    expect(tigre.images).toHaveLength(14);
+    expect(tigre.images.map((i) => i.src)).not.toContain('/images/senderos/tigre/02.webp');
+    expect(senderos.find((s) => s.key === 'oro')?.cardImage).toBe('/tours/sendero_luminoso.webp');
+    expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/tours/sendero_oro.webp');
   });
 
   it('has unique anchors', () => {
@@ -119,6 +128,8 @@ describe('Casa Tacay copy', () => {
     }
     expect(c.intro).toBeTruthy();
     expect(c.unwind).toBeTruthy();
+    expect(c.photoAlt).toBeTruthy();
+    expect(c.unwind).not.toMatch(/Wäsche|laundry|Ropa limpia/);
     const text = JSON.stringify(c);
     expect(text).not.toMatch(/Pierre|Ana\b|Patricio/);
     expect(text).not.toMatch(/[–—]| - /);
@@ -160,6 +171,50 @@ describe('GPX profile', () => {
     const profile = buildRouteProfile(route)!;
     expect(resolveFigures(card, profile)).toMatchObject({ distanceKm: 4.4, ascentM: 50, descentM: 50 });
     expect(resolveFigures(card, profile, { distanceKm: 22.2 }).distanceKm).toBe(22.2);
+  });
+});
+
+describe('GPX route map', () => {
+  it('fits the line into the viewBox, north up, with km along the way', () => {
+    // A small L: north, then east
+    const map = buildRouteMap(gpx([
+      [4.8, -75.8, 1200],
+      [4.81, -75.8, 1210],
+      [4.81, -75.79, 1220],
+    ]))!;
+    expect(Math.max(map.width, map.height)).toBeCloseTo(240, 0);
+    for (const p of map.points) {
+      expect(p.x).toBeGreaterThanOrEqual(0);
+      expect(p.y).toBeGreaterThanOrEqual(0);
+      expect(p.x).toBeLessThanOrEqual(map.width + 0.1);
+      expect(p.y).toBeLessThanOrEqual(map.height + 0.1);
+    }
+    // North is up: the start (south) sits at the bottom
+    expect(map.points[0].y).toBeCloseTo(map.height, 0);
+    expect(map.points[1].y).toBeCloseTo(0, 0);
+    const kms = map.points.map((p) => p.km);
+    expect(kms).toEqual([...kms].sort((a, b) => a - b));
+    expect(kms[kms.length - 1]).toBeCloseTo(2.2, 1);
+  });
+
+  it('closes the Tigre loop where it began, on the same km scale as its profile', () => {
+    const text = fs.readFileSync(path.join(process.cwd(), 'data', 'routes', 'tigre.gpx'), 'utf8');
+    const map = buildRouteMap(text)!;
+    const profile = buildRouteProfile(text)!;
+    const first = map.points[0];
+    const last = map.points[map.points.length - 1];
+    expect(Math.hypot(first.x - last.x, first.y - last.y)).toBeLessThan(1);
+    expect(last.km).toBeCloseTo(profile.points[profile.points.length - 1].km, 1);
+  });
+
+  it('interpolates a position at any km', () => {
+    const line = [
+      { km: 0, x: 0, y: 0 },
+      { km: 1, x: 10, y: 20 },
+    ];
+    expect(pointAtKm(line, 0.5, (p) => [p.x, p.y])).toEqual([5, 10]);
+    expect(pointAtKm(line, -1, (p) => [p.x, p.y])).toEqual([0, 0]);
+    expect(pointAtKm(line, 9, (p) => [p.x, p.y])).toEqual([10, 20]);
   });
 });
 

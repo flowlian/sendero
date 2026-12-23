@@ -1,15 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import type { SenderoDifficulty, SenderoFigures } from '@/lib/data/senderos';
-import type { RouteProfile } from '@/lib/senderos/gpx';
+import type { RouteMap, RouteProfile } from '@/lib/senderos/gpx';
 import { formatKm, formatNumber } from '@/lib/senderos/format';
 import { SenderoCarousel, type CarouselImage } from './SenderoCarousel';
 import { DifficultyBadge, SenderoStats, type SenderoStat } from './SenderoStats';
 import { TrailPath } from './TrailPath';
 import { ElevationProfile } from './ElevationProfile';
+import { RouteMapLine } from './RouteMapLine';
 
 /** Surface (topographic) pattern behind the route line: a seamless tile from Figma */
 const SURFACE_PATTERN = '/svg/trails/surface.svg';
@@ -23,6 +24,8 @@ export interface SenderoBlockProps {
   figures: SenderoFigures;
   difficulty: SenderoDifficulty;
   profile: RouteProfile | null;
+  /** Route line from the GPX; without it the drawn export (pathSrc) is shown */
+  routeMap?: RouteMap | null;
   tone?: 'day' | 'dusk';
 }
 
@@ -53,6 +56,7 @@ export function SenderoBlock({
   figures,
   difficulty,
   profile,
+  routeMap = null,
   tone = 'day',
 }: SenderoBlockProps) {
   const t = useTranslations('senderos');
@@ -79,6 +83,17 @@ export function SenderoBlock({
     io.observe(el);
     return () => io.disconnect();
   }, [drawn]);
+
+  // Hovering the map with a mouse replays the draw (touch keeps the one draw on view)
+  const [drawKey, setDrawKey] = useState(0);
+  const replayDraw = (e: PointerEvent) => {
+    if (drawn && e.pointerType === 'mouse') setDrawKey((k) => k + 1);
+  };
+
+  // km under the profile cursor, shared with the map marker
+  const [cursorKm, setCursorKm] = useState<number | null>(null);
+  const cursorLabel = (km: number, ele: number) =>
+    t('cursor', { km: formatKm(km, locale), ele: formatNumber(Math.round(ele), locale) });
 
   const m = (value: number) => `${formatNumber(value, locale)} m`;
   const stats: SenderoStat[] = profile
@@ -138,7 +153,11 @@ export function SenderoBlock({
             {profile && (
               <>
                 <h3 className="text-base font-bold">{t('profileTitle')}</h3>
+                <p className="sr-only">{t('profileHint')}</p>
                 <ElevationProfile
+                  cursorKm={routeMap ? cursorKm : null}
+                  onCursorChange={routeMap ? setCursorKm : undefined}
+                  cursorLabel={cursorLabel}
                   points={profile.points}
                   minEle={profile.minEle}
                   maxEle={profile.maxEle}
@@ -152,19 +171,35 @@ export function SenderoBlock({
                 />
               </>
             )}
-            <SenderoStats items={stats} className={profile ? 'mt-2' : ''} />
+            {/* Under a profile the figures spread across its x axis (plot inset 80 and 10 of 600) */}
+            <SenderoStats
+              items={stats}
+              spread={Boolean(profile)}
+              className={profile ? 'mt-2 ml-[13.333%] mr-[1.667%]' : ''}
+            />
           </div>
 
-          {/* Route map: as tall as the profile beside it, badge top right */}
+          {/* Route map: as tall as the profile beside it, badge top left */}
           <div
             ref={mapRef}
+            onPointerEnter={replayDraw}
             className="relative min-h-[260px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
             <div className="absolute inset-6 flex items-center justify-center">
-              <TrailPath src={pathSrc} animate={drawn} className="h-full w-auto max-w-full" />
+              {routeMap ? (
+                <RouteMapLine
+                  map={routeMap}
+                  animate={drawn}
+                  animKey={drawKey}
+                  cursorKm={cursorKm}
+                  className="h-full max-h-full w-full"
+                />
+              ) : (
+                <TrailPath src={pathSrc} animate={drawn} animKey={drawKey} className="h-full w-auto max-w-full" />
+              )}
             </div>
-            <p className="absolute right-3 top-3">
+            <p className="absolute left-3 top-3">
               <span className="sr-only">{t('facts.difficulty')}: </span>
               <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} />
             </p>

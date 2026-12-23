@@ -182,9 +182,30 @@ export interface AccordionTriggerProps {
 
   /** Heading level wrapping the button; match the page outline. Default 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
+
+  /** Open/closed marker: a chevron that flips (default) or a + that becomes − */
+  icon?: 'chevron' | 'plus';
 }
 
-export function AccordionTrigger({ children, className = '', headingLevel = 3 }: AccordionTriggerProps) {
+/** + that turns into −: the vertical bar turns flat and fades */
+function PlusMinus({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="plus" className="h-5 w-5 flex-shrink-0 text-gray-700">
+      <path d="M4 10h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M10 4v12"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        className={`origin-center transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
+          open ? 'rotate-90 opacity-0' : ''
+        }`}
+      />
+    </svg>
+  );
+}
+
+export function AccordionTrigger({ children, className = '', headingLevel = 3, icon = 'chevron' }: AccordionTriggerProps) {
   const context = useAccordionContext();
 
   // Get the value from parent AccordionItem
@@ -216,13 +237,17 @@ export function AccordionTrigger({ children, className = '', headingLevel = 3 }:
         <span className="text-body font-medium text-foreground">
           {children}
         </span>
-        <ChevronDown
-          className={`
-            h-5 w-5 flex-shrink-0 text-gray-700 transition-transform duration-200 motion-reduce:transition-none
-            ${isOpen ? 'rotate-180' : ''}
-          `.trim()}
-          aria-hidden="true"
-        />
+        {icon === 'plus' ? (
+          <PlusMinus open={isOpen} />
+        ) : (
+          <ChevronDown
+            className={`
+              h-5 w-5 flex-shrink-0 text-gray-700 transition-transform duration-200 motion-reduce:transition-none
+              ${isOpen ? 'rotate-180' : ''}
+            `.trim()}
+            aria-hidden="true"
+          />
+        )}
       </button>
     </Heading>
   );

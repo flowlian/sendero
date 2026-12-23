@@ -1,6 +1,8 @@
 'use client';
 
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import posthog from 'posthog-js';
+import { SenderoGlyph, hasGlyph } from './SenderoGlyph';
 
 interface TourGridCardData {
   id: string;
@@ -35,24 +37,65 @@ function CardTitle({ title }: { title: string }) {
 }
 
 /**
- * Photo card with the sendero name and its one-liner. The details (story,
- * route, figures) live in the detail block the card links to.
+ * Plays the card reveal once on touch screens, when the card is fully in view.
+ * With a mouse the reveal is pure CSS (:hover / :focus-visible), see .tour-card in globals.css.
+ */
+function useTouchReveal() {
+  const ref = useRef<HTMLElement | null>(null);
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof window.matchMedia !== 'function' || !window.matchMedia('(hover: none)').matches) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.9) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: [0.9] },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, revealed };
+}
+
+/**
+ * Photo card with the sendero name. On hover (or, on touch, once fully in view)
+ * the card darkens, its glyph draws itself in and the one-liner appears word by
+ * word. The details (story, route, figures) live in the block the card links to.
  */
 function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href }: TourGridCardData) {
+  const { ref, revealed } = useTouchReveal();
   const backgroundStyle = {
     background: `linear-gradient(360deg, rgba(0, 0, 0, 0.6) 27.66%, rgba(0, 0, 0, 0) 100%), url(${imageSrc})`,
     backgroundSize: 'cover',
     backgroundPosition: imagePosition ?? 'center',
   };
+  const words = subtitle ? subtitle.split(/\s+/) : [];
 
   const content = (
     <>
       <div className="absolute inset-0" style={backgroundStyle} role="img" aria-label={imageAlt} />
-      <div className="absolute inset-0 flex flex-col justify-end items-center gap-2 px-6 pb-[72px] lg:pb-[110px]">
+      {/* Darkens the whole card while revealed, a little more while pressed */}
+      <div aria-hidden="true" className="tour-card-overlay absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 px-6 pb-[72px] lg:pb-[110px]">
+        {hasGlyph(id) && <SenderoGlyph glyph={id} className="tour-card-glyph mb-2 h-12 w-12 text-white" />}
         <CardTitle title={title} />
         {subtitle && (
           <p className="max-w-[28ch] text-center text-base font-light leading-6 text-background/90 text-balance">
-            {subtitle}
+            <span className="sr-only">{subtitle}</span>
+            <span aria-hidden="true">
+              {words.map((word, i) => (
+                <span key={i} className="tour-card-word inline-block" style={{ '--i': i } as CSSProperties}>
+                  {word}
+                  {i < words.length - 1 ? '\u00a0' : ''}
+                </span>
+              ))}
+            </span>
           </p>
         )}
       </div>
@@ -60,13 +103,21 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href
   );
 
   const className =
-    'relative block aspect-square w-full overflow-hidden select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4';
+    'tour-card relative block aspect-square w-full overflow-hidden select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4';
 
-  if (!href) return <div className={className}>{content}</div>;
+  if (!href) {
+    return (
+      <div ref={ref as RefObject<HTMLDivElement>} data-revealed={revealed || undefined} className={className}>
+        {content}
+      </div>
+    );
+  }
 
   return (
     <a
+      ref={ref as RefObject<HTMLAnchorElement>}
       href={href}
+      data-revealed={revealed || undefined}
       className={`${className} cursor-pointer`}
       onClick={() =>
         posthog.capture('tour_card_clicked', { tour_id: id, tour_name: title, source: 'landing_tour_grid' })

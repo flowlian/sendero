@@ -6,8 +6,8 @@ import { CASA_TACAY_REST_DAY_ANCHOR } from '@/lib/data/senderos';
 /** Rest day options (booked as add-ons, listed under Preise), in this order (messages: casaTacay.activities.<key>) */
 const ACTIVITIES = ['yoga', 'tasting', 'painting', 'birds'] as const;
 
-/** Photos of Casa Tacay for the carousel; empty = placeholder with the name */
-const CASA_TACAY_IMAGES: { src: string; alt: string }[] = [];
+/** Photos of Casa Tacay for the carousel (alt texts: casaTacay.photoAlt) */
+const CASA_TACAY_PHOTOS = ['/images/casa-tacay/01.webp'];
 
 /**
  * Casa Tacay, built like a sendero block: the photos large on top, two
@@ -27,7 +27,7 @@ export function CasaTacaySection() {
         </h2>
 
         <SenderoCarousel
-          images={CASA_TACAY_IMAGES}
+          images={CASA_TACAY_PHOTOS.map((src) => ({ src, alt: t('photoAlt') }))}
           name="Casa Tacay"
           autoplayMs={7000}
           labels={{

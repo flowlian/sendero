@@ -73,14 +73,14 @@ export const senderos: Sendero[] = [
   {
     key: 'tigre',
     anchor: 'sendero-tigre',
-    cardImage: '/tours/sendero-tigre.webp',
-    cardFocus: '85% center',
+    // The palm avenue (also the Tigre carousel's 02, so it is left out there)
+    cardImage: '/images/senderos/tigre/02.webp',
+    cardFocus: '30% center',
     figures: { distanceKm: 20, ascentM: 320 },
     overrides: { ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
       { src: '/images/senderos/tigre/01.webp', altKey: '01' },
-      { src: '/images/senderos/tigre/02.webp', altKey: '02' },
       { src: '/images/senderos/tigre/03.webp', altKey: '03' },
       { src: '/images/senderos/tigre/04.webp', altKey: '04' },
       { src: '/images/senderos/tigre/05.webp', altKey: '05' },
@@ -142,10 +142,12 @@ export const senderos: Sendero[] = [
   {
     key: 'oro',
     anchor: 'sendero-oro',
-    cardImage: '/tours/sendero_oro.webp',
+    // Photos swapped with Luminoso (Julian, round 7)
+    cardImage: '/tours/sendero_luminoso.webp',
+    cardFocus: '60% center',
     figures: { distanceKm: 38, ascentM: 580 },
     difficulty: 'moderate',
-    images: [{ src: '/tours/sendero_oro.webp' }],
+    images: [{ src: '/tours/sendero_luminoso.webp' }],
     hasBlock: true,
   },
   {
@@ -161,11 +163,10 @@ export const senderos: Sendero[] = [
   {
     key: 'luminoso',
     anchor: 'sendero-luminoso',
-    cardImage: '/tours/sendero_luminoso.webp',
-    cardFocus: '60% center',
+    cardImage: '/tours/sendero_oro.webp',
     figures: { distanceKm: 32, ascentM: 280 },
     difficulty: 'easy',
-    images: [{ src: '/tours/sendero_luminoso.webp' }],
+    images: [{ src: '/tours/sendero_oro.webp' }],
     tone: 'dusk',
     hasBlock: true,
   },

@@ -9,7 +9,7 @@
       "howItWorks": "Wie es funktioniert",
       "trails": "Trails",
       "buchen": "Anfragen",
-      "senderos": "Die Senderos",
+      "senderos": "Die Strecken",
       "preise": "Preise & Termine"
     },
     "mobileMenu": {
@@ -782,13 +782,15 @@
         "ride": "Eine kurze Fahrt ab der Casa Tacay, wenn das Licht schwindet. Langsam, nah am Zuhause, auf ruhigen Straßen und Wegen, die wir auswendig kennen, mit Licht am Rad und leisen Stimmen.",
         "experience": "In der Dämmerung wird das Tal ein anderer Ort. Erst die Frösche, dann die Grillen, dann der ganze Wald. Luciérnagas blinken zwischen den Bäumen. Wir schalten die Lichter aus und hören zu."
       }
-    }
+    },
+    "cursor": "{km} km · {ele} m",
+    "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen."
   },
   "casaTacay": {
     "headingName": "Casa Tacay:",
     "headingRest": "Dein Zuhause in den Bergen",
-    "intro": "Die Casa Tacay ist unsere Basis in den Bergen. Hier schläfst Du zwischen den Fahrten, und zugleich ist sie ein Familienzuhause, das die Menschen, die hier leben, für unsere Gruppe öffnen. Am Ruhetag wird sie zu einem Ort zum Abschalten und Auftanken.",
-    "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe. Einmal auspacken, acht Nächte bleiben. Vogelstimmen am Morgen, ein langer Tisch am Abend. Frische Wäsche, ohne dass Du daran denkst.",
+    "intro": "Die Casa Tacay ist unsere Basis in den Bergen: ein Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für unsere Gruppe. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen.",
+    "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
     "activities": {
       "yoga": {
         "title": "Yoga & Atemarbeit",
@@ -796,7 +798,7 @@
       },
       "tasting": {
         "title": "Kaffeeverkostung",
-        "text": "Eine Kaffeeverkostung: wie Kaffee wächst, wie er verarbeitet wird, wie er schmeckt."
+        "text": "Wie Kaffee wächst, wie er verarbeitet wird, wie er schmeckt."
       },
       "painting": {
         "title": "Kaffee-Malworkshop",
@@ -806,7 +808,8 @@
         "title": "Vogelbeobachtung",
         "text": "Vogelbeobachtung auf einem ruhigen Spaziergang über die Finca."
       }
-    }
+    },
+    "photoAlt": "Die Casa Tacay zwischen Kaffeesträuchern und hohen Bäumen, mit rotem Ziegeldach"
   },
   "preise": {
     "sectionLabel": "Preise & Termine",
@@ -814,7 +817,7 @@
     "card": {
       "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides",
       "price": "ab 3.890 € p. P.",
-      "sevenDay": "Auch möglich: 7-Tage-Version."
+      "sevenDay": "Auch 7 Tage möglich."
     },
     "dates": {
       "heading": "Termine 2027",
@@ -827,8 +830,15 @@
       },
       "request": "Buchen",
       "requestLabel": "Termin {range} buchen",
-      "from": "vom",
-      "to": "bis"
+      "view": {
+        "list": "Als Liste",
+        "calendar": "Als Kalender"
+      },
+      "calendar": {
+        "previous": "Vorheriger Monat",
+        "next": "Nächster Monat",
+        "hint": "Wähle einen Termin im Kalender."
+      }
     },
     "included": {
       "heading": "Das ist inklusive",

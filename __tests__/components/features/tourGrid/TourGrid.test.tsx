@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 
 jest.mock('next/image', () => ({
@@ -39,10 +39,47 @@ describe('TourGrid', () => {
     expect(container.textContent).toContain('Tigre');
   });
 
-  it('shows the one-liner under the title, with no hover overlay', () => {
-    render(<TourGrid cards={[{ ...cards[0], subtitle: 'Organic Farm Lunch.' }]} />);
-    expect(screen.getByText('Organic Farm Lunch.')).toBeInTheDocument();
+  it('reads the one-liner whole, and animates it word by word for the eye', () => {
+    const { container } = render(<TourGrid cards={[{ ...cards[0], subtitle: 'Organic Farm Lunch.' }]} />);
+    expect(screen.getByText('Organic Farm Lunch.')).toHaveClass('sr-only');
+    const words = container.querySelectorAll('.tour-card-word');
+    expect(Array.from(words).map((w) => w.textContent?.trim())).toEqual(['Organic', 'Farm', 'Lunch.']);
+    expect(words[0].parentElement).toHaveAttribute('aria-hidden', 'true');
     expect(screen.queryByText('Scenic and accessible rural loops')).not.toBeInTheDocument();
+  });
+
+  it('carries the sendero glyph, drawn in on hover, and an overlay to darken the card', () => {
+    const { container } = render(<TourGrid cards={[{ ...cards[0], href: '#sendero-tigre' }]} />);
+    const glyph = container.querySelector('svg[data-glyph="tigre"]');
+    expect(glyph).toHaveClass('tour-card-glyph');
+    expect(glyph?.querySelectorAll('.glyph-stroke')).toHaveLength(1);
+    expect(glyph?.querySelectorAll('.glyph-dot')).toHaveLength(1);
+    expect(container.querySelector('.tour-card-overlay')).toBeInTheDocument();
+    expect(screen.getByRole('link')).toHaveClass('tour-card');
+  });
+
+  it('reveals the card once it is fully in view on a touch screen', () => {
+    type ObserverCallback = (entries: { intersectionRatio: number }[]) => void;
+    const observers: { cb: ObserverCallback }[] = [];
+    const original = { mm: window.matchMedia, io: window.IntersectionObserver };
+    window.matchMedia = ((q: string) => ({ matches: q === '(hover: none)' })) as unknown as typeof window.matchMedia;
+    window.IntersectionObserver = class {
+      constructor(cb: ObserverCallback) {
+        observers.push({ cb });
+      }
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof IntersectionObserver;
+    try {
+      render(<TourGrid cards={[{ ...cards[0], href: '#sendero-tigre' }]} />);
+      const link = screen.getByRole('link');
+      expect(link).not.toHaveAttribute('data-revealed');
+      act(() => observers[0].cb([{ intersectionRatio: 0.95 }]));
+      expect(link).toHaveAttribute('data-revealed', 'true');
+    } finally {
+      window.matchMedia = original.mm;
+      window.IntersectionObserver = original.io;
+    }
   });
 
   it('renders a 2-column grid container', () => {

@@ -1,5 +1,6 @@
 import React from 'react';
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { PreiseSection } from '@/components/features/preise/PreiseSection';
 
 jest.mock('next-intl', () => {
@@ -57,39 +58,70 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('region', { name: 'Preise & Termine' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
     expect(within(card).getByRole('img').parentElement).toHaveClass('aspect-square');
-    const meta = within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides');
-    expect(meta.parentElement).not.toHaveClass('border-t');
+    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides')).toBeInTheDocument();
     expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
-    expect(within(card).getByText('Auch möglich: 7-Tage-Version.')).toBeInTheDocument();
+    expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
-    expect(screen.queryByText(/\*/)).not.toBeInTheDocument();
   });
 
-  it('lists the dates by season as "vom … bis …" with a "Buchen" link carrying the date', () => {
+  it('lists the dates by season as plain ranges with a "Buchen" link carrying the date', () => {
     render(<PreiseSection />);
-    const spring = screen.getByRole('heading', { name: 'Frühling' }).nextElementSibling as HTMLElement;
-    const autumn = screen.getByRole('heading', { name: 'Herbst' }).nextElementSibling as HTMLElement;
+    const spring = screen.getByRole('heading', { name: 'Frühling' }).parentElement?.nextElementSibling as HTMLElement;
+    const autumn = screen.getByRole('heading', { name: 'Herbst' }).parentElement?.nextElementSibling as HTMLElement;
     expect(within(spring).getAllByRole('listitem')).toHaveLength(4);
     expect(within(autumn).getAllByRole('listitem')).toHaveLength(3);
     const first = within(spring).getAllByRole('listitem')[0];
-    expect(first).toHaveTextContent('vom 08.04.2027 bis 16.04.2027');
+    expect(within(first).getByText('08.04.2027 – 16.04.2027')).toBeInTheDocument();
+    expect(first).not.toHaveTextContent(/vom|bis/);
     const link = within(first).getByRole('link', { name: 'Termin 08.04. – 16.04.2027 buchen' });
     expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-08');
     expect(link).toHaveTextContent('Buchen');
-    expect(link.querySelector('button')).toBeNull();
   });
 
-  it('shows the status under each button: free places in green, few in oro, sold out without a link', () => {
+  it('shows a status only when places are few or sold out, and no link when sold out', () => {
     render(<PreiseSection />);
-    expect(screen.getAllByText('freie Plätze')).toHaveLength(5);
-    expect(screen.getAllByText('freie Plätze')[0]).toHaveClass('text-landscape-verde-musgo');
+    expect(screen.queryByText('freie Plätze')).not.toBeInTheDocument();
     expect(screen.getByText('Wenige Plätze')).toHaveClass('text-secondary-oro-600');
     const soldOut = screen.getByText('Ausgebucht').closest('li') as HTMLElement;
     expect(within(soldOut).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('shows six photos, then included, not included and the add-ons as bullet lists', () => {
+  it('switches to a calendar: pick a trip band, then book it', async () => {
+    const user = userEvent.setup();
+    render(<PreiseSection />);
+    const list = screen.getByRole('button', { name: 'Als Liste' });
+    expect(list).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Als Kalender' }));
+    expect(screen.queryByRole('heading', { name: 'Frühling' })).not.toBeInTheDocument();
+    expect(screen.getByText('April 2027')).toBeInTheDocument();
+
+    // The first bookable trip is preselected; the sold-out one can't be picked
+    expect(screen.getByRole('button', { name: '08.04. – 16.04.2027' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('link', { name: 'Termin 08.04. – 16.04.2027 buchen' })).toHaveAttribute(
+      'href',
+      '/anfragen?termin=2027-04-08',
+    );
+    await user.click(screen.getByRole('button', { name: '22.04. – 30.04.2027' }));
+    expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 buchen' })).toHaveAttribute(
+      'href',
+      '/anfragen?termin=2027-04-22',
+    );
+
+    // Months without tours are skipped: April → May → October
+    await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
+    expect(screen.getByText('Mai 2027')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /06\.05\. – 14\.05\.2027, Ausgebucht/ })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
+    expect(screen.getByText('Oktober 2027')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Vorheriger Monat' })).toBeEnabled();
+  });
+
+  it('shows included, not included and the add-ons as bullet lists, then six photos', () => {
     const { container } = render(<PreiseSection />);
+    const photos = container.querySelector('li.aspect-square') as HTMLElement;
+    const included = screen.getByRole('heading', { name: 'Das ist inklusive' });
+    expect(included.compareDocumentPosition(photos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText('Flüge nach und von Pereira').closest('ul')).not.toHaveClass('text-gray-700');
     expect(container.querySelectorAll('li.aspect-square img')).toHaveLength(6);
     expect(screen.getByText('Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
     expect(screen.getByText('Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)')).toBeInTheDocument();

@@ -115,3 +115,79 @@ export function resolveFigures(
     descentM: overrides.descentM ?? profile?.descentM ?? card.descentM,
   };
 }
+
+export interface MapPoint {
+  /** Distance from the start, km (same scale as the profile) */
+  km: number;
+  x: number;
+  y: number;
+}
+
+export interface RouteMap {
+  /** viewBox size; the longer side is MAP_SIZE */
+  width: number;
+  height: number;
+  points: MapPoint[];
+}
+
+/** Longer side of the map viewBox, in user units (about the drawn size in px) */
+const MAP_SIZE = 240;
+/** Points kept for the map line */
+const MAP_SAMPLES = 400;
+
+/**
+ * GPX → route line for the map cell, north up. Equirectangular projection with
+ * the longitude scaled by cos(latitude), which is exact enough for a ride of a
+ * few kilometres. Each point keeps its km so the profile cursor can find it.
+ */
+export function buildRouteMap(gpx: string): RouteMap | null {
+  const track = parseTrackPoints(gpx);
+  if (track.length < 2) return null;
+
+  const lat0 = (track.reduce((sum, p) => sum + p.lat, 0) / track.length) * (Math.PI / 180);
+  const projected = track.map((p) => ({ px: p.lon * Math.cos(lat0), py: -p.lat }));
+  const xs = projected.map((p) => p.px);
+  const ys = projected.map((p) => p.py);
+  const minX = Math.min(...xs);
+  const minY = Math.min(...ys);
+  const spanX = Math.max(...xs) - minX || 1e-9;
+  const spanY = Math.max(...ys) - minY || 1e-9;
+  const scale = MAP_SIZE / Math.max(spanX, spanY);
+
+  let km = 0;
+  const full: MapPoint[] = track.map((p, i) => {
+    if (i > 0) km += haversineKm(track[i - 1], p);
+    return { km, x: (projected[i].px - minX) * scale, y: (projected[i].py - minY) * scale };
+  });
+
+  const step = Math.max(1, Math.floor(full.length / MAP_SAMPLES));
+  const points = full.filter((_, i) => i % step === 0);
+  if (points[points.length - 1] !== full[full.length - 1]) points.push(full[full.length - 1]);
+
+  return {
+    width: round(spanX * scale, 1),
+    height: round(spanY * scale, 1),
+    points: points.map((p) => ({ km: round(p.km, 3), x: round(p.x, 1), y: round(p.y, 1) })),
+  };
+}
+
+/** Position on a km-ordered line at `km`, interpolated between its neighbours */
+export function pointAtKm<T extends { km: number }>(points: T[], km: number, pick: (p: T) => number[]): number[] {
+  if (points.length === 0) return [];
+  if (km <= points[0].km) return pick(points[0]);
+  const last = points[points.length - 1];
+  if (km >= last.km) return pick(last);
+  let lo = 0;
+  let hi = points.length - 1;
+  while (hi - lo > 1) {
+    const mid = (lo + hi) >> 1;
+    if (points[mid].km <= km) lo = mid;
+    else hi = mid;
+  }
+  const a = points[lo];
+  const b = points[hi];
+  const t = b.km === a.km ? 0 : (km - a.km) / (b.km - a.km);
+  const va = pick(a);
+  const vb = pick(b);
+  return va.map((v, i) => v + (vb[i] - v) * t);
+}

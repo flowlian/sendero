@@ -9,7 +9,7 @@
       "howItWorks": "How It Works",
       "trails": "Trails",
       "buchen": "Request",
-      "senderos": "The senderos",
+      "senderos": "The trails",
       "preise": "Prices & dates"
     },
     "mobileMenu": {
@@ -782,13 +782,15 @@
         "ride": "A short ride from Casa Tacay as the light fades. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low.",
         "experience": "Dusk changes the valley. Frogs first, then crickets, then the whole forest. Fireflies blink between the trees. We switch off our lights and listen."
       }
-    }
+    },
+    "cursor": "{km} km · {ele} m",
+    "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map."
   },
   "casaTacay": {
     "headingName": "Casa Tacay:",
     "headingRest": "your home in the mountains",
-    "intro": "Casa Tacay is our base in the mountains. It is where you sleep between rides, and it is also a family home, opened to our group by the people who live there. On the rest day it becomes a place to unwind and recharge.",
-    "unwind": "Your own bed, your own bath, your own quiet. Unpack once and stay eight nights. Birdsong in the morning, a long table at night. Fresh laundry, without a second thought.",
+    "intro": "Casa Tacay is our base in the mountains: a family home surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
+    "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
     "activities": {
       "yoga": {
         "title": "Yoga & breathwork",
@@ -796,7 +798,7 @@
       },
       "tasting": {
         "title": "Coffee tasting",
-        "text": "A coffee tasting: how coffee grows, how it is processed, how it tastes."
+        "text": "How coffee grows, how it is processed, how it tastes."
       },
       "painting": {
         "title": "Coffee painting workshop",
@@ -806,7 +808,8 @@
         "title": "Birdwatching",
         "text": "Birdwatching on a quiet walk across the finca."
       }
-    }
+    },
+    "photoAlt": "Casa Tacay between coffee plants and tall trees, with a red tiled roof"
   },
   "preise": {
     "sectionLabel": "Prices & dates",
@@ -814,7 +817,7 @@
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides",
       "price": "from €3,890 per person",
-      "sevenDay": "Also possible: a 7 day version."
+      "sevenDay": "Also possible in 7 days."
     },
     "dates": {
       "heading": "Dates 2027",
@@ -827,8 +830,15 @@
       },
       "request": "Book",
       "requestLabel": "Book {range}",
-      "from": "from",
-      "to": "to"
+      "view": {
+        "list": "As a list",
+        "calendar": "As a calendar"
+      },
+      "calendar": {
+        "previous": "Previous month",
+        "next": "Next month",
+        "hint": "Pick a date in the calendar."
+      }
     },
     "included": {
       "heading": "What’s included",

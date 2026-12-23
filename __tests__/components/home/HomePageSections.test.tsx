@@ -82,7 +82,8 @@ describe('HomePage section flow', () => {
     const hero = container.querySelector('.hero-section') as HTMLElement;
 
     expect(within(hero).getByRole('heading', { level: 1, name: 'title' })).toBeInTheDocument();
-    expect(within(hero).getByText('subheading.')).toBeInTheDocument();
+    // "9 Tage | Kleine Gruppen | Uralte Pfade": pipes for the eye, sentences for screen readers
+    expect(within(hero).getByText((_, el) => el?.tagName === 'P' && el.textContent === 'subheading.')).toBeInTheDocument();
     // The trip request CTA lives in the header now
     expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
     expect(within(hero).queryByTestId('bottom-email')).not.toBeInTheDocument();

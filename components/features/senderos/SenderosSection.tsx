@@ -2,16 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { useTranslations } from 'next-intl';
 import { senderos, trailPathSrc, SENDEROS_ANCHOR } from '@/lib/data/senderos';
-import { buildRouteProfile, resolveFigures, type RouteProfile } from '@/lib/senderos/gpx';
+import { buildRouteMap, buildRouteProfile, resolveFigures, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
 import { SenderoBlock } from './SenderoBlock';
 
 /** Definitive komoot exports: data/routes/<key>.gpx (read at build time) */
 const ROUTES_DIR = path.join(process.cwd(), 'data', 'routes');
 
-function loadProfile(key: string): RouteProfile | null {
+function loadRoute(key: string): { profile: RouteProfile | null; map: RouteMap | null } {
   const file = path.join(ROUTES_DIR, `${key}.gpx`);
-  if (!fs.existsSync(file)) return null;
-  return buildRouteProfile(fs.readFileSync(file, 'utf8'));
+  if (!fs.existsSync(file)) return { profile: null, map: null };
+  const gpx = fs.readFileSync(file, 'utf8');
+  return { profile: buildRouteProfile(gpx), map: buildRouteMap(gpx) };
 }
 
 /**
@@ -27,7 +28,7 @@ export function SenderosSection() {
       {senderos
         .filter((s) => s.hasBlock)
         .map((s) => {
-          const profile = loadProfile(s.key);
+          const { profile, map } = loadRoute(s.key);
           const name = tCards(`${s.key}.name`);
           return (
             <SenderoBlock
@@ -38,6 +39,7 @@ export function SenderosSection() {
               difficulty={s.difficulty}
               figures={resolveFigures(s.figures, profile, s.overrides)}
               profile={profile}
+              routeMap={map}
               tone={s.tone}
               images={s.images.map((img) => ({
                 src: img.src,

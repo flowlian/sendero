@@ -56,8 +56,19 @@ describe('TripFaqSection', () => {
     expect(screen.getByRole('button', { name: second.question })).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it('ends with a link to the request form', () => {
+  it('ends with a link that opens an email to Julian', () => {
     render(<TripFaqSection />);
-    expect(screen.getByRole('link', { name: faq.ctaLink })).toHaveAttribute('href', '/anfragen');
+    expect(screen.getByRole('link', { name: faq.ctaLink })).toHaveAttribute('href', 'mailto:julian@senderobiketrails.com');
+  });
+
+  it('marks the questions with a + that turns into a −', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<TripFaqSection />);
+    expect(container.querySelectorAll('svg[data-icon="plus"]')).toHaveLength(faq.items.length);
+    const first = screen.getAllByRole('button')[0];
+    const bar = first.querySelectorAll('path')[1];
+    expect(bar).not.toHaveClass('rotate-90');
+    await user.click(first);
+    expect(bar).toHaveClass('rotate-90', 'opacity-0');
   });
 });
