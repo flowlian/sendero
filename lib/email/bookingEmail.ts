@@ -1,4 +1,5 @@
 import type { BookingFormData } from '@/lib/types/database';
+import { addDays, formatTerminRange, TRIP_DAYS } from '@/lib/data/termine';
 
 interface BookingEmailData extends BookingFormData {
   locale: string;
@@ -9,14 +10,19 @@ interface BookingEmailData extends BookingFormData {
  */
 export function generateBookingEmail(data: BookingEmailData) {
   const firstName = data.firstName.trim();
-  const months = data.months.length > 0 ? data.months.join(', ') : '–';
+  const termine =
+    data.months.length > 0
+      ? data.months
+          .map((d) => (d === 'flexible' ? 'flexibel' : formatTerminRange({ start: d, end: addDays(d, TRIP_DAYS - 1) }, 'de')))
+          .join(', ')
+      : '–';
 
   const emailBody = `
 Neue Reiseanfrage über senderobiketrails.com:
 
 Vorname: ${firstName}
 E-Mail: ${data.email.trim()}
-Monate: ${months}
+Termine: ${termine}
 Reisende: ${data.travelers ?? '–'}
 Level: ${data.level ?? '–'}
 Mailingliste: ${data.mailingList ? 'ja' : 'nein'}
