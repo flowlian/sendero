@@ -28,19 +28,21 @@ test.describe('Landing Page & Email Capture', () => {
     // Hero section
     await expect(page.getByRole('heading', { name: /cycling experiences through colombia's andean forests/i })).toBeVisible();
 
+    // Hero: trip summary under the headline
+    await expect(page.locator('.hero-section').getByText(/^9 days\./i)).toBeVisible();
+
     // Hero intro section
-    await expect(page.getByText(/let go\. colombia is waiting\./i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^colombia is waiting for you\.$/i })).toBeVisible();
 
     // Next trip section: request-trip CTA + email capture
     await expect(page.getByRole('heading', { name: /your next trip/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /^stay informed$/i })).toBeVisible();
 
-    // "Request a trip" appears in the hero and in the next trip section
+    // Trip request: "Request" button in the header, "Request a trip" in the next trip section
+    await expect(page.locator('header').getByRole('link', { name: 'Request', exact: true })).toHaveAttribute('href', '/en/anfragen');
     const requestLinks = page.getByRole('link', { name: /^request a trip$/i });
-    await expect(requestLinks).toHaveCount(2);
-    for (const link of await requestLinks.all()) {
-      await expect(link).toHaveAttribute('href', '/en/anfragen');
-    }
+    await expect(requestLinks).toHaveCount(1);
+    await expect(requestLinks).toHaveAttribute('href', '/en/anfragen');
   });
 
   test('should complete successful email signup', async ({ page }) => {

@@ -8,7 +8,7 @@
       "about": "Über uns",
       "howItWorks": "Wie es funktioniert",
       "trails": "Trails",
-      "buchen": "Los geht's!"
+      "buchen": "Anfragen"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -37,9 +37,9 @@
     "discoverTrails": "TRAILS ENTDECKEN"
   },
   "heroIntro": {
-    "heading": "Lass los. Kolumbien wartet.",
-    "subheading": "7–9 Tage. Kleine Gruppen. Uralte Pfade",
-    "subtitle": "Begib Dich auf eine mehrtägige Mountainbike-Reise durch Berglandschaften, Kaffeekultur und tropische Trails. Geführt, kuratiert, unverwechselbar."
+    "heading": "Kolumbien erwartet Dich.",
+    "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
+    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 20 bis 35 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
   },
   "howItWorks": {
     "heading": "Wie es funktioniert",
@@ -468,7 +468,7 @@
   "metadata": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
     "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 20–35 km am Tag, organisiert von Einheimischen.",
-    "siteName": "sendero bike trails | 7–9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
+    "siteName": "sendero bike trails | 9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
     "keywords": "mountainbike kolumbien, mtb reisen kolumbien, kolumbianische anden mountainbike, mehrtägige mountainbike-reisen, pereira mountainbike, nebelwald radreise"
   },
   "trails": {

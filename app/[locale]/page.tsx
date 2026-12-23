@@ -72,10 +72,25 @@ export default function HomePage() {
           <HeroVideo />
 
           {/* Content */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 text-center px-6 sm:px-10 lg:px-16">
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 text-center px-6 sm:px-10 lg:px-16">
             <HeroTitle title={tHero('title')} />
-            {/* Trip inquiry CTA */}
-            <RequestTripCta label={tNextTrips('requestCta')} source="home_hero" />
+            {/* Trip in a nutshell; sentences stack on mobile */}
+            <p className="text-h2 font-light text-white max-w-heading">
+              {tHeroIntro('subheading')
+                .split(/\.\s+/)
+                .filter(Boolean)
+                .map((sentence, i, arr) => {
+                  const trimmed = sentence.trim();
+                  const needsPeriod = !trimmed.endsWith('.');
+                  return (
+                    <span key={i} className="block sm:inline">
+                      {trimmed}
+                      {needsPeriod ? '.' : ''}
+                      {i < arr.length - 1 ? ' ' : ''}
+                    </span>
+                  );
+                })}
+            </p>
           </div>
         </section>
 
@@ -83,27 +98,9 @@ export default function HomePage() {
         <ScrollReveal>
           <section className="self-stretch bg-foreground py-20">
             <Container className="flex flex-col items-center justify-center gap-8">
-              <div className="text-center max-w-heading flex flex-col gap-2">
-                <h2 className="text-h2 font-bold text-white">
-                  {tHeroIntro('heading')}
-                </h2>
-                <p className="text-h2 font-light text-white">
-                  {tHeroIntro('subheading')
-                    .split(/\.\s+/)
-                    .filter(Boolean)
-                    .map((sentence, i, arr) => {
-                      const trimmed = sentence.trim();
-                      const needsPeriod = !trimmed.endsWith('.');
-                      return (
-                        <span key={i} className="block sm:inline">
-                          {trimmed}
-                          {needsPeriod ? '.' : ''}
-                          {i < arr.length - 1 ? ' ' : ''}
-                        </span>
-                      );
-                    })}
-                </p>
-              </div>
+              <h2 className="text-h2 font-bold text-white text-center max-w-heading">
+                {tHeroIntro('heading')}
+              </h2>
               <svg width="72" height="16" viewBox="0 0 72 16" fill="none" aria-hidden="true" className="text-accent-400">
                 <path
                   d="M2 10 C10 2, 18 14, 26 10 C34 6, 42 2, 50 10 C58 14, 66 6, 70 10"

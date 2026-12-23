@@ -52,9 +52,9 @@ test.describe('Header logo link', () => {
 });
 
 const requestNavLabel: Record<(typeof locales)[number], string> = {
-  en: "Let's ride!",
-  de: "Los geht's!",
-  es: '¡Vámonos!',
+  en: 'Request',
+  de: 'Anfragen',
+  es: 'Solicitar',
 };
 
 test.describe('Header "Anfragen" link', () => {

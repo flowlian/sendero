@@ -61,12 +61,14 @@ jest.mock('@/components/seo/JsonLd', () => ({
 }));
 
 describe('HomePage section flow', () => {
-  it('renders the request-trip CTA in the video hero, before the tour grid', () => {
+  it('renders the trip summary under the headline in the video hero, before the tour grid', () => {
     const { container } = render(<HomePage />);
     const hero = container.querySelector('.hero-section') as HTMLElement;
 
-    expect(within(hero).queryByText('prompt')).not.toBeInTheDocument();
-    expect(within(hero).getByRole('link', { name: 'requestCta' })).toHaveAttribute('href', '/anfragen');
+    expect(within(hero).getByRole('heading', { level: 1, name: 'title' })).toBeInTheDocument();
+    expect(within(hero).getByText('subheading.')).toBeInTheDocument();
+    // The trip request CTA lives in the header now
+    expect(within(hero).queryByRole('link')).not.toBeInTheDocument();
     expect(within(hero).queryByTestId('bottom-email')).not.toBeInTheDocument();
 
     const tourGrid = screen.getByTestId('tour-grid');
