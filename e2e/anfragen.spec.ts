@@ -61,10 +61,10 @@ test.describe('Anfragen page', () => {
 
     await page.getByLabel(form.labels.firstName).fill('Anna');
     await page.getByLabel(form.labels.email).fill('anna@example.de');
-    await page.getByRole('button', { name: form.months['2027-04'], exact: true }).click();
+    await page.getByRole('button', { name: '22.04. – 30.04.2027', exact: true }).click();
     await page.getByRole('button', { name: form.buttons.submit }).click();
 
     await expect(page.getByRole('heading', { name: 'Danke, Anna!' })).toBeVisible();
-    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: ['2027-04'], locale: 'de' });
+    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: ['2027-04-22'], locale: 'de' });
   });
 });

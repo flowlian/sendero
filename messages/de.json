@@ -102,7 +102,7 @@
   },
   "nextTrips": {
     "heading": "Deine nächste Reise",
-    "continuesText": "Im März, April und Mai 2027 warten neue, spannende Trails auf Dich.",
+    "continuesText": "Sieben Termine im Frühling und Herbst 2027 warten auf Dich.",
     "requestCta": "Reise anfragen",
     "waitlistCta": "Informiert bleiben"
   },
@@ -321,14 +321,11 @@
         "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an."
       },
       "hints": {
-        "months": "Pro Monat starten zwei Gruppen – in der ersten und in der zweiten Woche.",
+        "months": "Jede Reise dauert neun Tage, von Donnerstag bis Freitag.",
         "travelers": "Allein unterwegs? Sehr gern – Du wirst schnell Teil der Gruppe.",
         "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus."
       },
       "months": {
-        "2027-03": "März 2027",
-        "2027-04": "April 2027",
-        "2027-05": "Mai 2027",
         "flexible": "Ich bin flexibel"
       },
       "travelers": {
@@ -379,20 +376,20 @@
       "heading": "Was Dich erwartet",
       "items": [
         {
-          "caption": "Trails durch den Nebelwald",
-          "alt": "Nebel zieht durch den Bergwald"
+          "caption": "Pfade, die in keinem Reiseführer stehen",
+          "alt": "Drei Mountainbiker auf einem Schotterweg zwischen Monstera und Palmen"
         },
         {
-          "caption": "Kaffee direkt von der Finca",
-          "alt": "Kaffee und Frühstück auf der Terrasse einer Finca"
+          "caption": "Pausen, die nach Guanábana schmecken",
+          "alt": "Ein Radfahrer fotografiert einen Berg frischer Guanábanas an einem Hof"
         },
         {
-          "caption": "Gastgeber, die man nicht vergisst",
-          "alt": "Obststand am Straßenrand, dahinter zwei Radfahrer"
+          "caption": "Gastfreundschaft, Becher für Becher",
+          "alt": "Ein Guide schenkt einem Radfahrer am Wegesrand etwas zu trinken ein"
         },
         {
-          "caption": "Kleine Gruppen, große Tage",
-          "alt": "Kleine Gruppe mit Mountainbikes auf einem Schotterweg"
+          "caption": "In Deinem Tempo – mit breitem Grinsen",
+          "alt": "Eine lächelnde Radfahrerin auf dem Mountainbike, hinter ihr ein weiterer Fahrer"
         }
       ]
     }
@@ -1425,7 +1422,7 @@
         {
           "question": "Kann ich das ganze Jahr fahren?",
           "paragraphs": [
-            "Ja. In den Anden nahe am Äquator gibt es keinen Winter: Das Klima bleibt das ganze Jahr mild, meist zwischen 16 und 24 °C. Trockenere und feuchtere Monate wechseln sich ab, gefahren wird immer. Die Gruppenreisen starten im März, April und Mai 2027, private Reisen sind das ganze Jahr möglich.",
+            "Ja. In den Anden nahe am Äquator gibt es keinen Winter: Das Klima bleibt das ganze Jahr mild, meist zwischen 16 und 24 °C. Trockenere und feuchtere Monate wechseln sich ab, gefahren wird immer. Die Gruppenreisen starten im Frühling und Herbst 2027, private Reisen sind das ganze Jahr möglich.",
             "Kurze Schauer gehören zum Bergklima und ziehen meist schnell weiter. Eine leichte Regenjacke gehört ins Gepäck; bei starkem Regen passen wir die Strecke an oder starten etwas später."
           ]
         },

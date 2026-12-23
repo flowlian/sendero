@@ -1,3 +1,5 @@
+import { TERMIN_STARTS, type TerminStart } from '@/lib/data/termine';
+
 /**
  * Database type definitions for Supabase
  *
@@ -91,8 +93,9 @@ export interface ContactFormData {
 }
 
 // Booking / trip request form types
-export const REQUEST_MONTHS = ['2027-03', '2027-04', '2027-05'] as const;
-export type RequestMonth = (typeof REQUEST_MONTHS)[number] | 'flexible';
+/** Tour start dates (lib/data/termine.ts), plus "flexible" */
+export const REQUEST_DATES = TERMIN_STARTS;
+export type RequestDate = TerminStart | 'flexible';
 
 export const TRAVELER_OPTIONS = ['1', '2', '3', '4', '5', '6+'] as const;
 export type Travelers = (typeof TRAVELER_OPTIONS)[number];
@@ -103,7 +106,8 @@ export type RidingLevel = (typeof RIDING_LEVELS)[number];
 export interface BookingFormData {
   firstName: string;
   email: string;
-  months: RequestMonth[];
+  /** Requested tour start dates. Named `months` for the Sheets column it fills. */
+  months: RequestDate[];
   travelers: Travelers | null;
   level: RidingLevel | null;
   message?: string;

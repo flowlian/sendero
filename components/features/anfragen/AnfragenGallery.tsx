@@ -12,10 +12,10 @@ interface AnfragenGalleryProps {
 }
 
 const IMAGE_SRCS = [
-  '/images/anfragen/gallery-nebelwald.jpg',
-  '/images/anfragen/gallery-finca.jpg',
-  '/images/anfragen/gallery-gastgeber.jpg',
-  '/images/anfragen/gallery-gruppe.jpg',
+  '/images/anfragen/gallery-trail.jpg',
+  '/images/anfragen/gallery-guanabana.jpg',
+  '/images/anfragen/gallery-gastfreundschaft.jpg',
+  '/images/anfragen/gallery-tempo.jpg',
 ];
 
 export function AnfragenGallery({ heading, items }: AnfragenGalleryProps) {
@@ -26,7 +26,7 @@ export function AnfragenGallery({ heading, items }: AnfragenGalleryProps) {
         <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-8">
           {items.map((item, index) => (
             <figure key={item.caption} className="m-0 flex flex-col gap-3">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-md bg-gray-200">
+              <div className="relative aspect-square overflow-hidden rounded-md bg-gray-200">
                 <Image
                   src={IMAGE_SRCS[index % IMAGE_SRCS.length]}
                   alt={item.alt}
