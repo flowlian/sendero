@@ -1,6 +1,7 @@
 import en from '@/messages/en.json';
 import de from '@/messages/de.json';
 import es from '@/messages/es.json';
+import { accommodations } from '@/lib/data/accommodations';
 import {
   senderos,
   cardHref,
@@ -110,6 +111,32 @@ describe('sendero data', () => {
       for (const img of s.images) {
         expect(fs.existsSync(path.join(process.cwd(), 'public', img.src))).toBe(true);
       }
+    }
+  });
+
+  it('shows at least 8 photos per sendero, except Luminoso, which has no shoot yet', () => {
+    for (const s of senderos.filter((x) => x.hasBlock && x.key !== 'luminoso')) {
+      expect(s.images.length).toBeGreaterThanOrEqual(8);
+    }
+  });
+
+  it('has a route for every ride, matching the fallback figures', () => {
+    for (const s of senderos.filter((x) => x.hasBlock)) {
+      const text = fs.readFileSync(path.join(process.cwd(), 'data', 'routes', `${s.key}.gpx`), 'utf8');
+      const shown = resolveFigures(s.figures, buildRouteProfile(text), s.overrides);
+      expect(shown).toMatchObject(s.figures);
+      expect(shown.descentM).toBeGreaterThan(0);
+    }
+  });
+
+  it('has every Casa Tacay photo on disk, with alt texts in every language', () => {
+    const casa = accommodations.find((a) => a.key === 'casaTacay')!;
+    for (const src of [...casa.photos.map((p) => p.src), ...casa.activities.map((a) => a.photo!)]) {
+      expect(fs.existsSync(path.join(process.cwd(), 'public', src))).toBe(true);
+    }
+    for (const messages of Object.values(locales)) {
+      const alts = (messages as typeof en).accommodation.houses.casaTacay.photoAlts as Record<string, string>;
+      for (const { altKey } of casa.photos) if (altKey) expect(alts[altKey]).toBeTruthy();
     }
   });
 

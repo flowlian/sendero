@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Kolumbien erwartet Dich.",
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
-    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 20 bis 35 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
   },
   "howItWorks": {
     "heading": "Wie es funktioniert",
@@ -469,7 +469,7 @@
   },
   "metadata": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
-    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 20–35 km am Tag, organisiert von Einheimischen.",
+    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 14–40 km am Tag, organisiert von Einheimischen.",
     "siteName": "sendero bike trails | 9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
     "keywords": "mountainbike kolumbien, mtb reisen kolumbien, kolumbianische anden mountainbike, mehrtägige mountainbike-reisen, pereira mountainbike, nebelwald radreise"
   },
@@ -760,23 +760,84 @@
       },
       "cacao": {
         "ride": "Eine kurze, verspielte und kraftvolle Runde. Kurvige, üppig grüne Straßen führen an Fincas und Häusern vorbei, unterwegs wird gegrüßt, und Du bekommst einen Eindruck vom ruhigen Alltag hier. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "Auf der Finca El Turpial nehmen Dich Pierre und Ana mit, von der Kakaobohne bis zu Deiner eigenen Schokoladentafel. Mittags ein Lokal am Straßenrand, abends Geschichten am Feuer, mit Musik und Empanadas."
+        "experience": "Auf der Finca El Turpial nehmen Dich Pierre und Ana mit, von der Kakaobohne bis zu Deiner eigenen Schokoladentafel. Mittags ein Lokal am Straßenrand, abends Geschichten am Feuer, mit Musik und Empanadas.",
+        "images": {
+          "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
+          "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
+          "03": "Eine lachende Frau mit Machete und Bambusrohr am Wegrand, hinter ihr ein Mann und zwei Radfahrende",
+          "04": "Radfahrende von hinten auf einem Weg zwischen hohen Hecken und einem riesigen Kaktus",
+          "05": "Eine Person radelt an einer langen Leine mit bunter Wäsche vorbei",
+          "06": "Eine ältere Frau mit Besen in der Tür eines Lokals, draußen fährt ein Radfahrer vorbei",
+          "07": "Ein Mann mit Hut und Gehstock reicht einer hockenden Frau etwas aus dem Garten",
+          "08": "Ein Mann hebt das weiße Fruchtfleisch aus einer geöffneten Kakaofrucht",
+          "09": "Die Gruppe steht um große Holzkästen, in denen Kakaobohnen trocknen",
+          "10": "Dunkle Kakaomasse quillt aus einer Handmühle",
+          "11": "Selbst gemachte Schokolade mit Mandeln auf einem grünen Blatt",
+          "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal"
+        }
       },
       "agua": {
         "ride": "Radfahren steckt tief in der kolumbianischen Seele, und der Sonntag gehört dem Mountainbike. Nach 40 Minuten im Auto steigen wir in die Nebelwälder rund um La Florida auf, folgen Flüssen und gewundenen Trails, queren Bäche und Brücken durch dichte Vegetation und begegnen hier und da Wildtieren.",
-        "experience": "Spontane Stopps für frisch gepresste Säfte aus Früchten, deren Namen Du kaum aussprechen kannst. Zum Mittag gibt es Fiambre, ein traditionelles Essen aus den Bergen, versteckt zwischen den Bäumen eines Naturschutzgebiets am Fuß des Parque Nacional de los Nevados."
+        "experience": "Spontane Stopps für frisch gepresste Säfte aus Früchten, deren Namen Du kaum aussprechen kannst. Zum Mittag gibt es Fiambre, ein traditionelles Essen aus den Bergen, versteckt zwischen den Bäumen eines Naturschutzgebiets am Fuß des Parque Nacional de los Nevados.",
+        "images": {
+          "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
+          "02": "Ein Mann mit Hut und zwei Stöcken schaut drei Radfahrenden auf der Schotterstraße nach",
+          "03": "Eine Person radelt an dichtem Grün und roten Helikonien vorbei",
+          "04": "Bananen und Ananas hängen an einem Stand, dahinter fährt eine Person auf dem Rad",
+          "05": "Radfahrende vor einem kleinen Laden mit bunten Wimpeln",
+          "06": "Blick über Felder und Fincas mit roten Dächern bis zu den Bergen",
+          "07": "Drei Radfahrende rollen an einem Haus mit blauem Balkon vorbei bergab",
+          "08": "Rosa Begonienblüten aus der Nähe",
+          "09": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
+          "10": "Zwei Radfahrende auf einem Waldweg zwischen hohen, schlanken Bäumen"
+        }
       },
       "volcan": {
         "ride": "Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum Alto de La Línea (3.240 m) und radeln durch La Carbonera, ein Hochtal voller Wachspalmen, manche bis zu 60 Meter hoch, mit Blick auf Vulkane in alle Richtungen. Eine lange Abfahrt bringt Dich zurück Richtung Salento.",
-        "experience": "Ein hausgemachtes Mittagessen in einer gemütlichen Pension auf dem Land, ein kurzer Spaziergang zu einem Wasserfall und ein freier Nachmittag in Salento, zwischen bunten Straßen und kleinen Läden."
+        "experience": "Ein hausgemachtes Mittagessen in einer gemütlichen Pension auf dem Land, ein kurzer Spaziergang zu einem Wasserfall und ein freier Nachmittag in Salento, zwischen bunten Straßen und kleinen Läden.",
+        "images": {
+          "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
+          "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
+          "03": "Eine Person radelt an drei Pferden vorbei, unter ihnen öffnet sich das Tal",
+          "04": "Die Gruppe macht Pause unter hohen Wachspalmen",
+          "05": "Drei Radfahrende auf einem schmalen Weg zwischen steilen grünen Hängen, von oben gesehen",
+          "06": "Zwei Radfahrende auf der Schotterstraße, im Vordergrund grast ein weißes Pferd",
+          "07": "Eine Person zu Pferd treibt ein Rind den Weg entlang, ein Radfahrer fährt vorbei",
+          "08": "Ein Radfahrer auf einer Kuppe, hinter ihm eine einzelne Wachspalme vor den Wolken",
+          "09": "Vier Radfahrende hintereinander auf einem Weg durch dichten Bergwald",
+          "10": "Eine Radfahrerin mit weißem Helm blickt auf Berghänge und Wachspalmen",
+          "11": "Ein Mann steht lachend barfuß in einem kalten Bergbach"
+        }
       },
       "oro": {
         "ride": "Eine Runde über Arabia, Betulia und Altagracia. Ruhige Straßen und alte Verbindungswege durchqueren ein geschütztes Bodenschutzgebiet, im Land der Quimbaya. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "Unterwegs erfährst Du von den Quimbaya und ihrer Goldschmiedekunst. Gold war für sie nie Reichtum, sondern eine Art, die Natur zu lesen und ihr Gestalt zu geben."
+        "experience": "Unterwegs erfährst Du von den Quimbaya und ihrer Goldschmiedekunst. Gold war für sie nie Reichtum, sondern eine Art, die Natur zu lesen und ihr Gestalt zu geben.",
+        "images": {
+          "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
+          "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
+          "03": "Radfahrende im Dorf vor einem großen Wandbild mit Frauengesicht und Blumen",
+          "04": "Ein Radfahrer fährt hinter einem Holztor und roten Blüten bergauf",
+          "05": "Eine Person radelt auf ein kleines weißes Haus mit gelber Mauer und Bambus zu",
+          "06": "Ein goldbrauner Hund steht auf dem Schotterweg, dahinter zwei Radfahrende",
+          "07": "Eine Radfahrerin fährt an einem Kiosk aus Bambus vorbei",
+          "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
+          "09": "Eine Radfahrerin ruht sich neben ihrem Rad im Gras aus"
+        }
       },
       "guadua": {
         "ride": "Eine sanfte letzte Fahrt zum Balneario Sucre, auf ruhigen Straßen zwischen dichter Guadua, dem Riesenbambus der Region. Der Start hängt von Deiner Unterkunft ab.",
-        "experience": "Ein Bad in einem kalten, klaren Fluss, Zeit zum Ausruhen und ein gemeinsames Abschiedsessen."
+        "experience": "Ein Bad in einem kalten, klaren Fluss, Zeit zum Ausruhen und ein gemeinsames Abschiedsessen.",
+        "images": {
+          "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Räder",
+          "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
+          "03": "Zwei Radfahrende schlagen im Fahren die Fäuste aneinander",
+          "04": "Ein altes weißes Bauernhaus mit Ziegeldach, davor geht jemand mit einem Hund",
+          "05": "Blick aus einem kleinen Laden auf die Gruppe, die draußen mit den Rädern wartet",
+          "06": "Radfahrende überqueren eine Brücke zwischen hoher Guadua",
+          "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
+          "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
+          "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben"
+        }
       },
       "luminoso": {
         "ride": "Eine kurze Fahrt, wenn das Licht schwindet. Langsam, nah am Zuhause, auf ruhigen Straßen und Wegen, die wir auswendig kennen, mit Licht am Rad und leisen Stimmen. Start und Ziel hängen von Deiner Unterkunft ab.",
@@ -793,6 +854,16 @@
       "casaTacay": {
         "name": "Casa Tacay",
         "photoAlt": "Die Casa Tacay zwischen Kaffeesträuchern und hohen Bäumen, mit rotem Ziegeldach",
+        "photoAlts": {
+          "02": "Vier Menschen und ein Hund gehen über den Rasen auf das Haus zu, rundum Palmen",
+          "03": "Zwei Menschen zwischen Kaffeesträuchern, auf einem T-Shirt die Namen der Senderos",
+          "04": "Ein Mann mit weißem Hut erklärt der Gruppe die Pflanzen im Schatten der Bäume",
+          "05": "Eine Person pflückt reife Kaffeekirschen in einen Eimer",
+          "06": "Ein Mann mit Pflückeimer über der Schulter steht zwischen Kaffeesträuchern",
+          "07": "Drei Menschen gehen zwischen Kaffeesträuchern, vorn ein Stapel Holz",
+          "08": "Zwei Menschen mit Pflückeimern kommen lachend aus dem Kaffeefeld",
+          "09": "Vier Menschen von hinten vor hohem Bambus, eine Person mit Strohhut"
+        },
         "intro": "Die Casa Tacay ist eines unserer beiden Häuser in den Bergen: ein Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für unsere Gruppe. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen.",
         "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
         "activities": {

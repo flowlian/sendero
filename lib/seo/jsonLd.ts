@@ -30,7 +30,7 @@ export function localBusinessSchema() {
     image: `${siteUrl}/Logo_Dark.png`,
     email: 'info@senderobiketrails.com',
     description:
-      'Mountain bike journeys through the Colombian Andes: ancient paths, misty cloud forests and colorful villages. Small groups, 20–35 km a day, run by locals.',
+      'Mountain bike journeys through the Colombian Andes: ancient paths, misty cloud forests and colorful villages. Small groups, 14–40 km a day, run by locals.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Pereira',

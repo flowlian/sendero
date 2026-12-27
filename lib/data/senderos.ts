@@ -68,6 +68,14 @@ export function trailPathSrc(key: string): string {
   return `/svg/trails/elements/path-${key}.svg`;
 }
 
+/** Carousel photos `01` to `count` of a sendero, each with its alt text key */
+function photos(key: string, count: number): SenderoImage[] {
+  return Array.from({ length: count }, (_, i) => {
+    const n = String(i + 1).padStart(2, '0');
+    return { src: `/images/senderos/${key}/${n}.webp`, altKey: n };
+  });
+}
+
 /** Itinerary order: the grid and the blocks both follow it. */
 export const senderos: Sendero[] = [
   {
@@ -76,7 +84,7 @@ export const senderos: Sendero[] = [
     // The palm avenue (also the Tigre carousel's 02, so it is left out there)
     cardImage: '/images/senderos/tigre/02.webp',
     cardFocus: '30% center',
-    figures: { distanceKm: 20, ascentM: 320 },
+    figures: { distanceKm: 24.9, ascentM: 160 },
     overrides: { ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
@@ -102,10 +110,10 @@ export const senderos: Sendero[] = [
     anchor: 'sendero-cacao',
     cardImage: '/tours/sendero_cacao.webp',
     cardFocus: '30% center',
-    figures: { distanceKm: 37, ascentM: 450 },
+    figures: { distanceKm: 11.8, ascentM: 130 },
     overrides: { distanceKm: 11.8, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
-    images: [{ src: '/tours/sendero_cacao.webp' }],
+    images: [...photos('cacao', 12), { src: '/tours/sendero_cacao.webp' }],
     hasBlock: true,
   },
   {
@@ -113,9 +121,9 @@ export const senderos: Sendero[] = [
     anchor: 'sendero-agua',
     cardImage: '/tours/sendero_agua.webp',
     cardFocus: '40% center',
-    figures: { distanceKm: 30, ascentM: 640 },
+    figures: { distanceKm: 28.5, ascentM: 687 },
     difficulty: 'moderate',
-    images: [{ src: '/tours/sendero_agua.webp' }],
+    images: [...photos('agua', 10), { src: '/tours/sendero_agua.webp' }],
     hasBlock: true,
   },
   {
@@ -134,9 +142,9 @@ export const senderos: Sendero[] = [
     anchor: 'sendero-volcan',
     cardImage: '/tours/sendero_volcan.webp',
     cardFocus: '65% center',
-    figures: { distanceKm: 45, ascentM: 1200 },
+    figures: { distanceKm: 42.5, ascentM: 932 },
     difficulty: 'hard',
-    images: [{ src: '/tours/sendero_volcan.webp' }],
+    images: [...photos('volcan', 11), { src: '/tours/sendero_volcan.webp' }],
     hasBlock: true,
   },
   {
@@ -145,9 +153,9 @@ export const senderos: Sendero[] = [
     // Photos swapped with Luminoso (Julian, round 7)
     cardImage: '/tours/sendero_luminoso.webp',
     cardFocus: '60% center',
-    figures: { distanceKm: 38, ascentM: 580 },
+    figures: { distanceKm: 31.7, ascentM: 601 },
     difficulty: 'moderate',
-    images: [{ src: '/tours/sendero_luminoso.webp' }],
+    images: [...photos('oro', 9), { src: '/tours/sendero_luminoso.webp' }],
     hasBlock: true,
   },
   {
@@ -155,16 +163,16 @@ export const senderos: Sendero[] = [
     anchor: 'sendero-guadua',
     cardImage: '/tours/sendero_guadua.webp',
     cardFocus: '55% center',
-    figures: { distanceKm: 20, ascentM: 240 },
+    figures: { distanceKm: 20.6, ascentM: 161 },
     difficulty: 'easy',
-    images: [{ src: '/tours/sendero_guadua.webp' }],
+    images: [...photos('guadua', 9), { src: '/tours/sendero_guadua.webp' }],
     hasBlock: true,
   },
   {
     key: 'luminoso',
     anchor: 'sendero-luminoso',
     cardImage: '/tours/sendero_oro.webp',
-    figures: { distanceKm: 32, ascentM: 280 },
+    figures: { distanceKm: 13.3, ascentM: 135 },
     difficulty: 'easy',
     images: [{ src: '/tours/sendero_oro.webp' }],
     tone: 'dusk',

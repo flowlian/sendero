@@ -186,7 +186,8 @@ export function SenderoBlock({
             className="relative min-h-[260px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
-            <div className="absolute inset-6 flex items-center justify-center">
+            {/* Starts below the badge, so the label never covers the line */}
+            <div className="absolute inset-x-6 bottom-6 top-12 flex items-center justify-center">
               {routeMap ? (
                 <RouteMapLine
                   map={routeMap}

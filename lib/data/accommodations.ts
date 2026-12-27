@@ -7,6 +7,14 @@ import { CASA_TACAY_REST_DAY_ANCHOR } from '@/lib/data/senderos';
 export interface AccommodationActivity {
   /** Messages key: `activities.<key>.title` and `.text` */
   key: string;
+  /** Square photo; without one a neutral placeholder shows */
+  photo?: string;
+}
+
+export interface AccommodationPhoto {
+  src: string;
+  /** Key under `photoAlts`; without one `photoAlt` is used */
+  altKey?: string;
 }
 
 export interface Accommodation {
@@ -16,8 +24,8 @@ export interface Accommodation {
   anchor: string;
   /** URL hash of its activities row, when something links there */
   activitiesAnchor?: string;
-  /** Carousel photos (alt text: `photoAlt`); empty = neutral placeholder */
-  photos: string[];
+  /** Carousel photos; empty = neutral placeholder */
+  photos: AccommodationPhoto[];
   activities: AccommodationActivity[];
 }
 
@@ -27,8 +35,18 @@ export const accommodations: Accommodation[] = [
     anchor: 'casa-tacay',
     // The Café card in the grid leads here
     activitiesAnchor: CASA_TACAY_REST_DAY_ANCHOR,
-    photos: ['/images/casa-tacay/01.webp'],
-    activities: [{ key: 'yoga' }, { key: 'tasting' }, { key: 'painting' }, { key: 'birds' }],
+    // The house first, then the Sendero del Café photos: that ride-free day happens here
+    photos: [
+      { src: '/images/casa-tacay/01.webp' },
+      ...['02', '03', '04', '05', '06', '07', '08', '09'].map((n) => ({
+        src: `/images/casa-tacay/${n}.webp`,
+        altKey: n,
+      })),
+    ],
+    activities: ['yoga', 'tasting', 'painting', 'birds'].map((key) => ({
+      key,
+      photo: `/images/casa-tacay/${key}.webp`,
+    })),
   },
   {
     // TODO: real text, photos and activities from Julian; the messages are marked placeholders

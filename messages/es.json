@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Colombia te espera.",
     "subheading": "9 días. Grupos pequeños. Senderos ancestrales.",
-    "subtitle": "Vive recorridos únicos en mountain bike de 20 a 35 km, con temperaturas agradables de 16 a 24 °C durante todo el año. Guiados, curados, inconfundibles."
+    "subtitle": "Vive recorridos únicos en mountain bike de 14 a 40 km, con temperaturas agradables de 16 a 24 °C durante todo el año. Guiados, curados, inconfundibles."
   },
   "howItWorks": {
     "heading": "Cómo Funciona",
@@ -469,7 +469,7 @@
   },
   "metadata": {
     "title": "Experiencias en bicicleta por los Bosques Andinos Colombianos",
-    "description": "Viajes en bicicleta de montaña por los Andes colombianos: caminos ancestrales, bosques de niebla y pueblos llenos de color. Grupos pequeños, 20–35 km al día, con gente local.",
+    "description": "Viajes en bicicleta de montaña por los Andes colombianos: caminos ancestrales, bosques de niebla y pueblos llenos de color. Grupos pequeños, 14–40 km al día, con gente local.",
     "siteName": "sendero bike trails | 9 Días ⋄ Grupos Pequeños ⋄ Senderos Antiguos",
     "keywords": "bicicleta de montaña colombia, viajes mtb colombia, andes colombianos en bicicleta, viajes de varios días en bicicleta de montaña, pereira mtb, bosque de niebla en bicicleta"
   },
@@ -760,23 +760,84 @@
       },
       "cacao": {
         "ride": "Una ruta corta, divertida y con fuerza. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día. La salida y la llegada dependen de tu alojamiento.",
-        "experience": "En la Finca El Turpial, Pierre y Ana te llevan de la semilla de cacao a tu propia barra de chocolate. Almuerzo en un sitio al borde de la carretera y, en la noche, historias alrededor del fuego con música y empanadas."
+        "experience": "En la Finca El Turpial, Pierre y Ana te llevan de la semilla de cacao a tu propia barra de chocolate. Almuerzo en un sitio al borde de la carretera y, en la noche, historias alrededor del fuego con música y empanadas.",
+        "images": {
+          "01": "Ciclistas en un camino entre setos, bajo una ladera verde con árboles grandes",
+          "02": "Una ciclista llega a lo alto de una cuesta entre plataneras, a contraluz",
+          "03": "Una mujer sonriente con machete y un trozo de guadua junto al camino, detrás un hombre y dos ciclistas",
+          "04": "Ciclistas de espaldas en un camino entre setos altos y un cactus gigante",
+          "05": "Una persona pasa en bicicleta junto a una larga cuerda con ropa de colores",
+          "06": "Una mujer mayor con una escoba en la puerta de un local, afuera pasa un ciclista",
+          "07": "Un hombre con sombrero y bastón le entrega algo del jardín a una mujer agachada",
+          "08": "Un hombre saca la pulpa blanca de una mazorca de cacao abierta",
+          "09": "El grupo alrededor de grandes cajones de madera donde se seca el cacao",
+          "10": "Pasta oscura de cacao saliendo de un molino de mano",
+          "11": "Chocolate hecho a mano con almendras sobre una hoja verde",
+          "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo"
+        }
       },
       "agua": {
         "ride": "El ciclismo corre por las venas de Colombia, y los domingos son de la bici de montaña. Tras 40 minutos en carro, subimos a los bosques de niebla de La Florida, siguiendo ríos y senderos sinuosos, cruzando quebradas y puentes entre vegetación espesa y, de vez en cuando, algún encuentro con la fauna.",
-        "experience": "Paradas espontáneas para jugos recién exprimidos de frutas cuyo nombre apenas puedes pronunciar. El almuerzo es un fiambre, comida tradicional de montaña, escondido entre los árboles de una reserva natural al pie del Parque Nacional de los Nevados."
+        "experience": "Paradas espontáneas para jugos recién exprimidos de frutas cuyo nombre apenas puedes pronunciar. El almuerzo es un fiambre, comida tradicional de montaña, escondido entre los árboles de una reserva natural al pie del Parque Nacional de los Nevados.",
+        "images": {
+          "01": "Tres ciclistas en una carretera de montaña junto a un cultivo de cebolla larga",
+          "02": "Un hombre con sombrero y dos palos mira a tres ciclistas en la carretera destapada",
+          "03": "Una persona pasa en bicicleta junto a vegetación espesa y heliconias rojas",
+          "04": "Bananos y piñas colgados en un puesto, detrás pasa una persona en bicicleta",
+          "05": "Ciclistas frente a una tienda pequeña con banderines de colores",
+          "06": "Vista de cultivos y fincas de techos rojos hasta las montañas",
+          "07": "Tres ciclistas bajan junto a una casa de balcón azul",
+          "08": "Flores rosadas de begonia de cerca",
+          "09": "Una persona avanza hacia el bosque entre pastos más altos que ella",
+          "10": "Dos ciclistas en un camino de bosque entre árboles altos y delgados"
+        }
       },
       "volcan": {
         "ride": "Desde Salento (1.800 m) subimos en carro hasta el Alto de La Línea (3.240 m) y rodamos por La Carbonera, un valle de alta montaña con palmas de cera imponentes, algunas de 60 metros, y vista a los volcanes en todas las direcciones. Un largo descenso te trae de vuelta hacia Salento.",
-        "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una cascada y una tarde libre en Salento, entre sus calles de colores y sus tienditas."
+        "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una cascada y una tarde libre en Salento, entre sus calles de colores y sus tienditas.",
+        "images": {
+          "01": "Palmas de cera sobre una loma verde, detrás una ladera empinada",
+          "02": "Un jeep Willys azul junto al camino, al lado pasan ciclistas",
+          "03": "Una persona pasa en bicicleta junto a tres caballos, abajo se abre el valle",
+          "04": "El grupo hace una pausa bajo altas palmas de cera",
+          "05": "Tres ciclistas en un camino angosto entre laderas verdes, vistos desde arriba",
+          "06": "Dos ciclistas en la carretera destapada, en primer plano pasta un caballo blanco",
+          "07": "Una persona a caballo arrea una vaca por el camino mientras pasa un ciclista",
+          "08": "Un ciclista en lo alto de una cuesta, detrás una sola palma de cera entre nubes",
+          "09": "Cuatro ciclistas en fila por un camino entre el bosque de montaña",
+          "10": "Una ciclista con casco blanco mira las laderas y las palmas de cera",
+          "11": "Un hombre sonriente, descalzo en una quebrada de montaña"
+        }
       },
       "oro": {
         "ride": "Un recorrido circular por Arabia, Betulia y Altagracia. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en territorio Quimbaya. La salida y la llegada dependen de tu alojamiento.",
-        "experience": "En el camino aprendes sobre los Quimbaya y su orfebrería. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo."
+        "experience": "En el camino aprendes sobre los Quimbaya y su orfebrería. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo.",
+        "images": {
+          "01": "Una ciclista frente a amplias colinas verdes bajo nubes oscuras",
+          "02": "Una casa de guadua de dos pisos junto a la carretera, con ropa secándose en el balcón",
+          "03": "Ciclistas en el pueblo frente a un gran mural con el rostro de una mujer y flores",
+          "04": "Un ciclista pasa detrás de un portón de madera y flores rojas",
+          "05": "Una persona en bicicleta junto a una casa blanca de muro amarillo, con guadua al fondo",
+          "06": "Un perro dorado en el camino destapado, detrás dos ciclistas",
+          "07": "Una ciclista pasa junto a un quiosco de guadua",
+          "08": "Una ciclista en la calle empedrada del pueblo, con gente frente a una casa",
+          "09": "Una ciclista descansa en el pasto junto a su bicicleta"
+        }
       },
       "guadua": {
         "ride": "Una rodada suave de cierre hasta el Balneario Sucre, por caminos tranquilos entre guaduales espesos, el bambú gigante de la región. La salida depende de tu alojamiento.",
-        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida juntos."
+        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida juntos.",
+        "images": {
+          "01": "Una persona acaricia a un pastor alemán frente a una gran palma plateada, con dos bicicletas al lado",
+          "02": "Dos ciclistas en un camino entre cultivos de plátano",
+          "03": "Dos ciclistas chocan los puños en la carretera",
+          "04": "Una casa campesina blanca con techo de teja, delante alguien camina con un perro",
+          "05": "Vista desde una tienda pequeña del grupo que espera afuera con las bicicletas",
+          "06": "Ciclistas cruzan un puente entre guaduas altas",
+          "07": "Guaduas altas contra el cielo azul",
+          "08": "Un río espumoso entre piedras y vegetación, visto desde arriba",
+          "09": "Un hombre flota en el río con los brazos abiertos"
+        }
       },
       "luminoso": {
         "ride": "Una rodada corta cuando cae la luz. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja. La salida y la llegada dependen de tu alojamiento.",
@@ -793,6 +854,16 @@
       "casaTacay": {
         "name": "Casa Tacay",
         "photoAlt": "Casa Tacay entre cafetales y árboles altos, con techo de teja roja",
+        "photoAlts": {
+          "02": "Cuatro personas y un perro cruzan el prado hacia la casa, rodeada de palmas",
+          "03": "Dos personas entre cafetales, una con los nombres de los senderos en la camiseta",
+          "04": "Un hombre de sombrero blanco le explica las plantas al grupo a la sombra de los árboles",
+          "05": "Una persona recoge granos maduros de café en un balde",
+          "06": "Un hombre con un balde de recolección al hombro entre cafetales",
+          "07": "Tres personas caminan entre cafetales, en primer plano una pila de leña",
+          "08": "Dos personas con baldes de recolección salen del cafetal",
+          "09": "Cuatro personas de espaldas frente a guaduas altas, una con sombrero de paja"
+        },
         "intro": "Casa Tacay es una de nuestras dos casas en la montaña: una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí la abren a nuestro grupo. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar.",
         "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
         "activities": {

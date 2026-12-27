@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
@@ -19,7 +20,10 @@ function House({ house }: { house: Accommodation }) {
       </h3>
 
       <SenderoCarousel
-        images={house.photos.map((src) => ({ src, alt: t('photoAlt') }))}
+        images={house.photos.map(({ src, altKey }) => ({
+          src,
+          alt: altKey ? t(`photoAlts.${altKey}`) : t('photoAlt'),
+        }))}
         name={t('name')}
         autoplayMs={7000}
         labels={{
@@ -42,14 +46,25 @@ function House({ house }: { house: Accommodation }) {
         id={house.activitiesAnchor}
         className="mt-12 grid scroll-mt-[148px] grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
       >
-        {house.activities.map(({ key }) => (
+        {house.activities.map(({ key, photo }) => (
           <li key={key} className="flex flex-col gap-3">
-            {/* TODO(image): one square photo per activity */}
-            <div
-              role="img"
-              aria-label={t(`activities.${key}.title`)}
-              className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
-            />
+            {photo ? (
+              <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
+                <Image
+                  src={photo}
+                  alt={t(`activities.${key}.title`)}
+                  fill
+                  sizes="(min-width: 1280px) 264px, (min-width: 768px) 25vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ) : (
+              <div
+                role="img"
+                aria-label={t(`activities.${key}.title`)}
+                className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
+              />
+            )}
             <p className="text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
           </li>
         ))}
