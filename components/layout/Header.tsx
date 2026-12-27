@@ -86,7 +86,7 @@ export function Header({ overlay = false }: HeaderProps) {
         }`}
       >
         <Container>
-          <div className="flex py-[34px] gap-6 items-center justify-between">
+          <div className="flex py-[34px] gap-3 md:gap-6 items-center justify-between">
             {/* Logo */}
             <Link
               href="/"
@@ -118,7 +118,7 @@ export function Header({ overlay = false }: HeaderProps) {
               </nav>
 
               {/* Trip request: the main CTA, visible at every breakpoint */}
-              <RequestTripCta label={t('nav.buchen')} source="header" size="compact" />
+              <RequestTripCta label={t('nav.buchen')} source="header" size="nav" />
 
               {/* Language Switcher */}
               <div className="hidden md:block">

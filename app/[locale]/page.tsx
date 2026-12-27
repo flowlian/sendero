@@ -12,7 +12,7 @@ import BottomEmailCapture from '@/components/BottomEmailCapture';
 import { RequestTripCta } from '@/components/RequestTripCta';
 import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 import { SenderosSection } from '@/components/features/senderos/SenderosSection';
-import { CasaTacaySection } from '@/components/features/casaTacay/CasaTacaySection';
+import { AccommodationSection } from '@/components/features/accommodation/AccommodationSection';
 import { PreiseSection } from '@/components/features/preise/PreiseSection';
 import { TripFaqSection } from '@/components/features/tripFaq/TripFaqSection';
 import { senderos, cardHref } from '@/lib/data/senderos';
@@ -85,12 +85,14 @@ export default function HomePage() {
           {/* Background Video */}
           <HeroVideo />
 
-          {/* Content: sits at the optical centre, a little above the geometric middle
-              (the bold title outweighs the subline, so dead centre reads low) */}
-          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-5 px-6 pb-[10svh] text-center sm:px-10 lg:px-16">
+          {/* Content sits in the lower half: the spacer takes the upper half and only
+              gives way on very short screens, so the text is never cut off */}
+          <div aria-hidden="true" className="min-h-0 shrink basis-1/2" />
+          <div className="relative z-10 flex shrink-0 flex-col items-center gap-5 px-6 pb-6 text-center [text-shadow:0_1px_3px_rgb(0_0_0/0.45),0_2px_24px_rgb(0_0_0/0.55)] sm:px-10 lg:px-16">
             <HeroTitle title={tHero('title')} />
-            {/* Trip in a nutshell: "9 Tage | Kleine Gruppen | Uralte Pfade" (screen readers hear the sentences) */}
-            <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg font-bold text-white">
+            {/* Trip in a nutshell: "9 Tage | Kleine Gruppen | Uralte Pfade", one part per line on
+                mobile (screen readers hear the sentences) */}
+            <p className="flex flex-col items-center justify-center gap-x-4 gap-y-1 text-2xl font-normal text-white md:flex-row md:text-[28px] md:leading-9">
               {tHeroIntro('subheading')
                 .split(/\.\s*/)
                 .map((part) => part.trim())
@@ -98,7 +100,7 @@ export default function HomePage() {
                 .map((part, i) => (
                   <span key={part} className="contents">
                     {i > 0 && (
-                      <span aria-hidden="true" className="font-light text-white/70">
+                      <span aria-hidden="true" className="hidden font-light text-white/70 md:inline">
                         |
                       </span>
                     )}
@@ -159,7 +161,7 @@ export default function HomePage() {
         {/* Sendero detail blocks: the grid cards above link into them. Not wrapped
             in ScrollReveal: its transform/opacity would fight the sticky stages. */}
         <SenderosSection />
-        <CasaTacaySection />
+        <AccommodationSection />
         <PreiseSection />
         <TripFaqSection />
 

@@ -759,7 +759,7 @@
         }
       },
       "cacao": {
-        "ride": "Una ruta corta, divertida y con fuerza, que sale directamente de Casa Tacay. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día.",
+        "ride": "Una ruta corta, divertida y con fuerza. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día. La salida y la llegada dependen de tu alojamiento.",
         "experience": "En la Finca El Turpial, Pierre y Ana te llevan de la semilla de cacao a tu propia barra de chocolate. Almuerzo en un sitio al borde de la carretera y, en la noche, historias alrededor del fuego con música y empanadas."
       },
       "agua": {
@@ -771,45 +771,74 @@
         "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una cascada y una tarde libre en Salento, entre sus calles de colores y sus tienditas."
       },
       "oro": {
-        "ride": "Un recorrido circular desde Casa Tacay por Arabia, Betulia y Altagracia. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en territorio Quimbaya.",
+        "ride": "Un recorrido circular por Arabia, Betulia y Altagracia. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en territorio Quimbaya. La salida y la llegada dependen de tu alojamiento.",
         "experience": "En el camino aprendes sobre los Quimbaya y su orfebrería. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo."
       },
       "guadua": {
-        "ride": "Una rodada suave de cierre desde Casa Tacay hasta el Balneario Sucre, por caminos tranquilos entre guaduales espesos, el bambú gigante de la región.",
-        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida en Casa Tacay con comida andina peruana."
+        "ride": "Una rodada suave de cierre hasta el Balneario Sucre, por caminos tranquilos entre guaduales espesos, el bambú gigante de la región. La salida depende de tu alojamiento.",
+        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida juntos."
       },
       "luminoso": {
-        "ride": "Una rodada corta desde Casa Tacay cuando cae la luz. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja.",
+        "ride": "Una rodada corta cuando cae la luz. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja. La salida y la llegada dependen de tu alojamiento.",
         "experience": "Al anochecer el valle se vuelve otro lugar. Primero las ranas, luego los grillos, después todo el bosque. Las luciérnagas titilan entre los árboles. Apagamos las luces y escuchamos."
       }
     },
     "cursor": "{km} km · {ele} m",
     "profileHint": "Pasa el mouse o el dedo por el perfil de altitud para ver el punto en el mapa."
   },
-  "casaTacay": {
-    "headingName": "Casa Tacay:",
-    "headingRest": "tu casa en la montaña",
-    "intro": "Casa Tacay es nuestra base en la montaña: una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí la abren a nuestro grupo. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar.",
-    "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
-    "activities": {
-      "yoga": {
-        "title": "Yoga y respiración",
-        "text": "Yoga y respiración en la mañana, con el canto de los pájaros de fondo."
+  "accommodation": {
+    "heading": "Tu casa en las montañas",
+    "availability": "Tu grupo se queda durante todo el viaje en una de estas dos casas. Cuál de ellas depende de la disponibilidad en tus fechas.",
+    "houses": {
+      "casaTacay": {
+        "name": "Casa Tacay",
+        "photoAlt": "Casa Tacay entre cafetales y árboles altos, con techo de teja roja",
+        "intro": "Casa Tacay es una de nuestras dos casas en la montaña: una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí la abren a nuestro grupo. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar.",
+        "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
+        "activities": {
+          "yoga": {
+            "title": "Yoga y respiración",
+            "text": "Yoga y respiración en la mañana, con el canto de los pájaros de fondo."
+          },
+          "tasting": {
+            "title": "Cata de café",
+            "text": "Cómo crece el café, cómo se procesa, cómo sabe."
+          },
+          "painting": {
+            "title": "Taller de pintura con café",
+            "text": "Un taller de pintura en la tarde, con el café como color."
+          },
+          "birds": {
+            "title": "Avistamiento de aves",
+            "text": "Avistamiento de aves en una caminata tranquila por la finca."
+          }
+        }
       },
-      "tasting": {
-        "title": "Cata de café",
-        "text": "Cómo crece el café, cómo se procesa, cómo sabe."
-      },
-      "painting": {
-        "title": "Taller de pintura con café",
-        "text": "Un taller de pintura en la tarde, con el café como color."
-      },
-      "birds": {
-        "title": "Avistamiento de aves",
-        "text": "Avistamiento de aves en una caminata tranquila por la finca."
+      "haciendaCaporal": {
+        "name": "Hacienda Caporal",
+        "photoAlt": "[Por completar] Foto de la Hacienda Caporal",
+        "intro": "[Por completar] Lo que hace especial a la Hacienda Caporal: el lugar, su historia y las personas que viven allí.",
+        "unwind": "[Por completar] Habitaciones, espacios comunes, vista y comida.",
+        "activities": {
+          "one": {
+            "title": "[Por completar] Actividad 1",
+            "text": "[Por completar] Actividad 1."
+          },
+          "two": {
+            "title": "[Por completar] Actividad 2",
+            "text": "[Por completar] Actividad 2."
+          },
+          "three": {
+            "title": "[Por completar] Actividad 3",
+            "text": "[Por completar] Actividad 3."
+          },
+          "four": {
+            "title": "[Por completar] Actividad 4",
+            "text": "[Por completar] Actividad 4."
+          }
+        }
       }
-    },
-    "photoAlt": "Casa Tacay entre cafetales y árboles altos, con techo de teja roja"
+    }
   },
   "preise": {
     "sectionLabel": "Precios y fechas",
@@ -844,20 +873,11 @@
       "heading": "Qué incluye",
       "groups": [
         {
-          "title": "Alojamiento y comidas",
-          "items": [
-            "Habitación doble con baño privado",
-            "Desayuno diario",
-            "Traslados al aeropuerto desde y hasta Pereira",
-            "Lavadora",
-            "Wifi"
-          ]
-        },
-        {
           "title": "Bici y movilidad",
           "items": [
             "Bicicleta de montaña equipada y equipo de bici",
             "Acompañamiento en las rodadas y traslados",
+            "Traslados al aeropuerto desde y hasta Pereira",
             "Soporte técnico de bici en el camino",
             "Casco",
             "Bebidas y snacks"
@@ -866,10 +886,18 @@
         {
           "title": "Experiencias y cultura",
           "items": [
-            "Comidas seleccionadas (6 cenas, 5 almuerzos)",
             "Degustaciones regionales",
             "Acercamiento a oficios locales y saberes tradicionales, del café al cacao",
             "Paquete de bienvenida personal"
+          ]
+        },
+        {
+          "title": "Alojamiento y comidas",
+          "items": [
+            "Habitación doble con baño privado",
+            "Desayuno diario",
+            "Comidas seleccionadas (6 cenas, 5 almuerzos)",
+            "Wifi"
           ]
         }
       ]
@@ -888,14 +916,14 @@
     "addons": {
       "heading": "Extras, a convenir",
       "items": [
-        "Yoga",
-        "Cata de café",
-        "Taller de pintura",
-        "Avistamiento de aves",
+        "Yoga (+20 € por persona)",
+        "Cata de café (+30 € por persona)",
+        "Taller de pintura (+30 € por persona)",
+        "Avistamiento de aves (+20 € por persona)",
         "Habitación individual (+300 €)",
-        "Acompañamiento de fotógrafo profesional",
-        "Una noche extra en los termales"
-      ]
+        "Acompañamiento de fotógrafo profesional (+50 € por persona y día)"
+      ],
+      "note": "Los precios de las actividades y del fotógrafo aplican a partir de 4 participantes. Entre más personas se sumen, menos paga cada una."
     }
   },
   "tripFaq": {
@@ -911,15 +939,15 @@
       {
         "question": "¿Qué tan segura es la región?",
         "paragraphs": [
-          "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Nos movemos dentro de una red de socios, familias y guías que conozco personalmente. Acompaño personalmente cada viaje, junto a mi socio local, guía de bicicleta certificado y mecánico. En las rutas más lejos de la Casa Tacay nos sigue un vehículo de apoyo.",
-          "El primer día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital. Y si alguna ruta se te hace mucho, la adaptamos: lejos de casa te subes al vehículo de apoyo, y cerca de la Casa Tacay la casa nunca queda lejos. Nadie se queda atrás."
+          "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Nos movemos dentro de una red de socios, familias y guías que conozco personalmente. Acompaño personalmente cada viaje, junto a mi socio local, guía de bicicleta certificado y mecánico. En las rutas más lejos de tu alojamiento nos sigue un vehículo de apoyo.",
+          "El primer día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital. Y si alguna ruta se te hace mucho, la adaptamos: lejos del alojamiento te subes al vehículo de apoyo, y cerca de él la casa nunca queda lejos. Nadie se queda atrás."
         ]
       },
       {
         "question": "¿Dónde y cómo me alojo durante el viaje?",
         "paragraphs": [
-          "En la Casa Tacay, una casa familiar en la montaña cerca de Pereira. Aquí empieza cada día de ruta y aquí termina: deshaces la maleta una vez y solo la vuelves a hacer al despedirte.",
-          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si la Casa Tacay no tiene disponibilidad en tus fechas, te buscamos un alojamiento del mismo nivel."
+          "En una de dos casas en la montaña cerca de Pereira: la Casa Tacay o la Hacienda Caporal. Tu grupo se queda todo el viaje en la misma casa: deshaces la maleta una vez y solo la vuelves a hacer al despedirte. Cuál de las dos será depende de la disponibilidad.",
+          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si ninguna de las dos casas tiene disponibilidad en tus fechas, te buscamos un alojamiento del mismo nivel."
         ]
       },
       {

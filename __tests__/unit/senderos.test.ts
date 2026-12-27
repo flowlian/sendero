@@ -96,6 +96,10 @@ describe('sendero data', () => {
     }
   });
 
+  it.each(Object.entries(locales))('names no house in the ride copy in %s: groups stay in one of two', (_, messages) => {
+    expect(JSON.stringify((messages as typeof en).senderos.blocks)).not.toMatch(/Casa Tacay|Hacienda Caporal/);
+  });
+
   it('uses three difficulty levels', () => {
     expect(Object.keys(de.senderos.difficulty)).toEqual(['easy', 'moderate', 'hard']);
     expect(de.senderos.difficulty).toEqual({ easy: 'Einfach', moderate: 'Mäßig', hard: 'Schwer' });
@@ -112,7 +116,7 @@ describe('sendero data', () => {
   it('capitalises the informal address in German', () => {
     const text = [
       ...Object.values(de.senderos.blocks).map((b) => `${b.ride} ${b.experience}`),
-      JSON.stringify(de.casaTacay),
+      JSON.stringify(de.accommodation),
     ].join(' ');
     expect(text).not.toMatch(/\b(du|dich|dir|dein|deine|deinen|deinem|deiner|deines)\b/);
   });
@@ -120,7 +124,7 @@ describe('sendero data', () => {
 
 describe('Casa Tacay copy', () => {
   it.each(Object.entries(locales))('is complete in %s, names no hosts and has no dashes', (_, messages) => {
-    const c = (messages as typeof en).casaTacay;
+    const c = (messages as typeof en).accommodation.houses.casaTacay;
     for (const key of ['yoga', 'tasting', 'painting', 'birds'] as const) {
       expect(c.activities[key].title).toBeTruthy();
       // One sentence each: the tiles carry no title

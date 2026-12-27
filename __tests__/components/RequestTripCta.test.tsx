@@ -10,16 +10,8 @@ jest.mock('posthog-js', () => ({
 }));
 
 jest.mock('@/lib/i18n/routing', () => ({
-  Link: ({
-    href,
-    children,
-    onClick,
-  }: {
-    href: string;
-    children: React.ReactNode;
-    onClick?: React.MouseEventHandler;
-  }) => (
-    <a href={href} onClick={onClick}>
+  Link: ({ children, href, onClick, className }: { children: React.ReactNode; href: string; onClick?: () => void; className?: string }) => (
+    <a href={href} onClick={onClick} className={className}>
       {children}
     </a>
   ),
@@ -35,6 +27,11 @@ describe('RequestTripCta', () => {
       'text-accent-400',
       'w-[260px]'
     );
+  });
+
+  it('sets the header pill in the same text size as the nav links', () => {
+    render(<RequestTripCta label="Request" source="header" size="nav" />);
+    expect(screen.getByRole('link', { name: 'Request' })).toHaveClass('text-caption', 'font-medium', 'tracking-[0.06em]');
   });
 
   it('tracks the click in PostHog with its source', async () => {

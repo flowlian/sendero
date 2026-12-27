@@ -83,7 +83,7 @@ export function PreiseSection() {
               <div className="mt-6 flex flex-col gap-6">
                 {groups.map((group) => (
                   <div key={group.title}>
-                    <h4 className="text-base font-bold text-lava">{group.title}</h4>
+                    <h4 className="text-base font-bold text-primary-500">{group.title}</h4>
                     <Bullets items={group.items} className="mt-2" />
                   </div>
                 ))}
@@ -94,6 +94,7 @@ export function PreiseSection() {
               <Bullets items={excluded} className="mt-6" />
               <h3 className="mt-12 text-h3 font-bold">{t('addons.heading')}</h3>
               <Bullets items={addons} className="mt-6" />
+              <p className="mt-4 max-w-text text-caption text-gray-700">{t('addons.note')}</p>
             </div>
           </div>
           <ul className="mt-16 grid grid-cols-2 gap-4 md:mt-20 md:grid-cols-3 md:gap-8">

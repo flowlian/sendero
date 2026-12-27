@@ -759,7 +759,7 @@
         }
       },
       "cacao": {
-        "ride": "A short, fun and powerful route, starting straight from Casa Tacay. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life.",
+        "ride": "A short, fun and powerful route. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life. Start and finish depend on where you stay.",
         "experience": "At Finca El Turpial, Pierre and Ana take you from cacao seed to your own chocolate bar. Lunch at a roadside place, then stories around the fire with music and empanadas."
       },
       "agua": {
@@ -771,45 +771,74 @@
         "experience": "A homemade lunch at a cosy countryside pension, a short walk to a waterfall, and a free afternoon in Salento among its colourful streets and little shops."
       },
       "oro": {
-        "ride": "A loop from Casa Tacay through Arabia, Betulia and Altagracia. Quiet roads and old connecting paths cross a protected soil conservation district, in Quimbaya territory.",
+        "ride": "A loop through Arabia, Betulia and Altagracia. Quiet roads and old connecting paths cross a protected soil conservation district, in Quimbaya territory. Start and finish depend on where you stay.",
         "experience": "Along the way you learn about the Quimbaya and their goldwork. For them gold was never wealth, but a way to read the natural world and give it shape."
       },
       "guadua": {
-        "ride": "A gentle closing ride from Casa Tacay to Balneario Sucre, on quiet roads among thick guadua, the giant bamboo of the region.",
-        "experience": "A swim in a cold, clear river, time to rest, and a farewell dinner at Casa Tacay with Andean Peruvian food."
+        "ride": "A gentle closing ride to Balneario Sucre, on quiet roads among thick guadua, the giant bamboo of the region. The start depends on where you stay.",
+        "experience": "A swim in a cold, clear river, time to rest, and a farewell dinner together."
       },
       "luminoso": {
-        "ride": "A short ride from Casa Tacay as the light fades. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low.",
+        "ride": "A short ride as the light fades. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low. Start and finish depend on where you stay.",
         "experience": "Dusk changes the valley. Frogs first, then crickets, then the whole forest. Fireflies blink between the trees. We switch off our lights and listen."
       }
     },
     "cursor": "{km} km · {ele} m",
     "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map."
   },
-  "casaTacay": {
-    "headingName": "Casa Tacay:",
-    "headingRest": "your home in the mountains",
-    "intro": "Casa Tacay is our base in the mountains: a family home surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
-    "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
-    "activities": {
-      "yoga": {
-        "title": "Yoga & breathwork",
-        "text": "Yoga and breathwork in the morning, with birdsong in the background."
+  "accommodation": {
+    "heading": "Your home in the mountains",
+    "availability": "Your group stays in one of these two houses for the whole trip. Which one depends on availability for your dates.",
+    "houses": {
+      "casaTacay": {
+        "name": "Casa Tacay",
+        "photoAlt": "Casa Tacay between coffee plants and tall trees, with a red tiled roof",
+        "intro": "Casa Tacay is one of our two houses in the mountains: a family home surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
+        "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
+        "activities": {
+          "yoga": {
+            "title": "Yoga & breathwork",
+            "text": "Yoga and breathwork in the morning, with birdsong in the background."
+          },
+          "tasting": {
+            "title": "Coffee tasting",
+            "text": "How coffee grows, how it is processed, how it tastes."
+          },
+          "painting": {
+            "title": "Coffee painting workshop",
+            "text": "A painting workshop in the afternoon, with coffee as your paint."
+          },
+          "birds": {
+            "title": "Birdwatching",
+            "text": "Birdwatching on a quiet walk across the finca."
+          }
+        }
       },
-      "tasting": {
-        "title": "Coffee tasting",
-        "text": "How coffee grows, how it is processed, how it tastes."
-      },
-      "painting": {
-        "title": "Coffee painting workshop",
-        "text": "A painting workshop in the afternoon, with coffee as your paint."
-      },
-      "birds": {
-        "title": "Birdwatching",
-        "text": "Birdwatching on a quiet walk across the finca."
+      "haciendaCaporal": {
+        "name": "Hacienda Caporal",
+        "photoAlt": "[Placeholder] Photo of Hacienda Caporal",
+        "intro": "[Placeholder] What makes Hacienda Caporal special: the setting, its history and the people who live there.",
+        "unwind": "[Placeholder] Rooms, shared spaces, views and food.",
+        "activities": {
+          "one": {
+            "title": "[Placeholder] Activity 1",
+            "text": "[Placeholder] Activity 1."
+          },
+          "two": {
+            "title": "[Placeholder] Activity 2",
+            "text": "[Placeholder] Activity 2."
+          },
+          "three": {
+            "title": "[Placeholder] Activity 3",
+            "text": "[Placeholder] Activity 3."
+          },
+          "four": {
+            "title": "[Placeholder] Activity 4",
+            "text": "[Placeholder] Activity 4."
+          }
+        }
       }
-    },
-    "photoAlt": "Casa Tacay between coffee plants and tall trees, with a red tiled roof"
+    }
   },
   "preise": {
     "sectionLabel": "Prices & dates",
@@ -844,20 +873,11 @@
       "heading": "What’s included",
       "groups": [
         {
-          "title": "Stay & meals",
-          "items": [
-            "Double room with private bathroom",
-            "Daily breakfast",
-            "Airport transfers from and to Pereira",
-            "Washing machine",
-            "Wi-Fi"
-          ]
-        },
-        {
           "title": "Bike & getting around",
           "items": [
             "Equipped mountain bike and bike gear",
             "Guided rides and transfers",
+            "Airport transfers from and to Pereira",
             "Technical bike support on the road",
             "Bike helmet",
             "Drinks and snacks"
@@ -866,10 +886,18 @@
         {
           "title": "Experiences & culture",
           "items": [
-            "Selected meals (6 dinners, 5 lunches)",
             "Regional tastings",
             "Insights into local crafts and handed down knowledge, from coffee to cacao",
             "Personal welcome pack"
+          ]
+        },
+        {
+          "title": "Stay & meals",
+          "items": [
+            "Double room with private bathroom",
+            "Daily breakfast",
+            "Selected meals (6 dinners, 5 lunches)",
+            "Wi-Fi"
           ]
         }
       ]
@@ -888,14 +916,14 @@
     "addons": {
       "heading": "Add-ons, by arrangement",
       "items": [
-        "Yoga",
-        "Coffee tasting",
-        "Painting workshop",
-        "Birdwatching",
+        "Yoga (+€20 per person)",
+        "Coffee tasting (+€30 per person)",
+        "Painting workshop (+€30 per person)",
+        "Birdwatching (+€20 per person)",
         "Single room (+€300)",
-        "Professional photographer along the way",
-        "An extra night at the hot springs (termales)"
-      ]
+        "Professional photographer along the way (+€50 per person per day)"
+      ],
+      "note": "Prices for activities and the photographer apply from 4 participants. The more of you join in, the less each person pays."
     }
   },
   "tripFaq": {
@@ -911,15 +939,15 @@
       {
         "question": "How safe is the region?",
         "paragraphs": [
-          "The mountains around Pereira are among the most stable regions in Colombia. We move within a network of partners, families and guides I know personally. I guide every trip myself, together with my local partner, a certified bike guide and mechanic. On the rides further from Casa Tacay, a support vehicle comes along.",
-          "There's a safety briefing on day one. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication. And if a ride is ever too much, we adjust the route: further out, you hop into the support vehicle; around Casa Tacay, home is never far. Nobody gets left behind."
+          "The mountains around Pereira are among the most stable regions in Colombia. We move within a network of partners, families and guides I know personally. I guide every trip myself, together with my local partner, a certified bike guide and mechanic. On the rides further from your accommodation, a support vehicle comes along.",
+          "There's a safety briefing on day one. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication. And if a ride is ever too much, we adjust the route: further out, you hop into the support vehicle; close to your accommodation, home is never far. Nobody gets left behind."
         ]
       },
       {
         "question": "Where and how do I stay during the trip?",
         "paragraphs": [
-          "At Casa Tacay, a family home in the mountains near Pereira. Every riding day starts here and ends here too: you unpack once and only pack again when you leave.",
-          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should Casa Tacay be full on your dates, we'll find you accommodation of the same standard."
+          "In one of two houses in the mountains near Pereira: Casa Tacay or Hacienda Caporal. Your group stays in the same house for the whole trip: you unpack once and only pack again when you leave. Which house it is depends on availability.",
+          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should both houses be full on your dates, we'll find you accommodation of the same standard."
         ]
       },
       {
