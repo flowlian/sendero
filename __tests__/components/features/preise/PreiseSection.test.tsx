@@ -116,13 +116,15 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('button', { name: 'Vorheriger Monat' })).toBeEnabled();
   });
 
-  it('shows included, not included and the add-ons as bullet lists, then six photos', () => {
+  it('shows included, not included and the add-ons as bullet lists, then the video instead of a photo grid', () => {
     const { container } = render(<PreiseSection />);
-    const photos = container.querySelector('li.aspect-square') as HTMLElement;
+    const video = screen.getByTestId('preise-video');
     const included = screen.getByRole('heading', { name: 'Das ist inklusive' });
-    expect(included.compareDocumentPosition(photos) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(included.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('Flüge nach und von Pereira').closest('ul')).not.toHaveClass('text-gray-700');
-    expect(container.querySelectorAll('li.aspect-square img')).toHaveLength(6);
+    expect(container.querySelectorAll('li.aspect-square')).toHaveLength(0);
+    // Only the poster until the band is near: the video must not load with the page
+    expect(container.querySelector('video')).toBeNull();
     expect(screen.getByText('Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
     expect(screen.getByText('Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();

@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Kolumbien erwartet Dich.",
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
-    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+    "subtitle": "Erlebe einzigartige Mountainbike-Touren von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
   },
   "howItWorks": {
     "heading": "Wie es funktioniert",
@@ -469,7 +469,7 @@
   },
   "metadata": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
-    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 14–40 km am Tag, organisiert von Einheimischen.",
+    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, circa 14–40 km am Tag, organisiert von Einheimischen.",
     "siteName": "sendero bike trails | 9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
     "keywords": "mountainbike kolumbien, mtb reisen kolumbien, kolumbianische anden mountainbike, mehrtägige mountainbike-reisen, pereira mountainbike, nebelwald radreise"
   },
@@ -841,7 +841,10 @@
       },
       "luminoso": {
         "ride": "Eine kurze Fahrt, wenn das Licht schwindet. Langsam, nah am Zuhause, auf ruhigen Straßen und Wegen, die wir auswendig kennen, mit Licht am Rad und leisen Stimmen. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "In der Dämmerung wird das Tal ein anderer Ort. Erst die Frösche, dann die Grillen, dann der ganze Wald. Luciérnagas blinken zwischen den Bäumen. Wir schalten die Lichter aus und hören zu."
+        "experience": "In der Dämmerung wird das Tal ein anderer Ort. Erst die Frösche, dann die Grillen, dann der ganze Wald. Luciérnagas blinken zwischen den Bäumen. Wir schalten die Lichter aus und hören zu.",
+        "images": {
+          "01": "Eine Person fährt mit rotem Rücklicht durch dichten, dunklen Wald"
+        }
       }
     },
     "cursor": "{km} km · {ele} m",

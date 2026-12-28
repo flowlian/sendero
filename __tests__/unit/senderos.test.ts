@@ -29,13 +29,13 @@ describe('sendero data', () => {
     ]);
   });
 
-  it('uses the palm avenue on the Tigre card, out of its carousel, and swaps Oro and Luminoso photos', () => {
+  it('uses the palm avenue on the Tigre card, out of its carousel, and the right photos for Oro and Luminoso', () => {
     const tigre = senderos.find((s) => s.key === 'tigre')!;
     expect(tigre.cardImage).toBe('/images/senderos/tigre/02.webp');
     expect(tigre.images).toHaveLength(14);
     expect(tigre.images.map((i) => i.src)).not.toContain('/images/senderos/tigre/02.webp');
     expect(senderos.find((s) => s.key === 'oro')?.cardImage).toBe('/tours/sendero_luminoso.webp');
-    expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/tours/sendero_oro.webp');
+    expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/01.webp');
   });
 
   it('has unique anchors', () => {
@@ -126,6 +126,8 @@ describe('sendero data', () => {
       const shown = resolveFigures(s.figures, buildRouteProfile(text), s.overrides);
       expect(shown).toMatchObject(s.figures);
       expect(shown.descentM).toBeGreaterThan(0);
+      // komoot's distance belongs to this very track
+      expect(Math.abs(buildRouteProfile(text)!.distanceKm - s.figures.distanceKm!)).toBeLessThan(0.5);
     }
   });
 

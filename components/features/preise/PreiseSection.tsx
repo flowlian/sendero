@@ -2,17 +2,14 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { upcomingTermine } from '@/lib/data/termine';
+import { PreiseVideo } from './PreiseVideo';
 import { TermineView } from './TermineView';
 
 /** Hash of the section, used by the header nav */
 export const PREISE_ANCHOR = 'preise';
 
-/** Stand-in photos from the Tigre shoot until dedicated ones exist (alt texts live with the Tigre photos) */
+/** Stand-in photo from the Tigre shoot until a dedicated one exists (alt text lives with the Tigre photos) */
 const CARD_PHOTO = { src: '/images/senderos/tigre/05.webp', altKey: '05' };
-const INCLUDED_PHOTOS = ['06', '08', '09', '12', '14', '15'].map((n) => ({
-  src: `/images/senderos/tigre/${n}.webp`,
-  altKey: n,
-}));
 
 interface IncludedGroup {
   title: string;
@@ -33,7 +30,7 @@ function Bullets({ items, className = '' }: { items: string[]; className?: strin
 /**
  * Preise & Termine: the trip card with the price, the 2027 dates (past ones
  * hidden) each linking to the request form with that date preselected, then
- * what is and isn't included, and the add-ons.
+ * what is and isn't included, the add-ons, and a landscape video.
  */
 export function PreiseSection() {
   const t = useTranslations('preise');
@@ -45,7 +42,7 @@ export function PreiseSection() {
   const addons = t.raw('addons.items') as string[];
 
   return (
-    <section id={PREISE_ANCHOR} aria-labelledby="preise-title" className="scroll-mt-[116px] bg-white py-20 md:py-28">
+    <section id={PREISE_ANCHOR} aria-labelledby="preise-title" className="scroll-mt-[116px] bg-white pt-20 md:pt-28">
       <Container>
         <h2 id="preise-title" className="text-h2 font-bold leading-tight tracking-wide">
           {t('heading')}
@@ -75,7 +72,7 @@ export function PreiseSection() {
           <TermineView termine={dates} />
         </div>
 
-        {/* What's included, then a grid of photos */}
+        {/* What's included, then the video */}
         <div className="mt-20 md:mt-28">
           <div className="grid items-start gap-x-8 gap-y-12 md:grid-cols-2">
             <div>
@@ -97,21 +94,12 @@ export function PreiseSection() {
               <p className="mt-4 max-w-text text-caption text-gray-700">{t('addons.note')}</p>
             </div>
           </div>
-          <ul className="mt-16 grid grid-cols-2 gap-4 md:mt-20 md:grid-cols-3 md:gap-8">
-            {INCLUDED_PHOTOS.map((photo) => (
-              <li key={photo.src} className="relative aspect-square overflow-hidden bg-gray-200">
-                <Image
-                  src={photo.src}
-                  alt={tTigre(photo.altKey)}
-                  fill
-                  sizes="(min-width: 1280px) 363px, (min-width: 768px) 33vw, 50vw"
-                  className="object-cover"
-                />
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
+
+      <div className="mt-20 md:mt-28">
+        <PreiseVideo />
+      </div>
     </section>
   );
 }
