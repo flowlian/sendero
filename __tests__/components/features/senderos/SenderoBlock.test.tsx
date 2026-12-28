@@ -216,12 +216,11 @@ describe('SenderoBlock', () => {
       expect(start - finish).toBeGreaterThan(200);
     });
 
-    it('puts the figures between the heading and the chart, and the difficulty once, on the map', () => {
+    it('puts the figures below the chart, and the difficulty once, on the map', () => {
       render(<SenderoBlock {...base} {...route} />);
       const pill = screen.getByText('Höchster Punkt').closest('dl')!;
       const after = Node.DOCUMENT_POSITION_FOLLOWING;
-      expect(screen.getByRole('heading', { name: 'Höhenprofil' }).compareDocumentPosition(pill) & after).toBeTruthy();
-      expect(pill.compareDocumentPosition(screen.getByRole('img', { name: /Höhenprofil:/ })) & after).toBeTruthy();
+      expect(screen.getByRole('img', { name: /Höhenprofil:/ }).compareDocumentPosition(pill) & after).toBeTruthy();
       expect(screen.getByText('Einfach').closest('p')).toHaveClass('left-3', 'top-3');
     });
 

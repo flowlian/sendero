@@ -192,10 +192,17 @@ export function SenderoBlock({
 
           {profile ? (
             <div className="@container flex flex-col">
-              <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
-              {/* The pill lines up with the x axis */}
-              <div className="mt-3" style={AXIS_MARGINS}>
-                <SenderoStats items={stats} />
+              <div className="flex flex-wrap items-center justify-between gap-x-3">
+                <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
+                {routeMap && (
+                  <p
+                    aria-hidden="true"
+                    className={`hidden items-center gap-1 text-xs text-gray-700 transition-opacity duration-300 [@media(pointer:coarse)]:flex ${touched ? 'opacity-0' : ''}`}
+                  >
+                    <Pointer className="size-3.5" />
+                    {t('swipeHint')}
+                  </p>
+                )}
               </div>
               <p className="sr-only">{t('profileHint')}</p>
               {/* The margin leaves room for the cursor label above the chart */}
@@ -218,16 +225,10 @@ export function SenderoBlock({
                   })}
                 />
               </div>
-              {routeMap && (
-                <p
-                  aria-hidden="true"
-                  style={AXIS_MARGINS}
-                  className={`mt-3 hidden items-center justify-center gap-1 text-xs text-gray-700 transition-opacity duration-300 [@media(pointer:coarse)]:flex ${touched ? 'opacity-0' : ''}`}
-                >
-                  <Pointer className="size-3.5" />
-                  {t('swipeHint')}
-                </p>
-              )}
+              {/* The pill lines up with the x axis */}
+              <div className="mt-4" style={AXIS_MARGINS}>
+                <SenderoStats items={stats} />
+              </div>
             </div>
           ) : (
             <div className="flex flex-wrap content-start items-center gap-2">
