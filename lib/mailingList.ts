@@ -19,6 +19,7 @@ export async function addToMailingList(email: string): Promise<MailingListResult
     body: JSON.stringify({
       email: email.toLowerCase().trim(),
     }),
+    signal: AbortSignal.timeout(8000),
   });
 
   if (!response.ok) {

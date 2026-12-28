@@ -7,12 +7,10 @@ import {
   type RidingLevel,
   type Travelers,
 } from '@/lib/types/database';
-import { isValidEmail, type ValidationError } from './validation';
+import { isValidEmail, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH, type ValidationError } from './validation';
 
 // Re-export ValidationError for use in components
 export type { ValidationError };
-
-export const MAX_MESSAGE_LENGTH = 5000;
 
 /**
  * Validates a single requested tour date (a start date from termine.ts, or "flexible")
@@ -55,6 +53,8 @@ export function validateBookingForm(data: Partial<BookingFormData>): ValidationE
 
   if (typeof data.firstName !== 'string' || !data.firstName.trim()) {
     errors.push({ field: 'firstName', message: 'firstNameRequired' });
+  } else if (data.firstName.trim().length > MAX_NAME_LENGTH) {
+    errors.push({ field: 'firstName', message: 'firstNameTooLong' });
   }
 
   if (typeof data.email !== 'string' || !data.email.trim()) {

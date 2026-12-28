@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { validateContactForm } from '@/lib/utils/contactValidation';
+import { toSingleLine } from '@/lib/utils/validation';
 import { generateContactEmail } from '@/lib/email/contactEmail';
 import { logEvent, emailDomain } from '@/lib/utils/log';
+import { isRateLimited } from '@/lib/utils/rateLimit';
 import type { ContactFormData, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
 
 // Initialize Resend only if API key is available
@@ -21,7 +23,22 @@ export async function POST(
 
   try {
     const { locale } = await params;
-    const body = await request.json();
+
+    if (isRateLimited(request, event)) {
+      logEvent({ event, request_id, status: 'fail', reason: 'rate_limited' });
+      const errorResponse: ApiErrorResponse = {
+        success: false,
+        error: 'Too many requests. Please try again later.',
+      };
+      return NextResponse.json(errorResponse, { status: 429 });
+    }
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object') {
+      logEvent({ event, request_id, status: 'fail', reason: 'invalid_body' });
+      const errorResponse: ApiErrorResponse = { success: false, error: 'Invalid request body' };
+      return NextResponse.json(errorResponse, { status: 400 });
+    }
 
     const validationErrors = validateContactForm(body);
     if (validationErrors.length > 0) {
@@ -33,27 +50,40 @@ export async function POST(
       return NextResponse.json(errorResponse, { status: 400 });
     }
 
-    const formData = body as ContactFormData;
+    const formData: ContactFormData = {
+      name: toSingleLine(body.name),
+      email: body.email,
+      subject: body.subject || undefined,
+      message: body.message,
+    };
     const domain = emailDomain(formData.email);
 
+    // The email is the only copy of this submission: if it doesn't go out, tell the visitor.
+    let emailFailure: string | null = 'resend_not_configured';
     if (resend) {
       try {
-        const emailContent = generateContactEmail({
-          ...formData,
-          locale: locale,
-        });
+        const emailContent = generateContactEmail({ ...formData, locale });
 
-        await resend.emails.send({
+        // Resend reports API failures (quota, invalid sender...) in `error` instead of throwing.
+        const { error } = await resend.emails.send({
           from: 'Sendero Contact Form <julian@senderobiketrails.com>',
           to: 'julian@senderobiketrails.com',
           subject: emailContent.subject,
           text: emailContent.text,
         });
+        emailFailure = error ? error.message : null;
       } catch (emailError) {
-        logEvent({ event: 'contact_email', request_id, status: 'fail', error: emailError instanceof Error ? emailError.message : String(emailError) });
+        emailFailure = emailError instanceof Error ? emailError.message : String(emailError);
       }
-    } else {
-      logEvent({ event: 'contact_email', request_id, status: 'fail', reason: 'resend_not_configured' });
+    }
+
+    if (emailFailure) {
+      logEvent({ event: 'contact_email', request_id, status: 'fail', error: emailFailure });
+      const errorResponse: ApiErrorResponse = {
+        success: false,
+        error: 'Your message could not be sent. Please try again.',
+      };
+      return NextResponse.json(errorResponse, { status: 502 });
     }
 
     logEvent({ event, request_id, status: 'ok', locale, email_domain: domain, has_subject: Boolean(formData.subject) });
