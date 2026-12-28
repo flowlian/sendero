@@ -943,8 +943,8 @@
       "request": "Reservar",
       "requestLabel": "Reservar {range}",
       "view": {
-        "list": "Como lista",
-        "calendar": "Como calendario"
+        "list": "Lista",
+        "calendar": "Calendario"
       },
       "calendar": {
         "previous": "Mes anterior",

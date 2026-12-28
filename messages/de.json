@@ -943,8 +943,8 @@
       "request": "Buchen",
       "requestLabel": "Termin {range} buchen",
       "view": {
-        "list": "Als Liste",
-        "calendar": "Als Kalender"
+        "list": "Liste",
+        "calendar": "Kalender"
       },
       "calendar": {
         "previous": "Vorheriger Monat",

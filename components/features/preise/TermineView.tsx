@@ -16,6 +16,9 @@ const STATUS_STYLE: Partial<Record<TerminStatus, string>> = {
 
 type View = 'list' | 'calendar';
 
+/** Heading left, view toggle right; where the column is narrow (phones, small desktops) the toggle gets its own row on top */
+const HEADER_ROW = 'flex min-h-8 flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between lg:flex-col-reverse lg:items-stretch xl:flex-row xl:items-center';
+
 /* ---------- dates (UTC, like termine.ts) ---------- */
 
 const DAY_MS = 86_400_000;
@@ -92,24 +95,24 @@ export function monthLayout(month: string, termine: Termin[]) {
 
 /* ---------- components ---------- */
 
+/** Same look as the language switcher in the header; the active view is filled */
 function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => void }) {
   const t = useTranslations('preise.dates.view');
   const button = (value: View, Icon: typeof List) => (
     <button
       type="button"
       aria-pressed={view === value}
-      aria-label={t(value)}
-      title={t(value)}
       onClick={() => onChange(value)}
-      className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
-        view === value ? 'bg-primary-500 text-accent-400 hover:bg-lava' : 'text-foreground hover:text-lava'
+      className={`flex cursor-pointer items-center gap-1.5 rounded-lg border border-foreground px-2.5 py-1 text-caption font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${
+        view === value ? 'bg-foreground text-white' : 'text-foreground hover:bg-foreground hover:text-white'
       }`}
     >
-      <Icon className="h-[18px] w-[18px]" strokeWidth={1.5} aria-hidden="true" />
+      <span>{t(value)}</span>
+      <Icon className="h-4 w-4 flex-none" strokeWidth={2} aria-hidden="true" />
     </button>
   );
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1.5 self-end sm:self-auto lg:self-end xl:self-auto">
       {button('list', List)}
       {button('calendar', CalendarDays)}
     </div>
@@ -118,7 +121,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
 
 function SeasonHeading({ season }: { season: Season }) {
   const t = useTranslations('preise.dates');
-  return <h4 className="text-sm font-bold uppercase tracking-[0.08em] text-gray-700">{t(season)}</h4>;
+  return <h4 className="text-sm font-bold uppercase tracking-[0.08em] text-primary-500">{t(season)}</h4>;
 }
 
 function DateRow({ termin }: { termin: Termin }) {
@@ -293,7 +296,7 @@ export function TermineView({ termine }: { termine: Termin[] }) {
         <div className="flex flex-col gap-6">
           {seasons.map(({ season, list }, i) => (
             <div key={season}>
-              <div className="flex min-h-8 items-center justify-between">
+              <div className={HEADER_ROW}>
                 <SeasonHeading season={season} />
                 {i === 0 && <ViewToggle view={view} onChange={setView} />}
               </div>
@@ -307,7 +310,7 @@ export function TermineView({ termine }: { termine: Termin[] }) {
         </div>
       ) : (
         <div>
-          <div className="flex min-h-8 items-center justify-between">
+          <div className={HEADER_ROW}>
             <div className="flex items-center gap-1">
               {arrow(-1)}
               <p aria-live="polite" className="min-w-[10rem] text-center text-sm font-bold uppercase tracking-[0.08em]">

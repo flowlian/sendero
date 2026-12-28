@@ -90,9 +90,9 @@ describe('PreiseSection', () => {
   it('switches to a calendar: pick a trip band, then book it', async () => {
     const user = userEvent.setup();
     render(<PreiseSection />);
-    const list = screen.getByRole('button', { name: 'Als Liste' });
+    const list = screen.getByRole('button', { name: 'Liste' });
     expect(list).toHaveAttribute('aria-pressed', 'true');
-    await user.click(screen.getByRole('button', { name: 'Als Kalender' }));
+    await user.click(screen.getByRole('button', { name: 'Kalender' }));
     expect(screen.queryByRole('heading', { name: 'Frühling' })).not.toBeInTheDocument();
     expect(screen.getByText('April 2027')).toBeInTheDocument();
 

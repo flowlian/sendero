@@ -943,8 +943,8 @@
       "request": "Book",
       "requestLabel": "Book {range}",
       "view": {
-        "list": "As a list",
-        "calendar": "As a calendar"
+        "list": "List",
+        "calendar": "Calendar"
       },
       "calendar": {
         "previous": "Previous month",
