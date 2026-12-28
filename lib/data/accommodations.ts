@@ -16,6 +16,8 @@ export interface AccommodationPhoto {
   src: string;
   /** Key under `photoAlts`; without one `photoAlt` is used */
   altKey?: string;
+  /** Edge the 2:1 crop keeps; default: centre */
+  focus?: 'top' | 'bottom';
 }
 
 export interface Accommodation {
@@ -42,6 +44,9 @@ export const accommodations: Accommodation[] = [
       ...['02', '03', '04', '05', '06', '07', '08', '09'].map((n) => ({
         src: `/images/casa-tacay/${n}.webp`,
         altKey: n,
+        // Keep the dog (02) and the hats in the picture
+        ...(n === '02' && { focus: 'bottom' as const }),
+        ...(['03', '05', '09'].includes(n) && { focus: 'top' as const }),
       })),
     ],
     activities: ['yoga', 'tasting', 'painting', 'birds'].map((key) => ({

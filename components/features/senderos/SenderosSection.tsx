@@ -43,6 +43,7 @@ export function SenderosSection() {
               tone={s.tone}
               images={s.images.map((img) => ({
                 src: img.src,
+                focus: img.focus,
                 alt: img.altKey ? t(`blocks.${s.key}.images.${img.altKey}`) : name,
               }))}
             />

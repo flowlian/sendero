@@ -7,6 +7,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 export interface CarouselImage {
   src: string;
   alt: string;
+  /** Edge to keep when the frame is wider than the photo; default: centre */
+  focus?: 'top' | 'bottom';
 }
 
 export interface SenderoCarouselLabels {
@@ -34,6 +36,10 @@ interface SenderoCarouselProps {
   className?: string;
 }
 
+/** The frame runs edge to edge; the arrows line up with the site frame (1152px of content) */
+const ARROW_LEFT = 'left-4 md:left-10 lg:left-[max(4rem,calc((100%-72rem)/2))]';
+const ARROW_RIGHT = 'right-4 md:right-10 lg:right-[max(4rem,calc((100%-72rem)/2))]';
+
 const SWIPE_PX = 40;
 const WHEEL_LOCK_MS = 700;
 
@@ -53,7 +59,7 @@ export function SenderoCarousel({
   labels,
   tone = 'day',
   autoplayMs = 0,
-  sizes = '(min-width: 1280px) 1152px, 100vw',
+  sizes = '100vw',
   className = '',
 }: SenderoCarouselProps) {
   const count = images.length;
@@ -201,6 +207,7 @@ export function SenderoCarousel({
                   loading="lazy"
                   draggable={false}
                   className="object-cover"
+                  style={image.focus ? { objectPosition: `center ${image.focus}` } : undefined}
                 />
               )}
             </div>
@@ -218,7 +225,7 @@ export function SenderoCarousel({
             type="button"
             onClick={() => userGo(index - 1)}
             aria-label={labels.previous}
-            className="absolute left-4 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100"
+            className={`absolute ${ARROW_LEFT} top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100`}
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -226,7 +233,7 @@ export function SenderoCarousel({
             type="button"
             onClick={() => userGo(index + 1)}
             aria-label={labels.next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100"
+            className={`absolute ${ARROW_RIGHT} top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100`}
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

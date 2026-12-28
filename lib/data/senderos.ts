@@ -22,6 +22,8 @@ export interface SenderoImage {
   src: string;
   /** Key under `senderos.blocks.<key>.images` in messages; falls back to the name */
   altKey?: string;
+  /** Edge the 2:1 crop keeps; default: centre */
+  focus?: 'top' | 'bottom';
 }
 
 export interface SenderoFigures {
@@ -68,11 +70,11 @@ export function trailPathSrc(key: string): string {
   return `/svg/trails/elements/path-${key}.svg`;
 }
 
-/** Carousel photos `01` to `count` of a sendero, each with its alt text key */
-function photos(key: string, count: number): SenderoImage[] {
+/** Carousel photos `01` to `count` of a sendero, each with its alt text key and, where needed, its crop */
+function photos(key: string, count: number, focus: Record<string, SenderoImage['focus']> = {}): SenderoImage[] {
   return Array.from({ length: count }, (_, i) => {
     const n = String(i + 1).padStart(2, '0');
-    return { src: `/images/senderos/${key}/${n}.webp`, altKey: n };
+    return { src: `/images/senderos/${key}/${n}.webp`, altKey: n, focus: focus[n] };
   });
 }
 
@@ -90,12 +92,12 @@ export const senderos: Sendero[] = [
     images: [
       { src: '/images/senderos/tigre/01.webp', altKey: '01' },
       { src: '/images/senderos/tigre/03.webp', altKey: '03' },
-      { src: '/images/senderos/tigre/04.webp', altKey: '04' },
+      { src: '/images/senderos/tigre/04.webp', altKey: '04', focus: 'top' },
       { src: '/images/senderos/tigre/05.webp', altKey: '05' },
       { src: '/images/senderos/tigre/06.webp', altKey: '06' },
-      { src: '/images/senderos/tigre/07.webp', altKey: '07' },
-      { src: '/images/senderos/tigre/08.webp', altKey: '08' },
-      { src: '/images/senderos/tigre/09.webp', altKey: '09' },
+      { src: '/images/senderos/tigre/07.webp', altKey: '07', focus: 'bottom' },
+      { src: '/images/senderos/tigre/08.webp', altKey: '08', focus: 'top' },
+      { src: '/images/senderos/tigre/09.webp', altKey: '09', focus: 'top' },
       { src: '/images/senderos/tigre/10.webp', altKey: '10' },
       { src: '/images/senderos/tigre/11.webp', altKey: '11' },
       { src: '/images/senderos/tigre/12.webp', altKey: '12' },
@@ -113,7 +115,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 11.7, ascentM: 130 },
     overrides: { distanceKm: 11.7, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
-    images: [...photos('cacao', 12), { src: '/tours/sendero_cacao.webp' }],
+    images: [...photos('cacao', 12, { '01': 'bottom', '02': 'bottom', '04': 'bottom', '07': 'top', '08': 'top', '10': 'bottom' }), { src: '/tours/sendero_cacao.webp' }],
     hasBlock: true,
   },
   {
@@ -124,7 +126,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 28.5, ascentM: 800 },
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
-    images: [...photos('agua', 10), { src: '/tours/sendero_agua.webp' }],
+    images: [...photos('agua', 10, { '09': 'bottom' }), { src: '/tours/sendero_agua.webp', focus: 'bottom' }],
     hasBlock: true,
   },
   {
@@ -146,7 +148,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 42.7, ascentM: 1030 },
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
-    images: [...photos('volcan', 11), { src: '/tours/sendero_volcan.webp' }],
+    images: [...photos('volcan', 11, { '03': 'bottom', '04': 'bottom', '06': 'bottom', '07': 'bottom', '08': 'bottom', '10': 'top' }), { src: '/tours/sendero_volcan.webp' }],
     hasBlock: true,
   },
   {
@@ -158,7 +160,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 31.8, ascentM: 660 },
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
-    images: [...photos('oro', 9), { src: '/tours/sendero_luminoso.webp' }],
+    images: [...photos('oro', 9, { '01': 'bottom', '05': 'bottom', '06': 'bottom' }), { src: '/tours/sendero_luminoso.webp', focus: 'top' }],
     hasBlock: true,
   },
   {
@@ -169,7 +171,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 20.6, ascentM: 220 },
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
     difficulty: 'easy',
-    images: [...photos('guadua', 9), { src: '/tours/sendero_guadua.webp' }],
+    images: [...photos('guadua', 9, { '01': 'bottom', '02': 'bottom', '04': 'bottom' }), { src: '/tours/sendero_guadua.webp' }],
     hasBlock: true,
   },
   {
@@ -180,7 +182,7 @@ export const senderos: Sendero[] = [
     figures: { distanceKm: 13.3, ascentM: 160 },
     overrides: { distanceKm: 13.3, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
-    images: photos('luminoso', 1),
+    images: photos('luminoso', 1, { '01': 'bottom' }),
     tone: 'dusk',
     hasBlock: true,
   },
