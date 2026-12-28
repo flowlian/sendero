@@ -25,7 +25,7 @@ export default function ImpressumPage() {
                 <div className="flex flex-col gap-1">
                   <p className="font-bold">sendero bike trails</p>
                   <p>Julian Perez</p>
-                  <p>Pettenkoferstrasse 6</p>
+                  <p>Pettenkoferstraße 6</p>
                   <p>10247 Berlin</p>
                   <p>Deutschland</p>
                 </div>
@@ -38,7 +38,7 @@ export default function ImpressumPage() {
                 <div className="flex flex-col gap-1">
                   <p className="font-bold">{t('responsible')}</p>
                   <p>Julian Perez</p>
-                  <p>Pettenkoferstrasse 6</p>
+                  <p>Pettenkoferstraße 6</p>
                   <p>10247 Berlin</p>
                   <p>Deutschland</p>
                 </div>
