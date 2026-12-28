@@ -221,7 +221,8 @@
       "heading": "Rechtliches",
       "imprint": "Impressum",
       "privacy": "Datenschutz",
-      "terms": "AGB"
+      "terms": "AGB",
+      "cookies": "Cookie-Einstellungen"
     }
   },
   "thankYou": {
@@ -1020,7 +1021,7 @@
     "title": "Impressum",
     "metaTitle": "Impressum — Sendero",
     "backAriaLabel": "Zurück zur Startseite",
-    "legalInfo": "Angaben gemäß § 5 TMG",
+    "legalInfo": "Angaben gemäß § 5 DDG",
     "contact": "Kontakt",
     "responsible": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
     "liabilityContentTitle": "Haftung für Inhalte",
@@ -1031,33 +1032,106 @@
     "copyrightText": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht."
   },
   "datenschutz": {
-    "title": "Datenschutzerklärung",
-    "metaTitle": "Datenschutz — Sendero",
-    "backAriaLabel": "Zurück zur Startseite",
-    "generalTitle": "Allgemeine Hinweise",
-    "generalText": "Wir freuen uns über Dein Interesse an sendero bike trails. Der Schutz Deiner persönlichen Daten ist uns wichtig. Im Folgenden informieren wir Dich darüber, welche Daten wir erheben, wie wir sie verwenden und welche Rechte Du hast.",
-    "controllerTitle": "Verantwortlicher",
-    "collectionTitle": "Erhebung und Speicherung personenbezogener Daten",
-    "collectionText": "Wir erheben personenbezogene Daten nur, wenn Du sie uns freiwillig mitteilst. Auf dieser Website betrifft das insbesondere Deine E-Mail-Adresse, wenn Du Dich über das Formular einträgst.",
-    "purposeTitle": "Zweck der Datenverarbeitung",
-    "purposeText1": "Wir verwenden Deine Daten ausschließlich, um Dir Informationen und Updates zu unseren Bike Tours zu senden sowie um Dich im Zusammenhang mit Deinem Interesse an unseren Angeboten zu kontaktieren.",
-    "purposeText2": "Die Verarbeitung erfolgt nur auf Grundlage Deiner Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO.",
-    "storageTitle": "Speicherung der Daten",
-    "storageText1": "Deine Daten werden in einer internen Liste gespeichert und nicht an Dritte weitergegeben.",
-    "storageText2": "Wir speichern Deine Daten nur so lange, wie es für die genannten Zwecke erforderlich ist oder bis Du Deine Einwilligung widerrufst.",
-    "transferTitle": "Weitergabe von Daten",
-    "transferText": "Wir geben Deine personenbezogenen Daten nicht an Dritte weiter und verkaufen sie nicht.",
-    "securityTitle": "Datensicherheit",
-    "securityText": "Wir treffen angemessene technische und organisatorische Maßnahmen, um Deine Daten vor Verlust, Missbrauch oder unbefugtem Zugriff zu schützen.",
-    "rightsTitle": "Deine Rechte",
-    "rightsText1": "Du hast jederzeit das Recht auf Auskunft über Deine gespeicherten Daten, auf Berichtigung unrichtiger Daten, auf Löschung Deiner Daten, auf Einschränkung der Verarbeitung sowie auf Widerruf Deiner Einwilligung.",
-    "rightsText2": "Zur Ausübung Deiner Rechte genügt eine E-Mail an:",
-    "cookiesTitle": "Cookies",
-    "cookiesText": "Diese Website verwendet Analyse-Cookies (Vercel Analytics und PostHog), um zu verstehen, wie Besucher unsere Website nutzen, und um Ihr Erlebnis zu verbessern. Ihre Cookie-Einstellungen können Sie über das Banner verwalten, das bei Ihrem ersten Besuch angezeigt wird.",
-    "whatsappTitle": "WhatsApp",
-    "whatsappText": "Unsere Website verlinkt auf WhatsApp, einen Dienst der WhatsApp Ireland Limited (Meta). Beim Besuch unserer Seiten werden keine Daten an WhatsApp übertragen. Erst wenn Sie auf einen WhatsApp-Button tippen, öffnet sich die App oder WhatsApp Web; ab dann gilt die Datenschutzerklärung von WhatsApp. Was Sie uns schreiben, nutzen wir nur, um Ihre Frage zu beantworten oder Ihre Reise zu planen.",
-    "changesTitle": "Änderungen dieser Datenschutzerklärung",
-    "changesText": "Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen, um sie an rechtliche Anforderungen oder Änderungen unserer Leistungen anzupassen."
+    "title": "Datenschutz\u00aderklärung",
+    "intro": "Schön, dass Du hier bist. Auf dieser Seite steht, welche Daten ich von Dir verarbeite, wofür, wie lange und welche Rechte Du hast.",
+    "controller": {
+      "title": "Verantwortlicher",
+      "city": "10247 Berlin, Deutschland",
+      "emailLabel": "E-Mail"
+    },
+    "visit": {
+      "title": "Besuch der Website",
+      "paragraphs": [
+        "Die Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf verarbeitet Vercel technische Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp. Das ist nötig, um die Seite auszuliefern und sie zu schützen. Wenn Du ein Formular abschickst, wird Deine IP-Adresse außerdem für kurze Zeit im Arbeitsspeicher gehalten, um massenhafte Anfragen zu verhindern.",
+        "Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO)."
+      ]
+    },
+    "requests": {
+      "title": "Anfragen und Kontakt",
+      "paragraphs": [
+        "Wenn Du eine Reise anfragst, verarbeite ich Deinen Vornamen und Deine E-Mail-Adresse. Wunschtermine, Zahl der Reisenden, Fahrlevel und Nachricht sind freiwillig. Beim Kontaktformular sind es Name, E-Mail-Adresse, Betreff und Nachricht. Ohne E-Mail-Adresse kann ich Dir nicht antworten.",
+        "Ich nutze diese Angaben, um Dir zu antworten und Deine Reise mit Dir zu planen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung oder Durchführung eines Vertrages), bei allgemeinen Fragen Art. 6 Abs. 1 lit. f DSGVO (mein Interesse, Deine Frage zu beantworten).",
+        "Kommt keine Reise zustande, lösche ich Deine Anfrage spätestens ein Jahr nach unserem letzten Kontakt. Bitte schreib keine Gesundheitsdaten in das Formular."
+      ]
+    },
+    "news": {
+      "title": "Nachrichten zu neuen Reisen",
+      "paragraphs": [
+        "Wenn Du es möchtest, schreibe ich Dir, sobald neue Reisen buchbar sind. Dafür speichere ich Deine E-Mail-Adresse in einer Google-Tabelle. Rechtsgrundlage ist Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
+        "Du kannst Deine Einwilligung jederzeit widerrufen, eine kurze E-Mail genügt. Danach lösche ich Deine Adresse aus der Liste."
+      ]
+    },
+    "trip": {
+      "title": "Buchung und Reise",
+      "paragraphs": [
+        "Wenn Du eine Reise buchst, verarbeite ich die Daten, die für den Vertrag und die Durchführung nötig sind (Art. 6 Abs. 1 lit. b DSGVO). Was Unterkünfte, Guides und Transportpartner in Kolumbien dafür brauchen, gebe ich an sie weiter. Für Kolumbien gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Die Weitergabe ist für Deine Reise erforderlich (Art. 49 Abs. 1 lit. b DSGVO).",
+        "Gesundheitsangaben aus dem Teilnehmerfragebogen verarbeite ich nur mit Deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), nur für Deine Sicherheit und für Notfälle. Spätestens 3 Monate nach der Reise lösche ich sie. Fotos, auf denen Du erkennbar bist, veröffentliche ich nur, wenn Du gesondert zugestimmt hast.",
+        "Vertrags- und Rechnungsdaten bewahre ich so lange auf, wie es das Handels- und Steuerrecht verlangt (Art. 6 Abs. 1 lit. c DSGVO)."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies und Statistik",
+      "items": [
+        {
+          "label": "Notwendig",
+          "text": "Ein Cookie merkt sich Deine Sprache. Im Speicher Deines Browsers steht außerdem, ob Du der Statistik zugestimmt hast. Beides ist für die Website erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG)."
+        },
+        {
+          "label": "Vercel Web Analytics",
+          "text": "Zählt Seitenaufrufe ohne Cookies. Besuche werden über einen Hash aus der technischen Anfrage unterschieden, der nach 24 Stunden verworfen wird. Rechtsgrundlage ist mein Interesse zu verstehen, welche Seiten gelesen werden (Art. 6 Abs. 1 lit. f DSGVO)."
+        },
+        {
+          "label": "PostHog",
+          "text": "Startet erst, wenn Du im Banner zustimmst (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). PostHog setzt dann ein Cookie und zeigt mir, welche Seiten Du besuchst und worauf Du klickst. Dein Besuch kann auch als Bildschirmaufzeichnung gespeichert werden; was Du in Felder eingibst, ist dabei unkenntlich. Technische Fehler werden ebenfalls erfasst. Die Daten liegen auf Servern in Frankfurt. Aufzeichnungen werden nach 30 Tagen gelöscht, alle anderen Ereignisse nach einem Jahr."
+        }
+      ],
+      "change": "Du kannst Deine Auswahl jederzeit ändern:"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "paragraphs": [
+        "Solange Du die Website nur liest, gehen keine Daten an WhatsApp. Erst wenn Du auf einen WhatsApp-Button tippst, öffnet sich der Dienst von WhatsApp Ireland Limited (Meta). Dann gilt dessen Datenschutzerklärung. Was Du mir dort schreibst, nutze ich nur, um Dir zu antworten oder Deine Reise zu planen. Du kannst mir stattdessen immer eine E-Mail schicken."
+      ]
+    },
+    "recipients": {
+      "title": "Wer Deine Daten erhält",
+      "intro": "Ich verkaufe Deine Daten nicht. Diese Dienste nutze ich, um die Website und den Kontakt mit Dir zu betreiben:",
+      "items": [
+        {
+          "label": "Vercel Inc., USA",
+          "text": "Hosting und Besuchszahlen"
+        },
+        {
+          "label": "Resend (Plus Five Five, Inc.), USA",
+          "text": "Versand der Formular-E-Mails"
+        },
+        {
+          "label": "Porkbun LLC, USA",
+          "text": "Weiterleitung der E-Mails an mein Postfach"
+        },
+        {
+          "label": "Google Ireland Limited, Irland",
+          "text": "E-Mail-Postfach (Gmail) und Tabelle der Mailingliste"
+        },
+        {
+          "label": "PostHog Inc., USA, Speicherung in Deutschland",
+          "text": "Statistik, nur mit Deiner Einwilligung"
+        }
+      ],
+      "transfer": "Dabei können Daten in die USA gelangen. Vercel, Resend, Google und PostHog sind nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO)."
+    },
+    "rights": {
+      "title": "Deine Rechte",
+      "overview": "Du kannst Auskunft über Deine Daten verlangen, sie berichtigen oder löschen lassen, die Verarbeitung einschränken und Deine Daten in einem gängigen Format erhalten. Eine Einwilligung kannst Du jederzeit für die Zukunft widerrufen.",
+      "objection": "Widerspruchsrecht: Soweit ich Daten auf Grundlage meines berechtigten Interesses verarbeite, kannst Du dem aus Gründen, die sich aus Deiner besonderen Situation ergeben, jederzeit widersprechen. Der Nutzung für Werbung kannst Du immer und ohne Begründung widersprechen.",
+      "contact": "Schreib mir dafür einfach an julian@senderobiketrails.com.",
+      "authority": "Du kannst Dich auch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, www.datenschutz-berlin.de.",
+      "automated": "Entscheidungen über Dich trifft hier kein Algorithmus."
+    },
+    "updated": {
+      "title": "Stand",
+      "text": "Dezember 2026. Ändert sich etwas an der Website oder am Recht, passe ich diese Seite an."
+    }
   },
   "agb": {
     "title": "Allgemeine Reisebedingungen – sendero bike trails",
@@ -1513,10 +1587,11 @@
     }
   },
   "cookieBanner": {
-    "text": "Wir nutzen Cookies, um zu verstehen, wie Du unsere Seite verwendest – und sie für Dich besser zu machen.",
+    "text": "Mit Deiner Zustimmung setzt PostHog Cookies. So sehe ich, wie Du die Seite benutzt und was ich besser machen kann. Du kannst das jederzeit ändern.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
-    "learnMore": "Datenschutz"
+    "learnMore": "Datenschutz",
+    "ariaLabel": "Cookie-Einstellungen"
   },
   "anfragenPage": {
     "title": "Reise anfragen",

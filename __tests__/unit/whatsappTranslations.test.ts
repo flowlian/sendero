@@ -28,6 +28,6 @@ describe('whatsapp translation keys', () => {
       expect((value as string).trim().length).toBeGreaterThan(0);
     });
     expect(messages.whatsapp.message.opening).not.toMatch(/[{}]/);
-    expect(messages.datenschutz.whatsappText.trim().length).toBeGreaterThan(0);
+    expect(messages.datenschutz.whatsapp.paragraphs[0].trim().length).toBeGreaterThan(0);
   });
 });

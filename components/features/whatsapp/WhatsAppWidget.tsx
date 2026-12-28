@@ -8,6 +8,7 @@ import { X } from 'lucide-react';
 import posthog from 'posthog-js';
 import { usePathname } from '@/lib/i18n/routing';
 import { buildWhatsAppUrl } from '@/lib/contact';
+import { OPEN_COOKIE_SETTINGS_EVENT } from '@/components/features/cookie-consent/CookieSettingsButton';
 import { STORAGE_KEY, CONSENT_EVENT } from '@/components/features/cookie-consent/CookieBanner';
 
 const PORTRAIT_SRC = '/images/whatsapp/julian-avatar.jpg';
@@ -38,8 +39,14 @@ export function WhatsAppWidget() {
   useEffect(() => {
     const check = () => setReady(Boolean(localStorage.getItem(STORAGE_KEY)));
     check();
+    // The reopened cookie banner needs the space; it fires CONSENT_EVENT when it closes.
+    const hide = () => setReady(false);
     window.addEventListener(CONSENT_EVENT, check);
-    return () => window.removeEventListener(CONSENT_EVENT, check);
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, hide);
+    return () => {
+      window.removeEventListener(CONSENT_EVENT, check);
+      window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, hide);
+    };
   }, []);
 
   useEffect(() => {

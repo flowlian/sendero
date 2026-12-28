@@ -4,6 +4,7 @@ import { LogoMark } from '@/components/ui/LogoMark';
 import { Container } from '@/components/ui/Container';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/routing';
+import { CookieSettingsButton } from '@/components/features/cookie-consent/CookieSettingsButton';
 import { FaInstagram } from 'react-icons/fa6';
 import { SiKomoot } from 'react-icons/si';
 
@@ -57,7 +58,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 3: Legal heading → imprint → privacy */}
+          {/* Column 3: Legal heading → imprint → privacy → terms → cookie settings */}
           <div className="flex flex-col gap-4">
             <div className="h-12 flex items-center">
               <span className="text-body-em text-white">{t('legal.heading')}</span>
@@ -71,6 +72,7 @@ export function Footer() {
             <Link href="/agb" className="text-body text-white transition-colors hover:text-accent-400">
               {t('legal.terms')}
             </Link>
+            <CookieSettingsButton className="self-start text-left text-body text-white transition-colors hover:text-accent-400" />
           </div>
 
         </div>
