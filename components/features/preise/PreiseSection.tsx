@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { upcomingTermine } from '@/lib/data/termine';
@@ -7,9 +6,6 @@ import { TermineView } from './TermineView';
 
 /** Hash of the section, used by the header nav */
 export const PREISE_ANCHOR = 'preise';
-
-/** Stand-in photo from the Tigre shoot until a dedicated one exists (alt text lives with the Tigre photos) */
-const CARD_PHOTO = { src: '/images/senderos/tigre/05.webp', altKey: '05' };
 
 interface IncludedGroup {
   title: string;
@@ -28,13 +24,12 @@ function Bullets({ items, className = '' }: { items: string[]; className?: strin
 }
 
 /**
- * Preise & Termine: the trip card with the price, the 2027 dates (past ones
+ * Preise & Termine: the price and trip facts, the 2027 dates (past ones
  * hidden) each linking to the request form with that date preselected, then
  * what is and isn't included, the add-ons, and a landscape video.
  */
 export function PreiseSection() {
   const t = useTranslations('preise');
-  const tTigre = useTranslations('senderos.blocks.tigre.images');
   const dates = upcomingTermine();
 
   const groups = t.raw('included.groups') as IncludedGroup[];
@@ -50,21 +45,10 @@ export function PreiseSection() {
 
         {/* Same two columns and gap as the card grid */}
         <div className="mt-10 grid items-start gap-x-8 gap-y-14 lg:grid-cols-2">
-          {/* The trip card: a square photo, then the meta row. No name: the 9 day trip is the one. */}
-          <article className="flex flex-col">
-            <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
-              <Image
-                src={CARD_PHOTO.src}
-                alt={tTigre(CARD_PHOTO.altKey)}
-                fill
-                sizes="(min-width: 1280px) 560px, (min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <p className="text-lg font-bold">{t('card.meta')}</p>
-              <p className="whitespace-nowrap text-xl font-bold">{t('card.price')}</p>
-            </div>
+          {/* Price first, then the trip facts. Stays in view beside the dates on desktop (header 116px + 32px). */}
+          <article className="flex flex-col lg:sticky lg:top-[148px]">
+            <p className="text-h1 font-bold leading-tight">{t('card.price')}</p>
+            <p className="mt-4 text-lg font-bold">{t('card.meta')}</p>
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.sevenDay')}</p>
           </article>
 

@@ -53,11 +53,12 @@ jest.mock('@/components/ui/Container', () => ({
 }));
 
 describe('PreiseSection', () => {
-  it('is the #preise section with a square photo, the meta line, the price and the 7 day line', () => {
+  it('is the #preise section with the price first, the meta line and the 7 day line, without a photo', () => {
     render(<PreiseSection />);
     expect(screen.getByRole('region', { name: 'Preise & Termine' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
-    expect(within(card).getByRole('img').parentElement).toHaveClass('aspect-square');
+    expect(within(card).queryByRole('img')).not.toBeInTheDocument();
+    expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
     expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides')).toBeInTheDocument();
     expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
     expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
