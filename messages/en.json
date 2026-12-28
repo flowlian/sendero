@@ -277,7 +277,7 @@
         "label": "Instagram",
         "handle": "@sendero.bike.trails"
       },
-      "responseTime": "We typically respond within 24 hours"
+      "responseTime": "We typically respond within 48 hours"
     },
     "form": {
       "heading": "Send us a Message",
@@ -305,7 +305,7 @@
       },
       "success": {
         "title": "Message Sent!",
-        "message": "Thank you for contacting us. We'll get back to you within 24 hours."
+        "message": "Thank you for contacting us. We'll get back to you within 48 hours."
       }
     },
     "faqLink": {

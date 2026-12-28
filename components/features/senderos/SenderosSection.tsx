@@ -24,7 +24,7 @@ export function SenderosSection() {
   const tCards = useTranslations('tourGrid.cards');
 
   return (
-    <section id={SENDEROS_ANCHOR} aria-label={t('sectionLabel')} className="scroll-mt-[116px] bg-white">
+    <section id={SENDEROS_ANCHOR} aria-label={t('sectionLabel')} className="scroll-mt-(--header-height) bg-white">
       {senderos
         .filter((s) => s.hasBlock)
         .map((s) => {

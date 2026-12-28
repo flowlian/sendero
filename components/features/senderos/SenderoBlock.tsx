@@ -155,7 +155,7 @@ export function SenderoBlock({
   if (finishPlace) placeNames.push(finishPlace);
 
   return (
-    <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-[116px] py-14 md:py-20">
+    <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-(--header-height) py-14 md:py-20">
       {/* Edge to edge: whole 3:2 photos on phones, 2:1 from tablets up */}
       <SenderoCarousel
         images={images}

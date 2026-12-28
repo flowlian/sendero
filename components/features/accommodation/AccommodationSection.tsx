@@ -14,7 +14,7 @@ function House({ house }: { house: Accommodation }) {
   const tCarousel = useTranslations('senderos.carousel');
 
   return (
-    <article id={house.anchor} aria-label={t('name')} className="scroll-mt-[116px]">
+    <article id={house.anchor} aria-label={t('name')} className="scroll-mt-(--header-height)">
       <SenderoCarousel
         images={house.photos.map(({ src, altKey, focus }) => ({
           src,
@@ -49,7 +49,7 @@ function House({ house }: { house: Accommodation }) {
 
         <ul
           id={house.activitiesAnchor}
-          className="mt-12 grid scroll-mt-[148px] grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
+          className="mt-12 grid scroll-mt-[calc(var(--header-height)+32px)] grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
         >
           {house.activities.map(({ key, photo }) => (
             <li key={key} className="flex flex-col gap-3">
@@ -85,7 +85,7 @@ function House({ house }: { house: Accommodation }) {
  */
 export function AccommodationSection() {
   return (
-    <section id="unterkunft" aria-labelledby="unterkunft-title" className="scroll-mt-[116px] bg-gray-100 py-14 md:py-20">
+    <section id="unterkunft" aria-labelledby="unterkunft-title" className="scroll-mt-(--header-height) bg-gray-100 py-14 md:py-20">
       <div className="flex flex-col gap-20 md:gap-28">
         {accommodations.map((house) => (
           <House key={house.key} house={house} />

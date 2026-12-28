@@ -289,7 +289,7 @@ export function TermineView({ termine }: { termine: Termin[] }) {
   };
 
   return (
-    <div>
+    <div data-whatsapp-clear>
       <h3 className="sr-only">{t('heading')}</h3>
 
       {view === 'list' ? (

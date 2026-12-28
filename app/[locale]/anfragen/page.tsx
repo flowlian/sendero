@@ -43,7 +43,7 @@ export default function AnfragenPage() {
       <JsonLd data={breadcrumbs} />
       <Header />
 
-      <main id="main-content" className="flex-1 pt-[116px]">
+      <main id="main-content" className="flex-1 pt-(--header-height)">
         <AnfragenIntro
           eyebrow={t('intro.eyebrow')}
           title={t('intro.title')}

@@ -37,7 +37,7 @@ export function PreiseSection() {
   const addons = t.raw('addons.items') as string[];
 
   return (
-    <section id={PREISE_ANCHOR} aria-labelledby="preise-title" className="scroll-mt-[116px] bg-white pt-20 md:pt-28">
+    <section id={PREISE_ANCHOR} aria-labelledby="preise-title" className="scroll-mt-(--header-height) bg-white pt-20 md:pt-28">
       <Container>
         <h2 id="preise-title" className="text-h2 font-bold leading-tight tracking-wide">
           {t('heading')}

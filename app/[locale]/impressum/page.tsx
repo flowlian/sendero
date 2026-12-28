@@ -9,7 +9,7 @@ export default function ImpressumPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main id="main-content" className="flex-1 pt-[116px]">
+      <main id="main-content" className="flex-1 pt-(--header-height)">
         <section className="py-16 md:py-24">
           <Container>
             <div className="max-w-text flex flex-col gap-8">

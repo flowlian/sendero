@@ -86,7 +86,7 @@ export function Header({ overlay = false }: HeaderProps) {
         }`}
       >
         <Container>
-          <div className="flex py-[34px] gap-3 md:gap-6 items-center justify-between">
+          <div className="flex py-3 md:py-[34px] gap-3 md:gap-6 items-center justify-between">
             {/* Logo */}
             <Link
               href="/"
@@ -149,7 +149,7 @@ export function Header({ overlay = false }: HeaderProps) {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-[116px] pb-10 sm:px-10 md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-(--header-height) pb-10 sm:px-10 md:hidden"
         >
           <nav className="flex flex-col gap-6 pt-8" aria-label={t('mobileMenu.ariaLabel')}>
             {navItems.map((item) => (

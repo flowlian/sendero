@@ -26,7 +26,7 @@ export function TripFaqSection() {
     <section
       id={TRIP_FAQ_ANCHOR}
       aria-labelledby="trip-faq-title"
-      className="scroll-mt-[116px] bg-gray-100 py-20 md:py-28"
+      className="scroll-mt-(--header-height) bg-gray-100 py-20 md:py-28"
     >
       <Container>
         <h2 id="trip-faq-title" className="text-h2 font-bold leading-tight tracking-wide text-balance">

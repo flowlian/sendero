@@ -18,6 +18,16 @@
 }
 
 @layer base {
+  /* Height of the fixed header (Header.tsx): 48px logo + vertical padding.
+     Used for jump link offsets and the space above page content. */
+  :root {
+    --header-height: 72px;
+
+    @media (width >= 48rem) {
+      --header-height: 116px;
+    }
+  }
+
   * {
     border-color: rgb(226 232 240);
   }
