@@ -3,6 +3,7 @@ import {
   isLoginRoute,
   extractLocaleFromPath,
   buildLoginUrl,
+  safeReturnUrl,
 } from '@/lib/auth/utils';
 
 describe('isPublicRoute', () => {
@@ -90,4 +91,17 @@ describe('buildLoginUrl', () => {
   it('does not add return param when returnUrl is /login', () => {
     expect(buildLoginUrl('/login')).toBe('/login');
   });
+});
+
+describe('safeReturnUrl', () => {
+  it('keeps internal paths', () => {
+    expect(safeReturnUrl('/de/faq?a=1#b')).toBe('/de/faq?a=1#b');
+  });
+
+  it.each(['https://evil.example', '//evil.example', '/\\evil.example', '/\t/evil.example', '/.//evil.example', 'javascript:alert(1)', '', null, 5])(
+    'falls back to the home page for %p',
+    (url) => {
+      expect(safeReturnUrl(url)).toBe('/');
+    }
+  );
 });

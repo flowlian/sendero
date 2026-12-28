@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { validateBookingForm } from '@/lib/utils/bookingValidation';
+import { toSingleLine } from '@/lib/utils/validation';
 import { generateBookingEmail } from '@/lib/email/bookingEmail';
 import { addToMailingList } from '@/lib/mailingList';
 import { logEvent, emailDomain } from '@/lib/utils/log';
+import { isRateLimited } from '@/lib/utils/rateLimit';
 import type { BookingFormData, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
 
 // Initialize Resend only if API key is available
@@ -22,10 +24,25 @@ export async function POST(
 
   try {
     const { locale } = await params;
-    const body = await request.json();
 
-    // Honeypot: bots fill the hidden "company" field. Pretend success, send nothing.
-    if (typeof body?.company === 'string' && body.company.trim() !== '') {
+    if (isRateLimited(request, event)) {
+      logEvent({ event, request_id, status: 'fail', reason: 'rate_limited' });
+      const errorResponse: ApiErrorResponse = {
+        success: false,
+        error: 'Too many requests. Please try again later.',
+      };
+      return NextResponse.json(errorResponse, { status: 429 });
+    }
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object') {
+      logEvent({ event, request_id, status: 'fail', reason: 'invalid_body' });
+      const errorResponse: ApiErrorResponse = { success: false, error: 'Invalid request body' };
+      return NextResponse.json(errorResponse, { status: 400 });
+    }
+
+    // Honeypot: bots fill the hidden "referral_note" field. Pretend success, send nothing.
+    if (typeof body.referral_note === 'string' && body.referral_note.trim() !== '') {
       logEvent({ event, request_id, status: 'fail', reason: 'honeypot', locale });
       const successResponse: ApiSuccessResponse = {
         success: true,
@@ -45,36 +62,44 @@ export async function POST(
     }
 
     const formData: BookingFormData = {
-      firstName: body.firstName.trim(),
+      firstName: toSingleLine(body.firstName),
       email: body.email.trim().toLowerCase(),
       months: body.months ?? [],
       travelers: body.travelers ?? null,
       level: body.level ?? null,
       message: body.message?.trim() || undefined,
       mailingList: body.mailingList === true,
-      source: typeof body.source === 'string' ? body.source.slice(0, 50) : undefined,
+      source: typeof body.source === 'string' ? toSingleLine(body.source).slice(0, 50) : undefined,
     };
     const domain = emailDomain(formData.email);
 
+    // The email is the only copy of this submission: if it doesn't go out, tell the visitor.
+    let emailFailure: string | null = 'resend_not_configured';
     if (resend) {
       try {
-        const emailContent = generateBookingEmail({
-          ...formData,
-          locale: locale,
-        });
+        const emailContent = generateBookingEmail({ ...formData, locale });
 
-        await resend.emails.send({
+        // Resend reports API failures (quota, invalid sender...) in `error` instead of throwing.
+        const { error } = await resend.emails.send({
           from: 'Sendero Booking Form <julian@senderobiketrails.com>',
           to: 'julian@senderobiketrails.com',
           replyTo: formData.email,
           subject: emailContent.subject,
           text: emailContent.text,
         });
+        emailFailure = error ? error.message : null;
       } catch (emailError) {
-        logEvent({ event: 'anfragen_email', request_id, status: 'fail', error: emailError instanceof Error ? emailError.message : String(emailError) });
+        emailFailure = emailError instanceof Error ? emailError.message : String(emailError);
       }
-    } else {
-      logEvent({ event: 'anfragen_email', request_id, status: 'fail', reason: 'resend_not_configured' });
+    }
+
+    if (emailFailure) {
+      logEvent({ event: 'anfragen_email', request_id, status: 'fail', error: emailFailure });
+      const errorResponse: ApiErrorResponse = {
+        success: false,
+        error: 'Your message could not be sent. Please try again.',
+      };
+      return NextResponse.json(errorResponse, { status: 502 });
     }
 
     // Mailing list opt-in — non-blocking, the request itself already reached Julian.

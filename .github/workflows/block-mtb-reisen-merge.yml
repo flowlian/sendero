@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   guard:
     name: Fail if mtb-reisen/ is part of this PR

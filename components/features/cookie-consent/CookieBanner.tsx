@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import Link from "next/link";
-import posthog from "posthog-js";
+import { CONSENT_STORAGE_KEY, capturePageView } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 
-export const STORAGE_KEY = "cookie-consent";
+export const STORAGE_KEY = CONSENT_STORAGE_KEY;
 /** Fired on window when the visitor accepts or declines, so other fixed UI can react */
 export const CONSENT_EVENT = "cookie-consent-change";
 
@@ -16,24 +16,19 @@ export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem(STORAGE_KEY);
-    if (!consent) {
-      setVisible(true);
-    } else if (consent === "declined") {
-      posthog.opt_out_capturing();
-    }
+    if (!localStorage.getItem(STORAGE_KEY)) setVisible(true);
   }, []);
 
   function handleAccept() {
     localStorage.setItem(STORAGE_KEY, "accepted");
-    posthog.opt_in_capturing();
+    // This page's view was not recorded yet, because it happened before consent.
+    capturePageView(window.location.href);
     setVisible(false);
     window.dispatchEvent(new Event(CONSENT_EVENT));
   }
 
   function handleDecline() {
     localStorage.setItem(STORAGE_KEY, "declined");
-    posthog.opt_out_capturing();
     setVisible(false);
     window.dispatchEvent(new Event(CONSENT_EVENT));
   }
