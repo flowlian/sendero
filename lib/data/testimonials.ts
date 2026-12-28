@@ -24,6 +24,6 @@ export interface TestimonialText {
 export const testimonials: Testimonial[] = [
   { key: 'nora', rating: 5 },
   { key: 'isabella', rating: 5 },
-  { key: 'franzis', rating: 5 },
+  { key: 'franzis', rating: 5, photo: '/images/testimonials/franziska.webp' },
   { key: 'matthew', rating: 5 },
 ];
