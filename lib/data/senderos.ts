@@ -170,7 +170,7 @@ export const senderos: Sendero[] = [
     key: 'cafe',
     anchor: 'sendero-cafe',
     cardImage: '/tours/sendero_cafe.webp',
-    cardFocus: '15% 35%',
+    cardFocus: '25% 35%',
     figures: { distanceKm: 27, ascentM: 520 },
     difficulty: 'moderate',
     images: [],

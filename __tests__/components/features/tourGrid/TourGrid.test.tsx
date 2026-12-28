@@ -58,6 +58,12 @@ describe('TourGrid', () => {
     expect(screen.getByRole('link')).toHaveClass('tour-card');
   });
 
+  it('is a 4:5 portrait on phones and square from sm up, with a 96px glyph', () => {
+    const { container } = render(<TourGrid cards={cards} />);
+    expect(container.querySelector('.tour-card')).toHaveClass('aspect-[4/5]', 'sm:aspect-square');
+    expect(container.querySelector('svg[data-glyph="tigre"]')).toHaveClass('h-24', 'w-24');
+  });
+
   it('reveals the card once it is fully in view on a touch screen', () => {
     type ObserverCallback = (entries: { intersectionRatio: number }[]) => void;
     const observers: { cb: ObserverCallback }[] = [];

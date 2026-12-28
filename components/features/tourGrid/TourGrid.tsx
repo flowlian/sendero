@@ -83,7 +83,7 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href
       {/* Darkens the whole card while revealed, a little more while pressed */}
       <div aria-hidden="true" className="tour-card-overlay absolute inset-0 bg-black/40" />
       <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 px-6 pb-[72px] lg:pb-[110px]">
-        {hasGlyph(id) && <SenderoGlyph glyph={id} className="tour-card-glyph mb-2 h-12 w-12 text-white" />}
+        {hasGlyph(id) && <SenderoGlyph glyph={id} className="tour-card-glyph mb-2 h-24 w-24 text-white" />}
         <CardTitle title={title} />
         {subtitle && (
           <p className="max-w-[28ch] text-center text-base font-light leading-6 text-background/90 text-balance">
@@ -103,7 +103,7 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href
   );
 
   const className =
-    'tour-card relative block aspect-square w-full overflow-hidden select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4';
+    'tour-card relative block aspect-[4/5] sm:aspect-square w-full overflow-hidden select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4';
 
   if (!href) {
     return (
