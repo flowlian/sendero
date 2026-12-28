@@ -120,8 +120,9 @@ export default function HomePage() {
           <TestimonialsSection />
         </ScrollReveal>
 
-        {/* Tour Grid Section */}
-        <ScrollReveal>
+        {/* Tour Grid Section. threshold 0: stacked on phones the grid is taller than
+            ten screens, so a share of its height may never fit on screen. */}
+        <ScrollReveal threshold={0}>
           <section className="bg-gray-100 py-16 md:py-24">
             <Container>
               <TourGrid
