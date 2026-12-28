@@ -113,7 +113,7 @@ export interface BookingFormData {
   message?: string;
   mailingList: boolean;
   /** Honeypot — must be empty */
-  company?: string;
+  referral_note?: string;
   source?: string;
 }
 

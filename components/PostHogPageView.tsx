@@ -2,20 +2,19 @@
 
 import { useEffect, Suspense } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { usePostHog } from 'posthog-js/react';
+import { capturePageView } from '@/lib/analytics';
 
 function PageViewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const posthog = usePostHog();
 
   useEffect(() => {
-    if (!posthog || !pathname) return;
+    if (!pathname) return;
     let url = window.origin + pathname;
     const search = searchParams?.toString();
     if (search) url += `?${search}`;
-    posthog.capture('$pageview', { $current_url: url });
-  }, [pathname, searchParams, posthog]);
+    capturePageView(url);
+  }, [pathname, searchParams]);
 
   return null;
 }

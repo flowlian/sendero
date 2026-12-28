@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { Link } from '@/lib/i18n/routing';
-import { isValidEmail } from '@/lib/utils/validation';
+import { isValidEmail, MAX_EMAIL_LENGTH, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH } from '@/lib/utils/validation';
 import { parseRequestDates } from '@/lib/utils/bookingValidation';
 import { formatTerminRange, requestableTermine } from '@/lib/data/termine';
 import {
@@ -37,7 +37,7 @@ export function AnfragenForm() {
   const [level, setLevel] = useState<RidingLevel[]>([]);
   const [message, setMessage] = useState('');
   const [mailingList, setMailingList] = useState(false);
-  const [company, setCompany] = useState('');
+  const [referralNote, setReferralNote] = useState('');
 
   const [errors, setErrors] = useState<{ firstName?: string; email?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,7 +104,7 @@ export function AnfragenForm() {
       level: level[0] ?? null,
       message: message.trim(),
       mailingList,
-      company,
+      referral_note: referralNote,
       locale,
       source: 'anfrage-page',
     };
@@ -144,7 +144,7 @@ export function AnfragenForm() {
       className="mx-auto max-w-[720px] scroll-mt-28 rounded-[10px] bg-white px-6 py-14 sm:px-[clamp(24px,6vw,64px)]"
     >
       {submitted ? (
-        <div ref={successRef} tabIndex={-1} className="success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
+        <div ref={successRef} tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
           <p className="text-caption font-semibold uppercase tracking-[0.16em] text-primary-500">
             {tSuccess('eyebrow')}
           </p>
@@ -172,6 +172,7 @@ export function AnfragenForm() {
                 name="firstName"
                 type="text"
                 autoComplete="given-name"
+                maxLength={MAX_NAME_LENGTH}
                 label={t('labels.firstName')}
                 placeholder={t('placeholders.firstName')}
                 value={firstName}
@@ -187,6 +188,7 @@ export function AnfragenForm() {
                 name="email"
                 type="email"
                 autoComplete="email"
+                maxLength={MAX_EMAIL_LENGTH}
                 label={t('labels.email')}
                 placeholder={t('placeholders.email')}
                 value={email}
@@ -247,6 +249,7 @@ export function AnfragenForm() {
                 id="message"
                 name="message"
                 rows={6}
+                maxLength={MAX_MESSAGE_LENGTH}
                 placeholder={t('placeholders.message')}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -280,12 +283,12 @@ export function AnfragenForm() {
             {/* Honeypot (spam). Hidden from humans and screen readers. */}
             <input
               type="text"
-              name="company"
+              name="referral_note"
               tabIndex={-1}
               autoComplete="off"
               aria-hidden="true"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
+              value={referralNote}
+              onChange={(e) => setReferralNote(e.target.value)}
               className="absolute -left-[9999px] h-px w-px opacity-0"
             />
 

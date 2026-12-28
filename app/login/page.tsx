@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Container } from '@/components/ui/Container';
+import { safeReturnUrl } from '@/lib/auth/utils';
 
 function LoginForm() {
   const [password, setPassword] = useState('');
@@ -14,7 +15,7 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const returnUrl = searchParams.get('return') || '/';
+  const returnUrl = safeReturnUrl(searchParams.get('return'));
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -31,7 +32,7 @@ function LoginForm() {
       const data = await response.json();
 
       if (response.ok && data.success) {
-        router.push(data.returnUrl || '/');
+        router.push(safeReturnUrl(data.returnUrl));
         router.refresh();
       } else {
         setError('Invalid password. Please try again.');

@@ -2,9 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { validateWaitlistForm } from '@/lib/utils/validation';
 import { logEvent, emailDomain } from '@/lib/utils/log';
+import { isRateLimited } from '@/lib/utils/rateLimit';
 import { generateWaitlistEmail } from '@/lib/email/waitlistEmail';
 import { addToMailingList } from '@/lib/mailingList';
 import type { WaitlistFormData, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
+
+// Initialize Resend only if API key is available
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 /**
  * POST /api/waitlist
@@ -19,7 +23,22 @@ export async function POST(
 
   try {
     const { locale } = await params;
-    const body = await request.json();
+
+    if (isRateLimited(request, event)) {
+      logEvent({ event, request_id, status: 'fail', reason: 'rate_limited' });
+      const errorResponse: ApiErrorResponse = {
+        success: false,
+        error: 'Too many requests. Please try again later.',
+      };
+      return NextResponse.json(errorResponse, { status: 429 });
+    }
+
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== 'object') {
+      logEvent({ event, request_id, status: 'fail', reason: 'invalid_body' });
+      const errorResponse: ApiErrorResponse = { success: false, error: 'Invalid request body' };
+      return NextResponse.json(errorResponse, { status: 400 });
+    }
 
     const validationErrors = validateWaitlistForm(body);
     if (validationErrors.length > 0) {
@@ -54,16 +73,18 @@ export async function POST(
     }
 
     // Send confirmation email — awaited so Vercel doesn't shut down before it completes
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    // The signup is already saved, so a failed email is only logged.
     try {
+      if (!resend) throw new Error('resend_not_configured');
       const emailContent = generateWaitlistEmail(locale);
-      await resend.emails.send({
+      const { error } = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL ?? 'julian@senderobiketrails.com',
         to: formData.email.toLowerCase().trim(),
         subject: emailContent.subject,
         html: emailContent.html,
         text: emailContent.text,
       });
+      if (error) throw new Error(error.message);
     } catch (err) {
       logEvent({ event: 'waitlist_email', request_id, status: 'fail', error: err instanceof Error ? err.message : String(err) });
     }

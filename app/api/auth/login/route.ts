@@ -4,6 +4,8 @@ import {
   setSessionAuthenticated,
   verifyPassword,
 } from '@/lib/auth/session';
+import { safeReturnUrl } from '@/lib/auth/utils';
+import { isRateLimited } from '@/lib/utils/rateLimit';
 
 // Use Node.js runtime for API routes (not Edge)
 export const runtime = 'nodejs';
@@ -15,6 +17,13 @@ interface LoginRequest {
 
 export async function POST(request: NextRequest) {
   try {
+    if (isRateLimited(request, 'login')) {
+      return NextResponse.json(
+        { success: false, error: 'Too many attempts. Please try again later.' },
+        { status: 429 }
+      );
+    }
+
     const body: LoginRequest = await request.json();
     const { password, returnUrl } = body;
 
@@ -47,7 +56,7 @@ export async function POST(request: NextRequest) {
     // Return success with return URL
     return NextResponse.json({
       success: true,
-      returnUrl: returnUrl || '/',
+      returnUrl: safeReturnUrl(returnUrl),
     });
   } catch (error) {
     console.error('Login API error:', error);
@@ -57,18 +66,6 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
-}
-
-// Handle OPTIONS for CORS preflight
-export async function OPTIONS() {
-  return new NextResponse(null, {
-    status: 200,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    },
-  });
 }
 
 // Disallow other HTTP methods

@@ -27,10 +27,6 @@ jest.mock('@vercel/analytics/react', () => ({
   Analytics: () => null,
 }));
 
-jest.mock('@/components/features/feedback/FloatingFeedbackButton', () => ({
-  FloatingFeedbackButton: () => null,
-}));
-
 jest.mock('@/components/features/whatsapp/WhatsAppWidget', () => ({
   WhatsAppWidget: () => null,
 }));

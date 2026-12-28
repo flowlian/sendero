@@ -1,5 +1,5 @@
 import type { ContactSubject, ContactFormData } from '@/lib/types/database';
-import { isValidEmail, type ValidationError } from './validation';
+import { isValidEmail, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH, type ValidationError } from './validation';
 
 // Re-export ValidationError for use in components
 export type { ValidationError };
@@ -19,10 +19,12 @@ export function validateContactForm(data: Partial<ContactFormData>): ValidationE
   const errors: ValidationError[] = [];
 
   // Validate name
-  if (!data.name) {
+  if (!data.name || typeof data.name !== 'string') {
     errors.push({ field: 'name', message: 'nameRequired' });
   } else if (data.name.trim().length < 2) {
     errors.push({ field: 'name', message: 'nameTooShort' });
+  } else if (data.name.trim().length > MAX_NAME_LENGTH) {
+    errors.push({ field: 'name', message: 'nameTooLong' });
   }
 
   // Validate email
@@ -38,10 +40,12 @@ export function validateContactForm(data: Partial<ContactFormData>): ValidationE
   }
 
   // Validate message
-  if (!data.message) {
+  if (!data.message || typeof data.message !== 'string') {
     errors.push({ field: 'message', message: 'messageRequired' });
   } else if (data.message.trim().length < 10) {
     errors.push({ field: 'message', message: 'messageTooShort' });
+  } else if (data.message.length > MAX_MESSAGE_LENGTH) {
+    errors.push({ field: 'message', message: 'messageTooLong' });
   }
 
   return errors;
