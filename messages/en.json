@@ -188,7 +188,8 @@
       "heading": "Legal",
       "imprint": "Imprint",
       "privacy": "Privacy Policy",
-      "terms": "Terms & Conditions"
+      "terms": "Terms & Conditions",
+      "cookies": "Cookie settings"
     }
   },
   "thankYou": {
@@ -706,7 +707,7 @@
     "title": "Legal Notice",
     "metaTitle": "Legal Notice — Sendero",
     "backAriaLabel": "Back to home",
-    "legalInfo": "Information according to § 5 TMG",
+    "legalInfo": "Information according to § 5 DDG",
     "contact": "Contact",
     "responsible": "Responsible for content pursuant to § 18 Para. 2 MStV",
     "liabilityContentTitle": "Liability for Content",
@@ -717,33 +718,106 @@
     "copyrightText": "The content and works created by the site operators on these pages are subject to German copyright law."
   },
   "datenschutz": {
-    "title": "Privacy Policy",
-    "metaTitle": "Privacy Policy — Sendero",
-    "backAriaLabel": "Back to home",
-    "generalTitle": "General Notes",
-    "generalText": "We appreciate your interest in sendero bike trails. The protection of your personal data is important to us. Below we inform you about what data we collect, how we use it and what rights you have.",
-    "controllerTitle": "Controller",
-    "collectionTitle": "Collection and Storage of Personal Data",
-    "collectionText": "We only collect personal data when you provide it to us voluntarily. On this website, this particularly concerns your email address when you sign up via the form.",
-    "purposeTitle": "Purpose of Data Processing",
-    "purposeText1": "We use your data exclusively to send you information and updates about our Bike Tours and to contact you in connection with your interest in our services.",
-    "purposeText2": "Processing is only carried out on the basis of your consent pursuant to Art. 6 Para. 1 lit. a GDPR.",
-    "storageTitle": "Data Storage",
-    "storageText1": "Your data is stored in an internal list and not shared with third parties.",
-    "storageText2": "We store your data only as long as necessary for the stated purposes or until you withdraw your consent.",
-    "transferTitle": "Data Transfer",
-    "transferText": "We do not share or sell your personal data to third parties.",
-    "securityTitle": "Data Security",
-    "securityText": "We take appropriate technical and organizational measures to protect your data from loss, misuse or unauthorized access.",
-    "rightsTitle": "Your Rights",
-    "rightsText1": "You have the right at any time to access your stored data, to correct inaccurate data, to delete your data, to restrict processing and to withdraw your consent.",
-    "rightsText2": "To exercise your rights, simply send an email to:",
-    "cookiesTitle": "Cookies",
-    "cookiesText": "This website uses analytics cookies (Vercel Analytics and PostHog) to understand how visitors use our site and to improve your experience. You can manage your cookie preferences using the banner shown on your first visit.",
-    "whatsappTitle": "WhatsApp",
-    "whatsappText": "Our website links to WhatsApp, a service of WhatsApp Ireland Limited (Meta). No data is sent to WhatsApp while you browse our pages. Only when you tap a WhatsApp button does the app or WhatsApp Web open, and from then on WhatsApp's own privacy policy applies. We use what you write to us only to answer your question or plan your trip.",
-    "changesTitle": "Changes to this Privacy Policy",
-    "changesText": "We reserve the right to adapt this privacy policy as necessary to comply with legal requirements or changes to our services."
+    "title": "Privacy policy",
+    "intro": "Good to have you here. This page explains which of your data I process, what for, how long I keep it and what rights you have. The German version is the binding one.",
+    "controller": {
+      "title": "Controller",
+      "city": "10247 Berlin, Germany",
+      "emailLabel": "Email"
+    },
+    "visit": {
+      "title": "Visiting the website",
+      "paragraphs": [
+        "The website is hosted by Vercel Inc. (USA). When you open a page, Vercel processes technical data such as your IP address, the time, the page and your browser type. This is needed to deliver the site and keep it safe. When you send a form, your IP address is also held in memory for a short time to prevent mass submissions.",
+        "The legal basis is my legitimate interest in a secure, working website (Art. 6(1)(f) GDPR)."
+      ]
+    },
+    "requests": {
+      "title": "Trip requests and contact",
+      "paragraphs": [
+        "When you request a trip, I process your first name and email address. Preferred dates, number of travellers, riding level and message are optional. For the contact form it is your name, email address, subject and message. Without an email address I can't reply to you.",
+        "I use these details to answer you and plan your trip with you. The legal basis is Art. 6(1)(b) GDPR (preparing or performing a contract) or, for general questions, Art. 6(1)(f) GDPR (my interest in answering you).",
+        "If no trip comes of it, I delete your request no later than one year after we were last in touch. Please don't put health information in the form."
+      ]
+    },
+    "news": {
+      "title": "News about new trips",
+      "paragraphs": [
+        "If you ask me to, I'll write to you as soon as new trips can be booked. For this I store your email address in a Google spreadsheet. The legal basis is your consent (Art. 6(1)(a) GDPR).",
+        "You can withdraw your consent at any time; a short email is enough. I then delete your address from the list."
+      ]
+    },
+    "trip": {
+      "title": "Booking and travelling",
+      "paragraphs": [
+        "When you book a trip, I process the data needed for the contract and the trip itself (Art. 6(1)(b) GDPR). I pass on what hosts, guides and transport partners in Colombia need for it. The European Commission has not issued an adequacy decision for Colombia. The transfer is necessary for your trip (Art. 49(1)(b) GDPR).",
+        "I process health details from the participant questionnaire only with your explicit consent (Art. 9(2)(a) GDPR), and only for your safety and for emergencies. I delete them no later than 3 months after the trip. I only publish photos in which you can be recognised if you have agreed separately.",
+        "I keep contract and invoice data for as long as commercial and tax law requires (Art. 6(1)(c) GDPR)."
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and statistics",
+      "items": [
+        {
+          "label": "Necessary",
+          "text": "A cookie remembers your language. Your browser also stores whether you agreed to statistics. The website needs both (Section 25(2) no. 2 TDDDG)."
+        },
+        {
+          "label": "Vercel Web Analytics",
+          "text": "Counts page views without cookies. Visits are told apart by a hash created from the technical request, which is discarded after 24 hours. The legal basis is my interest in understanding which pages are read (Art. 6(1)(f) GDPR)."
+        },
+        {
+          "label": "PostHog",
+          "text": "Only starts once you agree in the banner (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). PostHog then sets a cookie and shows me which pages you visit and what you click. Your visit may also be stored as a screen recording; anything you type into fields is masked. Technical errors are recorded too. The data is stored on servers in Frankfurt. Recordings are deleted after 30 days, all other events after one year."
+        }
+      ],
+      "change": "You can change your choice at any time:"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "paragraphs": [
+        "As long as you only read the website, no data goes to WhatsApp. Only when you tap a WhatsApp button does the service of WhatsApp Ireland Limited (Meta) open, and its own privacy policy then applies. I use what you write to me there only to answer you or plan your trip. You can always send me an email instead."
+      ]
+    },
+    "recipients": {
+      "title": "Who receives your data",
+      "intro": "I don't sell your data. I use these services to run the website and stay in touch with you:",
+      "items": [
+        {
+          "label": "Vercel Inc., USA",
+          "text": "hosting and visitor numbers"
+        },
+        {
+          "label": "Resend (Plus Five Five, Inc.), USA",
+          "text": "sending the form emails"
+        },
+        {
+          "label": "Porkbun LLC, USA",
+          "text": "forwarding emails to my inbox"
+        },
+        {
+          "label": "Google Ireland Limited, Ireland",
+          "text": "email inbox (Gmail) and the mailing list spreadsheet"
+        },
+        {
+          "label": "PostHog Inc., USA, data stored in Germany",
+          "text": "statistics, only with your consent"
+        }
+      ],
+      "transfer": "Data may reach the USA in the process. Vercel, Resend, Google and PostHog are certified under the EU-US Data Privacy Framework (Art. 45 GDPR)."
+    },
+    "rights": {
+      "title": "Your rights",
+      "overview": "You can ask for access to your data, have it corrected or deleted, restrict its processing and receive it in a common format. You can withdraw any consent at any time for the future.",
+      "objection": "Right to object: where I process data on the basis of my legitimate interest, you can object at any time on grounds relating to your particular situation. You can always object to the use of your data for marketing, without giving a reason.",
+      "contact": "Just write to me at julian@senderobiketrails.com.",
+      "authority": "You can also complain to a data protection authority, for example the Berlin Commissioner for Data Protection and Freedom of Information, Alt-Moabit 59–61, 10555 Berlin, www.datenschutz-berlin.de.",
+      "automated": "No algorithm makes decisions about you here."
+    },
+    "updated": {
+      "title": "Last updated",
+      "text": "December 2026. If the website or the law changes, I'll update this page."
+    }
   },
   "agb": {
     "title": "General Terms and Conditions of Travel – sendero bike trails",
@@ -1199,10 +1273,11 @@
     }
   },
   "cookieBanner": {
-    "text": "We use cookies to understand how you use our site and make it better.",
+    "text": "With your consent, PostHog sets cookies and records how you use the site. It shows me what works well and what doesn’t. You can change this at any time.",
     "accept": "Accept",
     "decline": "Decline",
-    "learnMore": "Privacy Policy"
+    "learnMore": "Privacy Policy",
+    "ariaLabel": "Cookie settings"
   },
   "anfragenPage": {
     "title": "Request a Trip",

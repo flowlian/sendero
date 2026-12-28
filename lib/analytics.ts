@@ -12,7 +12,16 @@ export function hasAnalyticsConsent(): boolean {
  */
 export function initPostHog(): void {
   const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-  if (!key || posthog.__loaded || !hasAnalyticsConsent()) return;
+  if (!key || !hasAnalyticsConsent()) return;
+
+  if (posthog.__loaded) {
+    // The visitor declined earlier on this page and has now accepted again.
+    if (posthog.has_opted_out_capturing()) {
+      posthog.opt_in_capturing();
+      posthog.startSessionRecording();
+    }
+    return;
+  }
 
   posthog.init(key, {
     api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || '/ingest',
@@ -21,6 +30,8 @@ export function initPostHog(): void {
     capture_pageleave: true,
     capture_exceptions: true,
     persistence: 'localStorage+cookie',
+    // Withdrawing consent also deletes the cookie and turns storage off.
+    opt_out_persistence_by_default: true,
     session_recording: {
       maskAllInputs: true,
     },
@@ -32,8 +43,20 @@ export function initPostHog(): void {
   });
 }
 
+/** Stops tracking and recording and deletes what PostHog stored on the device. */
+export function stopPostHog(): void {
+  if (posthog.__loaded) {
+    posthog.stopSessionRecording();
+    posthog.opt_out_capturing();
+    posthog.reset();
+  }
+  Object.keys(sessionStorage)
+    .filter((name) => name.startsWith('ph_'))
+    .forEach((name) => sessionStorage.removeItem(name));
+}
+
 /** Records a page view, starting PostHog first if needed. Does nothing without consent. */
 export function capturePageView(url: string): void {
   initPostHog();
-  if (posthog.__loaded) posthog.capture('$pageview', { $current_url: url });
+  if (posthog.__loaded && hasAnalyticsConsent()) posthog.capture('$pageview', { $current_url: url });
 }
