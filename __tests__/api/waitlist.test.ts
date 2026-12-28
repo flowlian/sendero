@@ -7,11 +7,14 @@
 import { NextRequest } from 'next/server';
 import type { WaitlistFormData } from '@/lib/types/database';
 
+// The route creates its Resend client on import
+process.env.RESEND_API_KEY = 'test-resend-key';
+
 // Mock resend BEFORE importing the route (prevents TextEncoder error from postal-mime)
 jest.mock('resend', () => ({
   Resend: jest.fn().mockImplementation(() => ({
     emails: {
-      send: jest.fn().mockResolvedValue({ id: 'mock-email-id' }),
+      send: jest.fn().mockResolvedValue({ data: { id: 'mock-email-id' }, error: null }),
     },
   })),
 }));
@@ -393,7 +396,7 @@ describe('POST /api/waitlist', () => {
   });
 
   describe('Error handling', () => {
-    it('should handle JSON parsing errors with 500', async () => {
+    it('should handle JSON parsing errors with 400', async () => {
       const request = {
         json: async () => {
           throw new Error('Invalid JSON');
@@ -403,9 +406,9 @@ describe('POST /api/waitlist', () => {
       const response = await POST(request, { params: Promise.resolve({ locale: 'en' }) });
       const data = await response.json();
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(400);
       expect(data.success).toBe(false);
-      expect(data.error).toBe('An unexpected error occurred. Please try again.');
+      expect(data.error).toBe('Invalid request body');
     });
 
     it('should handle unexpected fetch errors with 500', async () => {
@@ -422,11 +425,8 @@ describe('POST /api/waitlist', () => {
 
     it('should log unexpected errors to console', async () => {
       const error = new Error('Unexpected error');
-      const request = {
-        json: async () => {
-          throw error;
-        },
-      } as unknown as NextRequest;
+      (global.fetch as jest.Mock).mockRejectedValueOnce(error);
+      const request = createRequest(validFormData);
 
       await POST(request, { params: Promise.resolve({ locale: 'en' }) });
 

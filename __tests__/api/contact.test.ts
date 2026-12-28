@@ -22,7 +22,7 @@ jest.mock('next/server', () => ({
 }));
 
 // Mock Resend
-const mockEmailSend = jest.fn().mockResolvedValue({ id: 'mock-email-id' });
+const mockEmailSend = jest.fn().mockResolvedValue({ data: { id: 'mock-email-id' }, error: null });
 jest.mock('resend', () => ({
   Resend: jest.fn().mockImplementation(() => ({
     emails: {
@@ -58,7 +58,7 @@ describe('POST /api/contact', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockEmailSend.mockClear();
-    mockEmailSend.mockResolvedValue({ id: 'mock-email-id' });
+    mockEmailSend.mockResolvedValue({ data: { id: 'mock-email-id' }, error: null });
     process.env.RESEND_API_KEY = 'test-api-key';
   });
 
@@ -212,17 +212,17 @@ describe('POST /api/contact', () => {
     });
   });
 
-  describe('Email errors (non-fatal)', () => {
-    it('should return 201 even if email sending fails', async () => {
-      mockEmailSend.mockRejectedValueOnce(new Error('Email service unavailable'));
+  describe('Email errors', () => {
+    it('should return 502 if email sending fails', async () => {
+      mockEmailSend.mockResolvedValueOnce({ data: null, error: { message: 'Email service unavailable' } });
 
       const request = createRequest(validFormData, 'en');
 
       const response = await POST(request, { params: Promise.resolve({ locale: 'en' }) });
       const data = await response.json();
 
-      expect(response.status).toBe(201);
-      expect(data.success).toBe(true);
+      expect(response.status).toBe(502);
+      expect(data.success).toBe(false);
     });
 
     it('should log email errors but not return them to client', async () => {
@@ -247,7 +247,7 @@ describe('POST /api/contact', () => {
         status: 'fail',
         error: 'Email service error',
       });
-      expect(data.error).toBeUndefined();
+      expect(data.error).not.toContain('Email service error');
     });
   });
 
@@ -273,18 +273,22 @@ describe('POST /api/contact', () => {
       const response = await POST(request, { params: Promise.resolve({ locale: 'en' }) });
       const data = await response.json();
 
-      expect(response.status).toBe(500);
+      expect(response.status).toBe(400);
       expect(data.success).toBe(false);
-      expect(data.error).toBe('An unexpected error occurred. Please try again.');
+      expect(data.error).toBe('Invalid request body');
     });
 
-    it('should accept very long messages (no max length validation)', async () => {
+    it('should accept messages up to 5000 characters and reject longer ones', async () => {
       const longMessage = 'A'.repeat(5000);
       const request = createRequest({ ...validFormData, message: longMessage }, 'en');
 
       const response = await POST(request, { params: Promise.resolve({ locale: 'en' }) });
 
       expect(response.status).toBe(201);
+
+      const tooLong = createRequest({ ...validFormData, message: `${longMessage}A` }, 'en');
+      const rejected = await POST(tooLong, { params: Promise.resolve({ locale: 'en' }) });
+      expect(rejected.status).toBe(400);
     });
 
     it('should preserve special characters in message', async () => {

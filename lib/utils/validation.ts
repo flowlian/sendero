@@ -11,12 +11,26 @@ export interface ValidationError {
   message: string;
 }
 
+export const MAX_EMAIL_LENGTH = 254;
+export const MAX_NAME_LENGTH = 100;
+export const MAX_MESSAGE_LENGTH = 5000;
+
 /**
- * Validates email format using a simple regex
+ * Validates email format. Letters of any script are allowed (e.g. müller.de).
+ * Addresses end up in Google Sheets, so they can't start with = + - @ or contain
+ * quotes, brackets or commas: that would let a visitor inject a formula.
  */
 export function isValidEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
+  if (typeof email !== 'string' || email.length > MAX_EMAIL_LENGTH) return false;
+  return /^[\p{L}\p{N}_][\p{L}\p{N}._%+'-]*@(?:[\p{L}\p{N}][\p{L}\p{N}-]*\.)+\p{L}[\p{L}\p{N}-]+$/u.test(email);
+}
+
+/**
+ * Collapses line breaks, control characters and repeated spaces, for values that go
+ * into an email subject or a single line of an email.
+ */
+export function toSingleLine(value: string): string {
+  return value.replace(/[\s\p{Cc}]+/gu, ' ').trim();
 }
 
 /**

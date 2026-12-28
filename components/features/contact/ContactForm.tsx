@@ -73,7 +73,7 @@ export function ContactForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        setGeneralError(data.error || tValidation('generalError'));
+        setGeneralError((response.status === 400 && data.error) || tValidation('generalError'));
         return;
       }
 

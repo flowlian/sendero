@@ -50,6 +50,7 @@ export default [
         sessionStorage: 'readonly',
         navigator: 'readonly',
         fetch: 'readonly',
+        AbortSignal: 'readonly',
         setTimeout: 'readonly',
         setInterval: 'readonly',
         clearTimeout: 'readonly',

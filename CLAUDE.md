@@ -20,7 +20,6 @@
 | **FAQ Page**           | ✅ Complete | FAQ with accordion                             |
 | **Thank You Page**     | ✅ Complete | Confirmation with share functionality          |
 | **Email (Resend)**     | ✅ Complete | Waitlist confirmation + contact notifications  |
-| **Feedback System**    | ✅ Complete | Floating feedback button → Google Sheets       |
 | **Password Protection**| ✅ Complete | Optional site-wide password gate (iron-session)|
 | **Internationalization** | ✅ Complete | Trilingual support (EN, DE, ES)              |
 | **CI/CD Pipeline**     | ✅ Complete | GitHub Actions, automated testing & deployment |
@@ -60,8 +59,7 @@ npm run test:all            # Run Jest + Playwright tests
   │   │   └── sendero-del-tigre/  # Individual trail page
   │   └── api/
   │       ├── waitlist/     # Waitlist API → Google Sheets + Resend email
-  │       ├── contact/      # Contact API → Supabase + Resend email
-  │       └── feedback/     # Feedback API → Google Sheets
+  │       └── contact/      # Contact API → Resend email
   ├── api/auth/             # Auth routes (login/logout for password protection)
   ├── login/                # Login page (password protection)
   ├── layout.tsx            # Root layout
@@ -79,7 +77,6 @@ npm run test:all            # Run Jest + Playwright tests
   └── features/
       ├── waitlist/         # WaitlistForm component
       ├── contact/          # ContactForm component
-      ├── feedback/         # FeedbackModal, FloatingFeedbackButton
       ├── trails/           # Trail components (TrailCard, TrailMap, etc.)
       ├── trailsMap/        # Trails overview map (Leaflet)
       ├── tourGrid/         # Tour grid display
@@ -93,7 +90,7 @@ npm run test:all            # Run Jest + Playwright tests
   ├── email/                # Email templates (contactEmail.ts)
   ├── i18n/                 # Internationalization config
   ├── supabase/             # Supabase client
-  ├── types/                # TypeScript types (database, feedback, trails)
+  ├── types/                # TypeScript types (database, trails)
   └── utils/                # Validation & utility functions
 
 📁 supabase/
@@ -129,7 +126,6 @@ middleware.ts               # Locale detection, routing & password protection
 - ✅ Waitlist signup form (email → Google Sheets + Resend confirmation email)
 - ✅ Contact form (→ Supabase + Resend notification email)
 - ✅ Trail pages with maps (Leaflet/GPX), elevation charts, galleries
-- ✅ Floating feedback widget (→ Google Sheets)
 - ✅ Thank you page with social sharing
 - ✅ Optional password protection (iron-session)
 - ✅ About page, FAQ page
@@ -182,18 +178,14 @@ middleware.ts               # Locale detection, routing & password protection
 - ✅ About page (`/about`)
 - ✅ FAQ page with accordion component (`/faq`)
 
-#### Feedback System
-- ✅ Floating feedback button (site-wide)
-- ✅ Feedback modal with category + message
-- ✅ Data sent to Google Sheets via webhook
-- ✅ Supabase edge function for feedback (alternative path)
-
 #### Email (Resend)
 - ✅ **Waitlist confirmation** — HTML email sent to new signups from `RESEND_FROM_EMAIL` (fallback: `noreply@senderobiketrails.com`)
 - ✅ **Contact form notification** — plain text email sent to `info@senderobiketrails.com` from `Sendero Contact Form <contact@senderobiketrails.com>` (hardcoded)
 - ✅ Resend SDK v6.9.2 (`resend` npm package)
 - ✅ Configured via `RESEND_API_KEY` env var; `RESEND_FROM_EMAIL` used by waitlist route only
-- ✅ Non-blocking — email failures are logged but don't break form submissions
+- ✅ Anfragen + contact: the email is the only copy, so a failed send returns 502 and the form shows an error
+- ✅ Waitlist: the signup is already in the sheet, so a failed confirmation email is only logged
+- ❗ Resend returns failures in `error` instead of throwing: always check it
 
 #### Password Protection
 - ✅ Optional site-wide password gate using `iron-session`
@@ -204,7 +196,7 @@ middleware.ts               # Locale detection, routing & password protection
 
 #### API & Database
 - ✅ Supabase for contact submissions and feedback storage
-- ✅ Google Sheets webhook for waitlist signups and feedback
+- ✅ Google Sheets webhook for waitlist signups
 - ✅ Supabase RLS policies (anonymous INSERT, block SELECT/UPDATE/DELETE)
 - ✅ 8 SQL migrations (001-008)
 - ✅ Supabase edge function for feedback with Linear integration
@@ -269,7 +261,7 @@ Dein, Deine, Deinen, Deinem, Deiner, Deines**. Never write them lowercase.
 ### Backend - ✅ Implemented
 
 - **Supabase (PostgreSQL)** - Database (contact submissions, feedback)
-- **Google Sheets (Apps Script webhook)** - Waitlist signups + feedback storage
+- **Google Sheets (Apps Script webhook)** - Waitlist signups
 - **Resend** - Transactional email (waitlist confirmation + contact notifications)
 - **iron-session** - Optional password protection
 - **Row-Level Security (RLS)** - Supabase data access control
@@ -430,14 +422,13 @@ const t = useTranslations('form');
 
 The app uses a **hybrid storage approach**:
 
-- **Google Sheets** (via Apps Script webhook) — Waitlist signups and feedback
+- **Google Sheets** (via Apps Script webhook) — Waitlist signups
 - **Supabase (PostgreSQL)** — Contact form submissions and feedback (with RLS)
 
 ### Google Sheets Integration
 
-Waitlist signups and feedback are sent to Google Sheets via `GOOGLE_SHEETS_WEBHOOK_URL`:
+Waitlist signups are sent to Google Sheets via `GOOGLE_SHEETS_WEBHOOK_URL`:
 - Waitlist route sends `{ email }` to the webhook
-- Feedback route sends `{ type: 'feedback', category, message }` to the webhook
 
 ### Supabase Tables
 
@@ -626,10 +617,10 @@ npm run test:all            # Jest + Playwright
 
 **Test Files (34 Jest + 1 Playwright):**
 
-- `__tests__/unit/` — Validation, contact email, difficulty, feedback, trails, translations
+- `__tests__/unit/` — Validation, contact email, difficulty, rate limit, trails, translations
 - `__tests__/api/` — Waitlist, contact, logout API route tests
 - `__tests__/components/ui/` — Button, Input, Card, Checkbox, Select, etc.
-- `__tests__/components/features/` — Carousel, ContactForm, FAQ, Feedback, TourGrid, TrailsMap
+- `__tests__/components/features/` — Carousel, ContactForm, FAQ, TourGrid, TrailsMap
 - `__tests__/components/layout/` — Footer
 - `__tests__/components/home/` — HomePageSections
 - `e2e/waitlist-flow.spec.ts` — Playwright e2e test
@@ -721,7 +712,7 @@ All tokens are imported into [tailwind.config.ts](tailwind.config.ts) and availa
 
 **Feature Components:**
 
-- WaitlistForm, ContactForm, FeedbackModal, FloatingFeedbackButton
+- WaitlistForm, ContactForm
 - TrailCard, TrailMap, TrailHero, TrailGallery, ElevationChart
 - TrailBookingCTA, TrailStory, WaypointsTimeline, BackToTrails, ExperiencesGrid
 - TrailsOverviewMap, TrailsMapSection
@@ -913,7 +904,6 @@ git push origin development
 - ✅ Thank you page
 - ✅ Trail pages with maps
 - ✅ About & FAQ pages
-- ✅ Feedback system
 - ✅ Password protection
 - ✅ CI/CD pipeline
 
@@ -973,8 +963,11 @@ git push origin development
 - Supabase RLS blocks all reads from API (secure)
 - Form validation happens both client-side and server-side
 - Environment variables must be prefixed with `NEXT_PUBLIC_` for browser access
-- Resend emails are non-blocking — failures don't break form submissions
-- Google Sheets webhook URL is required for waitlist and feedback routes
+- Google Sheets webhook URL is required for the waitlist route
+- Form routes and login allow 5 requests per 10 minutes per IP (`lib/utils/rateLimit.ts`), counted per server instance; the site-wide limit is a Vercel Firewall rule
+- `isValidEmail` also blocks spreadsheet formulas, because emails are written to Google Sheets
+- PostHog stays off until the visitor accepts the cookie banner
+- The feedback widget and its API were removed in December 2026; the Supabase edge function and migration 008 are leftovers
 - Password protection is opt-in via `PASSWORD_PROTECTION_ENABLED` env var
 - Trail maps use Leaflet with GPX file support
 

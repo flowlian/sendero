@@ -171,7 +171,7 @@ describe('AnfragenForm', () => {
       level: 'beginner',
       message: '',
       mailingList: false,
-      company: '',
+      referral_note: '',
       locale: 'de',
       source: 'anfrage-page',
     });
