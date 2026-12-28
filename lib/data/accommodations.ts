@@ -1,8 +1,9 @@
 import { CASA_TACAY_REST_DAY_ANCHOR } from '@/lib/data/senderos';
 
 /**
- * The houses a group can stay in: one of them for the whole trip, depending on
- * availability. Texts live in messages/*.json under `accommodation.houses.<key>`.
+ * The houses a group can stay in. Texts live in messages/*.json under
+ * `accommodation.houses.<key>`. A second house, Hacienda Caporal, waits in
+ * content-drafts/hacienda-caporal.json.
  */
 export interface AccommodationActivity {
   /** Messages key: `activities.<key>.title` and `.text` */
@@ -47,12 +48,5 @@ export const accommodations: Accommodation[] = [
       key,
       photo: `/images/casa-tacay/${key}.webp`,
     })),
-  },
-  {
-    // TODO: real text, photos and activities from Julian; the messages are marked placeholders
-    key: 'haciendaCaporal',
-    anchor: 'hacienda-caporal',
-    photos: [],
-    activities: [{ key: 'one' }, { key: 'two' }, { key: 'three' }, { key: 'four' }],
   },
 ];

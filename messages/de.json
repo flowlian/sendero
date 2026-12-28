@@ -849,7 +849,7 @@
   },
   "accommodation": {
     "heading": "Dein Zuhause in den Bergen",
-    "availability": "Deine Gruppe wohnt die ganze Reise über in einem dieser beiden Häuser. In welchem, hängt davon ab, was zu Deinem Termin verfügbar ist.",
+    "availability": "Deine Gruppe wohnt die ganze Reise über in der Casa Tacay. Ist sie zu Deinem Termin nicht verfügbar, finden wir eine andere Unterkunft, die zur Reise passt und auf dem gleichen Niveau liegt.",
     "houses": {
       "casaTacay": {
         "name": "Casa Tacay",
@@ -864,7 +864,7 @@
           "08": "Zwei Menschen mit Pflückeimern kommen lachend aus dem Kaffeefeld",
           "09": "Vier Menschen von hinten vor hohem Bambus, eine Person mit Strohhut"
         },
-        "intro": "Die Casa Tacay ist eines unserer beiden Häuser in den Bergen: ein Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für unsere Gruppe. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen.",
+        "intro": "Die Casa Tacay ist unser Zuhause in den Bergen: ein Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für unsere Gruppe. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen.",
         "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
         "activities": {
           "yoga": {
@@ -882,30 +882,6 @@
           "birds": {
             "title": "Vogelbeobachtung",
             "text": "Vogelbeobachtung auf einem ruhigen Spaziergang über die Finca."
-          }
-        }
-      },
-      "haciendaCaporal": {
-        "name": "Hacienda Caporal",
-        "photoAlt": "[Platzhalter] Foto der Hacienda Caporal",
-        "intro": "[Platzhalter] Hier steht, was die Hacienda Caporal ausmacht: Lage, Geschichte und die Menschen, die dort leben.",
-        "unwind": "[Platzhalter] Hier stehen Zimmer, Gemeinschaftsräume, Aussicht und Essen.",
-        "activities": {
-          "one": {
-            "title": "[Platzhalter] Aktivität 1",
-            "text": "[Platzhalter] Aktivität 1."
-          },
-          "two": {
-            "title": "[Platzhalter] Aktivität 2",
-            "text": "[Platzhalter] Aktivität 2."
-          },
-          "three": {
-            "title": "[Platzhalter] Aktivität 3",
-            "text": "[Platzhalter] Aktivität 3."
-          },
-          "four": {
-            "title": "[Platzhalter] Aktivität 4",
-            "text": "[Platzhalter] Aktivität 4."
           }
         }
       }
@@ -1017,8 +993,8 @@
       {
         "question": "Wo und wie wohne ich während der Reise?",
         "paragraphs": [
-          "In einem von zwei Häusern in den Bergen bei Pereira: der Casa Tacay oder der Hacienda Caporal. Deine Gruppe bleibt die ganze Reise im selben Haus: Du packst Deinen Koffer einmal aus und erst bei der Abreise wieder ein. Welches es wird, hängt von der Verfügbarkeit ab.",
-          "Alle Zimmer haben ein eigenes Bad, im Haus gibt es WLAN. Reist Du allein und möchtest ein Einzelzimmer, kostet das 300 € Aufpreis. Sind beide Häuser zu Deinem Termin belegt, finden wir für Dich eine Unterkunft auf gleichem Niveau."
+          "In der Casa Tacay, einem Familienhaus in den Bergen bei Pereira. Deine Gruppe bleibt die ganze Reise dort: Du packst Deinen Koffer einmal aus und erst bei der Abreise wieder ein.",
+          "Alle Zimmer haben ein eigenes Bad, im Haus gibt es WLAN. Reist Du allein und möchtest ein Einzelzimmer, kostet das 300 € Aufpreis. Ist die Casa Tacay zu Deinem Termin belegt, finden wir für Dich eine passende Unterkunft auf gleichem Niveau."
         ]
       },
       {

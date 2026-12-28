@@ -27,22 +27,20 @@ jest.mock('@/components/ui/Container', () => ({
 }));
 
 const casa = 'accommodation.houses.casaTacay';
-const caporal = 'accommodation.houses.haciendaCaporal';
 
 describe('AccommodationSection', () => {
-  it('opens with the heading and says the house depends on availability', () => {
+  it('opens with the heading and says what happens when the house is not available', () => {
     render(<AccommodationSection />);
     expect(screen.getByRole('heading', { level: 2, name: 'accommodation.heading' })).toBeInTheDocument();
     expect(screen.getByText('accommodation.availability')).toBeInTheDocument();
   });
 
-  it.each([
-    [casa, 'casa-tacay'],
-    [caporal, 'hacienda-caporal'],
-  ])('shows %s with photos, two paragraphs and four activities', (ns, anchor) => {
+  it('shows Casa Tacay as the only house, with photos, two paragraphs and four activities', () => {
     render(<AccommodationSection />);
+    const ns = casa;
+    expect(screen.getAllByRole('article')).toHaveLength(1);
     const house = screen.getByRole('article', { name: `${ns}.name` });
-    expect(house).toHaveAttribute('id', anchor);
+    expect(house).toHaveAttribute('id', 'casa-tacay');
     expect(within(house).getByTestId('carousel')).toHaveTextContent(`${ns}.name`);
     expect(within(house).getByText(`${ns}.intro`).parentElement).toBe(
       within(house).getByText(`${ns}.unwind`).parentElement

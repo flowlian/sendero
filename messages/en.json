@@ -849,7 +849,7 @@
   },
   "accommodation": {
     "heading": "Your home in the mountains",
-    "availability": "Your group stays in one of these two houses for the whole trip. Which one depends on availability for your dates.",
+    "availability": "Your group stays at Casa Tacay for the whole trip. If it isn't available on your dates, we'll find another place that suits the trip and is of the same standard.",
     "houses": {
       "casaTacay": {
         "name": "Casa Tacay",
@@ -864,7 +864,7 @@
           "08": "Two people with picking buckets walk out of the coffee field",
           "09": "Four people seen from behind in front of tall bamboo, one in a straw hat"
         },
-        "intro": "Casa Tacay is one of our two houses in the mountains: a family home surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
+        "intro": "Casa Tacay is our home in the mountains: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
         "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
         "activities": {
           "yoga": {
@@ -882,30 +882,6 @@
           "birds": {
             "title": "Birdwatching",
             "text": "Birdwatching on a quiet walk across the finca."
-          }
-        }
-      },
-      "haciendaCaporal": {
-        "name": "Hacienda Caporal",
-        "photoAlt": "[Placeholder] Photo of Hacienda Caporal",
-        "intro": "[Placeholder] What makes Hacienda Caporal special: the setting, its history and the people who live there.",
-        "unwind": "[Placeholder] Rooms, shared spaces, views and food.",
-        "activities": {
-          "one": {
-            "title": "[Placeholder] Activity 1",
-            "text": "[Placeholder] Activity 1."
-          },
-          "two": {
-            "title": "[Placeholder] Activity 2",
-            "text": "[Placeholder] Activity 2."
-          },
-          "three": {
-            "title": "[Placeholder] Activity 3",
-            "text": "[Placeholder] Activity 3."
-          },
-          "four": {
-            "title": "[Placeholder] Activity 4",
-            "text": "[Placeholder] Activity 4."
           }
         }
       }
@@ -1017,8 +993,8 @@
       {
         "question": "Where and how do I stay during the trip?",
         "paragraphs": [
-          "In one of two houses in the mountains near Pereira: Casa Tacay or Hacienda Caporal. Your group stays in the same house for the whole trip: you unpack once and only pack again when you leave. Which house it is depends on availability.",
-          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should both houses be full on your dates, we'll find you accommodation of the same standard."
+          "At Casa Tacay, a family house in the mountains near Pereira. Your group stays there for the whole trip: you unpack once and only pack again when you leave.",
+          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should Casa Tacay be full on your dates, we'll find you suitable accommodation of the same standard."
         ]
       },
       {

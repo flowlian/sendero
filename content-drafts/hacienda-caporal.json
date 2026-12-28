@@ -1,0 +1,96 @@
+{
+  "_note": "Second house, hidden since 2026-12-28: the site goes live with Casa Tacay only. Not imported anywhere on purpose, because every text in messages/*.json is sent to the browser. To bring it back: fill in the real texts, copy messages.<locale> to accommodation.houses.haciendaCaporal in messages/<locale>.json, add `accommodation` (with photos) to lib/data/accommodations.ts, and reword accommodation.availability, the Casa Tacay intro and the trip FAQ answer on where guests stay.",
+  "accommodation": {
+    "key": "haciendaCaporal",
+    "anchor": "hacienda-caporal",
+    "photos": [],
+    "activities": [
+      {
+        "key": "one"
+      },
+      {
+        "key": "two"
+      },
+      {
+        "key": "three"
+      },
+      {
+        "key": "four"
+      }
+    ]
+  },
+  "messages": {
+    "de": {
+      "name": "Hacienda Caporal",
+      "photoAlt": "[Platzhalter] Foto der Hacienda Caporal",
+      "intro": "[Platzhalter] Hier steht, was die Hacienda Caporal ausmacht: Lage, Geschichte und die Menschen, die dort leben.",
+      "unwind": "[Platzhalter] Hier stehen Zimmer, Gemeinschaftsräume, Aussicht und Essen.",
+      "activities": {
+        "one": {
+          "title": "[Platzhalter] Aktivität 1",
+          "text": "[Platzhalter] Aktivität 1."
+        },
+        "two": {
+          "title": "[Platzhalter] Aktivität 2",
+          "text": "[Platzhalter] Aktivität 2."
+        },
+        "three": {
+          "title": "[Platzhalter] Aktivität 3",
+          "text": "[Platzhalter] Aktivität 3."
+        },
+        "four": {
+          "title": "[Platzhalter] Aktivität 4",
+          "text": "[Platzhalter] Aktivität 4."
+        }
+      }
+    },
+    "en": {
+      "name": "Hacienda Caporal",
+      "photoAlt": "[Placeholder] Photo of Hacienda Caporal",
+      "intro": "[Placeholder] What makes Hacienda Caporal special: the setting, its history and the people who live there.",
+      "unwind": "[Placeholder] Rooms, shared spaces, views and food.",
+      "activities": {
+        "one": {
+          "title": "[Placeholder] Activity 1",
+          "text": "[Placeholder] Activity 1."
+        },
+        "two": {
+          "title": "[Placeholder] Activity 2",
+          "text": "[Placeholder] Activity 2."
+        },
+        "three": {
+          "title": "[Placeholder] Activity 3",
+          "text": "[Placeholder] Activity 3."
+        },
+        "four": {
+          "title": "[Placeholder] Activity 4",
+          "text": "[Placeholder] Activity 4."
+        }
+      }
+    },
+    "es": {
+      "name": "Hacienda Caporal",
+      "photoAlt": "[Por completar] Foto de la Hacienda Caporal",
+      "intro": "[Por completar] Lo que hace especial a la Hacienda Caporal: el lugar, su historia y las personas que viven allí.",
+      "unwind": "[Por completar] Habitaciones, espacios comunes, vista y comida.",
+      "activities": {
+        "one": {
+          "title": "[Por completar] Actividad 1",
+          "text": "[Por completar] Actividad 1."
+        },
+        "two": {
+          "title": "[Por completar] Actividad 2",
+          "text": "[Por completar] Actividad 2."
+        },
+        "three": {
+          "title": "[Por completar] Actividad 3",
+          "text": "[Por completar] Actividad 3."
+        },
+        "four": {
+          "title": "[Por completar] Actividad 4",
+          "text": "[Por completar] Actividad 4."
+        }
+      }
+    }
+  }
+}

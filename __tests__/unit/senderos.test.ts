@@ -149,6 +149,13 @@ describe('sendero data', () => {
   });
 });
 
+describe('Hacienda Caporal', () => {
+  // Every message is sent to the browser, so a hidden house must not be in there at all
+  it.each(Object.entries(locales))('stays out of the messages in %s, placeholders included', (_, messages) => {
+    expect(JSON.stringify(messages)).not.toMatch(/Caporal|\[Platzhalter\]|\[Placeholder\]|\[Por completar\]/);
+  });
+});
+
 describe('Casa Tacay copy', () => {
   it.each(Object.entries(locales))('is complete in %s, names no hosts and has no dashes', (_, messages) => {
     const c = (messages as typeof en).accommodation.houses.casaTacay;

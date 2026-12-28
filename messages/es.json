@@ -849,7 +849,7 @@
   },
   "accommodation": {
     "heading": "Tu casa en las montañas",
-    "availability": "Tu grupo se queda durante todo el viaje en una de estas dos casas. Cuál de ellas depende de la disponibilidad en tus fechas.",
+    "availability": "Tu grupo se queda durante todo el viaje en la Casa Tacay. Si no está disponible en tus fechas, buscamos otro alojamiento que encaje con el viaje y sea del mismo nivel.",
     "houses": {
       "casaTacay": {
         "name": "Casa Tacay",
@@ -864,7 +864,7 @@
           "08": "Dos personas con baldes de recolección salen del cafetal",
           "09": "Cuatro personas de espaldas frente a guaduas altas, una con sombrero de paja"
         },
-        "intro": "Casa Tacay es una de nuestras dos casas en la montaña: una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí la abren a nuestro grupo. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar.",
+        "intro": "Casa Tacay es nuestro hogar en la montaña: una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí la abren a nuestro grupo. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar.",
         "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
         "activities": {
           "yoga": {
@@ -882,30 +882,6 @@
           "birds": {
             "title": "Avistamiento de aves",
             "text": "Avistamiento de aves en una caminata tranquila por la finca."
-          }
-        }
-      },
-      "haciendaCaporal": {
-        "name": "Hacienda Caporal",
-        "photoAlt": "[Por completar] Foto de la Hacienda Caporal",
-        "intro": "[Por completar] Lo que hace especial a la Hacienda Caporal: el lugar, su historia y las personas que viven allí.",
-        "unwind": "[Por completar] Habitaciones, espacios comunes, vista y comida.",
-        "activities": {
-          "one": {
-            "title": "[Por completar] Actividad 1",
-            "text": "[Por completar] Actividad 1."
-          },
-          "two": {
-            "title": "[Por completar] Actividad 2",
-            "text": "[Por completar] Actividad 2."
-          },
-          "three": {
-            "title": "[Por completar] Actividad 3",
-            "text": "[Por completar] Actividad 3."
-          },
-          "four": {
-            "title": "[Por completar] Actividad 4",
-            "text": "[Por completar] Actividad 4."
           }
         }
       }
@@ -1017,8 +993,8 @@
       {
         "question": "¿Dónde y cómo me alojo durante el viaje?",
         "paragraphs": [
-          "En una de dos casas en la montaña cerca de Pereira: la Casa Tacay o la Hacienda Caporal. Tu grupo se queda todo el viaje en la misma casa: deshaces la maleta una vez y solo la vuelves a hacer al despedirte. Cuál de las dos será depende de la disponibilidad.",
-          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si ninguna de las dos casas tiene disponibilidad en tus fechas, te buscamos un alojamiento del mismo nivel."
+          "En la Casa Tacay, una casa familiar en la montaña cerca de Pereira. Tu grupo se queda allí todo el viaje: deshaces la maleta una vez y solo la vuelves a hacer al despedirte.",
+          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si la Casa Tacay no tiene disponibilidad en tus fechas, te buscamos un alojamiento adecuado del mismo nivel."
         ]
       },
       {

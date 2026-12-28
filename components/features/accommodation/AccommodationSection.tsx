@@ -73,7 +73,7 @@ function House({ house }: { house: Accommodation }) {
   );
 }
 
-/** Where the group stays: one of these houses for the whole trip, depending on availability. */
+/** Where the group stays for the whole trip, and what happens when the house is not available. */
 export function AccommodationSection() {
   const t = useTranslations('accommodation');
 
