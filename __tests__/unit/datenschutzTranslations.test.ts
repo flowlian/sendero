@@ -30,4 +30,10 @@ describe('datenschutz translations', () => {
     const text = JSON.stringify([de.datenschutz, de.cookieBanner]);
     expect(text).not.toMatch(/\b(du|dich|dir|dein|deine|deinen|deinem|deiner|deines)\b/);
   });
+
+  it('speaks as sendero bike trails, never in the first person singular', () => {
+    expect(JSON.stringify([de.datenschutz, de.cookieBanner])).not.toMatch(/\b(ich|mir|mich|mein\w*)\b/i);
+    expect(JSON.stringify([en.datenschutz, en.cookieBanner])).not.toMatch(/\b(I|me|my)\b/);
+    expect(JSON.stringify([es.datenschutz, es.cookieBanner])).not.toMatch(/\b(yo|me|mi|mis)\b/i);
+  });
 });

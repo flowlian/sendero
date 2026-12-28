@@ -1033,7 +1033,6 @@
   },
   "datenschutz": {
     "title": "Datenschutz\u00aderklärung",
-    "intro": "Schön, dass Du hier bist. Auf dieser Seite steht, welche Daten ich von Dir verarbeite, wofür, wie lange und welche Rechte Du hast.",
     "controller": {
       "title": "Verantwortlicher",
       "city": "10247 Berlin, Deutschland",
@@ -1041,96 +1040,29 @@
     },
     "visit": {
       "title": "Besuch der Website",
-      "paragraphs": [
-        "Die Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf verarbeitet Vercel technische Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp. Das ist nötig, um die Seite auszuliefern und sie zu schützen. Wenn Du ein Formular abschickst, wird Deine IP-Adresse außerdem für kurze Zeit im Arbeitsspeicher gehalten, um massenhafte Anfragen zu verhindern.",
-        "Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO)."
-      ]
+      "text": "Beim Aufruf unserer Website werden technische Daten wie Deine IP-Adresse verarbeitet, damit sie sicher funktioniert. Seitenaufrufe zählen wir ohne Cookies (Art. 6 Abs. 1 lit. f DSGVO)."
     },
     "requests": {
-      "title": "Anfragen und Kontakt",
-      "paragraphs": [
-        "Wenn Du eine Reise anfragst, verarbeite ich Deinen Vornamen und Deine E-Mail-Adresse. Wunschtermine, Zahl der Reisenden, Fahrlevel und Nachricht sind freiwillig. Beim Kontaktformular sind es Name, E-Mail-Adresse, Betreff und Nachricht. Ohne E-Mail-Adresse kann ich Dir nicht antworten.",
-        "Ich nutze diese Angaben, um Dir zu antworten und Deine Reise mit Dir zu planen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Anbahnung oder Durchführung eines Vertrages), bei allgemeinen Fragen Art. 6 Abs. 1 lit. f DSGVO (mein Interesse, Deine Frage zu beantworten).",
-        "Kommt keine Reise zustande, lösche ich Deine Anfrage spätestens ein Jahr nach unserem letzten Kontakt. Bitte schreib keine Gesundheitsdaten in das Formular."
-      ]
-    },
-    "news": {
-      "title": "Nachrichten zu neuen Reisen",
-      "paragraphs": [
-        "Wenn Du es möchtest, schreibe ich Dir, sobald neue Reisen buchbar sind. Dafür speichere ich Deine E-Mail-Adresse in einer Google-Tabelle. Rechtsgrundlage ist Deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).",
-        "Du kannst Deine Einwilligung jederzeit widerrufen, eine kurze E-Mail genügt. Danach lösche ich Deine Adresse aus der Liste."
-      ]
+      "title": "Anfragen und Nachrichten",
+      "text": "Was Du uns schickst, nutzen wir, um Dir zu antworten und Deine Reise zu planen (Art. 6 Abs. 1 lit. b und f DSGVO). Kommt keine Reise zustande, löschen wir Deine Anfrage spätestens nach einem Jahr. Neuigkeiten schicken wir Dir nur mit Deiner Einwilligung, bis Du sie widerrufst (Art. 6 Abs. 1 lit. a DSGVO). WhatsApp öffnet sich erst, wenn Du darauf tippst; dann gilt dessen Datenschutzerklärung."
     },
     "trip": {
       "title": "Buchung und Reise",
-      "paragraphs": [
-        "Wenn Du eine Reise buchst, verarbeite ich die Daten, die für den Vertrag und die Durchführung nötig sind (Art. 6 Abs. 1 lit. b DSGVO). Was Unterkünfte, Guides und Transportpartner in Kolumbien dafür brauchen, gebe ich an sie weiter. Für Kolumbien gibt es keinen Angemessenheitsbeschluss der EU-Kommission. Die Weitergabe ist für Deine Reise erforderlich (Art. 49 Abs. 1 lit. b DSGVO).",
-        "Gesundheitsangaben aus dem Teilnehmerfragebogen verarbeite ich nur mit Deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), nur für Deine Sicherheit und für Notfälle. Spätestens 3 Monate nach der Reise lösche ich sie. Fotos, auf denen Du erkennbar bist, veröffentliche ich nur, wenn Du gesondert zugestimmt hast.",
-        "Vertrags- und Rechnungsdaten bewahre ich so lange auf, wie es das Handels- und Steuerrecht verlangt (Art. 6 Abs. 1 lit. c DSGVO)."
-      ]
+      "text": "Für Deine Reise geben wir nötige Daten an unsere Partner vor Ort in Kolumbien weiter (Art. 6 Abs. 1 lit. b, Art. 49 Abs. 1 lit. b DSGVO). Für Kolumbien gibt es keinen Angemessenheitsbeschluss der EU. Gesundheitsangaben verarbeiten wir nur mit Deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO) und löschen sie spätestens 3 Monate nach der Reise. Rechnungsdaten bewahren wir so lange auf, wie es das Gesetz verlangt (Art. 6 Abs. 1 lit. c DSGVO)."
     },
     "cookies": {
       "title": "Cookies und Statistik",
-      "items": [
-        {
-          "label": "Notwendig",
-          "text": "Ein Cookie merkt sich Deine Sprache. Im Speicher Deines Browsers steht außerdem, ob Du der Statistik zugestimmt hast. Beides ist für die Website erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG)."
-        },
-        {
-          "label": "Vercel Web Analytics",
-          "text": "Zählt Seitenaufrufe ohne Cookies. Besuche werden über einen Hash aus der technischen Anfrage unterschieden, der nach 24 Stunden verworfen wird. Rechtsgrundlage ist mein Interesse zu verstehen, welche Seiten gelesen werden (Art. 6 Abs. 1 lit. f DSGVO)."
-        },
-        {
-          "label": "PostHog",
-          "text": "Startet erst, wenn Du im Banner zustimmst (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). PostHog setzt dann ein Cookie und zeigt mir, welche Seiten Du besuchst und worauf Du klickst. Dein Besuch kann auch als Bildschirmaufzeichnung gespeichert werden; was Du in Felder eingibst, ist dabei unkenntlich. Technische Fehler werden ebenfalls erfasst. Die Daten liegen auf Servern in Frankfurt. Aufzeichnungen werden nach 30 Tagen gelöscht, alle anderen Ereignisse nach einem Jahr."
-        }
-      ],
-      "change": "Du kannst Deine Auswahl jederzeit ändern:"
-    },
-    "whatsapp": {
-      "title": "WhatsApp",
-      "paragraphs": [
-        "Solange Du die Website nur liest, gehen keine Daten an WhatsApp. Erst wenn Du auf einen WhatsApp-Button tippst, öffnet sich der Dienst von WhatsApp Ireland Limited (Meta). Dann gilt dessen Datenschutzerklärung. Was Du mir dort schreibst, nutze ich nur, um Dir zu antworten oder Deine Reise zu planen. Du kannst mir stattdessen immer eine E-Mail schicken."
-      ]
+      "text": "Notwendig sind nur Deine Sprache und Deine Cookie-Auswahl. Mit Deiner Einwilligung zeigt uns PostHog, wie die Website genutzt wird, auch mit Bildschirmaufzeichnungen; Deine Eingaben sind dabei unkenntlich (Art. 6 Abs. 1 lit. a DSGVO, § 25 TDDDG). Aufzeichnungen werden nach 30 Tagen gelöscht, andere Daten nach einem Jahr. Deine Auswahl kannst Du jederzeit ändern:"
     },
     "recipients": {
       "title": "Wer Deine Daten erhält",
-      "intro": "Ich verkaufe Deine Daten nicht. Diese Dienste nutze ich, um die Website und den Kontakt mit Dir zu betreiben:",
-      "items": [
-        {
-          "label": "Vercel Inc., USA",
-          "text": "Hosting und Besuchszahlen"
-        },
-        {
-          "label": "Resend (Plus Five Five, Inc.), USA",
-          "text": "Versand der Formular-E-Mails"
-        },
-        {
-          "label": "Porkbun LLC, USA",
-          "text": "Weiterleitung der E-Mails an mein Postfach"
-        },
-        {
-          "label": "Google Ireland Limited, Irland",
-          "text": "E-Mail-Postfach (Gmail) und Tabelle der Mailingliste"
-        },
-        {
-          "label": "PostHog Inc., USA, Speicherung in Deutschland",
-          "text": "Statistik, nur mit Deiner Einwilligung"
-        }
-      ],
-      "transfer": "Dabei können Daten in die USA gelangen. Vercel, Resend, Google und PostHog sind nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO)."
+      "text": "Wir verkaufen Deine Daten nicht. Dienstleister für Hosting, E-Mail, Tabellen und Statistik verarbeiten sie für unsere Website, zum Teil auch außerhalb der EU. Welche das sind und wie Deine Daten dort geschützt sind, sagen wir Dir gern auf Anfrage."
     },
     "rights": {
       "title": "Deine Rechte",
-      "overview": "Du kannst Auskunft über Deine Daten verlangen, sie berichtigen oder löschen lassen, die Verarbeitung einschränken und Deine Daten in einem gängigen Format erhalten. Eine Einwilligung kannst Du jederzeit für die Zukunft widerrufen.",
-      "objection": "Widerspruchsrecht: Soweit ich Daten auf Grundlage meines berechtigten Interesses verarbeite, kannst Du dem aus Gründen, die sich aus Deiner besonderen Situation ergeben, jederzeit widersprechen. Der Nutzung für Werbung kannst Du immer und ohne Begründung widersprechen.",
-      "contact": "Schreib mir dafür einfach an julian@senderobiketrails.com.",
-      "authority": "Du kannst Dich auch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin, www.datenschutz-berlin.de.",
-      "automated": "Entscheidungen über Dich trifft hier kein Algorithmus."
-    },
-    "updated": {
-      "title": "Stand",
-      "text": "Dezember 2026. Ändert sich etwas an der Website oder am Recht, passe ich diese Seite an."
+      "overview": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung Deiner Daten verlangen und Einwilligungen jederzeit widerrufen.",
+      "objection": "Einer Verarbeitung aus berechtigtem Interesse kannst Du aus Gründen Deiner besonderen Situation widersprechen, der Nutzung für Werbung jederzeit und ohne Begründung.",
+      "contact": "Schreib uns einfach an julian@senderobiketrails.com. Beschweren kannst Du Dich bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit."
     }
   },
   "agb": {
@@ -1587,7 +1519,7 @@
     }
   },
   "cookieBanner": {
-    "text": "Mit Deiner Zustimmung setzt PostHog Cookies. So sehe ich, wie Du die Seite benutzt und was ich besser machen kann. Du kannst das jederzeit ändern.",
+    "text": "Mit Deiner Zustimmung setzt PostHog Cookies. So sehen wir, wie Du die Seite benutzt und was wir besser machen können. Du kannst das jederzeit ändern.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "learnMore": "Datenschutz",

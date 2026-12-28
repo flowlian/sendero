@@ -1033,104 +1033,36 @@
   },
   "datenschutz": {
     "title": "Política de privacidad",
-    "intro": "Qué bueno tenerte aquí. En esta página te cuento qué datos tuyos trato, para qué, cuánto tiempo los guardo y qué derechos tienes. La versión alemana es la vinculante.",
     "controller": {
       "title": "Responsable",
       "city": "10247 Berlín, Alemania",
-      "emailLabel": "Correo"
+      "emailLabel": "Email"
     },
     "visit": {
       "title": "Visita al sitio web",
-      "paragraphs": [
-        "El sitio está alojado en Vercel Inc. (EE. UU.). Cuando abres una página, Vercel trata datos técnicos como tu dirección IP, la hora, la página y el tipo de navegador. Esto es necesario para mostrar el sitio y protegerlo. Cuando envías un formulario, tu dirección IP también se guarda en memoria por poco tiempo para evitar envíos masivos.",
-        "La base legal es mi interés legítimo en tener un sitio seguro y que funcione (art. 6.1.f RGPD)."
-      ]
+      "text": "Cuando abres nuestro sitio, se procesan datos técnicos como tu dirección IP para que funcione de forma segura. Contamos las visitas a las páginas sin cookies (art. 6.1.f RGPD)."
     },
     "requests": {
-      "title": "Solicitudes de viaje y contacto",
-      "paragraphs": [
-        "Cuando solicitas un viaje, trato tu nombre y tu correo. Las fechas, el número de viajeros, tu nivel y el mensaje son opcionales. En el formulario de contacto son tu nombre, correo, asunto y mensaje. Sin tu correo no puedo responderte.",
-        "Uso estos datos para responderte y planear el viaje contigo. La base legal es el art. 6.1.b RGPD (preparar o cumplir un contrato) y, para preguntas generales, el art. 6.1.f RGPD (mi interés en responderte).",
-        "Si el viaje no se concreta, borro tu solicitud a más tardar un año después de nuestro último contacto. Por favor no escribas datos de salud en el formulario."
-      ]
-    },
-    "news": {
-      "title": "Noticias sobre nuevos viajes",
-      "paragraphs": [
-        "Si me lo pides, te escribo cuando se puedan reservar nuevos viajes. Para eso guardo tu correo en una hoja de cálculo de Google. La base legal es tu consentimiento (art. 6.1.a RGPD).",
-        "Puedes retirar tu consentimiento cuando quieras; basta un correo corto. Después borro tu dirección de la lista."
-      ]
+      "title": "Solicitudes y mensajes",
+      "text": "Usamos lo que nos envías para responderte y planear tu viaje (art. 6.1.b y f RGPD). Si no se concreta un viaje, borramos tu solicitud a más tardar después de un año. Solo te enviamos novedades con tu consentimiento, hasta que lo retires (art. 6.1.a RGPD). WhatsApp solo se abre cuando lo tocas; desde ahí se aplica su propia política de privacidad."
     },
     "trip": {
       "title": "Reserva y viaje",
-      "paragraphs": [
-        "Cuando reservas un viaje, trato los datos necesarios para el contrato y para el viaje (art. 6.1.b RGPD). Comparto con los alojamientos, guías y transportadores en Colombia lo que necesitan para hacerlo posible. La Comisión Europea no tiene una decisión de adecuación para Colombia. La transferencia es necesaria para tu viaje (art. 49.1.b RGPD).",
-        "Los datos de salud del cuestionario de participantes solo los trato con tu consentimiento explícito (art. 9.2.a RGPD), y solo para tu seguridad y para emergencias. Los borro a más tardar 3 meses después del viaje. Solo publico fotos en las que se te reconozca si lo autorizaste por separado.",
-        "Guardo los datos de contratos y facturas durante el tiempo que exigen las leyes comerciales y tributarias (art. 6.1.c RGPD)."
-      ]
+      "text": "Para tu viaje compartimos los datos necesarios con nuestros aliados locales en Colombia (art. 6.1.b y art. 49.1.b RGPD). Para Colombia no existe una decisión de adecuación de la UE. Solo procesamos datos de salud con tu consentimiento explícito (art. 9.2.a RGPD) y los borramos a más tardar 3 meses después del viaje. Guardamos los datos de facturación el tiempo que exige la ley (art. 6.1.c RGPD)."
     },
     "cookies": {
       "title": "Cookies y estadísticas",
-      "items": [
-        {
-          "label": "Necesarias",
-          "text": "Una cookie recuerda tu idioma. Tu navegador también guarda si aceptaste las estadísticas. El sitio necesita ambas cosas (§ 25.2 n.º 2 TDDDG)."
-        },
-        {
-          "label": "Vercel Web Analytics",
-          "text": "Cuenta las visitas a las páginas sin cookies. Distingue las visitas con un hash creado a partir de la solicitud técnica, que se descarta a las 24 horas. La base legal es mi interés en entender qué páginas se leen (art. 6.1.f RGPD)."
-        },
-        {
-          "label": "PostHog",
-          "text": "Solo se activa cuando lo autorizas en el aviso (art. 6.1.a RGPD, § 25.1 TDDDG). Entonces PostHog guarda una cookie y me muestra qué páginas visitas y dónde haces clic. Tu visita también puede guardarse como grabación de pantalla; lo que escribes en los campos queda oculto. También registra errores técnicos. Los datos están en servidores en Fráncfort. Las grabaciones se borran a los 30 días y los demás eventos después de un año."
-        }
-      ],
-      "change": "Puedes cambiar tu decisión cuando quieras:"
-    },
-    "whatsapp": {
-      "title": "WhatsApp",
-      "paragraphs": [
-        "Mientras solo lees el sitio, no se envía ningún dato a WhatsApp. Solo cuando tocas un botón de WhatsApp se abre el servicio de WhatsApp Ireland Limited (Meta), y desde ahí aplica su propia política de privacidad. Lo que me escribes por ahí lo uso solo para responderte o planear tu viaje. Si prefieres, siempre puedes escribirme un correo."
-      ]
+      "text": "Solo son necesarios tu idioma y tu elección de cookies. Con tu consentimiento, PostHog nos muestra cómo se usa el sitio, también con grabaciones de pantalla; lo que escribes queda oculto (art. 6.1.a RGPD, § 25 TDDDG). Las grabaciones se borran a los 30 días y los demás datos después de un año. Puedes cambiar tu elección cuando quieras:"
     },
     "recipients": {
       "title": "Quién recibe tus datos",
-      "intro": "No vendo tus datos. Uso estos servicios para mantener el sitio y el contacto contigo:",
-      "items": [
-        {
-          "label": "Vercel Inc., EE. UU.",
-          "text": "alojamiento y número de visitas"
-        },
-        {
-          "label": "Resend (Plus Five Five, Inc.), EE. UU.",
-          "text": "envío de los correos de los formularios"
-        },
-        {
-          "label": "Porkbun LLC, EE. UU.",
-          "text": "reenvío de los correos a mi buzón"
-        },
-        {
-          "label": "Google Ireland Limited, Irlanda",
-          "text": "buzón de correo (Gmail) y hoja con la lista de correo"
-        },
-        {
-          "label": "PostHog Inc., EE. UU., con datos guardados en Alemania",
-          "text": "estadísticas, solo con tu consentimiento"
-        }
-      ],
-      "transfer": "En ese proceso algunos datos pueden llegar a EE. UU. Vercel, Resend, Google y PostHog están certificados en el EU-US Data Privacy Framework (art. 45 RGPD)."
+      "text": "No vendemos tus datos. Proveedores de alojamiento web, correo, hojas de cálculo y estadísticas los procesan para nuestro sitio, en parte también fuera de la UE. Si nos preguntas, con gusto te contamos cuáles son y cómo se protegen allí tus datos."
     },
     "rights": {
       "title": "Tus derechos",
-      "overview": "Puedes pedir acceso a tus datos, corregirlos, borrarlos, limitar su tratamiento y recibirlos en un formato común. Puedes retirar un consentimiento en cualquier momento, con efecto hacia el futuro.",
-      "objection": "Derecho de oposición: cuando trato datos con base en mi interés legítimo, puedes oponerte en cualquier momento por motivos relacionados con tu situación particular. Al uso de tus datos para publicidad puedes oponerte siempre, sin dar razones.",
-      "contact": "Solo escríbeme a julian@senderobiketrails.com.",
-      "authority": "También puedes presentar una queja ante una autoridad de protección de datos, por ejemplo la de Berlín: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlín, www.datenschutz-berlin.de.",
-      "automated": "Aquí ningún algoritmo toma decisiones sobre ti."
-    },
-    "updated": {
-      "title": "Última actualización",
-      "text": "Diciembre de 2026. Si cambia el sitio o la ley, actualizo esta página."
+      "overview": "Puedes pedir acceso a tus datos, su corrección, eliminación, limitación o traslado, y retirar cualquier consentimiento cuando quieras.",
+      "objection": "Puedes oponerte al tratamiento basado en un interés legítimo por motivos relacionados con tu situación particular, y al uso de tus datos para publicidad en cualquier momento y sin dar razones.",
+      "contact": "Escríbenos a julian@senderobiketrails.com. Puedes presentar una queja ante la autoridad de protección de datos de Berlín (Berliner Beauftragte für Datenschutz und Informationsfreiheit)."
     }
   },
   "agb": {
@@ -1587,7 +1519,7 @@
     }
   },
   "cookieBanner": {
-    "text": "Con tu permiso, PostHog guarda cookies. Así veo cómo usas el sitio y qué puedo mejorar. Puedes cambiarlo cuando quieras.",
+    "text": "Con tu permiso, PostHog guarda cookies. Así vemos cómo usas el sitio y qué podemos mejorar. Puedes cambiarlo cuando quieras.",
     "accept": "Aceptar",
     "decline": "Rechazar",
     "learnMore": "Privacidad",

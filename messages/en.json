@@ -1033,7 +1033,6 @@
   },
   "datenschutz": {
     "title": "Privacy policy",
-    "intro": "Good to have you here. This page explains which of your data I process, what for, how long I keep it and what rights you have. The German version is the binding one.",
     "controller": {
       "title": "Controller",
       "city": "10247 Berlin, Germany",
@@ -1041,96 +1040,29 @@
     },
     "visit": {
       "title": "Visiting the website",
-      "paragraphs": [
-        "The website is hosted by Vercel Inc. (USA). When you open a page, Vercel processes technical data such as your IP address, the time, the page and your browser type. This is needed to deliver the site and keep it safe. When you send a form, your IP address is also held in memory for a short time to prevent mass submissions.",
-        "The legal basis is my legitimate interest in a secure, working website (Art. 6(1)(f) GDPR)."
-      ]
+      "text": "When you open our website, technical data such as your IP address is processed so that it works safely. We count page views without cookies (Art. 6(1)(f) GDPR)."
     },
     "requests": {
-      "title": "Trip requests and contact",
-      "paragraphs": [
-        "When you request a trip, I process your first name and email address. Preferred dates, number of travellers, riding level and message are optional. For the contact form it is your name, email address, subject and message. Without an email address I can't reply to you.",
-        "I use these details to answer you and plan your trip with you. The legal basis is Art. 6(1)(b) GDPR (preparing or performing a contract) or, for general questions, Art. 6(1)(f) GDPR (my interest in answering you).",
-        "If no trip comes of it, I delete your request no later than one year after we were last in touch. Please don't put health information in the form."
-      ]
-    },
-    "news": {
-      "title": "News about new trips",
-      "paragraphs": [
-        "If you ask me to, I'll write to you as soon as new trips can be booked. For this I store your email address in a Google spreadsheet. The legal basis is your consent (Art. 6(1)(a) GDPR).",
-        "You can withdraw your consent at any time; a short email is enough. I then delete your address from the list."
-      ]
+      "title": "Requests and messages",
+      "text": "We use what you send us to answer you and plan your trip (Art. 6(1)(b) and (f) GDPR). If no trip comes of it, we delete your request after one year at the latest. We only send you news with your consent, until you withdraw it (Art. 6(1)(a) GDPR). WhatsApp only opens when you tap it; its own privacy policy then applies."
     },
     "trip": {
       "title": "Booking and travelling",
-      "paragraphs": [
-        "When you book a trip, I process the data needed for the contract and the trip itself (Art. 6(1)(b) GDPR). I pass on what hosts, guides and transport partners in Colombia need for it. The European Commission has not issued an adequacy decision for Colombia. The transfer is necessary for your trip (Art. 49(1)(b) GDPR).",
-        "I process health details from the participant questionnaire only with your explicit consent (Art. 9(2)(a) GDPR), and only for your safety and for emergencies. I delete them no later than 3 months after the trip. I only publish photos in which you can be recognised if you have agreed separately.",
-        "I keep contract and invoice data for as long as commercial and tax law requires (Art. 6(1)(c) GDPR)."
-      ]
+      "text": "For your trip, we pass the necessary data on to our local partners in Colombia (Art. 6(1)(b), Art. 49(1)(b) GDPR). There is no EU adequacy decision for Colombia. We process health details only with your explicit consent (Art. 9(2)(a) GDPR) and delete them no later than 3 months after the trip. We keep invoice data for as long as the law requires (Art. 6(1)(c) GDPR)."
     },
     "cookies": {
       "title": "Cookies and statistics",
-      "items": [
-        {
-          "label": "Necessary",
-          "text": "A cookie remembers your language. Your browser also stores whether you agreed to statistics. The website needs both (Section 25(2) no. 2 TDDDG)."
-        },
-        {
-          "label": "Vercel Web Analytics",
-          "text": "Counts page views without cookies. Visits are told apart by a hash created from the technical request, which is discarded after 24 hours. The legal basis is my interest in understanding which pages are read (Art. 6(1)(f) GDPR)."
-        },
-        {
-          "label": "PostHog",
-          "text": "Only starts once you agree in the banner (Art. 6(1)(a) GDPR, Section 25(1) TDDDG). PostHog then sets a cookie and shows me which pages you visit and what you click. Your visit may also be stored as a screen recording; anything you type into fields is masked. Technical errors are recorded too. The data is stored on servers in Frankfurt. Recordings are deleted after 30 days, all other events after one year."
-        }
-      ],
-      "change": "You can change your choice at any time:"
-    },
-    "whatsapp": {
-      "title": "WhatsApp",
-      "paragraphs": [
-        "As long as you only read the website, no data goes to WhatsApp. Only when you tap a WhatsApp button does the service of WhatsApp Ireland Limited (Meta) open, and its own privacy policy then applies. I use what you write to me there only to answer you or plan your trip. You can always send me an email instead."
-      ]
+      "text": "Only your language and your cookie choice are necessary. With your consent, PostHog shows us how the website is used, including through screen recordings; anything you type is masked (Art. 6(1)(a) GDPR, Section 25 TDDDG). Recordings are deleted after 30 days, other data after one year. You can change your choice at any time:"
     },
     "recipients": {
       "title": "Who receives your data",
-      "intro": "I don't sell your data. I use these services to run the website and stay in touch with you:",
-      "items": [
-        {
-          "label": "Vercel Inc., USA",
-          "text": "hosting and visitor numbers"
-        },
-        {
-          "label": "Resend (Plus Five Five, Inc.), USA",
-          "text": "sending the form emails"
-        },
-        {
-          "label": "Porkbun LLC, USA",
-          "text": "forwarding emails to my inbox"
-        },
-        {
-          "label": "Google Ireland Limited, Ireland",
-          "text": "email inbox (Gmail) and the mailing list spreadsheet"
-        },
-        {
-          "label": "PostHog Inc., USA, data stored in Germany",
-          "text": "statistics, only with your consent"
-        }
-      ],
-      "transfer": "Data may reach the USA in the process. Vercel, Resend, Google and PostHog are certified under the EU-US Data Privacy Framework (Art. 45 GDPR)."
+      "text": "We don’t sell your data. Service providers for hosting, email, spreadsheets and statistics process it for our website, in some cases outside the EU. We’re happy to tell you on request who they are and how your data is protected there."
     },
     "rights": {
       "title": "Your rights",
-      "overview": "You can ask for access to your data, have it corrected or deleted, restrict its processing and receive it in a common format. You can withdraw any consent at any time for the future.",
-      "objection": "Right to object: where I process data on the basis of my legitimate interest, you can object at any time on grounds relating to your particular situation. You can always object to the use of your data for marketing, without giving a reason.",
-      "contact": "Just write to me at julian@senderobiketrails.com.",
-      "authority": "You can also complain to a data protection authority, for example the Berlin Commissioner for Data Protection and Freedom of Information, Alt-Moabit 59–61, 10555 Berlin, www.datenschutz-berlin.de.",
-      "automated": "No algorithm makes decisions about you here."
-    },
-    "updated": {
-      "title": "Last updated",
-      "text": "December 2026. If the website or the law changes, I'll update this page."
+      "overview": "You can ask for access to your data, have it corrected, deleted, restricted or transferred, and withdraw any consent at any time.",
+      "objection": "You can object to processing based on legitimate interest on grounds relating to your particular situation, and to the use of your data for marketing at any time without giving a reason.",
+      "contact": "Just write to us at julian@senderobiketrails.com. You can complain to the Berlin Commissioner for Data Protection and Freedom of Information."
     }
   },
   "agb": {
@@ -1587,7 +1519,7 @@
     }
   },
   "cookieBanner": {
-    "text": "With your consent, PostHog sets cookies. They show me how you use the site and what I can improve. You can change this at any time.",
+    "text": "With your consent, PostHog sets cookies. They show us how you use the site and what we can improve. You can change this at any time.",
     "accept": "Accept",
     "decline": "Decline",
     "learnMore": "Privacy Policy",
