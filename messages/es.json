@@ -43,6 +43,33 @@
     "subheading": "9 días. Grupos pequeños. Senderos ancestrales.",
     "subtitle": "Vive recorridos únicos en mountain bike de unos 14 a 40 km, con temperaturas agradables de 16 a 24 °C durante todo el año. Guiados, curados, inconfundibles."
   },
+  "testimonials": {
+    "region": "Voces del camino",
+    "carousel": "Carrusel",
+    "slide": "Testimonio",
+    "position": "Testimonio {n} de {total}",
+    "quoted": "“{quote}”",
+    "rating": "{rating} de 5 estrellas",
+    "photoAlt": "Foto de {name}",
+    "items": {
+      "nora": {
+        "quote": "Fue el primer tour en bicicleta de montaña de mi vida y, sinceramente, no habría podido pedir uno mejor. ¡Puede que esto ya me haya enganchado!",
+        "name": "Nora"
+      },
+      "isabella": {
+        "quote": "Lo más bonito fueron las muchas pequeñas sorpresas del camino, como los animales o las degustaciones espontáneas de frutas exóticas.",
+        "name": "Isabella"
+      },
+      "franzis": {
+        "quote": "En las rutas vimos incluso monos aulladores y varios tipos de loros. Ese siempre había sido mi sueño.",
+        "name": "Franziska"
+      },
+      "matthew": {
+        "quote": "Los paisajes, los pueblos apartados y la oportunidad de vivir un lado de Colombia que de otro modo quizás nunca verías hicieron de este un viaje realmente especial.",
+        "name": "Matthew"
+      }
+    }
+  },
   "howItWorks": {
     "heading": "Cómo Funciona",
     "description": "Únete a la lista de espera hoy y sé el primero en saber cuándo abrimos los tours. Simple, fácil y sin compromiso.",

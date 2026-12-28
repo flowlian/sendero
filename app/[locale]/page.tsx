@@ -10,6 +10,7 @@ import HeroTitle from '@/components/HeroTitle';
 import ScrollReveal from '@/components/ScrollReveal';
 import BottomEmailCapture from '@/components/BottomEmailCapture';
 import { RequestTripCta } from '@/components/RequestTripCta';
+import { TestimonialsSection } from '@/components/features/testimonials/TestimonialsSection';
 import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 import { SenderosSection } from '@/components/features/senderos/SenderosSection';
 import { AccommodationSection } from '@/components/features/accommodation/AccommodationSection';
@@ -114,29 +115,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Hero Intro Section */}
+        {/* Guest quotes, or the intro paragraph while there are none */}
         <ScrollReveal>
-          <section className="self-stretch bg-foreground py-20">
-            <Container className="flex flex-col items-center justify-center gap-8">
-              <h2 className="text-h2 font-bold text-white text-center max-w-heading">
-                {tHeroIntro('heading')}
-              </h2>
-              <svg width="72" height="16" viewBox="0 0 72 16" fill="none" aria-hidden="true" className="text-accent-400">
-                <path
-                  d="M2 10 C10 2, 18 14, 26 10 C34 6, 42 2, 50 10 C58 14, 66 6, 70 10"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </svg>
-              <div className="text-center max-w-heading">
-                <p className="text-h3 font-light leading-8 tracking-wide text-background">
-                  {tHeroIntro('subtitle')}
-                </p>
-              </div>
-            </Container>
-          </section>
+          <TestimonialsSection />
         </ScrollReveal>
 
         {/* Tour Grid Section */}

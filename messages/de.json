@@ -43,6 +43,33 @@
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
     "subtitle": "Erlebe einzigartige Mountainbike-Touren von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
   },
+  "testimonials": {
+    "region": "Stimmen von unterwegs",
+    "carousel": "Karussell",
+    "slide": "Stimme",
+    "position": "Stimme {n} von {total}",
+    "quoted": "„{quote}“",
+    "rating": "{rating} von 5 Sternen",
+    "photoAlt": "Foto von {name}",
+    "items": {
+      "nora": {
+        "quote": "Das war die allererste Mountainbike-Tour meines Lebens, und ich hätte mir ehrlich keine bessere wünschen können. Vielleicht bin ich jetzt angefixt!",
+        "name": "Nora"
+      },
+      "isabella": {
+        "quote": "Besonders schön waren die vielen kleinen Überraschungen unterwegs, wie die Tierwelt oder spontane Verkostungen von exotischen Früchten.",
+        "name": "Isabella"
+      },
+      "franzis": {
+        "quote": "Wir haben sogar Brüllaffen und verschiedene Papageien auf den Strecken gesehen. Das war schon immer mein Traum.",
+        "name": "Franziska"
+      },
+      "matthew": {
+        "quote": "Die Landschaft, die abgelegenen Dörfer und die Möglichkeit, eine Seite Kolumbiens zu erleben, die man sonst vielleicht nie sieht, haben diese Reise zu etwas ganz Besonderem gemacht.",
+        "name": "Matthew"
+      }
+    }
+  },
   "howItWorks": {
     "heading": "Wie es funktioniert",
     "description": "Trage Dich heute in die Warteliste ein und erfahre als Erste/r, wenn die Touren starten. Einfach, unkompliziert und ohne Verpflichtung.",

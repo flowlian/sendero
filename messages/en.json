@@ -43,6 +43,33 @@
     "subheading": "9 days. Small groups. Ancient paths.",
     "subtitle": "Experience one-of-a-kind mountain bike tours of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
   },
+  "testimonials": {
+    "region": "Voices from the trail",
+    "carousel": "Carousel",
+    "slide": "Quote",
+    "position": "Quote {n} of {total}",
+    "quoted": "“{quote}”",
+    "rating": "{rating} out of 5 stars",
+    "photoAlt": "Photo of {name}",
+    "items": {
+      "nora": {
+        "quote": "This was the very first mountain bike tour I have ever done, and I honestly couldn’t have asked for a better one. I might be hooked now!",
+        "name": "Nora"
+      },
+      "isabella": {
+        "quote": "What I especially loved were the many little surprises along the way, like the wildlife or spontaneous tastings of exotic fruit.",
+        "name": "Isabella"
+      },
+      "franzis": {
+        "quote": "We even saw howler monkeys and various parrots along the trails. That had always been a dream of mine.",
+        "name": "Franziska"
+      },
+      "matthew": {
+        "quote": "The scenery, the remote villages and the opportunity to experience a side of Colombia you might otherwise never see made this a really special trip.",
+        "name": "Matthew"
+      }
+    }
+  },
   "howItWorks": {
     "heading": "How It Works",
     "description": "Join the waitlist today and be the first to know when tours open up. Simple, easy, and no commitment required.",

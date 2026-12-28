@@ -62,7 +62,20 @@
   }
 }
 
+@keyframes testimonialProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @layer components {
+  /* Guest quotes: the filling bar is the autoplay clock (TestimonialRotator).
+     Reduced motion: no animation, so no autoplay and a full bar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .testimonial-progress {
+      animation: testimonialProgress 7s linear forwards;
+    }
+  }
+
   .hero-title-animate {
     animation: heroBlurIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
   }

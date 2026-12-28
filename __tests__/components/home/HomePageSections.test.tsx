@@ -52,6 +52,10 @@ jest.mock('@/components/ScrollReveal', () => ({
 }));
 jest.mock('@/components/BottomEmailCapture', () => () => <div data-testid="bottom-email" />);
 
+jest.mock('@/components/features/testimonials/TestimonialsSection', () => ({
+  TestimonialsSection: () => <div data-testid="testimonials-section" />,
+}));
+
 jest.mock('@/components/features/tourGrid/TourGrid', () => ({
   TourGrid: () => <div data-testid="tour-grid" />,
 }));
@@ -91,6 +95,16 @@ describe('HomePage section flow', () => {
     const tourGrid = screen.getByTestId('tour-grid');
     const DOCUMENT_POSITION_PRECEDING = 2;
     expect(tourGrid.compareDocumentPosition(hero) & DOCUMENT_POSITION_PRECEDING).toBeTruthy();
+  });
+
+  it('places the guest quotes between the hero and the tour grid', () => {
+    const { container } = render(<HomePage />);
+    const hero = container.querySelector('.hero-section') as HTMLElement;
+    const quotes = screen.getByTestId('testimonials-section');
+    const FOLLOWING = 4;
+
+    expect(hero.compareDocumentPosition(quotes) & FOLLOWING).toBeTruthy();
+    expect(quotes.compareDocumentPosition(screen.getByTestId('tour-grid')) & FOLLOWING).toBeTruthy();
   });
 
   it('renders the next trip announcement in the waitlist section', () => {
