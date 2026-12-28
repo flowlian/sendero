@@ -41,8 +41,8 @@ export function TestimonialsSection() {
   });
 
   return (
-    <section className="self-stretch bg-foreground py-20">
-      <Container className="flex flex-col items-center justify-center gap-8">
+    <section className="self-stretch bg-foreground py-12 lg:py-16">
+      <Container className="flex flex-col items-center justify-center gap-6">
         <h2 className="max-w-heading text-center text-h2 font-bold text-white">{tIntro('heading')}</h2>
         <WaveLine />
         {items.length === 0 ? (

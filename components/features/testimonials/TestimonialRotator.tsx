@@ -125,7 +125,7 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
-      className="flex w-full max-w-heading touch-pan-y flex-col items-center gap-8"
+      className="flex w-full max-w-heading touch-pan-y flex-col items-center gap-4"
     >
       {/* All quotes share one grid cell: the longest sets the height. Photo and
           stars sit at the top, the name at the bottom; only the text in between moves.
@@ -159,24 +159,24 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
                 {item.name.charAt(0)}
               </span>
             )}
-            <div role="img" aria-label={item.ratingLabel} className="mb-6 mt-7 flex gap-1.5 text-accent-400">
+            <div role="img" aria-label={item.ratingLabel} className="mb-4 mt-5 flex gap-1.5 text-accent-400">
               {[1, 2, 3, 4, 5].map((n) => (
                 <Star key={n} aria-hidden="true" className="h-4 w-4" fill={n <= item.rating ? 'currentColor' : 'none'} />
               ))}
             </div>
             <blockquote className="flex flex-1 items-center">
-              <p className="text-pretty text-2xl font-light leading-9 tracking-wide text-background lg:text-[32px] lg:leading-[44px]">
+              <p className="text-pretty text-xl font-light leading-7 tracking-wide text-background lg:text-[26px] lg:leading-9">
                 {item.quote}
               </p>
             </blockquote>
-            <span aria-hidden="true" className="mb-5 mt-8 block h-px w-7 bg-white/70" />
-            <figcaption className="text-base font-bold text-white">{`${item.name}, ${item.country}`}</figcaption>
+            <figcaption className="mt-5 text-base font-bold text-white">{`${item.name}, ${item.country}`}</figcaption>
           </figure>
         ))}
       </div>
 
       {many && (
-        <div className="flex w-full max-w-[240px] gap-1.5">
+        // Pulled into the section's bottom padding, so the bar sits near the lower edge
+        <div className="-mb-6 flex w-full max-w-[240px] gap-1.5 lg:-mb-10">
           {items.map((item, i) => (
             <button
               key={item.key}
