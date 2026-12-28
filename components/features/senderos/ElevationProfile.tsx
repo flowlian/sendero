@@ -33,6 +33,12 @@ const W = 600;
 const H = 200;
 const PAD = { top: 10, right: 10, bottom: 34, left: 80 };
 
+/** Margins that line an element up with the x axis, in a column as wide as the chart */
+export const AXIS_MARGINS = {
+  marginLeft: `${(PAD.left / W) * 100}%`,
+  marginRight: `${(PAD.right / W) * 100}%`,
+};
+
 /** Round step for about `target` ticks over a range. */
 function niceStep(range: number, target: number): number {
   const raw = range / target;

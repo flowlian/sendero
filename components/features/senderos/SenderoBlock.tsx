@@ -10,7 +10,7 @@ import { formatKm, formatNumber } from '@/lib/senderos/format';
 import { SenderoCarousel, type CarouselImage } from './SenderoCarousel';
 import { DifficultyBadge, SenderoStats, type SenderoStat } from './SenderoStats';
 import { TrailPath } from './TrailPath';
-import { ElevationProfile } from './ElevationProfile';
+import { AXIS_MARGINS, ElevationProfile } from './ElevationProfile';
 import { RouteMapLine } from './RouteMapLine';
 import { useProfileSweep } from './useProfileSweep';
 
@@ -32,6 +32,7 @@ export interface SenderoBlockProps {
   region?: string;
   places?: SenderoPlace[];
   finishPlace?: string;
+  finishKm?: number;
   tone?: 'day' | 'dusk';
 }
 
@@ -66,6 +67,7 @@ export function SenderoBlock({
   region,
   places = [],
   finishPlace,
+  finishKm,
   tone = 'day',
 }: SenderoBlockProps) {
   const t = useTranslations('senderos');
@@ -148,6 +150,13 @@ export function SenderoBlock({
         figures.descentM !== undefined && { key: 'descent', label: t('stats.descent'), value: m(figures.descentM) },
       ].filter((s): s is SenderoStat => Boolean(s));
 
+  const difficultyBadge = (className = '') => (
+    <p className={className || undefined}>
+      <span className="sr-only">{t('facts.difficulty')}: </span>
+      <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} className="block" />
+    </p>
+  );
+
   // The map is hidden from screen readers, so they get its places as a list, in riding order
   const placeNames = [...places].sort((a, b) => a.km - b.km).map((p) => p.name);
   if (finishPlace) placeNames.push(finishPlace);
@@ -188,53 +197,55 @@ export function SenderoBlock({
             <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.experience`)}</p>
           </section>
 
-          <div className="@container flex flex-col gap-6">
-            {profile && (
-              // The gap leaves room for the cursor label above the chart
-              <div className="flex flex-col gap-7">
-                <div className="flex flex-wrap items-center justify-between gap-x-3">
-                  <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
-                  {routeMap && (
-                    <p
-                      aria-hidden="true"
-                      className={`hidden items-center gap-1 text-xs text-gray-700 transition-opacity duration-300 [@media(pointer:coarse)]:flex ${touched ? 'opacity-0' : ''}`}
-                    >
-                      <Pointer className="size-3.5" />
-                      {t('swipeHint')}
-                    </p>
-                  )}
-                </div>
-                <p className="sr-only">{t('profileHint')}</p>
-                <div ref={profileRef}>
-                  <ElevationProfile
-                    cursorKm={routeMap ? cursorKm : null}
-                    onCursorChange={routeMap ? moveCursor : undefined}
-                    cursorLabel={cursorLabel}
-                    activeEle={activeEle}
-                    onEleChange={routeMap ? pickEle : undefined}
-                    points={profile.points}
-                    minEle={profile.minEle}
-                    maxEle={profile.maxEle}
-                    totalKm={figures.distanceKm}
-                    locale={locale}
-                    label={t('profile', {
-                      min: formatNumber(round10(profile.minEle), locale),
-                      max: formatNumber(round10(profile.maxEle), locale),
-                      km: formatKm(figures.distanceKm ?? profile.distanceKm, locale),
-                    })}
-                  />
-                </div>
+          {profile ? (
+            <div className="@container flex flex-col">
+              {/* The pill lines up with the x axis. A narrow column has no room for the
+                  difficulty in it, so there it sits beside the heading (only one is shown) */}
+              <div className="flex items-center gap-3">
+                <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
+                {difficultyBadge('@md:hidden')}
               </div>
-            )}
-            {/* Difficulty and figures under the profile, so the map stays clean */}
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="flex">
-                <span className="sr-only">{t('facts.difficulty')}: </span>
-                <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} />
-              </p>
+              <div className="mt-3" style={AXIS_MARGINS}>
+                <SenderoStats items={stats} badge={difficultyBadge('hidden @md:block')} />
+              </div>
+              <p className="sr-only">{t('profileHint')}</p>
+              {/* The margin leaves room for the cursor label above the chart */}
+              <div ref={profileRef} className="mt-8">
+                <ElevationProfile
+                  cursorKm={routeMap ? cursorKm : null}
+                  onCursorChange={routeMap ? moveCursor : undefined}
+                  cursorLabel={cursorLabel}
+                  activeEle={activeEle}
+                  onEleChange={routeMap ? pickEle : undefined}
+                  points={profile.points}
+                  minEle={profile.minEle}
+                  maxEle={profile.maxEle}
+                  totalKm={figures.distanceKm}
+                  locale={locale}
+                  label={t('profile', {
+                    min: formatNumber(round10(profile.minEle), locale),
+                    max: formatNumber(round10(profile.maxEle), locale),
+                    km: formatKm(figures.distanceKm ?? profile.distanceKm, locale),
+                  })}
+                />
+              </div>
+              {routeMap && (
+                <p
+                  aria-hidden="true"
+                  style={AXIS_MARGINS}
+                  className={`mt-3 hidden items-center justify-center gap-1 text-xs text-gray-700 transition-opacity duration-300 [@media(pointer:coarse)]:flex ${touched ? 'opacity-0' : ''}`}
+                >
+                  <Pointer className="size-3.5" />
+                  {t('swipeHint')}
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="flex flex-wrap content-start items-center gap-2">
+              {difficultyBadge()}
               <SenderoStats items={stats} />
             </div>
-          </div>
+          )}
 
           {/* Route map: only the route and its places, region bottom left */}
           <div
@@ -252,10 +263,11 @@ export function SenderoBlock({
                   cursorKm={cursorKm}
                   crossingKms={crossingKms}
                   places={places}
+                  finishKm={finishKm}
                   labels={{
-                    start: t('map.start'),
-                    finish: finishPlace ? `${t('map.finish')} · ${finishPlace}` : t('map.finish'),
-                    loop: t('map.loop'),
+                    start: { text: t('map.start') },
+                    finish: { text: t('map.finish'), place: finishPlace },
+                    loop: { text: t('map.loop'), place: finishPlace },
                   }}
                   className="h-full max-h-full w-full"
                 />

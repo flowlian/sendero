@@ -5,6 +5,7 @@
  */
 
 export interface LabelAnchor {
+  /** "\n" breaks the line */
   text: string;
   x: number;
   y: number;
@@ -30,7 +31,7 @@ interface Box {
 const FONT_PX = 12;
 /** Average width of a bold letter; a little generous on purpose */
 const LETTER_PX = FONT_PX * 0.6;
-const LINE_PX = 16;
+export const LINE_PX = 16;
 /** Distance between the point and its label */
 const GAP_PX = 11;
 
@@ -47,18 +48,20 @@ export function placeLabels(anchors: LabelAnchor[], line: { x: number; y: number
   const taken: Box[] = anchors.map((a) => ({ x0: a.x - 7, y0: a.y - 7, x1: a.x + 7, y1: a.y + 7 }));
 
   return anchors.map((a) => {
-    const w = a.text.length * LETTER_PX;
+    const lines = a.text.split('\n');
+    const w = Math.max(...lines.map((l) => l.length)) * LETTER_PX;
+    const h = lines.length * LINE_PX;
     let best: { box: Box; dx: number; cost: number; clear: boolean } | null = null;
     // Near spots first; the farther ring only wins when the near one is crowded
     for (const reach of [1, 2]) {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1]]) {
         const gap = GAP_PX * reach;
         const cx = a.x + dx * (gap + w / 2) * (dy === 0 ? 1 : 0.9);
-        const cy = a.y + dy * (gap + LINE_PX / 2);
+        const cy = a.y + dy * (gap + h / 2);
         // Slide back inside instead of running over the edge
         const x0 = Math.max(bounds.x0, Math.min(bounds.x1 - w, cx - w / 2));
-        const y0 = Math.max(bounds.y0, Math.min(bounds.y1 - LINE_PX, cy - LINE_PX / 2));
-        const box = { x0, y0, x1: x0 + w, y1: y0 + LINE_PX };
+        const y0 = Math.max(bounds.y0, Math.min(bounds.y1 - h, cy - h / 2));
+        const box = { x0, y0, x1: x0 + w, y1: y0 + h };
         const onLine = line.filter((p) => p.x > x0 - 3 && p.x < box.x1 + 3 && p.y > y0 - 2 && p.y < box.y1 + 2).length;
         const onOthers = taken.reduce((sum, t) => sum + overlap(box, t), 0);
         const own = distance(a, box);

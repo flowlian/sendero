@@ -43,6 +43,7 @@ export function SenderosSection() {
               region={s.region}
               places={s.places}
               finishPlace={s.finishPlace}
+              finishKm={s.finishKm}
               tone={s.tone}
               images={s.images.map((img) => ({
                 src: img.src,

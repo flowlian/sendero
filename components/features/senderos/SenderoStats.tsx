@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ArrowDownToLine, ArrowUpToLine, Route, TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react';
 import type { SenderoDifficulty } from '@/lib/data/senderos';
 
@@ -33,23 +34,30 @@ export interface SenderoStat {
   value: string;
 }
 
-/** The route figures as one long pill beside the difficulty: icon + value, names for screen readers and as tooltip */
-export function SenderoStats({ items }: { items: SenderoStat[] }) {
-  if (items.length === 0) return null;
+/**
+ * The route figures as one long pill: icon + value, names for screen readers and
+ * as tooltip. With `badge` the difficulty opens the pill; the figures spread over
+ * whatever width the pill is given.
+ */
+export function SenderoStats({ items, badge }: { items: SenderoStat[]; badge?: ReactNode }) {
+  if (items.length === 0) return badge ?? null;
   return (
-    <dl className="flex items-center gap-x-2 whitespace-nowrap rounded-component-button bg-white px-2.5 py-1 @md:gap-x-3 @md:px-3 shadow-sm ring-1 ring-foreground/10">
-      {items.map((item) => {
-        const Icon = STAT_ICON[item.key];
-        return (
-          <div key={item.key} title={item.label} className="flex items-center gap-1">
-            <dt>
-              <Icon aria-hidden="true" className="size-3.5 text-primary-500" />
-              <span className="sr-only">{item.label}</span>
-            </dt>
-            <dd className="text-xs font-bold leading-5 tabular-nums">{item.value}</dd>
-          </div>
-        );
-      })}
-    </dl>
+    <div className="flex items-center gap-x-3 whitespace-nowrap rounded-component-button bg-white p-1 shadow-sm ring-1 ring-foreground/10">
+      {badge}
+      <dl className="flex flex-1 items-center justify-between gap-x-1.5 px-2 @md:gap-x-3">
+        {items.map((item) => {
+          const Icon = STAT_ICON[item.key];
+          return (
+            <div key={item.key} title={item.label} className="flex items-center gap-0.5 @md:gap-1">
+              <dt>
+                <Icon aria-hidden="true" className="size-3 text-primary-500 @md:size-3.5" />
+                <span className="sr-only">{item.label}</span>
+              </dt>
+              <dd className="text-[11px] font-bold leading-5 tabular-nums @md:text-xs">{item.value}</dd>
+            </div>
+          );
+        })}
+      </dl>
+    </div>
   );
 }

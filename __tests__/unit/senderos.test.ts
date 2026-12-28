@@ -290,6 +290,18 @@ describe('map places', () => {
     }
   });
 
+  it('ends on the route, and puts Alto de La Línea on the highest point of Volcán', () => {
+    const load = (key: string) =>
+      buildRouteProfile(fs.readFileSync(path.join(process.cwd(), 'data', 'routes', `${key}.gpx`), 'utf8'))!;
+    for (const s of senderos.filter((x) => x.finishKm)) {
+      expect(s.finishKm).toBeGreaterThan(0);
+      expect(s.finishKm).toBeLessThan(load(s.key).distanceKm);
+    }
+    const volcan = load('volcan');
+    const alto = senderos.find((s) => s.key === 'volcan')!.places!.find((p) => p.name === 'Alto de La Línea')!;
+    expect(volcan.maxEle - pointAtKm(volcan.points, alto.km, (p) => [p.ele])[0]).toBeLessThan(10);
+  });
+
   it('keeps labels inside the map and apart from each other', () => {
     const bounds = { x0: 0, y0: 0, x1: 300, y1: 200 };
     const [a, b] = placeLabels([{ text: 'Betulia', x: 295, y: 100 }, { text: 'Cestillal', x: 285, y: 104 }], [], bounds);

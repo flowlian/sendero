@@ -60,11 +60,13 @@ export interface Sendero {
   region?: string;
   /**
    * Places the ride passes, most important first (phones show only two).
-   * Positions checked against GeoNames; leave a place out rather than guess it.
+   * Positions checked against GeoNames or by Julian; leave a place out rather than guess it.
    */
   places?: SenderoPlace[];
-  /** Named together with the finish, e.g. "Ziel · Salento" */
+  /** Named together with the finish ("Ziel · Salento"), or with both on a loop */
   finishPlace?: string;
+  /** GPX km of the finish, only when it isn't the end of the track */
+  finishKm?: number;
   /** Darker placeholder for night rides */
   tone?: 'day' | 'dusk';
   /**
@@ -127,6 +129,7 @@ export const senderos: Sendero[] = [
       { name: 'Damasco', km: 15.3 },
       { name: 'Quebrada El Tigre', km: 0.8 },
     ],
+    finishPlace: 'Finca Ganday',
     hasBlock: true,
   },
   {
@@ -143,6 +146,7 @@ export const senderos: Sendero[] = [
       { name: 'La Selva', km: 2.0 },
       { name: 'El Retiro', km: 6.5 },
     ],
+    finishPlace: 'Finca El Turpial',
     hasBlock: true,
   },
   {
@@ -183,6 +187,8 @@ export const senderos: Sendero[] = [
     difficulty: 'hard',
     images: [...photos('volcan', 11, { '03': 'bottom', '04': 'bottom', '06': 'bottom', '07': 'bottom', '08': 'bottom', '10': 'top' }), { src: '/tours/sendero_volcan.webp' }],
     region: 'Salento, Quindío',
+    // The highest point of the ride, passed twice (again at km 23.1)
+    places: [{ name: 'Alto de La Línea', km: 2.71 }],
     finishPlace: 'Salento',
     hasBlock: true,
   },
@@ -220,6 +226,9 @@ export const senderos: Sendero[] = [
       { name: 'La Selva', km: 13.2 },
       { name: 'Cestillal', km: 3.6 },
     ],
+    finishPlace: 'Balneario Sucre',
+    // The GPX goes on to the north and back to the house
+    finishKm: 7.1,
     hasBlock: true,
   },
   {

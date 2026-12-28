@@ -190,7 +190,7 @@ describe('SenderoBlock', () => {
         <SenderoBlock {...base} {...route} region="Pereira, Risaralda" places={[{ name: 'Arabia', km: 1 }]} finishPlace="Salento" />
       );
       const map = screen.getByTestId('route-map');
-      expect([...map.querySelectorAll('text')].map((n) => n.textContent)).toEqual(['Start', 'Ziel · Salento', 'Arabia']);
+      expect([...map.querySelectorAll('text')].map((n) => n.textContent)).toEqual(['Start', 'ZielSalento', 'Arabia']);
       expect(screen.getByTestId('route-finish')).toBeInTheDocument();
       expect(screen.getByText('Pereira, Risaralda')).toBeInTheDocument();
       expect(screen.getAllByRole('listitem').map((n) => n.textContent)).toEqual(expect.arrayContaining(['Arabia', 'Salento']));
@@ -201,6 +201,30 @@ describe('SenderoBlock', () => {
       render(<SenderoBlock {...base} {...route} profile={gpx(loop)} routeMap={buildRouteMap(gpxText(loop))} />);
       expect(screen.getByText('Start & Ziel')).toBeInTheDocument();
       expect(screen.queryByTestId('route-finish')).not.toBeInTheDocument();
+    });
+
+    it('names the place of a loop, and splits start and finish when the ride ends on the way', () => {
+      const pts: [number, number][] = [[4.8, 1154], [4.81, 1253], [4.8, 1154]];
+      const loop = { ...route, profile: gpx(pts), routeMap: buildRouteMap(gpxText(pts)), finishPlace: 'Balneario Sucre' };
+      const { rerender } = render(<SenderoBlock {...base} {...loop} />);
+      // jsdom has no layout, so the map counts as narrow and the place gets its own line
+      expect(screen.getByText('Start & Ziel').closest('text')).toHaveTextContent('Start & ZielBalneario Sucre');
+      rerender(<SenderoBlock {...base} {...loop} finishKm={1.1} />);
+      expect(screen.getByText('Start')).toBeInTheDocument();
+      expect(screen.getByText('Ziel').closest('text')).toHaveTextContent('ZielBalneario Sucre');
+      const [start, finish] = ['route-start', 'route-finish'].map((id) => Number(screen.getByTestId(id).getAttribute('cy')));
+      expect(start - finish).toBeGreaterThan(200);
+    });
+
+    it('puts difficulty and figures between the heading and the chart, one badge per width', () => {
+      render(<SenderoBlock {...base} {...route} />);
+      const pill = screen.getByText('Höchster Punkt').closest('dl')!;
+      const after = Node.DOCUMENT_POSITION_FOLLOWING;
+      expect(screen.getByRole('heading', { name: 'Höhenprofil' }).compareDocumentPosition(pill) & after).toBeTruthy();
+      expect(pill.compareDocumentPosition(screen.getByRole('img', { name: /Höhenprofil:/ })) & after).toBeTruthy();
+      const [narrow, wide] = screen.getAllByText('Einfach').map((n) => n.closest('p'));
+      expect(narrow).toHaveClass('@md:hidden');
+      expect(wide).toHaveClass('hidden', '@md:block');
     });
 
     it('marks where the route crosses a height while its number is hovered', () => {

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import type { SenderoPlace } from '@/lib/data/senderos';
 import { isLoop, pointAtKm, type RouteMap } from '@/lib/senderos/gpx';
-import { placeLabels } from '@/lib/senderos/labels';
+import { LINE_PX as LABEL_LINE_PX, placeLabels } from '@/lib/senderos/labels';
 
 /** Same colour as the drawn route exports (path-<key>.svg) */
 const ROUTE_COLOUR = '#1E6A62';
@@ -11,8 +11,15 @@ const ROUTE_COLOUR = '#1E6A62';
 const PAD = 8;
 /** Line width on screen, the same for every route however far it is scaled */
 const LINE_PX = 3.5;
-/** Below this width the map names only the first two places */
+/** Below this width the map names only the first two places and breaks long end labels */
 const NARROW_PX = 360;
+
+interface EndLabel {
+  /** "Ziel" */
+  text: string;
+  /** "Salento" */
+  place?: string;
+}
 
 interface RouteMapLineProps {
   map: RouteMap;
@@ -26,8 +33,10 @@ interface RouteMapLineProps {
   crossingKms?: number[];
   /** Places along the route, most important first */
   places?: SenderoPlace[];
+  /** GPX km of the finish when the ride ends before the track does (the way back is in the GPX) */
+  finishKm?: number;
   /** Names of start and finish; `loop` when both are the same spot */
-  labels: { start: string; finish: string; loop: string };
+  labels: { start: EndLabel; finish: EndLabel; loop: EndLabel };
   className?: string;
 }
 
@@ -43,6 +52,7 @@ export function RouteMapLine({
   cursorKm,
   crossingKms = [],
   places = [],
+  finishKm,
   labels,
   className = '',
 }: RouteMapLineProps) {
@@ -68,18 +78,21 @@ export function RouteMapLine({
   }, []);
   const scale = Math.min(cell.w / width, cell.h / height);
 
-  const loop = isLoop(map);
+  const loop = finishKm === undefined && isLoop(map);
   const start = map.points[0];
-  const finish = map.points[map.points.length - 1];
-  const candidates = (cell.w < NARROW_PX ? places.slice(0, 2) : places).map((p) => {
+  const [finishX, finishY] = at(finishKm ?? map.points[map.points.length - 1].km);
+  const finish = { x: finishX, y: finishY };
+  const narrow = cell.w < NARROW_PX;
+  const candidates = (narrow ? places.slice(0, 2) : places).map((p) => {
     const [x, y] = at(p.km);
     return { text: p.name, x, y };
   });
+  const endText = ({ text, place }: EndLabel) => (place ? `${text}${narrow ? '\n' : ' · '}${place}` : text);
   const ends = loop
-    ? [{ text: labels.loop, x: start.x, y: start.y }]
+    ? [{ text: endText(labels.loop), x: start.x, y: start.y }]
     : [
-        { text: labels.start, x: start.x, y: start.y },
-        { text: labels.finish, x: finish.x, y: finish.y },
+        { text: endText(labels.start), x: start.x, y: start.y },
+        { text: endText(labels.finish), x: finish.x, y: finish.y },
       ];
 
   // Labels are placed in screen px around the middle of the route, then scaled back
@@ -153,14 +166,21 @@ export function RouteMapLine({
       {placed.map((l, i) => (
         <text
           key={l.text}
-          x={l.textX / scale + map.width / 2}
           y={l.middle / scale + map.height / 2}
           textAnchor={l.align}
           dominantBaseline="central"
           className={`fill-foreground stroke-white ${i < ends.length ? 'font-bold' : 'font-medium'}`}
           style={{ fontSize: 12 / scale, strokeWidth: 4 / scale, paintOrder: 'stroke', strokeLinejoin: 'round' }}
         >
-          {l.text}
+          {l.text.split('\n').map((row, n, rows) => (
+            <tspan
+              key={row}
+              x={l.textX / scale + map.width / 2}
+              dy={(n === 0 ? (-(rows.length - 1) / 2) * LABEL_LINE_PX : LABEL_LINE_PX) / scale}
+            >
+              {row}
+            </tspan>
+          ))}
         </text>
       ))}
       {crossingKms.map((km) => {
