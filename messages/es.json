@@ -54,19 +54,23 @@
     "items": {
       "nora": {
         "quote": "Fue el primer tour en bicicleta de montaña de mi vida y, sinceramente, no habría podido pedir uno mejor. ¡Puede que esto ya me haya enganchado!",
-        "name": "Nora"
+        "name": "Nora",
+        "country": "Alemania"
       },
       "isabella": {
         "quote": "Lo más bonito fueron las muchas pequeñas sorpresas del camino, como los animales o las degustaciones espontáneas de frutas exóticas.",
-        "name": "Isabella"
+        "name": "Isabella",
+        "country": "Alemania"
       },
       "franzis": {
         "quote": "En las rutas vimos incluso monos aulladores y varios tipos de loros. Ese siempre había sido mi sueño.",
-        "name": "Franziska"
+        "name": "Franziska",
+        "country": "Alemania"
       },
       "matthew": {
         "quote": "Los paisajes, los pueblos apartados y la oportunidad de vivir un lado de Colombia que de otro modo quizás nunca verías hicieron de este un viaje realmente especial.",
-        "name": "Matthew"
+        "name": "Matthew",
+        "country": "Reino Unido"
       }
     }
   },

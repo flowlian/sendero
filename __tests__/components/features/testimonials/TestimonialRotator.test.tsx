@@ -7,6 +7,7 @@ const items = ['Ana', 'Ben', 'Cleo'].map((name, i) => ({
   key: name,
   quote: `Test ${name}`,
   name,
+  country: 'Peru',
   rating: 5 - i,
   ratingLabel: `${5 - i} out of 5 stars`,
   photoAlt: `Photo of ${name}`,
@@ -44,7 +45,7 @@ describe('TestimonialRotator', () => {
   it('exposes only the current quote, with photo, stars and name', () => {
     render(<TestimonialRotator items={items} labels={labels} />);
     expect(current()).toBe('Quote 1 of 3');
-    expect(screen.getByRole('group')).toHaveTextContent(/^Test AnaAna$/);
+    expect(screen.getByRole('group')).toHaveTextContent(/^Test AnaAna, Peru$/);
     expect(screen.getByRole('img', { name: 'Photo of Ana' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '5 out of 5 stars' })).toBeInTheDocument();
   });
@@ -52,7 +53,7 @@ describe('TestimonialRotator', () => {
   it('shows the initial without a photo, and the real rating', () => {
     render(<TestimonialRotator items={items.slice(1)} labels={labels} />);
     expect(screen.queryByRole('img', { name: /photo/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('group')).toHaveTextContent('BTest BenBen');
+    expect(screen.getByRole('group')).toHaveTextContent('BTest BenBen, Peru');
     const stars = screen.getByRole('img', { name: '4 out of 5 stars' });
     expect(stars.querySelectorAll('svg[fill="currentColor"]')).toHaveLength(4);
   });

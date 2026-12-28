@@ -13,8 +13,8 @@ describe('testimonials translations', () => {
   it.each(locales)('%s has a finished text for every listed guest', (_, block) => {
     const items = block.items as Record<string, TestimonialText>;
     testimonials.forEach(({ key }) => {
-      const { quote, name } = items[key];
-      [quote, name].forEach((s) => {
+      const { quote, name, country } = items[key];
+      [quote, name, country].forEach((s) => {
         expect(s.trim()).not.toBe('');
         expect(s).not.toMatch(/[[\]]/); // no [placeholders]
       });

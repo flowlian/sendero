@@ -10,7 +10,7 @@ jest.mock('next/image', () => ({
 }));
 jest.mock('next-intl', () => {
   const messages = jest.requireActual('@/messages/de.json');
-  const items = { nora: { quote: 'Testzitat', name: 'Testname' } };
+  const items = { nora: { quote: 'Testzitat', name: 'Testname', country: 'Testland' } };
   return {
     useTranslations: (ns: string) => {
       const get = (path: string) =>
@@ -44,7 +44,7 @@ describe('TestimonialsSection', () => {
     show();
     expect(screen.getByRole('heading', { name: de.heroIntro.heading })).toBeInTheDocument();
     expect(screen.getByText('„Testzitat“')).toBeInTheDocument();
-    expect(screen.getByText('Testname')).toBeInTheDocument();
+    expect(screen.getByText('Testname, Testland')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '5 von 5 Sternen' })).toBeInTheDocument();
     expect(screen.queryByText(de.heroIntro.subtitle)).not.toBeInTheDocument();
   });

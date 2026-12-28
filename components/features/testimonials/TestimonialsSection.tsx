@@ -27,10 +27,11 @@ export function TestimonialsSection() {
 
   const texts = t.raw('items') as Record<string, TestimonialText>;
   const items = testimonials.map(({ key, rating, photo }) => {
-    const { name, quote } = texts[key];
+    const { name, country, quote } = texts[key];
     return {
       key,
       name,
+      country,
       quote: t('quoted', { quote }),
       rating,
       ratingLabel: t('rating', { rating }),

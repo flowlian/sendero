@@ -54,19 +54,23 @@
     "items": {
       "nora": {
         "quote": "Das war die allererste Mountainbike-Tour meines Lebens, und ich hätte mir ehrlich keine bessere wünschen können. Vielleicht bin ich jetzt angefixt!",
-        "name": "Nora"
+        "name": "Nora",
+        "country": "Deutschland"
       },
       "isabella": {
         "quote": "Besonders schön waren die vielen kleinen Überraschungen unterwegs, wie die Tierwelt oder spontane Verkostungen von exotischen Früchten.",
-        "name": "Isabella"
+        "name": "Isabella",
+        "country": "Deutschland"
       },
       "franzis": {
         "quote": "Wir haben sogar Brüllaffen und verschiedene Papageien auf den Strecken gesehen. Das war schon immer mein Traum.",
-        "name": "Franziska"
+        "name": "Franziska",
+        "country": "Deutschland"
       },
       "matthew": {
         "quote": "Die Landschaft, die abgelegenen Dörfer und die Möglichkeit, eine Seite Kolumbiens zu erleben, die man sonst vielleicht nie sieht, haben diese Reise zu etwas ganz Besonderem gemacht.",
-        "name": "Matthew"
+        "name": "Matthew",
+        "country": "Großbritannien"
       }
     }
   },

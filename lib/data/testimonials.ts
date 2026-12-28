@@ -13,6 +13,8 @@ export interface TestimonialText {
   /** Without quotation marks: `testimonials.quoted` adds the ones of the language */
   quote: string;
   name: string;
+  /** Shown after the name: "Franziska, Germany" */
+  country: string;
 }
 
 /**
@@ -22,8 +24,8 @@ export interface TestimonialText {
  * its intro paragraph instead.
  */
 export const testimonials: Testimonial[] = [
-  { key: 'nora', rating: 5 },
-  { key: 'isabella', rating: 5 },
+  { key: 'nora', rating: 5, photo: '/images/testimonials/nora.webp' },
+  { key: 'isabella', rating: 5, photo: '/images/testimonials/isabella.webp' },
   { key: 'franzis', rating: 5, photo: '/images/testimonials/franziska.webp' },
-  { key: 'matthew', rating: 5 },
+  { key: 'matthew', rating: 5, photo: '/images/testimonials/matthew.webp' },
 ];

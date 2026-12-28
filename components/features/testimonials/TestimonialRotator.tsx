@@ -7,6 +7,7 @@ import { Star } from 'lucide-react';
 export interface TestimonialItem {
   key: string;
   name: string;
+  country: string;
   /** With quotation marks */
   quote: string;
   /** Stars given on Google, 1–5 */
@@ -168,7 +169,7 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
               </p>
             </blockquote>
             <span aria-hidden="true" className="mb-5 mt-8 block h-px w-7 bg-white/70" />
-            <figcaption className="text-base font-bold text-white">{item.name}</figcaption>
+            <figcaption className="text-base font-bold text-white">{`${item.name}, ${item.country}`}</figcaption>
           </figure>
         ))}
       </div>
