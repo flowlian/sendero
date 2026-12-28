@@ -18,7 +18,7 @@ function WaveLine() {
 }
 
 /**
- * "Kolumbien erwartet Dich." with excerpts from Google reviews. Without
+ * "Kolumbien erwartet Dich!" with excerpts from Google reviews. Without
  * published reviews it shows the intro paragraph under the headline.
  */
 export function TestimonialsSection() {

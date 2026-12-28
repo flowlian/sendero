@@ -127,8 +127,9 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
       onBlur={() => setFocused(false)}
       className="flex w-full max-w-heading touch-pan-y flex-col items-center gap-8"
     >
-      {/* All quotes share one grid cell: the longest sets the height. Announced
-          only once the visitor navigates, not while it rotates by itself. */}
+      {/* All quotes share one grid cell: the longest sets the height. Photo and
+          stars sit at the top, the name at the bottom; only the text in between moves.
+          Announced only once the visitor navigates, not while it rotates by itself. */}
       <div className="grid w-full" aria-live={stopped ? 'polite' : 'off'}>
         {items.map((item, i) => (
           <figure
@@ -138,7 +139,7 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
             aria-label={position(i)}
             aria-hidden={i !== index}
             inert={i !== index}
-            className={`col-start-1 row-start-1 flex flex-col items-center justify-center text-center transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+            className={`col-start-1 row-start-1 flex flex-col items-center text-center transition-opacity duration-700 ease-out motion-reduce:transition-none ${
               i === index ? 'opacity-100' : 'opacity-0'
             }`}
           >
@@ -163,7 +164,7 @@ export function TestimonialRotator({ items: givenItems, labels }: TestimonialRot
                 <Star key={n} aria-hidden="true" className="h-4 w-4" fill={n <= item.rating ? 'currentColor' : 'none'} />
               ))}
             </div>
-            <blockquote>
+            <blockquote className="flex flex-1 items-center">
               <p className="text-pretty text-2xl font-light leading-9 tracking-wide text-background lg:text-[32px] lg:leading-[44px]">
                 {item.quote}
               </p>
