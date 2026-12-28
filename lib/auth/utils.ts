@@ -39,3 +39,16 @@ export function buildLoginUrl(returnUrl?: string): string {
 
   return loginPath;
 }
+
+// Only allow redirects within the site after login
+export function safeReturnUrl(returnUrl: unknown): string {
+  if (typeof returnUrl !== 'string' || !returnUrl.startsWith('/')) return '/';
+  try {
+    const base = 'http://internal.invalid';
+    const url = new URL(returnUrl, base);
+    const path = url.pathname + url.search + url.hash;
+    return url.origin === base && !path.startsWith('//') ? path : '/';
+  } catch {
+    return '/';
+  }
+}
