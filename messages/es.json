@@ -1273,7 +1273,7 @@
     }
   },
   "cookieBanner": {
-    "text": "Con tu permiso, PostHog guarda cookies y graba cómo usas el sitio. Así veo qué funciona bien y qué no. Puedes cambiarlo cuando quieras.",
+    "text": "Con tu permiso, PostHog guarda cookies. Así veo cómo usas el sitio y qué puedo mejorar. Puedes cambiarlo cuando quieras.",
     "accept": "Aceptar",
     "decline": "Rechazar",
     "learnMore": "Privacidad",

@@ -1273,7 +1273,7 @@
     }
   },
   "cookieBanner": {
-    "text": "Mit Deiner Zustimmung setzt PostHog Cookies und zeichnet auf, wie Du die Seite benutzt. So sehe ich, was gut funktioniert und was nicht. Du kannst das jederzeit ändern.",
+    "text": "Mit Deiner Zustimmung setzt PostHog Cookies. So sehe ich, wie Du die Seite benutzt und was ich besser machen kann. Du kannst das jederzeit ändern.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
     "learnMore": "Datenschutz",
