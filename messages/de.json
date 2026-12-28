@@ -735,7 +735,7 @@
   },
   "senderos": {
     "sectionLabel": "Die Senderos",
-    "rideHeading": "Die Ride",
+    "rideHeading": "Die Strecke",
     "experienceHeading": "Das Erlebnis",
     "difficulty": {
       "easy": "Einfach",
@@ -875,7 +875,14 @@
       }
     },
     "cursor": "{km} km · {ele} m",
-    "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen."
+    "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen.",
+    "swipeHint": "Wisch über das Profil",
+    "map": {
+      "start": "Start",
+      "finish": "Ziel",
+      "loop": "Start & Ziel",
+      "places": "Orte an der Strecke"
+    }
   },
   "accommodation": {
     "heading": "Dein Zuhause in den Bergen",

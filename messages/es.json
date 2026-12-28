@@ -735,7 +735,7 @@
   },
   "senderos": {
     "sectionLabel": "Los senderos",
-    "rideHeading": "La rodada",
+    "rideHeading": "La ruta",
     "experienceHeading": "La experiencia",
     "difficulty": {
       "easy": "Fácil",
@@ -875,7 +875,14 @@
       }
     },
     "cursor": "{km} km · {ele} m",
-    "profileHint": "Pasa el mouse o el dedo por el perfil de altitud para ver el punto en el mapa."
+    "profileHint": "Pasa el mouse o el dedo por el perfil de altitud para ver el punto en el mapa.",
+    "swipeHint": "Desliza el dedo por el perfil",
+    "map": {
+      "start": "Inicio",
+      "finish": "Final",
+      "loop": "Inicio y final",
+      "places": "Lugares en la ruta"
+    }
   },
   "accommodation": {
     "heading": "Tu casa en las montañas",

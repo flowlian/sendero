@@ -1,14 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { pointAtKm, type RouteMap } from '@/lib/senderos/gpx';
+import type { SenderoPlace } from '@/lib/data/senderos';
+import { isLoop, pointAtKm, type RouteMap } from '@/lib/senderos/gpx';
+import { placeLabels } from '@/lib/senderos/labels';
 
 /** Same colour as the drawn route exports (path-<key>.svg) */
 const ROUTE_COLOUR = '#1E6A62';
 /** Room around the line so the marker ring never clips */
 const PAD = 8;
 /** Line width on screen, the same for every route however far it is scaled */
-const LINE_PX = 2.5;
+const LINE_PX = 3.5;
+/** Below this width the map names only the first two places */
+const NARROW_PX = 360;
 
 interface RouteMapLineProps {
   map: RouteMap;
@@ -18,34 +22,84 @@ interface RouteMapLineProps {
   animKey?: number;
   /** km under the profile cursor; null hides the marker */
   cursorKm: number | null;
+  /** Spots at the height picked on the profile axis */
+  crossingKms?: number[];
+  /** Places along the route, most important first */
+  places?: SenderoPlace[];
+  /** Names of start and finish; `loop` when both are the same spot */
+  labels: { start: string; finish: string; loop: string };
   className?: string;
 }
 
 /**
- * The route from its GPX, north up, drawn like the route exports. A ring marks
- * the spot the elevation profile cursor points at, like komoot.
+ * The route from its GPX, north up, drawn like the route exports, with start,
+ * finish and the places it passes. A ring marks the spot the elevation profile
+ * cursor points at, like komoot.
  */
-export function RouteMapLine({ map, animate, animKey = 0, cursorKm, className = '' }: RouteMapLineProps) {
+export function RouteMapLine({
+  map,
+  animate,
+  animKey = 0,
+  cursorKm,
+  crossingKms = [],
+  places = [],
+  labels,
+  className = '',
+}: RouteMapLineProps) {
   const d = map.points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ');
-  const marker = cursorKm === null ? null : pointAtKm(map.points, cursorKm, (p) => [p.x, p.y]);
+  const at = (km: number) => pointAtKm(map.points, km, (p) => [p.x, p.y]);
+  const marker = cursorKm === null ? null : at(cursorKm);
 
   // The route is scaled to fit its cell, so a wide one would get a thicker line.
   // Divide by the scale instead of `non-scaling-stroke`, which breaks the draw dash.
   const width = map.width + PAD * 2;
   const height = map.height + PAD * 2;
   const svgRef = useRef<ComponentRef<'svg'>>(null);
-  const [scale, setScale] = useState(1);
+  const [cell, setCell] = useState({ w: width, h: height });
   useEffect(() => {
     const el = svgRef.current;
     if (!el || typeof window.ResizeObserver === 'undefined') return;
     const ro = new window.ResizeObserver(([entry]) => {
-      const box = entry.contentRect;
-      const next = Math.min(box.width / width, box.height / height);
-      if (next > 0) setScale(next);
+      const { width: w, height: h } = entry.contentRect;
+      if (w > 0 && h > 0) setCell({ w, h });
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [width, height]);
+  }, []);
+  const scale = Math.min(cell.w / width, cell.h / height);
+
+  const loop = isLoop(map);
+  const start = map.points[0];
+  const finish = map.points[map.points.length - 1];
+  const candidates = (cell.w < NARROW_PX ? places.slice(0, 2) : places).map((p) => {
+    const [x, y] = at(p.km);
+    return { text: p.name, x, y };
+  });
+  const ends = loop
+    ? [{ text: labels.loop, x: start.x, y: start.y }]
+    : [
+        { text: labels.start, x: start.x, y: start.y },
+        { text: labels.finish, x: finish.x, y: finish.y },
+      ];
+
+  // Labels are placed in screen px around the middle of the route, then scaled back
+  const toPx = <T extends { x: number; y: number }>(p: T) => ({
+    ...p,
+    x: (p.x - map.width / 2) * scale,
+    y: (p.y - map.height / 2) * scale,
+  });
+  const line = map.points.map(toPx);
+  const bounds = { x0: -cell.w / 2, y0: -cell.h / 2, x1: cell.w / 2, y1: cell.h / 2 };
+  const place = (list: typeof candidates) => placeLabels([...ends, ...list].map(toPx), line, bounds);
+  // A place that finds no clear spot (small maps) stays out, least important first
+  let shownPlaces = candidates;
+  let placed = place(shownPlaces);
+  while (shownPlaces.length > 0 && placed.some((l) => !l.clear)) {
+    const crowded = placed.map((l) => l.clear).lastIndexOf(false);
+    const drop = crowded >= ends.length ? crowded - ends.length : shownPlaces.length - 1;
+    shownPlaces = shownPlaces.filter((_, i) => i !== drop);
+    placed = place(shownPlaces);
+  }
 
   return (
     <svg
@@ -53,7 +107,7 @@ export function RouteMapLine({ map, animate, animKey = 0, cursorKm, className = 
       viewBox={`${-PAD} ${-PAD} ${width} ${height}`}
       aria-hidden="true"
       data-testid="route-map"
-      className={className}
+      className={`overflow-visible ${className}`}
     >
       <g key={animKey} className={`trail-svg-wrapper${animate ? ' trail-animate' : ''}`}>
         <path
@@ -66,15 +120,72 @@ export function RouteMapLine({ map, animate, animKey = 0, cursorKm, className = 
           strokeLinejoin="round"
         />
       </g>
+      {shownPlaces.map((p) => (
+        <circle
+          key={p.text}
+          cx={p.x}
+          cy={p.y}
+          r={4 / scale}
+          className="fill-foreground stroke-white"
+          strokeWidth={1.5 / scale}
+        />
+      ))}
+      {!loop && (
+        <circle
+          data-testid="route-finish"
+          cx={finish.x}
+          cy={finish.y}
+          r={6 / scale}
+          fill="white"
+          stroke={ROUTE_COLOUR}
+          strokeWidth={LINE_PX / scale}
+        />
+      )}
+      <circle
+        data-testid="route-start"
+        cx={start.x}
+        cy={start.y}
+        r={7 / scale}
+        fill={ROUTE_COLOUR}
+        stroke="white"
+        strokeWidth={2 / scale}
+      />
+      {placed.map((l, i) => (
+        <text
+          key={l.text}
+          x={l.textX / scale + map.width / 2}
+          y={l.middle / scale + map.height / 2}
+          textAnchor={l.align}
+          dominantBaseline="central"
+          className={`fill-foreground stroke-white ${i < ends.length ? 'font-bold' : 'font-medium'}`}
+          style={{ fontSize: 12 / scale, strokeWidth: 4 / scale, paintOrder: 'stroke', strokeLinejoin: 'round' }}
+        >
+          {l.text}
+        </text>
+      ))}
+      {crossingKms.map((km) => {
+        const [cx, cy] = at(km);
+        return (
+          <circle
+            key={km}
+            data-testid="route-crossing"
+            cx={cx}
+            cy={cy}
+            r={5 / scale}
+            className="fill-foreground stroke-white"
+            strokeWidth={2 / scale}
+          />
+        );
+      })}
       {marker && (
+        // Black ring, the same as the cursor on the profile
         <circle
           data-testid="route-marker"
           cx={marker[0]}
           cy={marker[1]}
-          r={5 / scale}
-          fill="white"
-          stroke={ROUTE_COLOUR}
-          strokeWidth={LINE_PX / scale}
+          r={6 / scale}
+          className="fill-white stroke-foreground"
+          strokeWidth={2.5 / scale}
         />
       )}
     </svg>

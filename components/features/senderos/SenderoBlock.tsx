@@ -2,15 +2,17 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
+import { Pointer } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import type { SenderoDifficulty, SenderoFigures } from '@/lib/data/senderos';
-import type { RouteMap, RouteProfile } from '@/lib/senderos/gpx';
+import type { SenderoDifficulty, SenderoFigures, SenderoPlace } from '@/lib/data/senderos';
+import { kmsAtElevation, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
 import { formatKm, formatNumber } from '@/lib/senderos/format';
 import { SenderoCarousel, type CarouselImage } from './SenderoCarousel';
 import { DifficultyBadge, SenderoStats, type SenderoStat } from './SenderoStats';
 import { TrailPath } from './TrailPath';
 import { ElevationProfile } from './ElevationProfile';
 import { RouteMapLine } from './RouteMapLine';
+import { useProfileSweep } from './useProfileSweep';
 
 /** Surface (topographic) pattern behind the route line: a seamless tile from Figma */
 const SURFACE_PATTERN = '/svg/trails/surface.svg';
@@ -26,6 +28,10 @@ export interface SenderoBlockProps {
   profile: RouteProfile | null;
   /** Route line from the GPX; without it the drawn export (pathSrc) is shown */
   routeMap?: RouteMap | null;
+  /** Municipality and department, bottom left of the map */
+  region?: string;
+  places?: SenderoPlace[];
+  finishPlace?: string;
   tone?: 'day' | 'dusk';
 }
 
@@ -57,6 +63,9 @@ export function SenderoBlock({
   difficulty,
   profile,
   routeMap = null,
+  region,
+  places = [],
+  finishPlace,
   tone = 'day',
 }: SenderoBlockProps) {
   const t = useTranslations('senderos');
@@ -92,6 +101,31 @@ export function SenderoBlock({
 
   // km under the profile cursor, shared with the map marker
   const [cursorKm, setCursorKm] = useState<number | null>(null);
+  // Height picked on the profile axis; it and the cursor take turns
+  const [activeEle, setActiveEle] = useState<number | null>(null);
+  const crossingKms = profile && activeEle !== null ? kmsAtElevation(profile.points, activeEle) : [];
+
+  // Touch: the cursor runs a stretch by itself once, then waits to be dragged
+  const profileRef = useRef<HTMLDivElement>(null);
+  const [touched, setTouched] = useState(false);
+  const stopSweep = useProfileSweep(
+    profileRef,
+    profile && routeMap ? profile.points[profile.points.length - 1].km : 0,
+    setCursorKm
+  );
+  const moveCursor = (km: number | null) => {
+    stopSweep();
+    setTouched(true);
+    setActiveEle(null);
+    setCursorKm(km);
+  };
+  const pickEle = (ele: number | null) => {
+    stopSweep();
+    setTouched(true);
+    setCursorKm(null);
+    setActiveEle(ele);
+  };
+
   const cursorLabel = (km: number, ele: number) =>
     t('cursor', { km: formatKm(km, locale), ele: formatNumber(Math.round(ele), locale) });
 
@@ -103,8 +137,7 @@ export function SenderoBlock({
         { key: 'highest', label: t('stats.highest'), value: round10(profile.maxEle) },
         { key: 'lowest', label: t('stats.lowest'), value: round10(profile.minEle) },
       ]
-        .filter((s): s is { key: string; label: string; value: number } => s.value !== undefined)
-        .map((s) => ({ ...s, value: m(s.value) }))
+        .flatMap((s) => (s.value === undefined ? [] : [{ ...s, value: m(s.value) } as SenderoStat]))
     : [
         figures.distanceKm !== undefined && {
           key: 'distance',
@@ -114,6 +147,10 @@ export function SenderoBlock({
         figures.ascentM !== undefined && { key: 'ascent', label: t('stats.ascent'), value: m(figures.ascentM) },
         figures.descentM !== undefined && { key: 'descent', label: t('stats.descent'), value: m(figures.descentM) },
       ].filter((s): s is SenderoStat => Boolean(s));
+
+  // The map is hidden from screen readers, so they get its places as a list, in riding order
+  const placeNames = [...places].sort((a, b) => a.km - b.km).map((p) => p.name);
+  if (finishPlace) placeNames.push(finishPlace);
 
   return (
     <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-[116px] py-14 md:py-20">
@@ -151,61 +188,94 @@ export function SenderoBlock({
             <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.experience`)}</p>
           </section>
 
-          <div className="flex flex-col gap-4">
+          <div className="@container flex flex-col gap-6">
             {profile && (
-              <>
-                <h3 className="text-base font-bold">{t('profileTitle')}</h3>
+              // The gap leaves room for the cursor label above the chart
+              <div className="flex flex-col gap-7">
+                <div className="flex flex-wrap items-center justify-between gap-x-3">
+                  <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
+                  {routeMap && (
+                    <p
+                      aria-hidden="true"
+                      className={`hidden items-center gap-1 text-xs text-gray-700 transition-opacity duration-300 [@media(pointer:coarse)]:flex ${touched ? 'opacity-0' : ''}`}
+                    >
+                      <Pointer className="size-3.5" />
+                      {t('swipeHint')}
+                    </p>
+                  )}
+                </div>
                 <p className="sr-only">{t('profileHint')}</p>
-                <ElevationProfile
-                  cursorKm={routeMap ? cursorKm : null}
-                  onCursorChange={routeMap ? setCursorKm : undefined}
-                  cursorLabel={cursorLabel}
-                  points={profile.points}
-                  minEle={profile.minEle}
-                  maxEle={profile.maxEle}
-                  totalKm={figures.distanceKm}
-                  locale={locale}
-                  label={t('profile', {
-                    min: formatNumber(round10(profile.minEle), locale),
-                    max: formatNumber(round10(profile.maxEle), locale),
-                    km: formatKm(figures.distanceKm ?? profile.distanceKm, locale),
-                  })}
-                />
-              </>
+                <div ref={profileRef}>
+                  <ElevationProfile
+                    cursorKm={routeMap ? cursorKm : null}
+                    onCursorChange={routeMap ? moveCursor : undefined}
+                    cursorLabel={cursorLabel}
+                    activeEle={activeEle}
+                    onEleChange={routeMap ? pickEle : undefined}
+                    points={profile.points}
+                    minEle={profile.minEle}
+                    maxEle={profile.maxEle}
+                    totalKm={figures.distanceKm}
+                    locale={locale}
+                    label={t('profile', {
+                      min: formatNumber(round10(profile.minEle), locale),
+                      max: formatNumber(round10(profile.maxEle), locale),
+                      km: formatKm(figures.distanceKm ?? profile.distanceKm, locale),
+                    })}
+                  />
+                </div>
+              </div>
             )}
-            {/* Under a profile the figures spread across its x axis (plot inset 80 and 10 of 600) */}
-            <SenderoStats
-              items={stats}
-              spread={Boolean(profile)}
-              className={profile ? 'mt-2 ml-[13.333%] mr-[1.667%]' : ''}
-            />
+            {/* Difficulty and figures under the profile, so the map stays clean */}
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="flex">
+                <span className="sr-only">{t('facts.difficulty')}: </span>
+                <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} />
+              </p>
+              <SenderoStats items={stats} />
+            </div>
           </div>
 
-          {/* Route map: as tall as the profile beside it, badge top left */}
+          {/* Route map: only the route and its places, region bottom left */}
           <div
             ref={mapRef}
             onPointerEnter={replayDraw}
-            className="relative min-h-[260px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
+            className="relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
-            {/* Starts below the badge, so the label never covers the line */}
-            <div className="absolute inset-x-6 bottom-6 top-12 flex items-center justify-center">
+            <div className="absolute inset-x-4 bottom-10 top-6 flex md:inset-x-6 items-center justify-center">
               {routeMap ? (
                 <RouteMapLine
                   map={routeMap}
                   animate={drawn}
                   animKey={drawKey}
                   cursorKm={cursorKm}
+                  crossingKms={crossingKms}
+                  places={places}
+                  labels={{
+                    start: t('map.start'),
+                    finish: finishPlace ? `${t('map.finish')} · ${finishPlace}` : t('map.finish'),
+                    loop: t('map.loop'),
+                  }}
                   className="h-full max-h-full w-full"
                 />
               ) : (
                 <TrailPath src={pathSrc} animate={drawn} animKey={drawKey} className="h-full w-auto max-w-full" />
               )}
             </div>
-            <p className="absolute left-3 top-3">
-              <span className="sr-only">{t('facts.difficulty')}: </span>
-              <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} />
-            </p>
+            {region && (
+              <p className="absolute bottom-3 left-3 rounded-sm bg-white/80 px-1 text-xs text-gray-700">{region}</p>
+            )}
+            {routeMap && placeNames.length > 0 && (
+              <div className="sr-only">
+                <p>{t('map.places')}</p>
+                <ul>
+                  {placeNames.map((place) => (
+                    <li key={place}>{place}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </Container>

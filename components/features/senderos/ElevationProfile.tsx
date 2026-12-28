@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent, PointerEvent } from "react";
-import { pointAtKm, type ProfilePoint } from "@/lib/senderos/gpx";
+import { kmsAtElevation, pointAtKm, type ProfilePoint } from "@/lib/senderos/gpx";
 import { formatKm, formatNumber } from "@/lib/senderos/format";
 
 interface ElevationProfileProps {
@@ -20,6 +20,10 @@ interface ElevationProfileProps {
   onCursorChange?: (km: number | null) => void;
   /** Label of the cursor, e.g. "12,4 km · 1.180 m" (km in the shown distance) */
   cursorLabel?: (shownKm: number, ele: number) => string;
+  /** Height picked on the axis: its line and the spots where the route crosses it stand out */
+  activeEle?: number | null;
+  /** Called with the height under the mouse (or tapped), or null when it leaves */
+  onEleChange?: (ele: number | null) => void;
 }
 
 /** Arrow keys move the cursor by this much (shown km) */
@@ -65,6 +69,8 @@ export function ElevationProfile({
   cursorKm = null,
   onCursorChange,
   cursorLabel,
+  activeEle = null,
+  onEleChange,
 }: ElevationProfileProps) {
   const gpxKm = points[points.length - 1]?.km ?? 0;
   const endKm = totalKm ?? gpxKm;
@@ -87,6 +93,7 @@ export function ElevationProfile({
 
   const yTicks: number[] = [];
   for (let m = yMin; m <= yMax + 1e-9; m += step) yTicks.push(m);
+  const rowH = (step / (yMax - yMin)) * innerH;
   // Round km marks, dropping one that would crowd the total at the end
   const kmStep = niceStep(endKm || 1, 6);
   const kmTicks: number[] = [];
@@ -104,7 +111,10 @@ export function ElevationProfile({
     const vx = ((e.clientX - box.left) / box.width) * W;
     return Math.min(gpxKm, Math.max(0, ((vx - PAD.left) / innerW) * gpxKm));
   };
-
+  /** A finger that lifts leaves the cursor where it was, a mouse takes it along */
+  const onLeave = (e: PointerEvent) => {
+    if (e.pointerType !== "touch") onCursorChange?.(null);
+  };
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (!onCursorChange) return;
@@ -159,20 +169,47 @@ export function ElevationProfile({
               x2={PAD.left + innerW}
               y1={y(m)}
               y2={y(m)}
-              strokeDasharray={m === yMin ? undefined : "4 4"}
+              strokeDasharray={
+                m === yMin || m === activeEle ? undefined : "4 4"
+              }
               className={
-                m === yMin ? "stroke-foreground/25" : "stroke-foreground/15"
+                m === activeEle
+                  ? "stroke-foreground"
+                  : m === yMin
+                    ? "stroke-foreground/25"
+                    : "stroke-foreground/15"
               }
             />
             <text
-              x={PAD.left - 10}
+              x={0}
               y={y(m)}
-              textAnchor="end"
               dominantBaseline="middle"
-              className="fill-gray-700 text-[19px] xl:text-[14px]"
+              className={`text-[19px] lg:text-[14px] xl:text-[13px] ${m === activeEle ? "fill-foreground font-bold" : "fill-gray-700"}`}
             >
               {formatNumber(m, locale)} m
             </text>
+            {onEleChange && (
+              // Hit area over the number: hover with a mouse, tap to toggle on touch
+              <rect
+                data-testid={`height-${m}`}
+                x={0}
+                y={y(m) - rowH / 2}
+                width={PAD.left}
+                height={rowH}
+                fill="transparent"
+                className="cursor-pointer"
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== "touch") onEleChange(m);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== "touch") onEleChange(null);
+                }}
+                onPointerUp={(e) => {
+                  if (e.pointerType === "touch")
+                    onEleChange(m === activeEle ? null : m);
+                }}
+              />
+            )}
           </g>
         ))}
         {kmTicks.map((km, i) => {
@@ -193,7 +230,7 @@ export function ElevationProfile({
                 x={xShown(km)}
                 y={H - 6}
                 textAnchor={i === 0 ? "start" : last ? "end" : "middle"}
-                className="fill-gray-700 text-[19px] xl:text-[14px]"
+                className="fill-gray-700 text-[19px] lg:text-[14px] xl:text-[13px]"
               >
                 {last ? formatKm(km, locale) : formatNumber(km, locale)} km
               </text>
@@ -204,9 +241,22 @@ export function ElevationProfile({
         <path
           d={line}
           className="fill-none stroke-primary-500"
-          strokeWidth={2}
+          strokeWidth={3}
+          vectorEffect="non-scaling-stroke"
           strokeLinejoin="round"
         />
+        {activeEle !== null &&
+          kmsAtElevation(points, activeEle).map((km) => (
+            <circle
+              key={km}
+              data-testid="profile-crossing"
+              cx={x(km)}
+              cy={y(activeEle)}
+              r={5}
+              className="pointer-events-none fill-foreground stroke-white"
+              strokeWidth={2}
+            />
+          ))}
         {cursor && (
           <g data-testid="profile-cursor" className="pointer-events-none">
             <line
@@ -220,7 +270,7 @@ export function ElevationProfile({
             <circle
               cx={cursor.x}
               cy={y(cursor.ele)}
-              r={5}
+              r={6}
               className="fill-white stroke-foreground"
               strokeWidth={2}
             />
@@ -229,6 +279,7 @@ export function ElevationProfile({
         {interactive && (
           // Hit area over the plot; pan-y keeps vertical scrolling on touch
           <rect
+            data-testid="profile-plot"
             x={PAD.left}
             y={0}
             width={innerW}
@@ -237,15 +288,15 @@ export function ElevationProfile({
             style={{ touchAction: "pan-y", cursor: "crosshair" }}
             onPointerMove={(e) => onCursorChange?.(kmAt(e))}
             onPointerDown={(e) => onCursorChange?.(kmAt(e))}
-            onPointerLeave={() => onCursorChange?.(null)}
-            onPointerCancel={() => onCursorChange?.(null)}
+            onPointerLeave={onLeave}
+            onPointerCancel={onLeave}
           />
         )}
       </svg>
       {cursor && cursorText && (
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-sm bg-white px-2 py-1 text-xs font-bold tabular-nums shadow-md"
+          className="pointer-events-none absolute -top-7 whitespace-nowrap rounded-sm bg-white px-2 py-1 text-xs font-bold tabular-nums shadow-md"
           style={{
             left: `${(cursor.x / W) * 100}%`,
             transform:

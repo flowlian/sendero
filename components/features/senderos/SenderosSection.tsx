@@ -40,6 +40,9 @@ export function SenderosSection() {
               figures={resolveFigures(s.figures, profile, s.overrides)}
               profile={profile}
               routeMap={map}
+              region={s.region}
+              places={s.places}
+              finishPlace={s.finishPlace}
               tone={s.tone}
               images={s.images.map((img) => ({
                 src: img.src,

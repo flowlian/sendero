@@ -127,6 +127,8 @@ export interface RouteMap {
   /** viewBox size; the longer side is MAP_SIZE */
   width: number;
   height: number;
+  /** Real distance of one viewBox unit */
+  kmPerUnit: number;
   points: MapPoint[];
 }
 
@@ -167,6 +169,8 @@ export function buildRouteMap(gpx: string): RouteMap | null {
   return {
     width: round(spanX * scale, 1),
     height: round(spanY * scale, 1),
+    // One projected unit is a degree of latitude
+    kmPerUnit: (EARTH_RADIUS_KM * Math.PI) / 180 / scale,
     points: points.map((p) => ({ km: round(p.km, 3), x: round(p.x, 1), y: round(p.y, 1) })),
   };
 }
@@ -190,4 +194,35 @@ export function pointAtKm<T extends { km: number }>(points: T[], km: number, pic
   const va = pick(a);
   const vb = pick(b);
   return va.map((v, i) => v + (vb[i] - v) * t);
+}
+
+/** Crossings closer together than this share of the route count as one */
+const CROSSING_GAP = 0.02;
+
+/** Every km at which the route passes the height `ele`; empty if it never does */
+export function kmsAtElevation(points: ProfilePoint[], ele: number): number[] {
+  if (points.length === 0) return [];
+  const minGap = (points[points.length - 1].km - points[0].km) * CROSSING_GAP;
+  const kms: number[] = [];
+  const add = (km: number) => {
+    if (kms.length === 0 || km - kms[kms.length - 1] >= minGap) kms.push(km);
+  };
+  points.forEach((p, i) => {
+    if (p.ele === ele) return add(p.km);
+    const next = points[i + 1];
+    if (next && (p.ele - ele) * (next.ele - ele) < 0) {
+      add(p.km + ((ele - p.ele) / (next.ele - p.ele)) * (next.km - p.km));
+    }
+  });
+  return kms;
+}
+
+/** Start and finish closer than this are one spot on the map */
+const LOOP_GAP_KM = 0.15;
+
+/** Does the route end where it began? */
+export function isLoop(map: RouteMap): boolean {
+  const first = map.points[0];
+  const last = map.points[map.points.length - 1];
+  return Math.hypot(first.x - last.x, first.y - last.y) * map.kmPerUnit < LOOP_GAP_KM;
 }

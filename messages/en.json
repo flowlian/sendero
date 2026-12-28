@@ -735,7 +735,7 @@
   },
   "senderos": {
     "sectionLabel": "The senderos",
-    "rideHeading": "The ride",
+    "rideHeading": "The route",
     "experienceHeading": "The experience",
     "difficulty": {
       "easy": "Easy",
@@ -875,7 +875,14 @@
       }
     },
     "cursor": "{km} km · {ele} m",
-    "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map."
+    "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map.",
+    "swipeHint": "Swipe along the profile",
+    "map": {
+      "start": "Start",
+      "finish": "Finish",
+      "loop": "Start & finish",
+      "places": "Places along the route"
+    }
   },
   "accommodation": {
     "heading": "Your home in the mountains",

@@ -5,7 +5,7 @@ import { buildRouteMap, buildRouteProfile } from '@/lib/senderos/gpx';
 
 const messages: Record<string, string> = {
   'tourGrid.cards.tigre.name': 'Sendero del Tigre',
-  'senderos.rideHeading': 'Die Ride',
+  'senderos.rideHeading': 'Die Strecke',
   'senderos.experienceHeading': 'Das Erlebnis',
   'senderos.blocks.tigre.ride': 'Eine leichte erste Fahrt.',
   'senderos.blocks.tigre.experience': 'Ein Halt an einem Aussichtspunkt.',
@@ -27,6 +27,11 @@ const messages: Record<string, string> = {
   'senderos.carousel.position': 'Foto {n} von {total}',
   'senderos.cursor': '{km} km · {ele} m',
   'senderos.profileHint': 'Über das Höhenprofil fahren.',
+  'senderos.swipeHint': 'Wisch über das Profil',
+  'senderos.map.start': 'Start',
+  'senderos.map.finish': 'Ziel',
+  'senderos.map.loop': 'Start & Ziel',
+  'senderos.map.places': 'Orte an der Strecke',
 };
 
 jest.mock('next-intl', () => ({
@@ -60,8 +65,8 @@ const gpxText = (points: [number, number][]) =>
   `<gpx>${points.map(([lat, ele]) => `<trkpt lat="${lat}" lon="-75.7"><ele>${ele}</ele></trkpt>`).join('')}</gpx>`;
 const gpx = (points: [number, number][]) => buildRouteProfile(gpxText(points));
 
-/** Visible figure value by its label (the label sits below its value) */
-const figure = (label: string) => screen.getByText(label).parentElement?.querySelector('dd')?.textContent;
+/** Figure in the pill by its (screen reader) label */
+const figure = (label: string) => screen.getByText(label).closest('div')?.querySelector('dd')?.textContent;
 
 // jsdom has no PointerEvent: without it fireEvent.pointerMove drops clientX
 if (typeof window.PointerEvent === 'undefined') {
@@ -90,15 +95,15 @@ describe('SenderoBlock', () => {
   it('shows everything at once: photos, ride, experience, route with its difficulty', () => {
     render(<SenderoBlock {...base} />);
     expect(screen.getByRole('region', { name: 'Sendero del Tigre' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Die Ride' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Die Strecke' })).toBeInTheDocument();
     expect(screen.getByText('Ein Halt an einem Aussichtspunkt.')).toBeInTheDocument();
     expect(screen.getByTestId('trail-path')).toBeInTheDocument();
     expect(screen.getByText('Einfach')).toHaveClass('bg-landscape-verde-musgo', 'text-white');
-    // Difficulty chip top left of the map
-    expect(screen.getByText('Einfach').closest('p')).toHaveClass('left-3', 'top-3');
     // Route on the surface pattern from Figma
     const map = screen.getByTestId('trail-path').closest('[style]') as HTMLElement;
     expect(map.style.backgroundImage).toContain('/svg/trails/surface.svg');
+    // Difficulty sits under the profile, not on the map
+    expect(map).not.toContainElement(screen.getByText('Einfach'));
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
@@ -132,7 +137,7 @@ describe('SenderoBlock', () => {
     ];
     const profile = gpx(points);
     const routeMap = buildRouteMap(gpxText(points));
-    const { container } = render(
+    render(
       <SenderoBlock {...base} profile={profile} routeMap={routeMap} figures={{ distanceKm: 2.2, ascentM: 50 }} />
     );
     expect(screen.queryByTestId('trail-path')).not.toBeInTheDocument();
@@ -142,7 +147,7 @@ describe('SenderoBlock', () => {
     // Pointer halfway across the plot (the svg is 600 wide in jsdom's fake box)
     const svg = screen.getByRole('img', { name: /Höhenprofil:/ });
     svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 600, height: 200, right: 600, bottom: 200, x: 0, y: 0, toJSON: () => ({}) });
-    const hit = container.querySelector('rect[fill="transparent"]')!;
+    const hit = screen.getByTestId('profile-plot');
     fireEvent.pointerMove(hit, { clientX: 80 + 255, clientY: 100 });
     expect(screen.getByTestId('profile-cursor')).toBeInTheDocument();
     expect(screen.getByTestId('route-marker')).toBeInTheDocument();
@@ -170,5 +175,42 @@ describe('SenderoBlock', () => {
     expect(screen.getByText(/^0,5 km · /)).toBeInTheDocument();
     fireEvent.keyDown(svg, { key: 'Escape' });
     expect(screen.queryByTestId('route-marker')).not.toBeInTheDocument();
+  });
+
+  describe('map details', () => {
+    const points: [number, number][] = [
+      [4.8, 1154],
+      [4.81, 1253],
+      [4.82, 1180],
+    ];
+    const route = { profile: gpx(points), routeMap: buildRouteMap(gpxText(points)), figures: { distanceKm: 2.2 } };
+
+    it('marks start, finish and the places on the way, and lists them for screen readers', () => {
+      render(
+        <SenderoBlock {...base} {...route} region="Pereira, Risaralda" places={[{ name: 'Arabia', km: 1 }]} finishPlace="Salento" />
+      );
+      const map = screen.getByTestId('route-map');
+      expect([...map.querySelectorAll('text')].map((n) => n.textContent)).toEqual(['Start', 'Ziel · Salento', 'Arabia']);
+      expect(screen.getByTestId('route-finish')).toBeInTheDocument();
+      expect(screen.getByText('Pereira, Risaralda')).toBeInTheDocument();
+      expect(screen.getAllByRole('listitem').map((n) => n.textContent)).toEqual(expect.arrayContaining(['Arabia', 'Salento']));
+    });
+
+    it('shows one marker when the route ends where it began', () => {
+      const loop: [number, number][] = [[4.8, 1154], [4.81, 1253], [4.8, 1154]];
+      render(<SenderoBlock {...base} {...route} profile={gpx(loop)} routeMap={buildRouteMap(gpxText(loop))} />);
+      expect(screen.getByText('Start & Ziel')).toBeInTheDocument();
+      expect(screen.queryByTestId('route-finish')).not.toBeInTheDocument();
+    });
+
+    it('marks where the route crosses a height while its number is hovered', () => {
+      render(<SenderoBlock {...base} {...route} />);
+      const number = screen.getByTestId('height-1200');
+      fireEvent.pointerEnter(number);
+      expect(screen.getAllByTestId('profile-crossing')).toHaveLength(2);
+      expect(screen.getAllByTestId('route-crossing')).toHaveLength(2);
+      fireEvent.pointerLeave(number);
+      expect(screen.queryByTestId('route-crossing')).not.toBeInTheDocument();
+    });
   });
 });

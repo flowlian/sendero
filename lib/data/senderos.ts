@@ -32,6 +32,14 @@ export interface SenderoFigures {
   descentM?: number;
 }
 
+/** A named place on the route, put on the map line by its distance from the start */
+export interface SenderoPlace {
+  /** Proper name, the same in every language */
+  name: string;
+  /** GPX km */
+  km: number;
+}
+
 export interface Sendero {
   /** Messages key and the `path-<key>.svg` route drawing */
   key: string;
@@ -48,6 +56,15 @@ export interface Sendero {
   difficulty: SenderoDifficulty;
   /** Carousel photos for the detail block, `/images/senderos/<key>/01.webp` ... */
   images: SenderoImage[];
+  /** Municipality and department, shown in the corner of the map */
+  region?: string;
+  /**
+   * Places the ride passes, most important first (phones show only two).
+   * Positions checked against GeoNames; leave a place out rather than guess it.
+   */
+  places?: SenderoPlace[];
+  /** Named together with the finish, e.g. "Ziel · Salento" */
+  finishPlace?: string;
   /** Darker placeholder for night rides */
   tone?: 'day' | 'dusk';
   /**
@@ -105,6 +122,11 @@ export const senderos: Sendero[] = [
       { src: '/images/senderos/tigre/14.webp', altKey: '14' },
       { src: '/images/senderos/tigre/15.webp', altKey: '15' },
     ],
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'Damasco', km: 15.3 },
+      { name: 'Quebrada El Tigre', km: 0.8 },
+    ],
     hasBlock: true,
   },
   {
@@ -116,6 +138,11 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 11.7, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
     images: [...photos('cacao', 12, { '01': 'bottom', '02': 'bottom', '04': 'bottom', '07': 'top', '08': 'top', '10': 'bottom' }), { src: '/tours/sendero_cacao.webp' }],
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'La Selva', km: 2.0 },
+      { name: 'El Retiro', km: 6.5 },
+    ],
     hasBlock: true,
   },
   {
@@ -127,6 +154,12 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [...photos('agua', 10, { '09': 'bottom' }), { src: '/tours/sendero_agua.webp', focus: 'bottom' }],
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'La Bella', km: 6.1 },
+      { name: 'La Suiza', km: 20.6 },
+    ],
+    finishPlace: 'La Florida',
     hasBlock: true,
   },
   {
@@ -149,6 +182,8 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
     images: [...photos('volcan', 11, { '03': 'bottom', '04': 'bottom', '06': 'bottom', '07': 'bottom', '08': 'bottom', '10': 'top' }), { src: '/tours/sendero_volcan.webp' }],
+    region: 'Salento, Quindío',
+    finishPlace: 'Salento',
     hasBlock: true,
   },
   {
@@ -161,6 +196,13 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
     images: [...photos('oro', 9, { '01': 'bottom', '05': 'bottom', '06': 'bottom' }), { src: '/tours/sendero_luminoso.webp', focus: 'top' }],
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'Arabia', km: 21.1 },
+      { name: 'Altagracia', km: 6.3 },
+      { name: 'Betulia', km: 27.2 },
+      { name: 'Yarumal', km: 15.0 },
+    ],
     hasBlock: true,
   },
   {
@@ -172,6 +214,12 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
     difficulty: 'easy',
     images: [...photos('guadua', 9, { '01': 'bottom', '02': 'bottom', '04': 'bottom' }), { src: '/tours/sendero_guadua.webp' }],
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'Betulia', km: 4.8 },
+      { name: 'La Selva', km: 13.2 },
+      { name: 'Cestillal', km: 3.6 },
+    ],
     hasBlock: true,
   },
   {
@@ -184,6 +232,11 @@ export const senderos: Sendero[] = [
     difficulty: 'easy',
     images: photos('luminoso', 1, { '01': 'bottom' }),
     tone: 'dusk',
+    region: 'Pereira, Risaralda',
+    places: [
+      { name: 'Betulia', km: 8.5 },
+      { name: 'Cestillal', km: 9.8 },
+    ],
     hasBlock: true,
   },
 ];

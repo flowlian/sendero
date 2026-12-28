@@ -8,7 +8,8 @@ import {
   trailPathSrc,
   CASA_TACAY_REST_DAY_ANCHOR,
 } from '@/lib/data/senderos';
-import { buildRouteMap, buildRouteProfile, parseTrackPoints, pointAtKm, resolveFigures } from '@/lib/senderos/gpx';
+import { buildRouteMap, buildRouteProfile, kmsAtElevation, parseTrackPoints, pointAtKm, resolveFigures } from '@/lib/senderos/gpx';
+import { placeLabels } from '@/lib/senderos/labels';
 import { formatKm, formatNumber } from '@/lib/senderos/format';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -255,6 +256,53 @@ describe('GPX route map', () => {
     expect(pointAtKm(line, 0.5, (p) => [p.x, p.y])).toEqual([5, 10]);
     expect(pointAtKm(line, -1, (p) => [p.x, p.y])).toEqual([0, 0]);
     expect(pointAtKm(line, 9, (p) => [p.x, p.y])).toEqual([10, 20]);
+  });
+});
+
+describe('heights along the route', () => {
+  const points = [{ km: 0, ele: 1000 }, { km: 5, ele: 1100 }, { km: 10, ele: 1000 }];
+
+  it('finds every spot at a height', () => {
+    expect(kmsAtElevation(points, 1050)).toEqual([2.5, 7.5]);
+    expect(kmsAtElevation(points, 1100)).toEqual([5]);
+  });
+
+  it('is empty for a height the route never reaches', () => {
+    expect(kmsAtElevation(points, 1200)).toEqual([]);
+  });
+
+  it('counts a wobble around the height once', () => {
+    const wobble = [{ km: 0, ele: 1000 }, { km: 5, ele: 1051 }, { km: 5.05, ele: 1049 }, { km: 5.1, ele: 1051 }, { km: 10, ele: 1100 }];
+    expect(kmsAtElevation(wobble, 1050)).toHaveLength(1);
+  });
+});
+
+describe('map places', () => {
+  it('lie on their route and have a region', () => {
+    for (const s of senderos.filter((x) => x.hasBlock)) {
+      const text = fs.readFileSync(path.join(process.cwd(), 'data', 'routes', `${s.key}.gpx`), 'utf8');
+      const { distanceKm } = buildRouteProfile(text)!;
+      expect(s.region).toBeTruthy();
+      for (const p of s.places ?? []) {
+        expect(p.km).toBeGreaterThan(0);
+        expect(p.km).toBeLessThan(distanceKm);
+      }
+    }
+  });
+
+  it('keeps labels inside the map and apart from each other', () => {
+    const bounds = { x0: 0, y0: 0, x1: 300, y1: 200 };
+    const [a, b] = placeLabels([{ text: 'Betulia', x: 295, y: 100 }, { text: 'Cestillal', x: 285, y: 104 }], [], bounds);
+    for (const l of [a, b]) {
+      expect(l.textX).toBeGreaterThanOrEqual(0);
+      expect(l.textX).toBeLessThanOrEqual(300);
+    }
+    expect(Math.abs(a.middle - b.middle)).toBeGreaterThanOrEqual(16);
+  });
+
+  it.each(Object.entries(locales))('has the map texts in %s', (_, messages) => {
+    const m = (messages as typeof en).senderos;
+    for (const text of [m.swipeHint, ...Object.values(m.map)]) expect(text).toBeTruthy();
   });
 });
 
