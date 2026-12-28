@@ -13,6 +13,8 @@ interface TourGridCardData {
   imageAlt: string;
   /** CSS background-position of the photo */
   imagePosition?: string;
+  /** 'light': less shading, for photos that are dark already */
+  shade?: 'light';
   /** In-page target, e.g. "#sendero-tigre": the card becomes a link */
   href?: string;
 }
@@ -68,10 +70,10 @@ function useTouchReveal() {
  * the card darkens, its glyph draws itself in and the one-liner appears word by
  * word. The details (story, route, figures) live in the block the card links to.
  */
-function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href }: TourGridCardData) {
+function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, shade, href }: TourGridCardData) {
   const { ref, revealed } = useTouchReveal();
   const backgroundStyle = {
-    background: `linear-gradient(360deg, rgba(0, 0, 0, 0.6) 27.66%, rgba(0, 0, 0, 0) 100%), url(${imageSrc})`,
+    background: `linear-gradient(360deg, rgba(0, 0, 0, ${shade === 'light' ? 0.4 : 0.6}) 27.66%, rgba(0, 0, 0, 0) 100%), url(${imageSrc})`,
     backgroundSize: 'cover',
     backgroundPosition: imagePosition ?? 'center',
   };
@@ -107,7 +109,7 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href
 
   if (!href) {
     return (
-      <div ref={ref as RefObject<HTMLDivElement>} data-revealed={revealed || undefined} className={className}>
+      <div ref={ref as RefObject<HTMLDivElement>} data-revealed={revealed || undefined} data-shade={shade} className={className}>
         {content}
       </div>
     );
@@ -118,6 +120,7 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, href
       ref={ref as RefObject<HTMLAnchorElement>}
       href={href}
       data-revealed={revealed || undefined}
+      data-shade={shade}
       className={`${className} cursor-pointer`}
       onClick={() =>
         posthog.capture('tour_card_clicked', { tour_id: id, tour_name: title, source: 'landing_tour_grid' })

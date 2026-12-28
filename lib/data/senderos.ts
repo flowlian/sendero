@@ -49,6 +49,8 @@ export interface Sendero {
   cardImage: string;
   /** Card photo focus point (CSS background-position) */
   cardFocus?: string;
+  /** 'light' for photos that are dark already: less shading over the card photo */
+  cardShade?: 'light';
   /** Facts strip figures, used until a GPX exists */
   figures: SenderoFigures;
   /** Explicit values that win over the GPX */
@@ -153,7 +155,7 @@ export const senderos: Sendero[] = [
     key: 'agua',
     anchor: 'sendero-agua',
     cardImage: '/tours/sendero_agua.webp',
-    cardFocus: '40% center',
+    cardFocus: '18% center',
     figures: { distanceKm: 28.5, ascentM: 800 },
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
@@ -197,7 +199,7 @@ export const senderos: Sendero[] = [
     anchor: 'sendero-oro',
     // Photos swapped with Luminoso (Julian, round 7)
     cardImage: '/tours/sendero_luminoso.webp',
-    cardFocus: '60% center',
+    cardFocus: '25% center',
     figures: { distanceKm: 31.8, ascentM: 660 },
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
@@ -215,7 +217,7 @@ export const senderos: Sendero[] = [
     key: 'guadua',
     anchor: 'sendero-guadua',
     cardImage: '/tours/sendero_guadua.webp',
-    cardFocus: '55% center',
+    cardFocus: '82% center',
     figures: { distanceKm: 20.6, ascentM: 220 },
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
     difficulty: 'easy',
@@ -235,7 +237,8 @@ export const senderos: Sendero[] = [
     key: 'luminoso',
     anchor: 'sendero-luminoso',
     cardImage: '/images/senderos/luminoso/01.webp',
-    cardFocus: '66% center',
+    cardFocus: '42% center',
+    cardShade: 'light',
     figures: { distanceKm: 13.3, ascentM: 160 },
     overrides: { distanceKm: 13.3, ascentM: 160, descentM: 160 },
     difficulty: 'easy',

@@ -133,6 +133,7 @@ export default function HomePage() {
                   imageSrc: s.cardImage,
                   imageAlt: tTourGrid(`cards.${s.key}.name`),
                   imagePosition: s.cardFocus,
+                  shade: s.cardShade,
                   href: cardHref(s),
                 }))}
               />

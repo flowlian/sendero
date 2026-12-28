@@ -425,8 +425,11 @@
      the one-liner appears word by word. Leaving reverses quickly; the long,
      staggered timings only apply on the way in. */
   .tour-card {
+    --tour-card-shade: 0.75;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
+  /* Photo is dark already: less shading once revealed */
+  .tour-card[data-shade='light'] { --tour-card-shade: 0.4; }
   .tour-card:active {
     transform: scale(0.98);
     transition-duration: 0.12s;
@@ -462,7 +465,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .tour-card:is(:hover, :focus-visible) .tour-card-overlay { opacity: 0.75; }
+    .tour-card:is(:hover, :focus-visible) .tour-card-overlay { opacity: var(--tour-card-shade); }
     .tour-card:active .tour-card-overlay { opacity: 1; }
     .tour-card:is(:hover, :focus-visible) .tour-card-glyph {
       opacity: 1;
@@ -488,7 +491,7 @@
     }
   }
 
-  .tour-card[data-revealed] .tour-card-overlay { opacity: 0.75; transition-duration: 0.5s; }
+  .tour-card[data-revealed] .tour-card-overlay { opacity: var(--tour-card-shade); transition-duration: 0.5s; }
   .tour-card[data-revealed]:active .tour-card-overlay { opacity: 1; }
   .tour-card[data-revealed] .tour-card-glyph {
     opacity: 1;
@@ -517,7 +520,7 @@
   @media (prefers-reduced-motion: reduce) {
     .tour-card,
     .tour-card:active { transform: none; transition: none; }
-    .tour-card-overlay { opacity: 0.75; transition: none; }
+    .tour-card-overlay { opacity: var(--tour-card-shade); transition: none; }
     .tour-card-glyph,
     .tour-card-glyph .glyph-dot,
     .tour-card-word {

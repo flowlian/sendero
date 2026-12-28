@@ -64,6 +64,13 @@ describe('TourGrid', () => {
     expect(container.querySelector('svg[data-glyph="tigre"]')).toHaveClass('h-24', 'w-24');
   });
 
+  it('shades a card less only when its photo is marked as dark already', () => {
+    const { container } = render(<TourGrid cards={[cards[0], { ...cards[0], id: 'luminoso', shade: 'light' }]} />);
+    const [normal, light] = Array.from(container.querySelectorAll('.tour-card'));
+    expect(normal).not.toHaveAttribute('data-shade');
+    expect(light).toHaveAttribute('data-shade', 'light');
+  });
+
   it('reveals the card once it is fully in view on a touch screen', () => {
     type ObserverCallback = (entries: { intersectionRatio: number }[]) => void;
     const observers: { cb: ObserverCallback }[] = [];
