@@ -102,8 +102,8 @@ describe('SenderoBlock', () => {
     // Route on the surface pattern from Figma
     const map = screen.getByTestId('trail-path').closest('[style]') as HTMLElement;
     expect(map.style.backgroundImage).toContain('/svg/trails/surface.svg');
-    // Difficulty sits under the profile, not on the map
-    expect(map).not.toContainElement(screen.getByText('Einfach'));
+    // Difficulty top left on the map
+    expect(map).toContainElement(screen.getByText('Einfach'));
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
@@ -216,15 +216,13 @@ describe('SenderoBlock', () => {
       expect(start - finish).toBeGreaterThan(200);
     });
 
-    it('puts difficulty and figures between the heading and the chart, one badge per width', () => {
+    it('puts the figures between the heading and the chart, and the difficulty once, on the map', () => {
       render(<SenderoBlock {...base} {...route} />);
       const pill = screen.getByText('Höchster Punkt').closest('dl')!;
       const after = Node.DOCUMENT_POSITION_FOLLOWING;
       expect(screen.getByRole('heading', { name: 'Höhenprofil' }).compareDocumentPosition(pill) & after).toBeTruthy();
       expect(pill.compareDocumentPosition(screen.getByRole('img', { name: /Höhenprofil:/ })) & after).toBeTruthy();
-      const [narrow, wide] = screen.getAllByText('Einfach').map((n) => n.closest('p'));
-      expect(narrow).toHaveClass('@md:hidden');
-      expect(wide).toHaveClass('hidden', '@md:block');
+      expect(screen.getByText('Einfach').closest('p')).toHaveClass('left-3', 'top-3');
     });
 
     it('marks where the route crosses a height while its number is hovered', () => {

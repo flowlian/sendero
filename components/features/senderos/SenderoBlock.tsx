@@ -150,13 +150,6 @@ export function SenderoBlock({
         figures.descentM !== undefined && { key: 'descent', label: t('stats.descent'), value: m(figures.descentM) },
       ].filter((s): s is SenderoStat => Boolean(s));
 
-  const difficultyBadge = (className = '') => (
-    <p className={className || undefined}>
-      <span className="sr-only">{t('facts.difficulty')}: </span>
-      <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} className="block" />
-    </p>
-  );
-
   // The map is hidden from screen readers, so they get its places as a list, in riding order
   const placeNames = [...places].sort((a, b) => a.km - b.km).map((p) => p.name);
   if (finishPlace) placeNames.push(finishPlace);
@@ -199,14 +192,10 @@ export function SenderoBlock({
 
           {profile ? (
             <div className="@container flex flex-col">
-              {/* The pill lines up with the x axis. A narrow column has no room for the
-                  difficulty in it, so there it sits beside the heading (only one is shown) */}
-              <div className="flex items-center gap-3">
-                <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
-                {difficultyBadge('@md:hidden')}
-              </div>
+              <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
+              {/* The pill lines up with the x axis */}
               <div className="mt-3" style={AXIS_MARGINS}>
-                <SenderoStats items={stats} badge={difficultyBadge('hidden @md:block')} />
+                <SenderoStats items={stats} />
               </div>
               <p className="sr-only">{t('profileHint')}</p>
               {/* The margin leaves room for the cursor label above the chart */}
@@ -242,19 +231,19 @@ export function SenderoBlock({
             </div>
           ) : (
             <div className="flex flex-wrap content-start items-center gap-2">
-              {difficultyBadge()}
               <SenderoStats items={stats} />
             </div>
           )}
 
-          {/* Route map: only the route and its places, region bottom left */}
+          {/* Route map: difficulty top left, region bottom left */}
           <div
             ref={mapRef}
             onPointerEnter={replayDraw}
             className="relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
-            <div className="absolute inset-x-4 bottom-10 top-6 flex md:inset-x-6 items-center justify-center">
+            {/* Starts below the badge, so it never covers the line */}
+            <div className="absolute inset-x-4 bottom-10 top-14 flex md:inset-x-6 items-center justify-center">
               {routeMap ? (
                 <RouteMapLine
                   map={routeMap}
@@ -275,6 +264,10 @@ export function SenderoBlock({
                 <TrailPath src={pathSrc} animate={drawn} animKey={drawKey} className="h-full w-auto max-w-full" />
               )}
             </div>
+            <p className="absolute left-3 top-3">
+              <span className="sr-only">{t('facts.difficulty')}: </span>
+              <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} className="block" />
+            </p>
             {region && (
               <p className="absolute bottom-3 left-3 rounded-sm bg-white/80 px-1 text-xs text-gray-700">{region}</p>
             )}
