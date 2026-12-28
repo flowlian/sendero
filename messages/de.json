@@ -886,7 +886,6 @@
   },
   "accommodation": {
     "heading": "Dein Zuhause in den Bergen",
-    "availability": "Deine Gruppe wohnt die ganze Reise über in der Casa Tacay. Ist sie zu Deinem Termin nicht verfügbar, finden wir eine andere Unterkunft, die zur Reise passt und auf dem gleichen Niveau liegt.",
     "houses": {
       "casaTacay": {
         "name": "Casa Tacay",
@@ -901,7 +900,7 @@
           "08": "Zwei Menschen mit Pflückeimern kommen lachend aus dem Kaffeefeld",
           "09": "Vier Menschen von hinten vor hohem Bambus, eine Person mit Strohhut"
         },
-        "intro": "Die Casa Tacay ist unser Zuhause in den Bergen: ein Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für unsere Gruppe. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen.",
+        "intro": "Deine Gruppe wohnt die ganze Reise über in der Casa Tacay, einem Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für uns. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen. Ist das Haus zu Deinem Termin nicht verfügbar, finden wir eine andere Unterkunft auf gleichem Niveau, die zur Reise passt.",
         "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
         "activities": {
           "yoga": {

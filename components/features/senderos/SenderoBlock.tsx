@@ -51,8 +51,8 @@ function NameParts({ name }: { name: string }) {
 const round10 = (m: number) => Math.round(m / 10) * 10;
 
 /**
- * One sendero, everything at once: the photos edge to edge on top, then the ride and
- * the experience, then the elevation profile beside the route map. The two
+ * One sendero, everything at once: the photos edge to edge on top, then the name, the ride
+ * and the experience, then the elevation profile beside the route map. The two
  * columns match the card grid above, so the blocks line up with the cards.
  */
 export function SenderoBlock({
@@ -156,12 +156,6 @@ export function SenderoBlock({
 
   return (
     <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-[116px] py-14 md:py-20">
-      <Container>
-        <h2 id={`${anchor}-title`} className="text-h2 font-light leading-tight tracking-wide">
-          <NameParts name={name} />
-        </h2>
-      </Container>
-
       {/* Edge to edge: whole 3:2 photos on phones, 2:1 from tablets up */}
       <SenderoCarousel
         images={images}
@@ -175,12 +169,16 @@ export function SenderoBlock({
           next: t('carousel.next'),
           position: t('carousel.position', { n: '{n}', total: '{total}' }),
         }}
-        className="mt-6 aspect-[3/2] w-full md:mt-8 md:aspect-[2/1]"
+        className="aspect-[3/2] w-full md:aspect-[2/1]"
       />
 
       <Container>
+        <h2 id={`${anchor}-title`} className="mt-10 text-h2 font-light leading-tight tracking-wide md:mt-14">
+          <NameParts name={name} />
+        </h2>
+
         {/* Same two columns and gap as the card grid */}
-        <div className="mt-10 grid gap-x-8 gap-y-10 md:mt-14 md:grid-cols-2 md:gap-y-14">
+        <div className="mt-6 grid gap-x-8 gap-y-10 md:mt-8 md:grid-cols-2 md:gap-y-14">
           <section>
             <h3 className="mb-3 text-lg font-bold">{t('rideHeading')}</h3>
             <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.ride`)}</p>

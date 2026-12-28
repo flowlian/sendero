@@ -886,7 +886,6 @@
   },
   "accommodation": {
     "heading": "Your home in the mountains",
-    "availability": "Your group stays at Casa Tacay for the whole trip. If it isn't available on your dates, we'll find another place that suits the trip and is of the same standard.",
     "houses": {
       "casaTacay": {
         "name": "Casa Tacay",
@@ -901,7 +900,7 @@
           "08": "Two people with picking buckets walk out of the coffee field",
           "09": "Four people seen from behind in front of tall bamboo, one in a straw hat"
         },
-        "intro": "Casa Tacay is our home in the mountains: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to our group. It is where you sleep between rides, and on the rest day it becomes a place to breathe.",
+        "intro": "Your group stays at Casa Tacay for the whole trip: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to us. It is where you sleep between rides, and on the rest day it becomes a place to breathe. If the house isn't available on your dates, we'll find another place of the same standard that suits the trip.",
         "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
         "activities": {
           "yoga": {

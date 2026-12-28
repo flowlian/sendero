@@ -89,7 +89,14 @@ describe('SenderoBlock', () => {
     render(<SenderoBlock {...base} />);
     const article = screen.getByRole('article', { name: 'Sendero del Tigre' });
     expect(article).toHaveAttribute('id', 'sendero-tigre');
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Sendero del Tigre');
+    const title = screen.getByRole('heading', { level: 2 });
+    expect(title).toHaveTextContent('Sendero del Tigre');
+    // Under the photos, right above the ride
+    const photos = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    expect(photos.compareDocumentPosition(title)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(title.compareDocumentPosition(screen.getByRole('heading', { name: 'Die Strecke' }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    );
   });
 
   it('shows everything at once: photos, ride, experience, route with its difficulty', () => {

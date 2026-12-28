@@ -29,10 +29,11 @@ jest.mock('@/components/ui/Container', () => ({
 const casa = 'accommodation.houses.casaTacay';
 
 describe('AccommodationSection', () => {
-  it('opens with the heading and says what happens when the house is not available', () => {
+  it('has one heading, under the photos', () => {
     render(<AccommodationSection />);
-    expect(screen.getByRole('heading', { level: 2, name: 'accommodation.heading' })).toBeInTheDocument();
-    expect(screen.getByText('accommodation.availability')).toBeInTheDocument();
+    const heading = screen.getByRole('heading');
+    expect(heading).toHaveTextContent('accommodation.heading');
+    expect(screen.getByTestId('carousel').compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it('shows Casa Tacay as the only house, with photos, two paragraphs and four activities', () => {
