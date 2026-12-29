@@ -25,6 +25,9 @@ export function TestimonialsSection() {
   const tIntro = useTranslations('heroIntro');
   const t = useTranslations('testimonials');
 
+  // "Kolumbien" on its own line on phones, the rest below it
+  const [firstWord, ...restWords] = tIntro('heading').split(' ');
+
   const texts = t.raw('items') as Record<string, TestimonialText>;
   const items = testimonials.map(({ key, rating, photo }) => {
     const { name, country, quote } = texts[key];
@@ -43,7 +46,10 @@ export function TestimonialsSection() {
   return (
     <section className="self-stretch bg-foreground py-12 lg:py-16">
       <Container className="flex flex-col items-center justify-center gap-6">
-        <h2 className="max-w-heading text-center text-h2 font-bold text-white">{tIntro('heading')}</h2>
+        <h2 className="max-w-heading text-center text-h2 font-bold text-white">
+          {firstWord} <br className="md:hidden" />
+          {restWords.join(' ')}
+        </h2>
         <WaveLine />
         {items.length === 0 ? (
           <div className="max-w-heading text-center">

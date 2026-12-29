@@ -22,7 +22,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
 
-// Rebuild daily so tour dates that have started drop out of Preise & Termine
+// Rebuild daily so tour dates that have started drop out of Termine & Preise
 export const revalidate = 86400;
 
 export async function generateMetadata({

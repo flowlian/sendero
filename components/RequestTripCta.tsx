@@ -8,7 +8,7 @@ interface RequestTripCtaProps {
   label: string;
   /** Where the CTA is placed, sent with the PostHog event */
   source: string;
-  /** Tour start date to preselect in the form (`/anfragen?termin=2027-04-08`) */
+  /** Tour start date to preselect in the form (`/anfragen?termin=2027-04-22`) */
   termin?: string;
   /** Accessible name when the visible label alone is ambiguous (one per date row) */
   ariaLabel?: string;

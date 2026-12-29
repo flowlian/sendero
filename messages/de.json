@@ -10,7 +10,7 @@
       "trails": "Trails",
       "buchen": "Anfragen",
       "senderos": "Die Strecken",
-      "preise": "Preise & Termine"
+      "preise": "Termine & Preise"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -71,6 +71,16 @@
         "quote": "Die Landschaft, die abgelegenen Dörfer und die Möglichkeit, eine Seite Kolumbiens zu erleben, die man sonst vielleicht nie sieht, haben diese Reise zu etwas ganz Besonderem gemacht.",
         "name": "Matthew",
         "country": "Großbritannien"
+      },
+      "simeon": {
+        "quote": "Ich hatte eine wirklich intensive und besondere Zeit beim Mountainbiking in den kolumbianischen Anden mit Julian und seinem Team! Würde ich jedem weiterempfehlen!",
+        "name": "Simeon",
+        "country": "Deutschland"
+      },
+      "julian": {
+        "quote": "Wunderschöne Landschaften, anspruchsvolles Radfahren, jeden Abend eine schöne Finca zum Ausruhen, leckeres Essen und eine nette Crew, um jeden Tag neue Erfahrungen zu sammeln! Ich will es noch mal machen!",
+        "name": "Julian B",
+        "country": "Kolumbien"
       }
     }
   },
@@ -884,12 +894,14 @@
     }
   },
   "preise": {
-    "sectionLabel": "Preise & Termine",
-    "heading": "Preise & Termine",
+    "sectionLabel": "Termine & Preise",
+    "heading": "Termine & Preise",
     "card": {
-      "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides",
+      "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag",
       "price": "ab 3.890 € p. P.",
-      "sevenDay": "Auch 7 Tage möglich."
+      "sevenDay": "Auch 7 Tage möglich.",
+      "privateTitle": "Private Reisen",
+      "privateText": "Für Freunde, Familien, Vereine und Unternehmen organisieren wir eigene Reisen, das ganze Jahr über."
     },
     "dates": {
       "heading": "Termine 2027",
@@ -927,20 +939,20 @@
           ]
         },
         {
-          "title": "Erlebnisse & Kultur",
-          "items": [
-            "Regionale Verkostungen",
-            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
-            "Persönliches Willkommenspaket"
-          ]
-        },
-        {
           "title": "Unterkunft & Verpflegung",
           "items": [
             "Doppelzimmer mit eigenem Bad",
             "Tägliches Frühstück",
             "Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)",
             "WLAN"
+          ]
+        },
+        {
+          "title": "Erlebnisse & Kultur",
+          "items": [
+            "Regionale Verkostungen",
+            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
+            "Persönliches Willkommenspaket"
           ]
         }
       ]
@@ -949,7 +961,7 @@
       "heading": "Nicht inklusive",
       "items": [
         "Flüge nach und von Pereira",
-        "Reiseversicherung (verpflichtend)",
+        "Auslandsreisekrankenversicherung (verpflichtend)",
         "Nicht aufgeführte Mahlzeiten und Getränke (z. B. in Cafés oder Restaurants)",
         "Persönliche Ausgaben",
         "Individuelle Reiseplanung vor und nach der Reise",
@@ -963,52 +975,93 @@
         "Kaffeeverkostung (+30 € p. P.)",
         "Malworkshop (+30 € p. P.)",
         "Vogelbeobachtung (+20 € p. P.)",
-        "Einzelzimmer (+300 €)",
-        "Professionelle Fotobegleitung (+50 € p. P. und Tag)"
+        "Einzelzimmer (+300 €)"
       ],
-      "note": "Die Preise für Aktivitäten und Fotobegleitung gelten ab 4 Teilnehmenden. Je mehr mitmachen, desto günstiger wird es."
+      "note": "Die Preise für Aktivitäten gelten ab 4 Teilnehmenden. Je mehr mitmachen, desto günstiger wird es."
     }
   },
   "tripFaq": {
     "heading": "Fragen zur Reise",
-    "items": [
+    "groups": [
       {
-        "question": "Ist das etwas für mich?",
-        "paragraphs": [
-          "Wenn Du Freude an Bewegung hast, ja. Du solltest ein paar Stunden entspannt im Sattel sitzen können – ohne Leistungsdruck, aber mit Lust auf kleine Herausforderungen. Ein Mountainbike-Profi musst Du nicht sein: Wenn Du sicher Rad fährst und Dich auf Schotter, Waldwegen und unbefestigten Pfaden wohlfühlst, bringst Du alles mit.",
-          "Die Reise ist für Menschen gemacht, die Landschaft und Begegnungen genauso suchen wie Kilometer, gern in kleiner Gruppe unterwegs sind und abends lieber an einen vertrauten Ort zurückkehren als in ein neues Hotel. Wenn Du Bestzeiten und lange Trail-Abfahrten suchst oder jede Nacht woanders schlafen möchtest, wirst Du mit einer anderen Reise glücklicher."
+        "title": "Die Reise",
+        "items": [
+          {
+            "question": "Ist das etwas für mich?",
+            "paragraphs": [
+              "Wenn Du sicher Rad fährst und gern ein paar Stunden im Sattel sitzt, ja. Schotter, Waldwege und unbefestigte Pfade gehören dazu, ein Profi musst Du nicht sein. Wir fahren in entspanntem Tempo, mit Zeit für Landschaft und Begegnungen."
+            ]
+          },
+          {
+            "question": "Wie viele sind dabei?",
+            "paragraphs": [
+              "Mindestens 5 und höchstens 8 Mitreisende. Dazu kommen unsere deutschsprachige Reisebegleitung, der Guide, der auch Mechaniker und Fahrer ist, und ein zweiter Fahrer."
+            ]
+          },
+          {
+            "question": "Kann ich privat buchen?",
+            "paragraphs": [
+              "Ja, mit Freunden, Familie, Deinem Verein oder Deiner Firma. Termin, Dauer, Strecken und Programm stimmen wir gemeinsam ab."
+            ]
+          }
         ]
       },
       {
-        "question": "Wie sicher ist die Region?",
-        "paragraphs": [
-          "Die Berge rund um Pereira gehören zu den stabilsten Regionen Kolumbiens. Wir bewegen uns in einem Netzwerk aus Partnern, Familien und Guides, die ich persönlich kenne. Ich begleite jede Reise persönlich, auf Deutsch, dazu mein lokaler Partner, zertifizierter Bike-Guide und Mechaniker. Auf den Touren weiter weg von Deiner Unterkunft fährt ein Begleitfahrzeug mit.",
-          "Am ersten Tag gibt es ein Sicherheitsbriefing. Unsere Guides sind in Erster Hilfe geschult, wir folgen einem Notfallprotokoll und haben Satellitenkommunikation dabei. Und schaffst Du eine Tour einmal nicht, passen wir die Strecke an: Unterwegs steigst Du ins Begleitfahrzeug, und rund um die Unterkunft ist das Haus nie weit. Niemand bleibt zurück."
+        "title": "Sicherheit",
+        "items": [
+          {
+            "question": "Wie sicher ist die Region?",
+            "paragraphs": [
+              "Die Berge rund um Pereira gehören zu den stabilsten Regionen Kolumbiens. Wir sind mit Partnern, Familien und Guides unterwegs, die wir persönlich kennen."
+            ]
+          },
+          {
+            "question": "Was passiert im Notfall?",
+            "paragraphs": [
+              "Jeden Tag gibt es ein Sicherheitsbriefing. Unsere Guides sind in Erster Hilfe geschult, wir folgen einem Notfallprotokoll und haben in abgelegenen Gebieten Satellitenkommunikation dabei."
+            ]
+          },
+          {
+            "question": "Was, wenn ich eine Strecke nicht schaffe?",
+            "paragraphs": [
+              "Dann passen wir sie an. Auf den Touren weiter weg fährt ein Begleitfahrzeug mit, in das Du jederzeit einsteigen kannst. Rund um die Unterkunft ist das Haus nie weit. Niemand bleibt zurück."
+            ]
+          }
         ]
       },
       {
-        "question": "Wo und wie wohne ich während der Reise?",
-        "paragraphs": [
-          "In der Casa Tacay, einem Familienhaus in den Bergen bei Pereira. Deine Gruppe bleibt die ganze Reise dort: Du packst Deinen Koffer einmal aus und erst bei der Abreise wieder ein.",
-          "Alle Zimmer haben ein eigenes Bad, im Haus gibt es WLAN. Reist Du allein und möchtest ein Einzelzimmer, kostet das 300 € Aufpreis. Ist die Casa Tacay zu Deinem Termin belegt, finden wir für Dich eine passende Unterkunft auf gleichem Niveau."
-        ]
-      },
-      {
-        "question": "Kann ich die Reise privat buchen?",
-        "paragraphs": [
-          "Ja. Mit Freunden, Familie oder Deinem Verein plane ich Deine eigene Reise – zu Deinem Termin und in Deinem Tempo. Dauer, Strecken und Programm stimmen wir gemeinsam ab.",
-          "Und das zu jeder Jahreszeit: In den Anden nahe am Äquator gibt es keinen Winter, das Klima bleibt das ganze Jahr mild, meist zwischen 16 und 24 °C."
-        ]
-      },
-      {
-        "question": "Wie viele Mitreisende sind pro Termin dabei?",
-        "paragraphs": [
-          "Mindestens 5 und höchstens 8. Dazu komme ich, unser Guide, der zugleich Mechaniker und Fahrer ist, und ein zweiter Fahrer. Klein genug, um aufeinander zu achten, und groß genug für lange Abende am gemeinsamen Tisch."
+        "title": "Vorbereitung",
+        "items": [
+          {
+            "question": "Wie wird das Wetter?",
+            "paragraphs": [
+              "Mild, das ganze Jahr. In den Bergen sind es meist 16 bis 24 °C, in den Tälern bis 28 °C. Sonne, Nebel und kurze Schauer wechseln sich oft ab. Ab 1.800 m und abends wird es deutlich kühler."
+            ]
+          },
+          {
+            "question": "Welche Papiere und Impfungen brauche ich?",
+            "paragraphs": [
+              "Einen Reisepass, der bei der Einreise am besten noch 6 Monate gültig ist.",
+              "Wir empfehlen eine Gelbfieberimpfung. Sprich 6 bis 8 Wochen vor der Reise mit Deiner Hausarztpraxis oder einer tropenmedizinischen Beratung. Den aktuellen Stand findest Du beim Auswärtigen Amt."
+            ]
+          },
+          {
+            "question": "Welche Versicherung brauche ich?",
+            "paragraphs": [
+              "Eine Auslandsreisekrankenversicherung ist Pflicht. Du schließt sie selbst ab und schickst uns den Nachweis spätestens 14 Tage vor der Reise."
+            ]
+          },
+          {
+            "question": "Was packe ich ein?",
+            "paragraphs": [
+              "Geschlossene Schuhe mit griffiger Sohle, Radhandschuhe, eine gepolsterte Radhose, eine leichte Regenjacke und etwas Warmes für den Abend. Rad und Helm bekommst Du von uns, die ganze Packliste nach der Buchung."
+            ]
+          }
         ]
       }
     ],
     "ctaQuestion": "Deine Frage ist nicht dabei?",
-    "ctaLink": "Schreib mir."
+    "ctaLink": "Schreib uns."
   },
   "trailsMap": {
     "heading": "Unser Streckennetz",

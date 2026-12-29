@@ -1,5 +1,5 @@
 /**
- * Tour dates: the one source for the Preise & Termine section on the home page
+ * Tour dates: the one source for the Termine & Preise section on the home page
  * and the date chips in the /anfragen form.
  *
  * Every tour runs 9 days, Thursday to Friday, with five nights' pause between two
@@ -11,10 +11,10 @@
 export const TRIP_DAYS = 9;
 
 export const TERMIN_STARTS = [
-  '2027-04-08',
   '2027-04-22',
   '2027-05-06',
   '2027-05-20',
+  '2027-06-03',
   '2027-10-28',
   '2027-11-11',
   '2027-11-25',

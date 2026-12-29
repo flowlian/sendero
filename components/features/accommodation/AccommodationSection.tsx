@@ -74,7 +74,7 @@ function House({ house }: { house: Accommodation }) {
             </li>
           ))}
         </ul>
-        {/* The activities are add-ons; their prices are in Preise & Termine */}
+        {/* The activities are add-ons; their prices are in Termine & Preise */}
         <p className="mt-8 max-w-text text-base leading-[26px]">{t('activitiesNote')}</p>
       </Container>
     </article>
@@ -87,7 +87,7 @@ function House({ house }: { house: Accommodation }) {
  */
 export function AccommodationSection() {
   return (
-    <section id="unterkunft" aria-labelledby="unterkunft-title" className="scroll-mt-(--header-height) bg-gray-100 py-14 md:py-20">
+    <section id="unterkunft" aria-labelledby="unterkunft-title" className="scroll-mt-(--header-height) bg-gray-100 pb-14 md:pb-20">
       <div className="flex flex-col gap-20 md:gap-28">
         {accommodations.map((house) => (
           <House key={house.key} house={house} />

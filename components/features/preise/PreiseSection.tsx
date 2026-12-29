@@ -24,7 +24,7 @@ function Bullets({ items, className = '' }: { items: string[]; className?: strin
 }
 
 /**
- * Preise & Termine: the price and trip facts, the 2027 dates (past ones
+ * Termine & Preise: the price and trip facts, the 2027 dates (past ones
  * hidden) each linking to the request form with that date preselected, then
  * what is and isn't included, the add-ons, and a landscape video.
  */
@@ -50,6 +50,8 @@ export function PreiseSection() {
             <p className="text-h1 font-bold leading-tight">{t('card.price')}</p>
             <p className="mt-4 text-lg font-bold">{t('card.meta')}</p>
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.sevenDay')}</p>
+            <p className="mt-6 text-lg font-bold">{t('card.privateTitle')}</p>
+            <p className="mt-1 max-w-text text-base leading-[26px] text-gray-700">{t('card.privateText')}</p>
           </article>
 
           {/* Dates 2027: a list by season, or a calendar */}
@@ -60,7 +62,7 @@ export function PreiseSection() {
         <div className="mt-20 md:mt-28">
           <div className="grid items-start gap-x-8 gap-y-12 md:grid-cols-2">
             <div>
-              <h3 className="text-h3 font-bold">{t('included.heading')}</h3>
+              <h3 className="text-h2 font-bold leading-tight tracking-wide">{t('included.heading')}</h3>
               <div className="mt-6 flex flex-col gap-6">
                 {groups.map((group) => (
                   <div key={group.title}>
@@ -71,9 +73,9 @@ export function PreiseSection() {
               </div>
             </div>
             <div>
-              <h3 className="text-h3 font-bold">{t('excluded.heading')}</h3>
+              <h3 className="text-h2 font-bold leading-tight tracking-wide">{t('excluded.heading')}</h3>
               <Bullets items={excluded} className="mt-6" />
-              <h3 className="mt-12 text-h3 font-bold">{t('addons.heading')}</h3>
+              <h3 className="mt-12 text-h2 font-bold leading-tight tracking-wide">{t('addons.heading')}</h3>
               <Bullets items={addons} className="mt-6" />
               <p className="mt-4 max-w-text text-caption text-gray-700">{t('addons.note')}</p>
             </div>

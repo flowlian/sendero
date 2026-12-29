@@ -20,7 +20,7 @@ export function isValidRequestDate(value: unknown): value is RequestDate {
 }
 
 /**
- * Parses a `?termin=` query value (e.g. "2027-04-08" or "2027-04-08,2027-05-06") into a
+ * Parses a `?termin=` query value (e.g. "2027-04-22" or "2027-04-22,2027-05-06") into a
  * valid date selection. Unknown values are dropped; "flexible" wins over specific dates.
  */
 export function parseRequestDates(raw: string | null | undefined): RequestDate[] {

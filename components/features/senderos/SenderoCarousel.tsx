@@ -36,9 +36,11 @@ interface SenderoCarouselProps {
   className?: string;
 }
 
-/** The frame runs edge to edge; the arrows line up with the site frame (1152px of content) */
-const ARROW_LEFT = 'left-4 md:left-10 lg:left-[max(4rem,calc((100%-72rem)/2))]';
-const ARROW_RIGHT = 'right-4 md:right-10 lg:right-[max(4rem,calc((100%-72rem)/2))]';
+/** Bare chevrons close to the photo's edges: 44px to tap, with a shadow so they show on light photos */
+const ARROW =
+  'absolute top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100';
+const ARROW_LEFT = 'left-0 md:left-3';
+const ARROW_RIGHT = 'right-0 md:right-3';
 
 const SWIPE_PX = 40;
 const WHEEL_LOCK_MS = 700;
@@ -225,17 +227,17 @@ export function SenderoCarousel({
             type="button"
             onClick={() => userGo(index - 1)}
             aria-label={labels.previous}
-            className={`absolute ${ARROW_LEFT} top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100`}
+            className={`${ARROW} ${ARROW_LEFT}`}
           >
-            <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            <ChevronLeft className="h-7 w-7 md:h-8 md:w-8" aria-hidden="true" />
           </button>
           <button
             type="button"
             onClick={() => userGo(index + 1)}
             aria-label={labels.next}
-            className={`absolute ${ARROW_RIGHT} top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-foreground shadow-sm transition-opacity hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 cursor-pointer [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 focus-visible:opacity-100`}
+            className={`${ARROW} ${ARROW_RIGHT}`}
           >
-            <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            <ChevronRight className="h-7 w-7 md:h-8 md:w-8" aria-hidden="true" />
           </button>
 
           {/* Dots inside the bottom of the frame, as sketched */}

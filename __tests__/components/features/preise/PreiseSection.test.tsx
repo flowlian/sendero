@@ -55,13 +55,15 @@ jest.mock('@/components/ui/Container', () => ({
 describe('PreiseSection', () => {
   it('is the #preise section with the price first, the meta line and the 7 day line, without a photo', () => {
     render(<PreiseSection />);
-    expect(screen.getByRole('region', { name: 'Preise & Termine' })).toHaveAttribute('id', 'preise');
+    expect(screen.getByRole('region', { name: 'Termine & Preise' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('img')).not.toBeInTheDocument();
     expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
-    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides')).toBeInTheDocument();
+    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag')).toBeInTheDocument();
     expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
     expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
+    expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
+    expect(within(card).getByText(/Freunde, Familien, Vereine und Unternehmen/)).toBeInTheDocument();
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
   });
 
@@ -72,10 +74,10 @@ describe('PreiseSection', () => {
     expect(within(spring).getAllByRole('listitem')).toHaveLength(4);
     expect(within(autumn).getAllByRole('listitem')).toHaveLength(3);
     const first = within(spring).getAllByRole('listitem')[0];
-    expect(within(first).getByText('08.04.2027 – 16.04.2027')).toBeInTheDocument();
+    expect(within(first).getByText('22.04.2027 – 30.04.2027')).toBeInTheDocument();
     expect(first).not.toHaveTextContent(/vom|bis/);
-    const link = within(first).getByRole('link', { name: 'Termin 08.04. – 16.04.2027 anfragen' });
-    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-08');
+    const link = within(first).getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' });
+    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22');
     expect(link).toHaveTextContent('Anfragen');
   });
 
@@ -97,21 +99,24 @@ describe('PreiseSection', () => {
     expect(screen.getByText('April 2027')).toBeInTheDocument();
 
     // The first bookable trip is preselected; the sold-out one can't be picked
-    expect(screen.getByRole('button', { name: '08.04. – 16.04.2027' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: 'Termin 08.04. – 16.04.2027 anfragen' })).toHaveAttribute(
-      'href',
-      '/anfragen?termin=2027-04-08',
-    );
-    await user.click(screen.getByRole('button', { name: '22.04. – 30.04.2027' }));
+    expect(screen.getByRole('button', { name: '22.04. – 30.04.2027' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' })).toHaveAttribute(
       'href',
       '/anfragen?termin=2027-04-22',
     );
-
-    // Months without tours are skipped: April → May → October
     await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
     expect(screen.getByText('Mai 2027')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /06\.05\. – 14\.05\.2027, Ausgebucht/ })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: '06.05. – 14.05.2027' }));
+    expect(screen.getByRole('link', { name: 'Termin 06.05. – 14.05.2027 anfragen' })).toHaveAttribute(
+      'href',
+      '/anfragen?termin=2027-05-06',
+    );
+    expect(screen.getByRole('button', { name: /20\.05\. – 28\.05\.2027, Ausgebucht/ })).toBeDisabled();
+
+    // Months without tours are skipped: April → May → June → October
+    await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
+    expect(screen.getByText('Juni 2027')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '03.06. – 11.06.2027' })).toBeEnabled();
     await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
     expect(screen.getByText('Oktober 2027')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Vorheriger Monat' })).toBeEnabled();
@@ -132,14 +137,15 @@ describe('PreiseSection', () => {
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
     expect(groups.map((g) => g.textContent)).toEqual([
       'Fahrrad & Mobilität',
-      'Erlebnisse & Kultur',
       'Unterkunft & Verpflegung',
+      'Erlebnisse & Kultur',
     ]);
     groups.forEach((g) => expect(g).toHaveClass('text-primary-500'));
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
-    expect(screen.getByText('Reiseversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
+    expect(screen.getByText('Auslandsreisekrankenversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
     const addons = screen.getByRole('heading', { name: 'Extras nach Absprache' }).nextElementSibling as HTMLElement;
-    expect(within(addons).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
+    expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
     expect(within(addons).getByText('Yoga (+20 € p. P.)')).toBeInTheDocument();
     expect(addons.textContent).not.toContain('XX');
     expect(screen.getByText(/gelten ab 4 Teilnehmenden/)).toBeInTheDocument();
