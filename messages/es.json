@@ -836,7 +836,6 @@
     "profileHint": "Pasa el mouse o el dedo por el perfil de altitud para ver el punto en el mapa.",
     "swipeHint": "Desliza el dedo por el perfil",
     "detailsToggle": "Perfil de altura y mapa",
-    "detailsSummary": "{km} km · {ascent} de ascenso · {difficulty}",
     "map": {
       "start": "Inicio",
       "finish": "Final",

@@ -29,7 +29,6 @@ const messages: Record<string, string> = {
   'senderos.profileHint': 'Über das Höhenprofil fahren.',
   'senderos.swipeHint': 'Wisch über das Profil',
   'senderos.detailsToggle': 'Höhenprofil & Karte',
-  'senderos.detailsSummary': '{km} km · {ascent} bergauf · {difficulty}',
   'senderos.map.start': 'Start',
   'senderos.map.finish': 'Ziel',
   'senderos.map.loop': 'Start & Ziel',
@@ -103,7 +102,6 @@ describe('SenderoBlock', () => {
 
   it('keeps profile and map closed on phones until the button is pressed', () => {
     render(<SenderoBlock {...base} />);
-    expect(screen.getByText('20 km · 320 m bergauf · Einfach')).toBeInTheDocument();
     const toggle = screen.getByRole('button', { name: 'Höhenprofil & Karte' });
     const panels = toggle.getAttribute('aria-controls')!.split(' ').map((id) => document.getElementById(id));
     expect(panels).toHaveLength(2);

@@ -54,8 +54,7 @@ const round10 = (m: number) => Math.round(m / 10) * 10;
  * One sendero, everything at once: the photos edge to edge on top, then the name, the ride
  * and the experience, then the elevation profile beside the route map. The two
  * columns match the card grid above, so the blocks line up with the cards.
- * On phones the profile and map start closed behind a button, with the key
- * figures above it, to keep the page short.
+ * On phones the profile and map start closed behind a button, to keep the page short.
  */
 export function SenderoBlock({
   senderoKey,
@@ -197,15 +196,6 @@ export function SenderoBlock({
           </section>
 
           <div className="md:hidden">
-            {figures.distanceKm !== undefined && figures.ascentM !== undefined && (
-              <p className="mb-4 text-base font-bold">
-                {t('detailsSummary', {
-                  km: formatKm(figures.distanceKm, locale),
-                  ascent: m(figures.ascentM),
-                  difficulty: t(`difficulty.${difficulty}`),
-                })}
-              </p>
-            )}
             <button
               type="button"
               aria-expanded={detailsOpen}

@@ -836,7 +836,6 @@
     "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map.",
     "swipeHint": "Swipe along the profile",
     "detailsToggle": "Elevation profile & map",
-    "detailsSummary": "{km} km · {ascent} of climbing · {difficulty}",
     "map": {
       "start": "Start",
       "finish": "Finish",
