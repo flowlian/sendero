@@ -32,7 +32,7 @@ test.describe('Landing Page & Email Capture', () => {
     await expect(page.locator('.hero-section').getByText(/^9 days\./i)).toBeVisible();
 
     // Hero intro section
-    await expect(page.getByRole('heading', { name: /^colombia is waiting for you\.$/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Colombia is waiting for you!', exact: true })).toBeVisible();
 
     // Next trip section: request-trip CTA + email capture
     await expect(page.getByRole('heading', { name: /your next trip/i })).toBeVisible();

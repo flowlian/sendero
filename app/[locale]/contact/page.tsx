@@ -44,12 +44,12 @@ export default function ContactPage() {
       <JsonLd data={breadcrumbs} />
       <Header />
 
-      <main className="flex-1 pt-[164px] pb-12 md:pt-[180px] md:pb-16">
+      <main className="flex-1 pt-[calc(var(--header-height)+48px)] pb-12 md:pt-[180px] md:pb-16">
         <Container>
           {/* Page Header */}
           <div className="mb-12 text-center">
             <h1 className="text-h1 mb-4 mx-auto max-w-heading text-foreground">{t('title')}</h1>
-            <p className="text-body mx-auto max-w-text text-muted-foreground">
+            <p className="mx-auto max-w-text text-base leading-relaxed text-foreground">
               {t('description')}
             </p>
           </div>
@@ -117,7 +117,7 @@ export default function ContactPage() {
 
                   {/* Response Time */}
                   <div className="mt-6 rounded-md bg-accent-100 p-4">
-                    <p className="text-body text-muted-foreground">
+                    <p className="text-base leading-relaxed text-foreground">
                       {t('contactInfo.responseTime')}
                     </p>
                   </div>

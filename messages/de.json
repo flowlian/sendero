@@ -8,7 +8,9 @@
       "about": "Über uns",
       "howItWorks": "Wie es funktioniert",
       "trails": "Trails",
-      "buchen": "Anfragen"
+      "buchen": "Anfragen",
+      "senderos": "Die Strecken",
+      "preise": "Preise & Termine"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -37,9 +39,40 @@
     "discoverTrails": "TRAILS ENTDECKEN"
   },
   "heroIntro": {
-    "heading": "Kolumbien erwartet Dich.",
+    "heading": "Kolumbien erwartet Dich!",
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
-    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 20 bis 35 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+    "subtitle": "Erlebe einzigartige Mountainbike-Touren von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+  },
+  "testimonials": {
+    "region": "Stimmen von unterwegs",
+    "carousel": "Karussell",
+    "slide": "Stimme",
+    "position": "Stimme {n} von {total}",
+    "quoted": "„{quote}“",
+    "rating": "{rating} von 5 Sternen",
+    "photoAlt": "Foto von {name}",
+    "items": {
+      "nora": {
+        "quote": "Das war die allererste Mountainbike-Tour meines Lebens, und ich hätte mir ehrlich keine bessere wünschen können. Vielleicht bin ich jetzt angefixt!",
+        "name": "Nora",
+        "country": "Deutschland"
+      },
+      "isabella": {
+        "quote": "Besonders schön waren die vielen kleinen Überraschungen unterwegs, wie die Tierwelt oder spontane Verkostungen von exotischen Früchten.",
+        "name": "Isabella",
+        "country": "Deutschland"
+      },
+      "franzis": {
+        "quote": "Wir haben sogar Brüllaffen und verschiedene Papageien auf den Strecken gesehen. Das war schon immer mein Traum.",
+        "name": "Franziska",
+        "country": "Deutschland"
+      },
+      "matthew": {
+        "quote": "Die Landschaft, die abgelegenen Dörfer und die Möglichkeit, eine Seite Kolumbiens zu erleben, die man sonst vielleicht nie sieht, haben diese Reise zu etwas ganz Besonderem gemacht.",
+        "name": "Matthew",
+        "country": "Großbritannien"
+      }
+    }
   },
   "howItWorks": {
     "heading": "Wie es funktioniert",
@@ -244,7 +277,7 @@
         "label": "Instagram",
         "handle": "@sendero.bike.trails"
       },
-      "responseTime": "Wir antworten in der Regel innerhalb von 24 Stunden"
+      "responseTime": "Wir antworten in der Regel innerhalb von 48 Stunden"
     },
     "form": {
       "heading": "Schreib uns eine Nachricht",
@@ -272,7 +305,7 @@
       },
       "success": {
         "title": "Nachricht gesendet!",
-        "message": "Vielen Dank für Deine Nachricht. Wir melden uns innerhalb von 24 Stunden bei Dir."
+        "message": "Vielen Dank für Deine Nachricht. Wir melden uns innerhalb von 48 Stunden bei Dir."
       }
     },
     "faqLink": {
@@ -470,7 +503,7 @@
   },
   "metadata": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
-    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 20–35 km am Tag, organisiert von Einheimischen.",
+    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, circa 14–40 km am Tag, organisiert von Einheimischen.",
     "siteName": "sendero bike trails | 9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
     "keywords": "mountainbike kolumbien, mtb reisen kolumbien, kolumbianische anden mountainbike, mehrtägige mountainbike-reisen, pereira mountainbike, nebelwald radreise"
   },
@@ -622,77 +655,360 @@
     "cards": {
       "tigre": {
         "name": "Sendero del Tigre",
-        "description": "Malerisches Panorama. Öko-Agrikultur erleben.",
-        "distance": "20 km",
-        "elevation": "1.400 m ü. M.",
-        "elevationGain": "320",
-        "difficulty": "Leicht"
+        "description": "Malerisches Panorama. Öko-Agrikultur erleben."
       },
       "cafe": {
         "name": "Sendero del Café",
-        "description": "Kaffeelandschaft. An den Wurzeln von Kolumbiens Kaffee.",
-        "distance": "27 km",
-        "elevation": "1.600 m ü. M.",
-        "elevationGain": "520",
-        "difficulty": "Mittel"
+        "description": "Kaffeelandschaft. An den Wurzeln von Kolumbiens Kaffee."
       },
       "agua": {
         "name": "Sendero del Agua",
-        "description": "Bergflüsse und Nebelwälder. Nah an uralten Geschichten.",
-        "distance": "30 km",
-        "elevation": "1.800 m ü. M.",
-        "elevationGain": "640",
-        "difficulty": "Mittel"
+        "description": "Bergflüsse und Nebelwälder. Nah an uralten Geschichten."
       },
       "cacao": {
         "name": "Sendero del Cacao",
-        "description": "Fruchtbares Land. Kakao und Schokolade wie Du sie nie erlebt hast.",
-        "distance": "37 km",
-        "elevation": "900 m ü. M.",
-        "elevationGain": "450",
-        "difficulty": "Mittel"
+        "description": "Fruchtbares Land. Kakao und Schokolade wie Du sie nie erlebt hast."
       },
       "volcan": {
         "name": "Sendero del Volcán",
-        "description": "Vulkanland. Palmen und Berge – die Riesen von Kolumbien.",
-        "distance": "45 km",
-        "elevation": "2.600 m ü. M.",
-        "elevationGain": "1.200",
-        "difficulty": "Schwer"
+        "description": "Vulkanland. Palmen und Berge – die Riesen von Kolumbien."
       },
       "paramo": {
         "name": "Sendero del Páramo",
-        "description": "Dach der Anden. Páramo – eine einzigartige Moorlandschaft.",
-        "distance": "32 km",
-        "elevation": "3.400 m ü. M.",
-        "elevationGain": "1.800",
-        "difficulty": "Schwer"
+        "description": "Dach der Anden. Páramo – eine einzigartige Moorlandschaft."
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Goldene Bambuswälder. Der Klang der Dämmerung.",
-        "distance": "20 km",
-        "elevation": "1.300 m ü. M.",
-        "elevationGain": "240",
-        "difficulty": "Leicht"
+        "description": "Goldene Bambuswälder. Ein Bad im kalten, klaren Fluss."
       },
       "oro": {
         "name": "Sendero del Oro",
-        "description": "Farbenfrohe Dörfer. Geschichte, Kultur, Alltag, Menschen.",
-        "distance": "38 km",
-        "elevation": "1.550 m ü. M.",
-        "elevationGain": "580",
-        "difficulty": "Mittel"
+        "description": "Farbenfrohe Dörfer. Geschichte, Kultur, Alltag, Menschen."
       },
       "luminoso": {
         "name": "Sendero Luminoso",
-        "description": "Sanfte Hügel. Die Lichter der Nacht.",
-        "distance": "32 km",
-        "elevation": "1.200 m ü. M.",
-        "elevationGain": "280",
-        "difficulty": "Leicht"
+        "description": "Sanfte Hügel. Die Lichter der Nacht."
       }
     }
+  },
+  "senderos": {
+    "sectionLabel": "Die Senderos",
+    "rideHeading": "Die Strecke",
+    "experienceHeading": "Das Erlebnis",
+    "difficulty": {
+      "easy": "Einfach",
+      "moderate": "Mäßig",
+      "hard": "Schwer"
+    },
+    "facts": {
+      "distance": "Distanz",
+      "ascent": "Aufstieg",
+      "descent": "Abstieg",
+      "difficulty": "Schwierigkeit"
+    },
+    "carousel": {
+      "carousel": "Karussell",
+      "slide": "Foto",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "position": "Foto {n} von {total}"
+    },
+    "profile": "Höhenprofil: {min} bis {max} m auf {km} km",
+    "profileTitle": "Höhenprofil",
+    "stats": {
+      "ascent": "Anstieg",
+      "descent": "Abstieg",
+      "highest": "Höchster Punkt",
+      "lowest": "Tiefster Punkt"
+    },
+    "blocks": {
+      "tigre": {
+        "ride": "Eine leichte erste Fahrt, um Deinen Rhythmus zu finden. Nach 35 Minuten im Auto führen flache Straßen durch Obstplantagen, Palmentäler und Wege, gesäumt von riesigen Monstera, während sich die grünen Berge langsam um Dich öffnen.",
+        "experience": "Ein Halt an einem atemberaubenden Aussichtspunkt, dann die Finca Ganday, der Biohof der Familie unseres Guides Patricio. Ein Gang durch Bananen und Zuckerrohr, ein langsam gegarter Caldo, danach Kakaonibs, Kaffee und eine Hängematte.",
+        "images": {
+          "01": "Radfahrende auf einem Schotterweg zwischen riesigen Monstera und Palmen",
+          "02": "Eine Person radelt an einer Reihe hoher Palmen vorbei, daneben grasen Kühe",
+          "03": "Die Gruppe fährt auf einer schattigen Landstraße unter großen Bäumen",
+          "04": "Eine Person fährt am üppig grünen Wegrand, die Gruppe dicht dahinter",
+          "05": "Radfahrende auf einem Feldweg an einem Teich, dahinter grüne Hügel",
+          "06": "Eine lachende Radfahrerin mit weißem Helm vor Palmen",
+          "07": "Die Gruppe sammelt sich vor dem Start an einem roten Pförtnerhäuschen",
+          "08": "Ein Guide schenkt bei einer Pause ein Getränk aus",
+          "09": "Frisch geerntete Guanábanas, aufgestapelt unter einem Unterstand der Finca",
+          "10": "Eine Person fotografiert einen Haufen Guanábanas auf der Finca",
+          "11": "Eine Frau steht in der Tür des Bauernhauses",
+          "12": "Ein hausgemachtes Mittagessen auf Bananenblättern unter einem Bambusdach",
+          "13": "Die Gruppe beim Mittagessen unter einem Bambusdach",
+          "14": "Hände halten eine geöffnete Kakaofrucht mit weißem Fruchtfleisch",
+          "15": "Zwei Menschen entspannen nach dem Essen in Hängematten"
+        }
+      },
+      "cacao": {
+        "ride": "Eine kurze, verspielte und kraftvolle Runde. Kurvige, üppig grüne Straßen führen an Fincas und Häusern vorbei, unterwegs wird gegrüßt, und Du bekommst einen Eindruck vom ruhigen Alltag hier. Start und Ziel hängen von Deiner Unterkunft ab.",
+        "experience": "Auf der Finca El Turpial nehmen Dich Pierre und Ana mit, von der Kakaobohne bis zu Deiner eigenen Schokoladentafel. Mittags ein Lokal am Straßenrand, abends Geschichten am Feuer, mit Musik und Empanadas.",
+        "images": {
+          "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
+          "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
+          "03": "Eine lachende Frau mit Machete und Bambusrohr am Wegrand, hinter ihr ein Mann und zwei Radfahrende",
+          "04": "Radfahrende von hinten auf einem Weg zwischen hohen Hecken und einem riesigen Kaktus",
+          "05": "Eine Person radelt an einer langen Leine mit bunter Wäsche vorbei",
+          "06": "Eine ältere Frau mit Besen in der Tür eines Lokals, draußen fährt ein Radfahrer vorbei",
+          "07": "Ein Mann mit Hut und Gehstock reicht einer hockenden Frau etwas aus dem Garten",
+          "08": "Ein Mann hebt das weiße Fruchtfleisch aus einer geöffneten Kakaofrucht",
+          "09": "Die Gruppe steht um große Holzkästen, in denen Kakaobohnen trocknen",
+          "10": "Dunkle Kakaomasse quillt aus einer Handmühle",
+          "11": "Selbst gemachte Schokolade mit Mandeln auf einem grünen Blatt",
+          "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal"
+        }
+      },
+      "agua": {
+        "ride": "Radfahren steckt tief in der kolumbianischen Seele, und der Sonntag gehört dem Mountainbike. Nach 40 Minuten im Auto steigen wir in die Nebelwälder rund um La Florida auf, folgen Flüssen und gewundenen Trails, queren Bäche und Brücken durch dichte Vegetation und begegnen hier und da Wildtieren.",
+        "experience": "Spontane Stopps für frisch gepresste Säfte aus Früchten, deren Namen Du kaum aussprechen kannst. Zum Mittag gibt es Fiambre, ein traditionelles Essen aus den Bergen, versteckt zwischen den Bäumen eines Naturschutzgebiets am Fuß des Parque Nacional de los Nevados.",
+        "images": {
+          "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
+          "02": "Ein Mann mit Hut und zwei Stöcken schaut drei Radfahrenden auf der Schotterstraße nach",
+          "03": "Eine Person radelt an dichtem Grün und roten Helikonien vorbei",
+          "04": "Bananen und Ananas hängen an einem Stand, dahinter fährt eine Person auf dem Rad",
+          "05": "Radfahrende vor einem kleinen Laden mit bunten Wimpeln",
+          "06": "Blick über Felder und Fincas mit roten Dächern bis zu den Bergen",
+          "07": "Drei Radfahrende rollen an einem Haus mit blauem Balkon vorbei bergab",
+          "08": "Rosa Begonienblüten aus der Nähe",
+          "09": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
+          "10": "Zwei Radfahrende auf einem Waldweg zwischen hohen, schlanken Bäumen"
+        }
+      },
+      "volcan": {
+        "ride": "Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum Alto de La Línea (3.330 m) und radeln durch La Carbonera, ein Hochtal voller Wachspalmen, manche bis zu 60 Meter hoch, mit Blick auf Vulkane in alle Richtungen. Eine lange Abfahrt bringt Dich zurück Richtung Salento.",
+        "experience": "Ein hausgemachtes Mittagessen in einer gemütlichen Pension auf dem Land, ein kurzer Spaziergang zu einem Wasserfall und ein freier Nachmittag in Salento, zwischen bunten Straßen und kleinen Läden.",
+        "images": {
+          "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
+          "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
+          "03": "Eine Person radelt an drei Pferden vorbei, unter ihnen öffnet sich das Tal",
+          "04": "Die Gruppe macht Pause unter hohen Wachspalmen",
+          "05": "Drei Radfahrende auf einem schmalen Weg zwischen steilen grünen Hängen, von oben gesehen",
+          "06": "Zwei Radfahrende auf der Schotterstraße, im Vordergrund grast ein weißes Pferd",
+          "07": "Eine Person zu Pferd treibt ein Rind den Weg entlang, ein Radfahrer fährt vorbei",
+          "08": "Ein Radfahrer auf einer Kuppe, hinter ihm eine einzelne Wachspalme vor den Wolken",
+          "09": "Vier Radfahrende hintereinander auf einem Weg durch dichten Bergwald",
+          "10": "Eine Radfahrerin mit weißem Helm blickt auf Berghänge und Wachspalmen",
+          "11": "Ein Mann steht lachend barfuß in einem kalten Bergbach"
+        }
+      },
+      "oro": {
+        "ride": "Eine Runde über Arabia, Betulia und Altagracia. Ruhige Straßen und alte Verbindungswege durchqueren ein geschütztes Bodenschutzgebiet, im Land der Quimbaya. Start und Ziel hängen von Deiner Unterkunft ab.",
+        "experience": "Unterwegs erfährst Du von den Quimbaya und ihrer Goldschmiedekunst. Gold war für sie nie Reichtum, sondern eine Art, die Natur zu lesen und ihr Gestalt zu geben.",
+        "images": {
+          "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
+          "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
+          "03": "Radfahrende im Dorf vor einem großen Wandbild mit Frauengesicht und Blumen",
+          "04": "Ein Radfahrer fährt hinter einem Holztor und roten Blüten bergauf",
+          "05": "Eine Person radelt auf ein kleines weißes Haus mit gelber Mauer und Bambus zu",
+          "06": "Ein goldbrauner Hund steht auf dem Schotterweg, dahinter zwei Radfahrende",
+          "07": "Eine Radfahrerin fährt an einem Kiosk aus Bambus vorbei",
+          "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
+          "09": "Eine Radfahrerin ruht sich neben ihrem Rad im Gras aus"
+        }
+      },
+      "guadua": {
+        "ride": "Eine sanfte letzte Fahrt zum Balneario Sucre, auf ruhigen Straßen zwischen dichter Guadua, dem Riesenbambus der Region. Der Start hängt von Deiner Unterkunft ab.",
+        "experience": "Ein Bad in einem kalten, klaren Fluss, Zeit zum Ausruhen und ein gemeinsames Abschiedsessen.",
+        "images": {
+          "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Räder",
+          "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
+          "03": "Zwei Radfahrende schlagen im Fahren die Fäuste aneinander",
+          "04": "Ein altes weißes Bauernhaus mit Ziegeldach, davor geht jemand mit einem Hund",
+          "05": "Blick aus einem kleinen Laden auf die Gruppe, die draußen mit den Rädern wartet",
+          "06": "Radfahrende überqueren eine Brücke zwischen hoher Guadua",
+          "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
+          "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
+          "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben"
+        }
+      },
+      "luminoso": {
+        "ride": "Eine kurze Fahrt, wenn das Licht schwindet. Langsam, nah am Zuhause, auf ruhigen Straßen und Wegen, die wir auswendig kennen, mit Licht am Rad und leisen Stimmen. Start und Ziel hängen von Deiner Unterkunft ab.",
+        "experience": "In der Dämmerung wird das Tal ein anderer Ort. Erst die Frösche, dann die Grillen, dann der ganze Wald. Luciérnagas blinken zwischen den Bäumen. Wir schalten die Lichter aus und hören zu.",
+        "images": {
+          "01": "Eine Person fährt mit rotem Rücklicht durch dichten, dunklen Wald"
+        }
+      }
+    },
+    "cursor": "{km} km · {ele} m",
+    "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen.",
+    "swipeHint": "Wisch über das Profil",
+    "detailsToggle": "Höhenprofil & Karte",
+    "map": {
+      "start": "Start",
+      "finish": "Ziel",
+      "loop": "Start & Ziel",
+      "places": "Orte an der Strecke"
+    }
+  },
+  "accommodation": {
+    "heading": "Dein Zuhause in den Bergen",
+    "houses": {
+      "casaTacay": {
+        "name": "Casa Tacay",
+        "photoAlt": "Die Casa Tacay zwischen Kaffeesträuchern und hohen Bäumen, mit rotem Ziegeldach",
+        "photoAlts": {
+          "02": "Vier Menschen und ein Hund gehen über den Rasen auf das Haus zu, rundum Palmen",
+          "03": "Zwei Menschen zwischen Kaffeesträuchern, auf einem T-Shirt die Namen der Senderos",
+          "04": "Ein Mann mit weißem Hut erklärt der Gruppe die Pflanzen im Schatten der Bäume",
+          "05": "Eine Person pflückt reife Kaffeekirschen in einen Eimer",
+          "06": "Ein Mann mit Pflückeimer über der Schulter steht zwischen Kaffeesträuchern",
+          "07": "Drei Menschen gehen zwischen Kaffeesträuchern, vorn ein Stapel Holz",
+          "08": "Zwei Menschen mit Pflückeimern kommen lachend aus dem Kaffeefeld",
+          "09": "Vier Menschen von hinten vor hohem Bambus, eine Person mit Strohhut"
+        },
+        "intro": "Deine Gruppe wohnt die ganze Reise über in der Casa Tacay, einem Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für uns. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen. Ist das Haus zu Deinem Termin nicht verfügbar, finden wir eine andere Unterkunft auf gleichem Niveau, die zur Reise passt.",
+        "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
+        "activitiesNote": "Such Dir aus, worauf Du Lust hast: Diese Aktivitäten sind optional und kosten extra. Die Preise findest Du weiter unten bei den Extras.",
+        "activities": {
+          "yoga": {
+            "title": "Yoga & Atemarbeit",
+            "text": "Yoga und Atemarbeit am Morgen, mit Vogelgesang im Hintergrund."
+          },
+          "tasting": {
+            "title": "Kaffeeverkostung",
+            "text": "Wie Kaffee wächst, wie er verarbeitet wird, wie er schmeckt."
+          },
+          "painting": {
+            "title": "Kaffee-Malworkshop",
+            "text": "Ein Malworkshop am Nachmittag, mit Kaffee als Farbe."
+          },
+          "birds": {
+            "title": "Vogelbeobachtung",
+            "text": "Vogelbeobachtung auf einem ruhigen Spaziergang über die Finca."
+          }
+        }
+      }
+    }
+  },
+  "preise": {
+    "sectionLabel": "Preise & Termine",
+    "heading": "Preise & Termine",
+    "card": {
+      "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides",
+      "price": "ab 3.890 € p. P.",
+      "sevenDay": "Auch 7 Tage möglich."
+    },
+    "dates": {
+      "heading": "Termine 2027",
+      "spring": "Frühling",
+      "autumn": "Herbst",
+      "status": {
+        "available": "freie Plätze",
+        "few": "Wenige Plätze",
+        "soldOut": "Ausgebucht"
+      },
+      "request": "Anfragen",
+      "requestLabel": "Termin {range} anfragen",
+      "view": {
+        "list": "Liste",
+        "calendar": "Kalender"
+      },
+      "calendar": {
+        "previous": "Vorheriger Monat",
+        "next": "Nächster Monat",
+        "hint": "Wähle einen Termin im Kalender."
+      }
+    },
+    "included": {
+      "heading": "Das ist inklusive",
+      "groups": [
+        {
+          "title": "Fahrrad & Mobilität",
+          "items": [
+            "Ausgestattetes Mountainbike und Bike-Ausrüstung",
+            "Tourbegleitung und Transfers",
+            "Flughafentransfers ab und bis Pereira",
+            "Technischer Bike-Support unterwegs",
+            "Fahrradhelm",
+            "Getränke und Snacks"
+          ]
+        },
+        {
+          "title": "Erlebnisse & Kultur",
+          "items": [
+            "Regionale Verkostungen",
+            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
+            "Persönliches Willkommenspaket"
+          ]
+        },
+        {
+          "title": "Unterkunft & Verpflegung",
+          "items": [
+            "Doppelzimmer mit eigenem Bad",
+            "Tägliches Frühstück",
+            "Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)",
+            "WLAN"
+          ]
+        }
+      ]
+    },
+    "excluded": {
+      "heading": "Nicht inklusive",
+      "items": [
+        "Flüge nach und von Pereira",
+        "Reiseversicherung (verpflichtend)",
+        "Nicht aufgeführte Mahlzeiten und Getränke (z. B. in Cafés oder Restaurants)",
+        "Persönliche Ausgaben",
+        "Individuelle Reiseplanung vor und nach der Reise",
+        "Alkoholische Getränke"
+      ]
+    },
+    "addons": {
+      "heading": "Extras nach Absprache",
+      "items": [
+        "Yoga (+20 € p. P.)",
+        "Kaffeeverkostung (+30 € p. P.)",
+        "Malworkshop (+30 € p. P.)",
+        "Vogelbeobachtung (+20 € p. P.)",
+        "Einzelzimmer (+300 €)",
+        "Professionelle Fotobegleitung (+50 € p. P. und Tag)"
+      ],
+      "note": "Die Preise für Aktivitäten und Fotobegleitung gelten ab 4 Teilnehmenden. Je mehr mitmachen, desto günstiger wird es."
+    }
+  },
+  "tripFaq": {
+    "heading": "Fragen zur Reise",
+    "items": [
+      {
+        "question": "Ist das etwas für mich?",
+        "paragraphs": [
+          "Wenn Du Freude an Bewegung hast, ja. Du solltest ein paar Stunden entspannt im Sattel sitzen können – ohne Leistungsdruck, aber mit Lust auf kleine Herausforderungen. Ein Mountainbike-Profi musst Du nicht sein: Wenn Du sicher Rad fährst und Dich auf Schotter, Waldwegen und unbefestigten Pfaden wohlfühlst, bringst Du alles mit.",
+          "Die Reise ist für Menschen gemacht, die Landschaft und Begegnungen genauso suchen wie Kilometer, gern in kleiner Gruppe unterwegs sind und abends lieber an einen vertrauten Ort zurückkehren als in ein neues Hotel. Wenn Du Bestzeiten und lange Trail-Abfahrten suchst oder jede Nacht woanders schlafen möchtest, wirst Du mit einer anderen Reise glücklicher."
+        ]
+      },
+      {
+        "question": "Wie sicher ist die Region?",
+        "paragraphs": [
+          "Die Berge rund um Pereira gehören zu den stabilsten Regionen Kolumbiens. Wir bewegen uns in einem Netzwerk aus Partnern, Familien und Guides, die ich persönlich kenne. Ich begleite jede Reise persönlich, auf Deutsch, dazu mein lokaler Partner, zertifizierter Bike-Guide und Mechaniker. Auf den Touren weiter weg von Deiner Unterkunft fährt ein Begleitfahrzeug mit.",
+          "Am ersten Tag gibt es ein Sicherheitsbriefing. Unsere Guides sind in Erster Hilfe geschult, wir folgen einem Notfallprotokoll und haben Satellitenkommunikation dabei. Und schaffst Du eine Tour einmal nicht, passen wir die Strecke an: Unterwegs steigst Du ins Begleitfahrzeug, und rund um die Unterkunft ist das Haus nie weit. Niemand bleibt zurück."
+        ]
+      },
+      {
+        "question": "Wo und wie wohne ich während der Reise?",
+        "paragraphs": [
+          "In der Casa Tacay, einem Familienhaus in den Bergen bei Pereira. Deine Gruppe bleibt die ganze Reise dort: Du packst Deinen Koffer einmal aus und erst bei der Abreise wieder ein.",
+          "Alle Zimmer haben ein eigenes Bad, im Haus gibt es WLAN. Reist Du allein und möchtest ein Einzelzimmer, kostet das 300 € Aufpreis. Ist die Casa Tacay zu Deinem Termin belegt, finden wir für Dich eine passende Unterkunft auf gleichem Niveau."
+        ]
+      },
+      {
+        "question": "Kann ich die Reise privat buchen?",
+        "paragraphs": [
+          "Ja. Mit Freunden, Familie oder Deinem Verein plane ich Deine eigene Reise – zu Deinem Termin und in Deinem Tempo. Dauer, Strecken und Programm stimmen wir gemeinsam ab.",
+          "Und das zu jeder Jahreszeit: In den Anden nahe am Äquator gibt es keinen Winter, das Klima bleibt das ganze Jahr mild, meist zwischen 16 und 24 °C."
+        ]
+      },
+      {
+        "question": "Wie viele Mitreisende sind pro Termin dabei?",
+        "paragraphs": [
+          "Mindestens 5 und höchstens 8. Dazu komme ich, unser Guide, der zugleich Mechaniker und Fahrer ist, und ein zweiter Fahrer. Klein genug, um aufeinander zu achten, und groß genug für lange Abende am gemeinsamen Tisch."
+        ]
+      }
+    ],
+    "ctaQuestion": "Deine Frage ist nicht dabei?",
+    "ctaLink": "Schreib mir."
   },
   "trailsMap": {
     "heading": "Unser Streckennetz",

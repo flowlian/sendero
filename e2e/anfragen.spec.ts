@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import de from '../messages/de.json';
 import en from '../messages/en.json';
 import es from '../messages/es.json';
+import { formatTerminRange, requestableTermine } from '../lib/data/termine';
 
 /**
  * Trip request page (/anfragen): content per locale, level info overlay and form submit.
@@ -61,10 +62,13 @@ test.describe('Anfragen page', () => {
 
     await page.getByLabel(form.labels.firstName).fill('Anna');
     await page.getByLabel(form.labels.email).fill('anna@example.de');
-    await page.getByRole('button', { name: '22.04. – 30.04.2027', exact: true }).click();
+    // The first date chip, taken from the same data as the form, so the test survives date changes
+    const termin = requestableTermine()[0];
+    test.skip(!termin, 'No requestable tour dates left in lib/data/termine.ts');
+    await page.getByRole('button', { name: formatTerminRange(termin, 'de'), exact: true }).click();
     await page.getByRole('button', { name: form.buttons.submit }).click();
 
     await expect(page.getByRole('heading', { name: 'Danke, Anna!' })).toBeVisible();
-    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: ['2027-04-22'], locale: 'de' });
+    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: [termin.start], locale: 'de' });
   });
 });

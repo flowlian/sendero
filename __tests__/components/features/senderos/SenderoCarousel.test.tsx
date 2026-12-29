@@ -1,0 +1,80 @@
+import React from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
+
+jest.mock('next/image', () => ({
+  __esModule: true,
+  default: ({ fill: _fill, ...props }: Record<string, unknown>) => <img {...props} />,
+}));
+
+const labels = {
+  carousel: 'Karussell',
+  slide: 'Foto',
+  previous: 'Vorheriges Foto',
+  next: 'Nächstes Foto',
+  position: 'Foto {n} von {total}',
+};
+
+const images = [
+  { src: '/a.webp', alt: 'Monstera am Weg' },
+  { src: '/b.webp', alt: 'Finca Ganday' },
+  { src: '/c.webp', alt: 'Caldo' },
+];
+
+beforeAll(() => {
+  window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+  // jsdom has no PointerEvent; a MouseEvent carries clientX/clientY for the swipe test
+  if (!('PointerEvent' in window)) {
+    (window as unknown as { PointerEvent: typeof MouseEvent }).PointerEvent = MouseEvent;
+  }
+});
+
+describe('SenderoCarousel', () => {
+  it('is a labelled carousel region', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    const region = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    expect(region).toHaveAttribute('aria-roledescription', 'Karussell');
+  });
+
+  it('moves with the arrow buttons, dots and keys, and announces the position', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    const live = screen.getByText('Foto 1 von 3', { selector: '[aria-live]' });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Nächstes Foto' }));
+    expect(live).toHaveTextContent('Foto 2 von 3');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vorheriges Foto' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vorheriges Foto' }));
+    expect(live).toHaveTextContent('Foto 3 von 3'); // wraps around
+
+    fireEvent.click(screen.getByRole('button', { name: 'Foto 1 von 3' }));
+    expect(live).toHaveTextContent('Foto 1 von 3');
+    expect(screen.getByRole('button', { name: 'Foto 1 von 3' })).toHaveAttribute('aria-current', 'true');
+
+    const region = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    fireEvent.keyDown(region, { key: 'ArrowRight' });
+    expect(live).toHaveTextContent('Foto 2 von 3');
+    fireEvent.keyDown(region, { key: 'ArrowLeft' });
+    expect(live).toHaveTextContent('Foto 1 von 3');
+  });
+
+  it('swipes with a horizontal drag', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    const region = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    fireEvent.pointerDown(region, { clientX: 300, clientY: 100 });
+    fireEvent.pointerUp(region, { clientX: 200, clientY: 110 });
+    expect(screen.getByText('Foto 2 von 3', { selector: '[aria-live]' })).toBeInTheDocument();
+  });
+
+  it('only mounts the current and neighbouring photos', () => {
+    const many = Array.from({ length: 6 }, (_, i) => ({ src: `/${i}.webp`, alt: `Foto ${i}` }));
+    render(<SenderoCarousel images={many} name="Sendero del Agua" labels={labels} />);
+    expect(document.querySelectorAll('img')).toHaveLength(3); // 0, 1 and the last
+  });
+
+  it('shows the sendero name as a placeholder and no controls without photos', () => {
+    render(<SenderoCarousel images={[]} name="Sendero Luminoso" labels={labels} tone="dusk" />);
+    expect(screen.getByText('Sendero Luminoso')).toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+});

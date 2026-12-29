@@ -129,4 +129,60 @@ describe('WhatsAppWidget', () => {
 
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
   });
+
+  describe('next to the date list or the request form (phones)', () => {
+    let notify: (isIntersecting: boolean) => void;
+    const original = global.IntersectionObserver;
+
+    beforeEach(() => {
+      global.IntersectionObserver = class {
+        targets: HTMLElement[] = [];
+        constructor(callback: (entries: { target: HTMLElement; isIntersecting: boolean }[]) => void) {
+          notify = (isIntersecting) =>
+            act(() =>
+              callback(this.targets.map((target) => ({ target, isIntersecting }))),
+            );
+        }
+        observe(el: HTMLElement) {
+          this.targets.push(el);
+        }
+        disconnect() {}
+      } as unknown as typeof IntersectionObserver;
+    });
+
+    afterEach(() => {
+      global.IntersectionObserver = original;
+    });
+
+    const renderBesideList = () => {
+      localStorage.setItem(STORAGE_KEY, 'accepted');
+      render(
+        <>
+          <div data-whatsapp-clear />
+          <WhatsAppWidget />
+        </>,
+      );
+      const toggle = screen.getByRole('button', { name: copy.button.ariaLabel });
+      return { toggle, root: toggle.parentElement! };
+    };
+
+    it('steps aside while a marked element is on screen and comes back after', () => {
+      const { root } = renderBesideList();
+      expect(root).not.toHaveClass('max-md:invisible');
+
+      notify(true);
+      expect(root).toHaveClass('max-md:invisible');
+
+      notify(false);
+      expect(root).not.toHaveClass('max-md:invisible');
+    });
+
+    it('stays while the welcome card is open', async () => {
+      const { toggle, root } = renderBesideList();
+      await userEvent.click(toggle);
+
+      notify(true);
+      expect(root).not.toHaveClass('max-md:invisible');
+    });
+  });
 });

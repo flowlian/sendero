@@ -141,7 +141,8 @@ export function AnfragenForm() {
   return (
     <div
       id="anfrage"
-      className="mx-auto max-w-[720px] scroll-mt-28 rounded-[10px] bg-white px-6 py-14 sm:px-[clamp(24px,6vw,64px)]"
+      data-whatsapp-clear
+      className="mx-auto max-w-[720px] scroll-mt-(--header-height) rounded-[10px] bg-white px-6 py-14 sm:px-[clamp(24px,6vw,64px)]"
     >
       {submitted ? (
         <div ref={successRef} tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">

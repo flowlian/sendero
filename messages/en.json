@@ -8,7 +8,9 @@
       "about": "About",
       "howItWorks": "How It Works",
       "trails": "Trails",
-      "buchen": "Request"
+      "buchen": "Request",
+      "senderos": "The trails",
+      "preise": "Prices & dates"
     },
     "mobileMenu": {
       "toggle": "Toggle navigation menu",
@@ -37,9 +39,40 @@
     "discoverTrails": "DISCOVER TRAILS"
   },
   "heroIntro": {
-    "heading": "Colombia is waiting for you.",
+    "heading": "Colombia is waiting for you!",
     "subheading": "9 days. Small groups. Ancient paths.",
-    "subtitle": "Experience one-of-a-kind mountain bike tours of 20 to 35 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
+    "subtitle": "Experience one-of-a-kind mountain bike tours of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
+  },
+  "testimonials": {
+    "region": "Voices from the trail",
+    "carousel": "Carousel",
+    "slide": "Quote",
+    "position": "Quote {n} of {total}",
+    "quoted": "“{quote}”",
+    "rating": "{rating} out of 5 stars",
+    "photoAlt": "Photo of {name}",
+    "items": {
+      "nora": {
+        "quote": "This was the very first mountain bike tour I have ever done, and I honestly couldn’t have asked for a better one. I might be hooked now!",
+        "name": "Nora",
+        "country": "Germany"
+      },
+      "isabella": {
+        "quote": "What I especially loved were the many little surprises along the way, like the wildlife or spontaneous tastings of exotic fruit.",
+        "name": "Isabella",
+        "country": "Germany"
+      },
+      "franzis": {
+        "quote": "We even saw howler monkeys and various parrots along the trails. That had always been a dream of mine.",
+        "name": "Franziska",
+        "country": "Germany"
+      },
+      "matthew": {
+        "quote": "The scenery, the remote villages and the opportunity to experience a side of Colombia you might otherwise never see made this a really special trip.",
+        "name": "Matthew",
+        "country": "UK"
+      }
+    }
   },
   "howItWorks": {
     "heading": "How It Works",
@@ -68,7 +101,7 @@
         "description": "Never biked long distances? No problem. Our e-bikes and gentle routes make it easy for anyone to enjoy."
       },
       "ecoTravelers": {
-        "title": "Eco-Conscious Travelers",
+        "title": "Eco-Conscious Travellers",
         "description": "Sustainable tourism that respects local communities and the environment."
       },
       "coffeeLovers": {
@@ -77,7 +110,7 @@
       },
       "womenGroups": {
         "title": "Women-Only Groups",
-        "description": "Safe, supportive group tours designed specifically for women travelers."
+        "description": "Safe, supportive group tours designed specifically for women travellers."
       },
       "natureEnthusiasts": {
         "title": "Nature Enthusiasts",
@@ -244,7 +277,7 @@
         "label": "Instagram",
         "handle": "@sendero.bike.trails"
       },
-      "responseTime": "We typically respond within 24 hours"
+      "responseTime": "We typically respond within 48 hours"
     },
     "form": {
       "heading": "Send us a Message",
@@ -272,7 +305,7 @@
       },
       "success": {
         "title": "Message Sent!",
-        "message": "Thank you for contacting us. We'll get back to you within 24 hours."
+        "message": "Thank you for contacting us. We'll get back to you within 48 hours."
       }
     },
     "faqLink": {
@@ -363,7 +396,7 @@
         "questions": [
           {
             "question": "[PLACEHOLDER] How do I get to Pereira?",
-            "answer": "[TODO: Update this content] Pereira has an international airport (Matecaña Airport - PEI) with connections through Bogotá or Medellín. The airport is 15 minutes from the city center."
+            "answer": "[TODO: Update this content] Pereira has an international airport (Matecaña Airport - PEI) with connections through Bogotá or Medellín. The airport is 15 minutes from the city centre."
           },
           {
             "question": "[PLACEHOLDER] Do you offer airport pickup?",
@@ -460,7 +493,7 @@
       },
       "cta": {
         "heading": "[PLACEHOLDER] Ready to Explore?",
-        "content": "[TODO: Add content] Join us for an unforgettable adventure through Colombia's Coffee Region. From beginner-friendly day trips to immersive week-long experiences, we have tours designed for every traveler.",
+        "content": "[TODO: Add content] Join us for an unforgettable adventure through Colombia's Coffee Region. From beginner-friendly day trips to immersive week-long experiences, we have tours designed for every traveller.",
         "buttonText": "Discover Our Tours"
       }
     },
@@ -470,7 +503,7 @@
   },
   "metadata": {
     "title": "Cycling experiences through Colombia's Andean forests",
-    "description": "Mountain bike journeys through the Colombian Andes: ancient paths, misty cloud forests and colorful villages. Small groups, 20–35 km a day, run by locals.",
+    "description": "Mountain bike journeys through the Colombian Andes: ancient paths, misty cloud forests and colourful villages. Small groups, around 14–40 km a day, run by locals.",
     "siteName": "sendero bike trails | 9 Days ⋄ Small Groups ⋄ Ancient Paths",
     "keywords": "mountain bike colombia, mtb trips colombia, colombian andes bike tours, multi-day mountain bike trips, pereira mountain bike, cloud forest bike tours"
   },
@@ -599,7 +632,7 @@
   "carousel": {
     "eyebrow": "Simply Away!",
     "heading": "Deep Into the Colombian Coffee Soul",
-    "description": "The Colombian Andes are a unique natural landscape with breathtaking landscapes, colorful villages, and great culinary and cultural diversity that can be authentically experienced. Our bike trails let you experience the beauty of the region and its cultural and natural diversity authentically."
+    "description": "The Colombian Andes are a unique natural landscape with breathtaking landscapes, colourful villages, and great culinary and cultural diversity that can be authentically experienced. Our bike trails let you experience the beauty of the region and its cultural and natural diversity authentically."
   },
   "trailsSection": {
     "eyebrow": "Discover Your Adventure",
@@ -622,77 +655,360 @@
     "cards": {
       "tigre": {
         "name": "Sendero del Tigre",
-        "description": "Scenic panorama. Eco-agriculture up close.",
-        "distance": "20 km",
-        "elevation": "1,400 m a.s.l.",
-        "elevationGain": "320",
-        "difficulty": "Easy"
+        "description": "Scenic panorama. Eco-agriculture up close."
       },
       "cafe": {
         "name": "Sendero del Café",
-        "description": "Coffee landscape. At the roots of Colombian coffee.",
-        "distance": "27 km",
-        "elevation": "1,600 m a.s.l.",
-        "elevationGain": "520",
-        "difficulty": "Moderate"
+        "description": "Coffee landscape. At the roots of Colombian coffee."
       },
       "agua": {
         "name": "Sendero del Agua",
-        "description": "Mountain rivers and cloud forests. Close to ancient stories.",
-        "distance": "30 km",
-        "elevation": "1,800 m a.s.l.",
-        "elevationGain": "640",
-        "difficulty": "Moderate"
+        "description": "Mountain rivers and cloud forests. Close to ancient stories."
       },
       "cacao": {
         "name": "Sendero del Cacao",
-        "description": "Fertile land. Cacao and chocolate like you've never tasted.",
-        "distance": "37 km",
-        "elevation": "900 m a.s.l.",
-        "elevationGain": "450",
-        "difficulty": "Moderate"
+        "description": "Fertile land. Cacao and chocolate like you've never tasted."
       },
       "volcan": {
         "name": "Sendero del Volcán",
-        "description": "Volcanic land. Palms and peaks – Colombia's giants.",
-        "distance": "45 km",
-        "elevation": "2,600 m a.s.l.",
-        "elevationGain": "1,200",
-        "difficulty": "Hard"
+        "description": "Volcanic land. Palms and peaks – Colombia's giants."
       },
       "paramo": {
         "name": "Sendero del Páramo",
-        "description": "Roof of the Andes. Páramo – a unique highland moorland.",
-        "distance": "32 km",
-        "elevation": "3,400 m a.s.l.",
-        "elevationGain": "1,800",
-        "difficulty": "Hard"
+        "description": "Roof of the Andes. Páramo – a unique highland moorland."
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Golden bamboo forests. The sound of dusk.",
-        "distance": "20 km",
-        "elevation": "1,300 m a.s.l.",
-        "elevationGain": "240",
-        "difficulty": "Easy"
+        "description": "Golden bamboo forests. A swim in a cold, clear river."
       },
       "oro": {
         "name": "Sendero del Oro",
-        "description": "Colorful villages. History, culture, everyday life, people.",
-        "distance": "38 km",
-        "elevation": "1,550 m a.s.l.",
-        "elevationGain": "580",
-        "difficulty": "Moderate"
+        "description": "Colourful villages. History, culture, everyday life, people."
       },
       "luminoso": {
         "name": "Sendero Luminoso",
-        "description": "Gentle hills. The lights of the night.",
-        "distance": "32 km",
-        "elevation": "1,200 m a.s.l.",
-        "elevationGain": "280",
-        "difficulty": "Easy"
+        "description": "Gentle hills. The lights of the night."
       }
     }
+  },
+  "senderos": {
+    "sectionLabel": "The senderos",
+    "rideHeading": "The route",
+    "experienceHeading": "The experience",
+    "difficulty": {
+      "easy": "Easy",
+      "moderate": "Moderate",
+      "hard": "Hard"
+    },
+    "facts": {
+      "distance": "Distance",
+      "ascent": "Ascent",
+      "descent": "Descent",
+      "difficulty": "Difficulty"
+    },
+    "carousel": {
+      "carousel": "carousel",
+      "slide": "photo",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "position": "Photo {n} of {total}"
+    },
+    "profile": "Elevation profile: {min} to {max} m over {km} km",
+    "profileTitle": "Elevation profile",
+    "stats": {
+      "ascent": "Ascent",
+      "descent": "Descent",
+      "highest": "Highest point",
+      "lowest": "Lowest point"
+    },
+    "blocks": {
+      "tigre": {
+        "ride": "An easy first ride to find your rhythm. After a 35 minute drive, flat roads run through fruit plantations, palm valleys and lanes framed by giant monstera, with the green mountains slowly opening around you.",
+        "experience": "A stop at a breathtaking viewpoint, then Finca Ganday, the organic family farm of our guide Patricio. A walk through bananas and sugar cane, a slow-cooked caldo, then cacao nibs, coffee and a hammock.",
+        "images": {
+          "01": "Riders on a gravel lane framed by giant monstera and palms",
+          "02": "A rider passes a row of tall palms in a green valley, cows grazing nearby",
+          "03": "The group rides a shaded country road under big trees",
+          "04": "A rider rolls along a lush trail edge, the group close behind",
+          "05": "Riders on a dirt lane beside a pond, green hills behind",
+          "06": "A smiling rider in a white helmet, palms behind her",
+          "07": "The group gathers at a red gatehouse before setting off",
+          "08": "A guide pours a drink for a rider during a stop",
+          "09": "Freshly harvested guanábanas piled under a farm shelter",
+          "10": "A rider photographs a heap of guanábanas at the farm",
+          "11": "A woman stands at the door of the farmhouse",
+          "12": "A homemade lunch laid out on banana leaves under a bamboo roof",
+          "13": "Riders sit down to lunch under a bamboo roof",
+          "14": "Hands holding an open cacao pod with its white pulp",
+          "15": "Two people resting in hammocks after lunch"
+        }
+      },
+      "cacao": {
+        "ride": "A short, fun and powerful route. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life. Start and finish depend on where you stay.",
+        "experience": "At Finca El Turpial, Pierre and Ana take you from cacao seed to your own chocolate bar. Lunch at a roadside place, then stories around the fire with music and empanadas.",
+        "images": {
+          "01": "Riders on a farm track between hedges, below a green slope with tall trees",
+          "02": "A rider comes over a rise between banana plants, with the sun behind them",
+          "03": "A laughing woman with a machete and a length of bamboo by the road, behind her a man and two riders",
+          "04": "Riders seen from behind on a track between tall hedges and a giant cactus",
+          "05": "A rider passes a long line of colourful washing",
+          "06": "An older woman with a broom in the doorway of a café, a rider passing outside",
+          "07": "A man with a hat and walking stick hands something from the garden to a crouching woman",
+          "08": "A man lifts the white pulp out of an opened cacao pod",
+          "09": "The group stands around large wooden trays of drying cacao beans",
+          "10": "Dark cacao paste coming out of a hand mill",
+          "11": "Handmade chocolate with almonds on a green leaf",
+          "12": "The group tasting at a table on an open terrace, the green valley behind them"
+        }
+      },
+      "agua": {
+        "ride": "Cycling runs deep in the Colombian psyche, and Sundays belong to the mountain bike. After a 40 minute drive, we climb into the cloud forests around La Florida, following rivers and winding trails, crossing streams and bridges through dense vegetation and the occasional wildlife encounter.",
+        "experience": "Spontaneous stops for freshly pressed juices from fruits you can barely pronounce. Lunch is a fiambre, a traditional mountain meal, hidden among the trees of a nature reserve at the foot of Parque Nacional de los Nevados.",
+        "images": {
+          "01": "Three riders on a mountain road beside a field of spring onions",
+          "02": "A man with a hat and two sticks watches three riders on the gravel road",
+          "03": "A rider passes dense greenery and red heliconias",
+          "04": "Bananas and pineapples hanging at a stall, a rider passing behind",
+          "05": "Riders outside a small shop with colourful bunting",
+          "06": "View across fields and red-roofed farmhouses to the mountains",
+          "07": "Three riders roll downhill past a house with a blue balcony",
+          "08": "Pink begonia flowers up close",
+          "09": "A rider heads towards a forest between grass taller than they are",
+          "10": "Two riders on a forest road between tall, slender trees"
+        }
+      },
+      "volcan": {
+        "ride": "From Salento (1,800 m) we drive to Alto de La Línea (3,330 m) and ride through La Carbonera, a high-altitude valley of towering wax palms, some 60 metres tall, with volcanic views in every direction. A long descent brings you back toward Salento.",
+        "experience": "A homemade lunch at a cosy countryside pension, a short walk to a waterfall, and a free afternoon in Salento among its colourful streets and little shops.",
+        "images": {
+          "01": "Wax palms on a green ridge in front of a steep mountainside",
+          "02": "A blue Willys jeep by the track, with riders passing alongside",
+          "03": "A rider passes three horses as the valley opens up below",
+          "04": "The group takes a break beneath tall wax palms",
+          "05": "Three riders on a narrow track between steep green slopes, seen from above",
+          "06": "Two riders on the gravel road, a white horse grazing in the foreground",
+          "07": "A person on horseback drives a cow along the track as a rider passes",
+          "08": "A rider on a rise, behind them a single wax palm against the clouds",
+          "09": "Four riders in a line on a track through dense mountain forest",
+          "10": "A rider in a white helmet looks out at mountain slopes and wax palms",
+          "11": "A smiling man stands barefoot in a mountain stream"
+        }
+      },
+      "oro": {
+        "ride": "A loop through Arabia, Betulia and Altagracia. Quiet roads and old connecting paths cross a protected soil conservation district, in Quimbaya territory. Start and finish depend on where you stay.",
+        "experience": "Along the way you learn about the Quimbaya and their goldwork. For them gold was never wealth, but a way to read the natural world and give it shape.",
+        "images": {
+          "01": "A rider in front of wide green hills under dark clouds",
+          "02": "A two-storey bamboo house by the road, washing drying on its balcony",
+          "03": "Riders in a village in front of a large mural of a woman's face and flowers",
+          "04": "A rider passes behind a wooden gate and red flowers",
+          "05": "A rider near a small white house with a yellow wall and bamboo behind",
+          "06": "A golden-brown dog stands on the gravel road, two riders behind",
+          "07": "A rider passes a kiosk built from bamboo",
+          "08": "A rider on the paved village street, people standing outside a house",
+          "09": "A rider rests on the grass beside their bike"
+        }
+      },
+      "guadua": {
+        "ride": "A gentle closing ride to Balneario Sucre, on quiet roads among thick guadua, the giant bamboo of the region. The start depends on where you stay.",
+        "experience": "A swim in a cold, clear river, time to rest, and a farewell dinner together.",
+        "images": {
+          "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
+          "02": "Two riders on a track through a banana plantation",
+          "03": "Two riders bump fists on the road",
+          "04": "An old white farmhouse with a tiled roof, someone walking a dog in front",
+          "05": "View from inside a small shop of the group waiting outside with their bikes",
+          "06": "Riders cross a bridge between tall bamboo",
+          "07": "Tall guadua, the giant bamboo, against a blue sky",
+          "08": "A foaming river between rocks and dense greenery, seen from above",
+          "09": "A man floats in the river with his arms spread wide"
+        }
+      },
+      "luminoso": {
+        "ride": "A short ride as the light fades. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low. Start and finish depend on where you stay.",
+        "experience": "Dusk changes the valley. Frogs first, then crickets, then the whole forest. Fireflies blink between the trees. We switch off our lights and listen.",
+        "images": {
+          "01": "A rider with a red tail light on a track through dense, dark forest"
+        }
+      }
+    },
+    "cursor": "{km} km · {ele} m",
+    "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map.",
+    "swipeHint": "Swipe along the profile",
+    "detailsToggle": "Elevation profile & map",
+    "map": {
+      "start": "Start",
+      "finish": "Finish",
+      "loop": "Start & finish",
+      "places": "Places along the route"
+    }
+  },
+  "accommodation": {
+    "heading": "Your home in the mountains",
+    "houses": {
+      "casaTacay": {
+        "name": "Casa Tacay",
+        "photoAlt": "Casa Tacay between coffee plants and tall trees, with a red tiled roof",
+        "photoAlts": {
+          "02": "Four people and a dog walk across the lawn towards the house, palms all around",
+          "03": "Two people among coffee bushes, one T-shirt printed with the names of the senderos",
+          "04": "A man in a white hat explains the plants to the group in the shade of the trees",
+          "05": "Someone picks ripe coffee cherries into a bucket",
+          "06": "A man with a picking bucket over his shoulder stands among coffee bushes",
+          "07": "Three people walk among coffee bushes, a pile of wood in the foreground",
+          "08": "Two people with picking buckets walk out of the coffee field",
+          "09": "Four people seen from behind in front of tall bamboo, one in a straw hat"
+        },
+        "intro": "Your group stays at Casa Tacay for the whole trip: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to us. It is where you sleep between rides, and on the rest day it becomes a place to breathe. If the house isn't available on your dates, we'll find another place of the same standard that suits the trip.",
+        "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
+        "activitiesNote": "Pick whatever you feel like: these activities are optional and cost extra. You’ll find the prices further down, under Add-ons.",
+        "activities": {
+          "yoga": {
+            "title": "Yoga & breathwork",
+            "text": "Yoga and breathwork in the morning, with birdsong in the background."
+          },
+          "tasting": {
+            "title": "Coffee tasting",
+            "text": "How coffee grows, how it is processed, how it tastes."
+          },
+          "painting": {
+            "title": "Coffee painting workshop",
+            "text": "A painting workshop in the afternoon, with coffee as your paint."
+          },
+          "birds": {
+            "title": "Birdwatching",
+            "text": "Birdwatching on a quiet walk across the finca."
+          }
+        }
+      }
+    }
+  },
+  "preise": {
+    "sectionLabel": "Prices & dates",
+    "heading": "Prices & dates",
+    "card": {
+      "meta": "9 days · 8 nights · 6 to 7 rides",
+      "price": "from €3,890 per person",
+      "sevenDay": "Also possible in 7 days."
+    },
+    "dates": {
+      "heading": "Dates 2027",
+      "spring": "Spring",
+      "autumn": "Autumn",
+      "status": {
+        "available": "places available",
+        "few": "Few spots left",
+        "soldOut": "Sold out"
+      },
+      "request": "Request",
+      "requestLabel": "Request {range}",
+      "view": {
+        "list": "List",
+        "calendar": "Calendar"
+      },
+      "calendar": {
+        "previous": "Previous month",
+        "next": "Next month",
+        "hint": "Pick a date in the calendar."
+      }
+    },
+    "included": {
+      "heading": "What’s included",
+      "groups": [
+        {
+          "title": "Bike & getting around",
+          "items": [
+            "Equipped mountain bike and bike gear",
+            "Guided rides and transfers",
+            "Airport transfers from and to Pereira",
+            "Technical bike support on the road",
+            "Bike helmet",
+            "Drinks and snacks"
+          ]
+        },
+        {
+          "title": "Experiences & culture",
+          "items": [
+            "Regional tastings",
+            "Insights into local crafts and handed down knowledge, from coffee to cacao",
+            "Personal welcome pack"
+          ]
+        },
+        {
+          "title": "Stay & meals",
+          "items": [
+            "Double room with private bathroom",
+            "Daily breakfast",
+            "Selected meals (6 dinners, 5 lunches)",
+            "Wi-Fi"
+          ]
+        }
+      ]
+    },
+    "excluded": {
+      "heading": "Not included",
+      "items": [
+        "Flights to and from Pereira",
+        "Travel insurance (required)",
+        "Meals and drinks not listed (e.g. in cafés or restaurants)",
+        "Personal expenses",
+        "Individual travel planning before and after the trip",
+        "Alcoholic drinks"
+      ]
+    },
+    "addons": {
+      "heading": "Add-ons, by arrangement",
+      "items": [
+        "Yoga (+€20 per person)",
+        "Coffee tasting (+€30 per person)",
+        "Painting workshop (+€30 per person)",
+        "Birdwatching (+€20 per person)",
+        "Single room (+€300)",
+        "Professional photographer along the way (+€50 per person per day)"
+      ],
+      "note": "Prices for activities and the photographer apply from 4 participants. The more of you join in, the less each person pays."
+    }
+  },
+  "tripFaq": {
+    "heading": "Questions about the trip",
+    "items": [
+      {
+        "question": "Is this trip for me?",
+        "paragraphs": [
+          "If you enjoy being active, yes. You should be able to sit comfortably in the saddle for a few hours – no pressure to perform, but up for small challenges. You don't need to be a mountain bike pro: if you ride confidently and feel at ease on gravel, forest tracks and unpaved trails, you have everything you need.",
+          "The trip is made for people who are after landscapes and encounters as much as kilometres, who enjoy a small group, and who'd rather come home to one familiar place each evening than check into a new hotel. If you're chasing personal bests and long trail descents, or want to sleep somewhere new every night, another trip will make you happier."
+        ]
+      },
+      {
+        "question": "How safe is the region?",
+        "paragraphs": [
+          "The mountains around Pereira are among the most stable regions in Colombia. We move within a network of partners, families and guides I know personally. I guide every trip myself, together with my local partner, a certified bike guide and mechanic. On the rides further from your accommodation, a support vehicle comes along.",
+          "There's a safety briefing on day one. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication. And if a ride is ever too much, we adjust the route: further out, you hop into the support vehicle; close to your accommodation, home is never far. Nobody gets left behind."
+        ]
+      },
+      {
+        "question": "Where and how do I stay during the trip?",
+        "paragraphs": [
+          "At Casa Tacay, a family house in the mountains near Pereira. Your group stays there for the whole trip: you unpack once and only pack again when you leave.",
+          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should Casa Tacay be full on your dates, we'll find you suitable accommodation of the same standard."
+        ]
+      },
+      {
+        "question": "Can I book the trip privately?",
+        "paragraphs": [
+          "Yes. For friends, family or your club, I'll plan your own trip – on your dates and at your pace. We shape the length, routes and programme together.",
+          "And in any season: close to the equator, the Andes have no winter, and the climate stays mild all year, usually between 16 and 24 °C."
+        ]
+      },
+      {
+        "question": "How many riders join each departure?",
+        "paragraphs": [
+          "At least 5 and at most 8. Then there's me, our guide, who is also mechanic and driver, and a second driver. Small enough to look out for each other, big enough for long evenings around one table."
+        ]
+      }
+    ],
+    "ctaQuestion": "Your question isn't here?",
+    "ctaLink": "Write to me."
   },
   "trailsMap": {
     "heading": "Our Trail Network",
@@ -758,10 +1074,10 @@
     "scope": {
       "title": "Scope",
       "paragraphs": [
-        "To the extent validly agreed, these terms form part of the package travel contract between the customer (hereinafter the “Traveler”) and sendero bike trails, owner Julian David Perez Rodriguez (hereinafter “sendero bike trails”). They supplement and specify the statutory provisions of §§ 651a–y of the German Civil Code (BGB) and Art. 250 and 252 of the Introductory Act to the German Civil Code (EGBGB).",
+        "To the extent validly agreed, these terms form part of the package travel contract between the customer (hereinafter the “Traveller”) and sendero bike trails, owner Julian David Perez Rodriguez (hereinafter “sendero bike trails”). They supplement and specify the statutory provisions of §§ 651a–y of the German Civil Code (BGB) and Art. 250 and 252 of the Introductory Act to the German Civil Code (EGBGB).",
         "They apply to all group trips advertised by sendero bike trails and to trips offered individually to private groups. Any deviating arrangements for private groups are stated expressly in the respective offer and in the trip confirmation.",
-        "sendero bike trails trips do not include flights to or from Colombia. The Traveler arranges their own travel to and from Colombia; it is not part of the package travel contract.",
-        "Before booking, the Traveler receives the standard information form for package travel required by law (Art. 250 § 2 EGBGB) and the pre-contractual information under Art. 250 § 3 EGBGB."
+        "sendero bike trails trips do not include flights to or from Colombia. The Traveller arranges their own travel to and from Colombia; it is not part of the package travel contract.",
+        "Before booking, the Traveller receives the standard information form for package travel required by law (Art. 250 § 2 EGBGB) and the pre-contractual information under Art. 250 § 3 EGBGB."
       ]
     },
     "sections": [
@@ -770,19 +1086,19 @@
         "clauses": [
           {
             "number": "1.1",
-            "text": "The offer is based on the trip description on senderobiketrails.com, in sendero bike trails presentations or brochures, or on an individual offer, in each case together with any supplementary information available to the Traveler at the time of booking."
+            "text": "The offer is based on the trip description on senderobiketrails.com, in sendero bike trails presentations or brochures, or on an individual offer, in each case together with any supplementary information available to the Traveller at the time of booking."
           },
           {
             "number": "1.2",
-            "text": "By booking (registering for a trip) via the booking form, by email or otherwise in text form, the Traveler makes sendero bike trails a binding offer to conclude the package travel contract. Anyone who books for additional participants is liable for their contractual obligations as for their own, provided they have expressly and separately assumed this obligation."
+            "text": "By booking (registering for a trip) via the booking form, by email or otherwise in text form, the Traveller makes sendero bike trails a binding offer to conclude the package travel contract. Anyone who books for additional participants is liable for their contractual obligations as for their own, provided they have expressly and separately assumed this obligation."
           },
           {
             "number": "1.3",
-            "text": "The contract is concluded when the Traveler receives sendero bike trails’ trip confirmation. The trip confirmation is sent on a durable medium (e.g., as a PDF by email)."
+            "text": "The contract is concluded when the Traveller receives sendero bike trails’ trip confirmation. The trip confirmation is sent on a durable medium (e.g., as a PDF by email)."
           },
           {
             "number": "1.4",
-            "text": "If the trip confirmation differs from the booking, it constitutes a new offer by which sendero bike trails is bound for ten days. The contract is concluded on the basis of this new offer if sendero bike trails has pointed out the change and the Traveler accepts it within that period, either expressly or by paying the deposit."
+            "text": "If the trip confirmation differs from the booking, it constitutes a new offer by which sendero bike trails is bound for ten days. The contract is concluded on the basis of this new offer if sendero bike trails has pointed out the change and the Traveller accepts it within that period, either expressly or by paying the deposit."
           },
           {
             "number": "1.5",
@@ -815,11 +1131,11 @@
           },
           {
             "number": "2.5",
-            "text": "Payments are made by bank transfer to the account stated on the invoice or via a payment link provided by sendero bike trails. The Traveler bears any bank fees for international transfers."
+            "text": "Payments are made by bank transfer to the account stated on the invoice or via a payment link provided by sendero bike trails. The Traveller bears any bank fees for international transfers."
           },
           {
             "number": "2.6",
-            "text": "If the Traveler fails to pay the deposit or balance on time despite having received the insolvency protection certificate, sendero bike trails may, after a reminder setting a deadline, withdraw from the contract and claim compensation in accordance with Section 5.3, unless there is a travel defect that would entitle the Traveler to withdraw."
+            "text": "If the Traveller fails to pay the deposit or balance on time despite having received the insolvency protection certificate, sendero bike trails may, after a reminder setting a deadline, withdraw from the contract and claim compensation in accordance with Section 5.3, unless there is a travel defect that would entitle the Traveller to withdraw."
           },
           {
             "number": "2.7",
@@ -840,11 +1156,11 @@
           },
           {
             "number": "3.3",
-            "text": "Changes to individual travel services after the contract is concluded that sendero bike trails has not brought about in bad faith are permitted, provided they are insignificant and do not affect the overall character of the trip. These include in particular adjustments to the route, daily stages or the order of the program due to weather, trail and road conditions, the security situation or the fitness of the group, replacing an accommodation with an equivalent one, and assigning a different qualified guide. Changes to routes, stages and guides are only permitted insofar as they do not alter the character of the booked trip or its agreed essential features. sendero bike trails informs the Traveler of any such changes clearly and comprehensibly on a durable medium before departure."
+            "text": "Changes to individual travel services after the contract is concluded that sendero bike trails has not brought about in bad faith are permitted, provided they are insignificant and do not affect the overall character of the trip. These include in particular adjustments to the route, daily stages or the order of the programme due to weather, trail and road conditions, the security situation or the fitness of the group, replacing an accommodation with an equivalent one, and assigning a different qualified guide. Changes to routes, stages and guides are only permitted insofar as they do not alter the character of the booked trip or its agreed essential features. sendero bike trails informs the Traveller of any such changes clearly and comprehensibly on a durable medium before departure."
           },
           {
             "number": "3.4",
-            "text": "In the event of a significant change to an essential travel service, the Traveler may, within a reasonable period set by sendero bike trails, accept the change, withdraw from the contract free of charge, or choose an alternative trip if one is offered. If the Traveler does not respond in time, the change to the essential travel service is deemed accepted. The notification will point this out."
+            "text": "In the event of a significant change to an essential travel service, the Traveller may, within a reasonable period set by sendero bike trails, accept the change, withdraw from the contract free of charge, or choose an alternative trip if one is offered. If the Traveller does not respond in time, the change to the essential travel service is deemed accepted. The notification will point this out."
           },
           {
             "number": "3.5",
@@ -857,28 +1173,28 @@
         "clauses": [
           {
             "number": "4.1",
-            "text": "sendero bike trails reserves the right to unilaterally increase the trip price stated in the booking confirmation after the contract is concluded if the increase results directly from one of the following, occurring only after the contract was concluded and not foreseeable when it was concluded: a) an increase in the price of passenger transport due to higher costs for fuel or other sources of energy, b) an increase in taxes and other levies on agreed travel services, such as tourist taxes, or c) a change in the exchange rates applicable to the package trip in question. In these cases, the trip price is changed to the extent that the increase in the factors listed in a) to c) affects the trip price per person. Should this be the case, sendero bike trails will inform the Traveler without delay on a durable medium (e.g., by email) of the price increase and the reasons for it, and will provide the calculation of the increase. A price increase is only effective if it meets the requirements set out here and the Traveler is informed no later than 20 days before departure."
+            "text": "sendero bike trails reserves the right to unilaterally increase the trip price stated in the booking confirmation after the contract is concluded if the increase results directly from one of the following, occurring only after the contract was concluded and not foreseeable when it was concluded: a) an increase in the price of passenger transport due to higher costs for fuel or other sources of energy, b) an increase in taxes and other levies on agreed travel services, such as tourist taxes, or c) a change in the exchange rates applicable to the package trip in question. In these cases, the trip price is changed to the extent that the increase in the factors listed in a) to c) affects the trip price per person. Should this be the case, sendero bike trails will inform the Traveller without delay on a durable medium (e.g., by email) of the price increase and the reasons for it, and will provide the calculation of the increase. A price increase is only effective if it meets the requirements set out here and the Traveller is informed no later than 20 days before departure."
           },
           {
             "number": "4.2",
-            "text": "Conversely, the Traveler may request a reduction of the trip price if and to the extent that the prices, levies or exchange rates listed in Section 4.1 a) to c) have changed after the contract was concluded and before departure, and this results in lower costs for sendero bike trails. If the Traveler has paid more than the amount owed as a result, sendero bike trails must refund the difference. sendero bike trails may deduct the administrative expenses it has incurred from the amount to be refunded and must, at the Traveler’s request, provide evidence of the amount of those administrative expenses."
+            "text": "Conversely, the Traveller may request a reduction of the trip price if and to the extent that the prices, levies or exchange rates listed in Section 4.1 a) to c) have changed after the contract was concluded and before departure, and this results in lower costs for sendero bike trails. If the Traveller has paid more than the amount owed as a result, sendero bike trails must refund the difference. sendero bike trails may deduct the administrative expenses it has incurred from the amount to be refunded and must, at the Traveller’s request, provide evidence of the amount of those administrative expenses."
           },
           {
             "number": "4.3",
-            "text": "If the price increase reserved in Section 4.1 exceeds 8% of the trip price, sendero bike trails may not make it unilaterally. However, sendero bike trails may offer the Traveler a corresponding price increase and require the Traveler, within a reasonable period set by sendero bike trails, either to accept the offer or to withdraw from the contract. The offer of a price increase cannot be made later than 20 days before departure. Once the period set by sendero bike trails has expired, the offer of a price increase is deemed accepted."
+            "text": "If the price increase reserved in Section 4.1 exceeds 8% of the trip price, sendero bike trails may not make it unilaterally. However, sendero bike trails may offer the Traveller a corresponding price increase and require the Traveller, within a reasonable period set by sendero bike trails, either to accept the offer or to withdraw from the contract. The offer of a price increase cannot be made later than 20 days before departure. Once the period set by sendero bike trails has expired, the offer of a price increase is deemed accepted."
           }
         ]
       },
       {
-        "title": "5. Cancellation by the Traveler before departure, substitute traveler",
+        "title": "5. Cancellation by the Traveller before departure, substitute traveller",
         "clauses": [
           {
             "number": "5.1",
-            "text": "The Traveler may withdraw from the contract at any time before departure. The cancellation must be declared to sendero bike trails using the contact details below, preferably in text form (email). The date it is received by sendero bike trails is decisive."
+            "text": "The Traveller may withdraw from the contract at any time before departure. The cancellation must be declared to sendero bike trails using the contact details below, preferably in text form (email). The date it is received by sendero bike trails is decisive."
           },
           {
             "number": "5.2",
-            "text": "If the Traveler cancels or does not start the trip, sendero bike trails loses its claim to the trip price and may instead claim reasonable compensation. This does not apply if sendero bike trails is responsible for the cancellation, or if unavoidable and extraordinary circumstances occur at or near the destination that significantly affect the performance of the trip (e.g., a travel warning issued by the German Federal Foreign Office for the region, natural disasters, serious unrest)."
+            "text": "If the Traveller cancels or does not start the trip, sendero bike trails loses its claim to the trip price and may instead claim reasonable compensation. This does not apply if sendero bike trails is responsible for the cancellation, or if unavoidable and extraordinary circumstances occur at or near the destination that significantly affect the performance of the trip (e.g., a travel warning issued by the German Federal Foreign Office for the region, natural disasters, serious unrest)."
           },
           {
             "number": "5.3",
@@ -912,7 +1228,7 @@
           },
           {
             "number": "5.4",
-            "text": "The Traveler remains free to prove that sendero bike trails has incurred no loss or a significantly lower loss."
+            "text": "The Traveller remains free to prove that sendero bike trails has incurred no loss or a significantly lower loss."
           },
           {
             "number": "5.5",
@@ -924,7 +1240,7 @@
           },
           {
             "number": "5.7",
-            "text": "Up to 7 days before departure, the Traveler may declare on a durable medium that a substitute will take part in their place (§ 651e BGB). sendero bike trails may object if the substitute does not meet the participation requirements under Section 9. The Traveler and the substitute are jointly and severally liable for the trip price and any additional costs actually incurred; sendero bike trails will provide evidence of these."
+            "text": "Up to 7 days before departure, the Traveller may declare on a durable medium that a substitute will take part in their place (§ 651e BGB). sendero bike trails may object if the substitute does not meet the participation requirements under Section 9. The Traveller and the substitute are jointly and severally liable for the trip price and any additional costs actually incurred; sendero bike trails will provide evidence of these."
           }
         ]
       },
@@ -937,7 +1253,7 @@
           },
           {
             "number": "6.2",
-            "text": "If, at the Traveler’s request, sendero bike trails nevertheless rebooks the trip to a different date up to the 35th day before departure, a rebooking fee of €50 per person is charged, plus any additional costs from service providers. From the 34th day before departure onward, rebooking is only possible by cancelling under the terms of Section 5.3 and making a new booking."
+            "text": "If, at the Traveller’s request, sendero bike trails nevertheless rebooks the trip to a different date up to the 35th day before departure, a rebooking fee of €50 per person is charged, plus any additional costs from service providers. From the 34th day before departure onward, rebooking is only possible by cancelling under the terms of Section 5.3 and making a new booking."
           }
         ]
       },
@@ -945,7 +1261,7 @@
         "title": "7. Unused services",
         "clauses": [
           {
-            "text": "If the Traveler does not use individual services that were duly offered, for reasons for which the Traveler is responsible (e.g., early departure, skipping stages, exclusion under Section 9.5), there is no entitlement to a partial refund. sendero bike trails will try to obtain a refund of saved expenses from the service providers, except for entirely insignificant services."
+            "text": "If the Traveller does not use individual services that were duly offered, for reasons for which the Traveller is responsible (e.g., early departure, skipping stages, exclusion under Section 9.5), there is no entitlement to a partial refund. sendero bike trails will try to obtain a refund of saved expenses from the service providers, except for entirely insignificant services."
           }
         ]
       },
@@ -955,7 +1271,7 @@
           {
             "number": "8.1",
             "lead": "Minimum number of participants",
-            "text": "sendero bike trails may withdraw from the contract if the minimum number of participants stated in the trip description and the trip confirmation is not reached. Unless stated otherwise there, the minimum is 4 Travelers. The cancellation must be declared no later than 30 days before departure. If it becomes clear earlier that the number will not be reached, sendero bike trails will inform the Traveler without undue delay. Payments made are refunded within 14 days. Alternatively, sendero bike trails may offer to run the trip at an adjusted price or offer an alternative trip; the Traveler is not obliged to accept."
+            "text": "sendero bike trails may withdraw from the contract if the minimum number of participants stated in the trip description and the trip confirmation is not reached. Unless stated otherwise there, the minimum is 4 Travellers. The cancellation must be declared no later than 30 days before departure. If it becomes clear earlier that the number will not be reached, sendero bike trails will inform the Traveller without undue delay. Payments made are refunded within 14 days. Alternatively, sendero bike trails may offer to run the trip at an adjusted price or offer an alternative trip; the Traveller is not obliged to accept."
           },
           {
             "number": "8.2",
@@ -965,7 +1281,7 @@
           {
             "number": "8.3",
             "lead": "Termination for conduct",
-            "text": "sendero bike trails may terminate the contract for good cause if, despite a warning, the Traveler persistently disrupts the trip or acts in breach of contract to such an extent that immediate termination is justified. No warning is required if it would obviously be futile or if immediate termination is justified by the particular circumstances. sendero bike trails retains its claim to the trip price, less saved expenses and any benefits obtained. The Traveler is liable for additional return-travel costs caused by their conduct."
+            "text": "sendero bike trails may terminate the contract for good cause if, despite a warning, the Traveller persistently disrupts the trip or acts in breach of contract to such an extent that immediate termination is justified. No warning is required if it would obviously be futile or if immediate termination is justified by the particular circumstances. sendero bike trails retains its claim to the trip price, less saved expenses and any benefits obtained. The Traveller is liable for additional return-travel costs caused by their conduct."
           }
         ]
       },
@@ -975,32 +1291,32 @@
           {
             "number": "9.1",
             "lead": "Requirements and difficulty",
-            "text": "Each trip description assigns the trip to one of three levels – Relaxed, Flowy or Technical – and sets out the daily distances, elevation gain and altitude (in places above 2,500 m) involved. The trails ridden go no higher than grade S2 on the Singletrail Scale. Before booking, the Traveler checks on their own responsibility whether they meet these requirements and, if in doubt, consults sendero bike trails."
+            "text": "Each trip description assigns the trip to one of three levels – Relaxed, Flowy or Technical – and sets out the daily distances, elevation gain and altitude (in places above 2,500 m) involved. The trails ridden go no higher than grade S2 on the Singletrail Scale. Before booking, the Traveller checks on their own responsibility whether they meet these requirements and, if in doubt, consults sendero bike trails."
           },
           {
             "number": "9.2",
             "lead": "Health and self-disclosure",
-            "text": "By booking, the Traveler confirms that they are fit enough for the trip booked. Before departure, they complete a participant questionnaire covering riding ability, relevant pre-existing conditions, allergies, medication and an emergency contact. A medical check-up before the trip is recommended for anyone with pre-existing conditions or after a longer break from training. If the Traveler’s health changes significantly after booking, they inform sendero bike trails without undue delay."
+            "text": "By booking, the Traveller confirms that they are fit enough for the trip booked. Before departure, they complete a participant questionnaire covering riding ability, relevant pre-existing conditions, allergies, medication and an emergency contact. A medical check-up before the trip is recommended for anyone with pre-existing conditions or after a longer break from training. If the Traveller’s health changes significantly after booking, they inform sendero bike trails without undue delay."
           },
           {
             "number": "9.3",
             "lead": "Safety equipment",
-            "text": "Helmets are mandatory on all rides. Gloves and suitable footwear are mandatory; protective gear is recommended or, where stated in the trip description, required. Without a helmet, the Traveler cannot take part in the stage concerned."
+            "text": "Helmets are mandatory on all rides. Gloves and suitable footwear are mandatory; protective gear is recommended or, where stated in the trip description, required. Without a helmet, the Traveller cannot take part in the stage concerned."
           },
           {
             "number": "9.4",
             "lead": "Tour leader’s instructions",
-            "text": "Guides working for sendero bike trails and its local partners are entitled, for safety reasons, to change routes, shorten sections, bypass trails, call breaks or have riders push their bikes on certain passages. Their instructions on riding style, spacing within the group and behavior in road traffic must be followed. Colombian traffic rules apply on public roads."
+            "text": "Guides working for sendero bike trails and its local partners are entitled, for safety reasons, to change routes, shorten sections, bypass trails, call breaks or have riders push their bikes on certain passages. Their instructions on riding style, spacing within the group and behaviour in road traffic must be followed. Colombian traffic rules apply on public roads."
           },
           {
             "number": "9.5",
             "lead": "Exclusion from individual stages",
-            "text": "If, in the tour leader’s judgment, a Traveler is visibly overstretched, ill, injured, under the influence of alcohol or without the required equipment, they may be excluded from individual stages for their own safety and that of the group. In such cases, sendero bike trails will, where possible, offer a ride in the support vehicle to the day’s destination. The decision to exclude a Traveler from a stage is made at the tour leader’s dutiful discretion, taking into account the safety of the Traveler concerned and the rest of the group. The exclusion must be based on concrete safety-related circumstances. The Traveler’s statutory claims for travel services not provided remain unaffected."
+            "text": "If, in the tour leader’s judgment, a Traveller is visibly overstretched, ill, injured, under the influence of alcohol or without the required equipment, they may be excluded from individual stages for their own safety and that of the group. In such cases, sendero bike trails will, where possible, offer a ride in the support vehicle to the day’s destination. The decision to exclude a Traveller from a stage is made at the tour leader’s dutiful discretion, taking into account the safety of the Traveller concerned and the rest of the group. The exclusion must be based on concrete safety-related circumstances. The Traveller’s statutory claims for travel services not provided remain unaffected."
           },
           {
             "number": "9.6",
             "lead": "Personal responsibility and residual risk",
-            "text": "Off-road mountain biking involves risks typical of the sport (e.g., falls, changing surfaces, weather, animals, oncoming traffic on trails). The Traveler rides within their own ability and chooses their own speed and line. This provision does not limit sendero bike trails’ liability for its own breaches of duty, in particular its duties of organization and supervision."
+            "text": "Off-road mountain biking involves risks typical of the sport (e.g., falls, changing surfaces, weather, animals, oncoming traffic on trails). The Traveller rides within their own ability and chooses their own speed and line. This provision does not limit sendero bike trails’ liability for its own breaches of duty, in particular its duties of organisation and supervision."
           }
         ]
       },
@@ -1010,51 +1326,51 @@
           {
             "number": "10.1",
             "lead": "Rental bike included",
-            "text": "Unless stated otherwise in the trip description, the trip price includes the use of a full-suspension mountain bike in a frame size agreed with the Traveler, including maintenance during the trip. The bikes are provided by sendero bike trails’ local partner in Colombia. The bike is handed over at the start of the trip in good working order, with a short handover record. By arrangement, the Traveler may bring their own pedals and saddle."
+            "text": "Unless stated otherwise in the trip description, the trip price includes the use of a full-suspension mountain bike in a frame size agreed with the Traveller, including maintenance during the trip. The bikes are provided by sendero bike trails’ local partner in Colombia. The bike is handed over at the start of the trip in good working order, with a short handover record. By arrangement, the Traveller may bring their own pedals and saddle."
           },
           {
             "number": "10.2",
             "lead": "Duty of care",
-            "text": "The Traveler treats the rental bike with care, reports any damage or defects to the guide without undue delay, and secures the bike during breaks as the guide instructs. Normal wear and tear is not charged to the Traveler."
+            "text": "The Traveller treats the rental bike with care, reports any damage or defects to the guide without undue delay, and secures the bike during breaks as the guide instructs. Normal wear and tear is not charged to the Traveller."
           },
           {
             "number": "10.3",
             "lead": "Damage to the rental bike",
-            "text": "The Traveler is liable for loss of or damage to the rental bike that they have culpably caused beyond normal wear and tear. For damage caused by slight negligence, liability is limited to €300 per incident, provided that no essential contractual obligations have been breached."
+            "text": "The Traveller is liable for loss of or damage to the rental bike that they have culpably caused beyond normal wear and tear. For damage caused by slight negligence, liability is limited to €300 per incident, provided that no essential contractual obligations have been breached."
           },
           {
             "number": "10.4",
             "lead": "Your own bike",
-            "text": "Instead of the rental bike, the Traveler may bring their own mountain bike. This must be stated when booking or no later than 30 days before departure. The trip price is only reduced if a reduction is stated in the trip description. The bike must be suitable for the advertised trails and in good working order; the tour leader may refuse a bike that is not roadworthy or safe to ride and, where available, provide a rental bike."
+            "text": "Instead of the rental bike, the Traveller may bring their own mountain bike. This must be stated when booking or no later than 30 days before departure. The trip price is only reduced if a reduction is stated in the trip description. The bike must be suitable for the advertised trails and in good working order; the tour leader may refuse a bike that is not roadworthy or safe to ride and, where available, provide a rental bike."
           },
           {
             "number": "10.5",
-            "text": "Bringing their own bike is at the Traveler’s own risk. Transport, packing and insurance on the way to and from Colombia, as well as damage, loss or theft during the trip, are the Traveler’s responsibility, unless sendero bike trails is responsible for a breach of duty. Minor repairs by the support team are carried out without warranty; spare parts are charged at cost. Bike or baggage insurance is recommended."
+            "text": "Bringing their own bike is at the Traveller’s own risk. Transport, packing and insurance on the way to and from Colombia, as well as damage, loss or theft during the trip, are the Traveller’s responsibility, unless sendero bike trails is responsible for a breach of duty. Minor repairs by the support team are carried out without warranty; spare parts are charged at cost. Bike or baggage insurance is recommended."
           }
         ]
       },
       {
-        "title": "11. Traveler’s duty to cooperate",
+        "title": "11. Traveller’s duty to cooperate",
         "clauses": [
           {
             "number": "11.1",
             "lead": "Travel documents",
-            "text": "Once payment has been made in full, the travel documents (meeting point, schedule, emergency contacts) are usually sent by email 14 days before departure. If the Traveler does not receive them in time, they inform sendero bike trails."
+            "text": "Once payment has been made in full, the travel documents (meeting point, schedule, emergency contacts) are usually sent by email 14 days before departure. If the Traveller does not receive them in time, they inform sendero bike trails."
           },
           {
             "number": "11.2",
             "lead": "Getting there",
-            "text": "The Traveler is responsible for arriving on time at the meeting point or airport transfer stated in the trip confirmation (e.g., Pereira). sendero bike trails recommends booking flights only once the trip has been confirmed (Section 8.1) or on a flexible fare. If the Traveler arrives late, they bear the additional costs of a separate transfer; sendero bike trails is not liable for the cost of flights the Traveler has booked."
+            "text": "The Traveller is responsible for arriving on time at the meeting point or airport transfer stated in the trip confirmation (e.g., Pereira). sendero bike trails recommends booking flights only once the trip has been confirmed (Section 8.1) or on a flexible fare. If the Traveller arrives late, they bear the additional costs of a separate transfer; sendero bike trails is not liable for the cost of flights the Traveller has booked."
           },
           {
             "number": "11.3",
             "lead": "Reporting defects",
-            "text": "The Traveler must report any travel defect without undue delay to the tour leader on site or, if the tour leader cannot be reached, directly to sendero bike trails, and request a remedy. If the Traveler culpably fails to do so and sendero bike trails was therefore unable to remedy the defect, the Traveler has no claim to a price reduction (§ 651m BGB) or damages (§ 651n BGB) in that respect. The tour leader is not authorized to acknowledge claims."
+            "text": "The Traveller must report any travel defect without undue delay to the tour leader on site or, if the tour leader cannot be reached, directly to sendero bike trails, and request a remedy. If the Traveller culpably fails to do so and sendero bike trails was therefore unable to remedy the defect, the Traveller has no claim to a price reduction (§ 651m BGB) or damages (§ 651n BGB) in that respect. The tour leader is not authorized to acknowledge claims."
           },
           {
             "number": "11.4",
             "lead": "Deadline before termination",
-            "text": "If the Traveler wishes to terminate the contract because of a significant defect (§ 651l BGB), they must first give sendero bike trails a reasonable period to remedy it, unless a remedy is impossible, is refused, or is needed immediately."
+            "text": "If the Traveller wishes to terminate the contract because of a significant defect (§ 651l BGB), they must first give sendero bike trails a reasonable period to remedy it, unless a remedy is impossible, is refused, or is needed immediately."
           },
           {
             "number": "11.5",
@@ -1068,12 +1384,12 @@
         "clauses": [
           {
             "number": "12.1",
-            "text": "The trip price does not include any insurance for the Traveler."
+            "text": "The trip price does not include any insurance for the Traveller."
           },
           {
             "number": "12.2",
             "lead": "Mandatory",
-            "text": "Every Traveler is required to have international travel health insurance that covers medical treatment in Colombia, search and rescue, and medically appropriate repatriation to Germany, and that does not exclude cycling/mountain biking. Proof (name of insurer, policy number, emergency number) must be submitted with the participant questionnaire no later than 14 days before departure. Without proof, sendero bike trails may refuse participation in the stages; Section 7 applies accordingly."
+            "text": "Every Traveller is required to have international travel health insurance that covers medical treatment in Colombia, search and rescue, and medically appropriate repatriation to Germany, and that does not exclude cycling/mountain biking. Proof (name of insurer, policy number, emergency number) must be submitted with the participant questionnaire no later than 14 days before departure. Without proof, sendero bike trails may refuse participation in the stages; Section 7 applies accordingly."
           },
           {
             "number": "12.3",
@@ -1095,11 +1411,11 @@
           },
           {
             "number": "13.2",
-            "text": "sendero bike trails is not liable for performance failures, personal injury or property damage in connection with services that are merely arranged as third-party services (e.g., excursions booked locally, coffee tours, hot springs, paragliding), provided these are expressly identified as third-party services, naming the contracting party, in the trip description and trip confirmation. This does not apply where a breach of sendero bike trails’ duties to inform, advise or organize was the cause."
+            "text": "sendero bike trails is not liable for performance failures, personal injury or property damage in connection with services that are merely arranged as third-party services (e.g., excursions booked locally, coffee tours, hot springs, paragliding), provided these are expressly identified as third-party services, naming the contracting party, in the trip description and trip confirmation. This does not apply where a breach of sendero bike trails’ duties to inform, advise or organise was the cause."
           },
           {
             "number": "13.3",
-            "text": "sendero bike trails is not liable for activities the Traveler undertakes independently outside the program during the trip (e.g., rides in their free time, exploring on their own)."
+            "text": "sendero bike trails is not liable for activities the Traveller undertakes independently outside the programme during the trip (e.g., rides in their free time, exploring on their own)."
           },
           {
             "number": "13.4",
@@ -1116,7 +1432,7 @@
           },
           {
             "number": "14.2",
-            "text": "The Traveler is responsible for obtaining and carrying their travel documents (a passport with sufficient validity and, where applicable, the Check-MIG online entry form), for any recommended or required vaccinations, and for complying with customs and currency regulations. Any disadvantages resulting from failure to do so are borne by the Traveler, unless sendero bike trails culpably failed to inform them, or informed them inadequately or incorrectly."
+            "text": "The Traveller is responsible for obtaining and carrying their travel documents (a passport with sufficient validity and, where applicable, the Check-MIG online entry form), for any recommended or required vaccinations, and for complying with customs and currency regulations. Any disadvantages resulting from failure to do so are borne by the Traveller, unless sendero bike trails culpably failed to inform them, or informed them inadequately or incorrectly."
           },
           {
             "number": "14.3",
@@ -1129,11 +1445,11 @@
         "clauses": [
           {
             "number": "15.1",
-            "text": "On some trips, a photographer commissioned by sendero bike trails accompanies the group at selected points along the route. Images in which the Traveler can be recognized are used for the website, social media or print only with the Traveler’s separate consent, which is requested with the participant questionnaire and can be withdrawn at any time with effect for the future. Consent is not a condition of participation."
+            "text": "On some trips, a photographer commissioned by sendero bike trails accompanies the group at selected points along the route. Images in which the Traveller can be recognised are used for the website, social media or print only with the Traveller’s separate consent, which is requested with the participant questionnaire and can be withdrawn at any time with effect for the future. Consent is not a condition of participation."
           },
           {
             "number": "15.2",
-            "text": "Travelers receive the photos of their trip for private, non-commercial use. Passing them on to third parties for commercial use or publishing them for commercial purposes requires the prior consent of the rights holder. Copyright remains with the respective photographer. Any rights of use granted to sendero bike trails remain unaffected."
+            "text": "Travellers receive the photos of their trip for private, non-commercial use. Passing them on to third parties for commercial use or publishing them for commercial purposes requires the prior consent of the rights holder. Copyright remains with the respective photographer. Any rights of use granted to sendero bike trails remain unaffected."
           }
         ]
       },
@@ -1141,7 +1457,7 @@
         "title": "16. Data protection",
         "clauses": [
           {
-            "text": "sendero bike trails processes the Traveler’s personal data to perform the contract (Art. 6(1)(b) GDPR) and passes it on only to the service providers in Colombia needed for the trip (e.g., accommodations, the local partner for guiding and transport). Health information from the participant questionnaire is processed only with express consent (Art. 9(2)(a) GDPR), solely for the safe running of the trip and for emergencies, and is deleted no later than 3 months after the end of the trip. Details can be found in the privacy policy on senderobiketrails.com."
+            "text": "sendero bike trails processes the Traveller’s personal data to perform the contract (Art. 6(1)(b) GDPR) and passes it on only to the service providers in Colombia needed for the trip (e.g., accommodations, the local partner for guiding and transport). Health information from the participant questionnaire is processed only with express consent (Art. 9(2)(a) GDPR), solely for the safe running of the trip and for emergencies, and is deleted no later than 3 months after the end of the trip. Details can be found in the privacy policy on senderobiketrails.com."
           }
         ]
       },
@@ -1163,11 +1479,11 @@
           },
           {
             "number": "18.2",
-            "text": "The Traveler may only sue sendero bike trails at its registered place of business (Berlin). For claims brought by sendero bike trails against the Traveler, the Traveler’s place of residence is decisive. For claims against merchants, legal entities and Travelers who have no residence or habitual abode in Germany, or whose residence is unknown, Berlin is agreed as the place of jurisdiction."
+            "text": "The Traveller may only sue sendero bike trails at its registered place of business (Berlin). For claims brought by sendero bike trails against the Traveller, the Traveller’s place of residence is decisive. For claims against merchants, legal entities and Travellers who have no residence or habitual abode in Germany, or whose residence is unknown, Berlin is agreed as the place of jurisdiction."
           },
           {
             "number": "18.3",
-            "text": "These provisions do not apply insofar as mandatory provisions of international agreements, or of the EU member state of which the Traveler is a national, are more favorable to the Traveler. For Travelers resident in Switzerland, the mandatory consumer protection provisions of their country of residence apply."
+            "text": "These provisions do not apply insofar as mandatory provisions of international agreements, or of the EU member state of which the Traveller is a national, are more favourable to the Traveller. For Travellers resident in Switzerland, the mandatory consumer protection provisions of their country of residence apply."
           },
           {
             "number": "18.4",
@@ -1248,14 +1564,14 @@
       },
       "hints": {
         "months": "Every trip runs nine days, Thursday to Friday.",
-        "travelers": "Traveling solo? Great – you'll quickly become part of the group.",
+        "travelers": "Travelling solo? Great – you'll quickly become part of the group.",
         "level": "Not sure? Just leave it open – we'll figure it out together."
       },
       "months": {
         "flexible": "I'm flexible"
       },
       "travelers": {
-        "1": "I'm traveling solo"
+        "1": "I'm travelling solo"
       },
       "levels": {
         "beginner": {
