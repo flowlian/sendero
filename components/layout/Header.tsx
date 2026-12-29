@@ -86,7 +86,7 @@ export function Header({ overlay = false }: HeaderProps) {
         }`}
       >
         <Container>
-          <div className="flex py-3 md:py-[34px] gap-3 md:gap-6 items-center justify-between">
+          <div className="flex py-6 md:py-[34px] gap-3 md:gap-6 items-center justify-between">
             {/* Logo */}
             <Link
               href="/"

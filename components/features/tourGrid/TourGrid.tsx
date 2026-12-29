@@ -73,7 +73,8 @@ function useTouchReveal() {
  */
 function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, shade, href }: TourGridCardData) {
   const { ref, revealed } = useTouchReveal();
-  const shading = `linear-gradient(360deg, rgba(0, 0, 0, ${shade === 'light' ? 0.4 : 0.6}) 27.66%, rgba(0, 0, 0, 0) 100%)`;
+  // Strength per card and breakpoint: see .tour-card in globals.css
+  const shading = 'linear-gradient(360deg, rgb(0 0 0 / var(--tour-card-gradient)) 27.66%, rgb(0 0 0 / 0) 100%)';
   const words = subtitle ? subtitle.split(/\s+/) : [];
 
   const content = (
@@ -93,8 +94,9 @@ function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, shad
       <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 px-6 pb-[72px] lg:pb-[110px]">
         {hasGlyph(id) && <SenderoGlyph glyph={id} className="tour-card-glyph mb-2 h-24 w-24 text-white" />}
         <CardTitle title={title} />
+        {/* Always two lines high, so the titles line up across the cards */}
         {subtitle && (
-          <p className="max-w-[28ch] text-center text-base font-light leading-6 text-background/90 text-balance">
+          <p className="min-h-12 max-w-[28ch] text-center text-base font-light leading-6 text-background/90 text-balance">
             <span className="sr-only">{subtitle}</span>
             <span aria-hidden="true">
               {words.map((word, i) => (

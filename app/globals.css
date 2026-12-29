@@ -21,7 +21,7 @@
   /* Height of the fixed header (Header.tsx): 48px logo + vertical padding.
      Used for jump link offsets and the space above page content. */
   :root {
-    --header-height: 72px;
+    --header-height: 96px;
 
     @media (width >= 48rem) {
       --header-height: 116px;
@@ -426,10 +426,25 @@
      staggered timings only apply on the way in. */
   .tour-card {
     --tour-card-shade: 0.75;
+    --tour-card-gradient: 0.6;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   /* Photo is dark already: less shading once revealed */
-  .tour-card[data-shade='light'] { --tour-card-shade: 0.4; }
+  .tour-card[data-shade='light'] {
+    --tour-card-shade: 0.4;
+    --tour-card-gradient: 0.4;
+  }
+  /* Phones: lighter photos, since a card stays revealed once it was in view */
+  @media (width < 48rem) {
+    .tour-card {
+      --tour-card-shade: 0.45;
+      --tour-card-gradient: 0.4;
+    }
+    .tour-card[data-shade='light'] {
+      --tour-card-shade: 0.25;
+      --tour-card-gradient: 0.3;
+    }
+  }
   .tour-card:active {
     transform: scale(0.98);
     transition-duration: 0.12s;

@@ -14,7 +14,7 @@ interface TripFaqItem {
 }
 
 /**
- * Trip FAQ below Preise & Termine: the questions people ask before they request
+ * Trip FAQ below Termine & Preise: the questions people ask before they request
  * a trip. Questions are h3 buttons under the section's h2, answers open in
  * place (several at once), and the closing line opens an email to Julian.
  */

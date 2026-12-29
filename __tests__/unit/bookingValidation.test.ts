@@ -4,7 +4,7 @@ import type { BookingFormData } from '@/lib/types/database';
 const valid: BookingFormData = {
   firstName: 'Anna',
   email: 'anna@example.de',
-  months: ['2027-04-08', '2027-04-22'],
+  months: ['2027-05-06', '2027-04-22'],
   travelers: '1',
   level: 'intermediate-light',
   message: 'Schwarz, bitte.',
@@ -52,7 +52,7 @@ describe('validateBookingForm', () => {
 describe('parseRequestDates', () => {
   it('keeps tour start dates and drops anything else', () => {
     expect(parseRequestDates('2027-04-22')).toEqual(['2027-04-22']);
-    expect(parseRequestDates('2027-04-08,2027-04,2027-04-08')).toEqual(['2027-04-08']);
+    expect(parseRequestDates('2027-05-06,2027-04,2027-05-06')).toEqual(['2027-05-06']);
     expect(parseRequestDates(null)).toEqual([]);
   });
 

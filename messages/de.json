@@ -10,7 +10,7 @@
       "trails": "Trails",
       "buchen": "Anfragen",
       "senderos": "Die Strecken",
-      "preise": "Preise & Termine"
+      "preise": "Termine & Preise"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -884,8 +884,8 @@
     }
   },
   "preise": {
-    "sectionLabel": "Preise & Termine",
-    "heading": "Preise & Termine",
+    "sectionLabel": "Termine & Preise",
+    "heading": "Termine & Preise",
     "card": {
       "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides",
       "price": "ab 3.890 € p. P.",
@@ -927,20 +927,20 @@
           ]
         },
         {
-          "title": "Erlebnisse & Kultur",
-          "items": [
-            "Regionale Verkostungen",
-            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
-            "Persönliches Willkommenspaket"
-          ]
-        },
-        {
           "title": "Unterkunft & Verpflegung",
           "items": [
             "Doppelzimmer mit eigenem Bad",
             "Tägliches Frühstück",
             "Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)",
             "WLAN"
+          ]
+        },
+        {
+          "title": "Erlebnisse & Kultur",
+          "items": [
+            "Regionale Verkostungen",
+            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
+            "Persönliches Willkommenspaket"
           ]
         }
       ]
@@ -949,7 +949,7 @@
       "heading": "Nicht inklusive",
       "items": [
         "Flüge nach und von Pereira",
-        "Reiseversicherung (verpflichtend)",
+        "Auslandsreisekrankenversicherung (verpflichtend)",
         "Nicht aufgeführte Mahlzeiten und Getränke (z. B. in Cafés oder Restaurants)",
         "Persönliche Ausgaben",
         "Individuelle Reiseplanung vor und nach der Reise",
@@ -963,10 +963,9 @@
         "Kaffeeverkostung (+30 € p. P.)",
         "Malworkshop (+30 € p. P.)",
         "Vogelbeobachtung (+20 € p. P.)",
-        "Einzelzimmer (+300 €)",
-        "Professionelle Fotobegleitung (+50 € p. P. und Tag)"
+        "Einzelzimmer (+300 €)"
       ],
-      "note": "Die Preise für Aktivitäten und Fotobegleitung gelten ab 4 Teilnehmenden. Je mehr mitmachen, desto günstiger wird es."
+      "note": "Die Preise für Aktivitäten gelten ab 4 Teilnehmenden. Je mehr mitmachen, desto günstiger wird es."
     }
   },
   "tripFaq": {

@@ -124,7 +124,7 @@ describe('HomePage section flow', () => {
     expect(within(waitlist).getByTestId('bottom-email')).toBeInTheDocument();
   });
 
-  it('places the sendero blocks, the accommodation, Preise & Termine and the trip FAQ between the tour grid and the waitlist section', () => {
+  it('places the sendero blocks, the accommodation, Termine & Preise and the trip FAQ between the tour grid and the waitlist section', () => {
     const { container } = render(<HomePage />);
     const grid = screen.getByTestId('tour-grid');
     const senderos = screen.getByTestId('senderos-section');

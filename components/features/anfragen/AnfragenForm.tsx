@@ -48,7 +48,7 @@ export function AnfragenForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-08
+  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-22
   useEffect(() => {
     const prefill = parseRequestDates(new window.URLSearchParams(window.location.search).get('termin'));
     if (prefill.length > 0) setMonths(prefill);

@@ -10,7 +10,7 @@
       "trails": "Senderos",
       "buchen": "Solicitar",
       "senderos": "Las rutas",
-      "preise": "Precios y fechas"
+      "preise": "Fechas y precios"
     },
     "mobileMenu": {
       "toggle": "Alternar menú de navegación",
@@ -884,8 +884,8 @@
     }
   },
   "preise": {
-    "sectionLabel": "Precios y fechas",
-    "heading": "Precios y fechas",
+    "sectionLabel": "Fechas y precios",
+    "heading": "Fechas y precios",
     "card": {
       "meta": "9 días · 8 noches · 6 a 7 rodadas",
       "price": "desde 3.890 € por persona",
@@ -927,20 +927,20 @@
           ]
         },
         {
-          "title": "Experiencias y cultura",
-          "items": [
-            "Degustaciones regionales",
-            "Acercamiento a oficios locales y saberes tradicionales, del café al cacao",
-            "Paquete de bienvenida personal"
-          ]
-        },
-        {
           "title": "Alojamiento y comidas",
           "items": [
             "Habitación doble con baño privado",
             "Desayuno diario",
             "Comidas seleccionadas (6 cenas, 5 almuerzos)",
             "Wifi"
+          ]
+        },
+        {
+          "title": "Experiencias y cultura",
+          "items": [
+            "Degustaciones regionales",
+            "Acercamiento a oficios locales y saberes tradicionales, del café al cacao",
+            "Paquete de bienvenida personal"
           ]
         }
       ]
@@ -949,7 +949,7 @@
       "heading": "No incluye",
       "items": [
         "Vuelos hacia y desde Pereira",
-        "Seguro de viaje (obligatorio)",
+        "Seguro médico de viaje (obligatorio)",
         "Comidas y bebidas no mencionadas (p. ej. en cafés o restaurantes)",
         "Gastos personales",
         "Planeación individual del viaje antes y después",
@@ -963,10 +963,9 @@
         "Cata de café (+30 € por persona)",
         "Taller de pintura (+30 € por persona)",
         "Avistamiento de aves (+20 € por persona)",
-        "Habitación individual (+300 €)",
-        "Acompañamiento de fotógrafo profesional (+50 € por persona y día)"
+        "Habitación individual (+300 €)"
       ],
-      "note": "Los precios de las actividades y del fotógrafo aplican a partir de 4 participantes. Entre más personas se sumen, menos paga cada una."
+      "note": "Los precios de las actividades aplican a partir de 4 participantes. Entre más personas se sumen, menos paga cada una."
     }
   },
   "tripFaq": {

@@ -10,7 +10,7 @@
       "trails": "Trails",
       "buchen": "Request",
       "senderos": "The trails",
-      "preise": "Prices & dates"
+      "preise": "Dates & prices"
     },
     "mobileMenu": {
       "toggle": "Toggle navigation menu",
@@ -884,8 +884,8 @@
     }
   },
   "preise": {
-    "sectionLabel": "Prices & dates",
-    "heading": "Prices & dates",
+    "sectionLabel": "Dates & prices",
+    "heading": "Dates & prices",
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides",
       "price": "from €3,890 per person",
@@ -927,20 +927,20 @@
           ]
         },
         {
-          "title": "Experiences & culture",
-          "items": [
-            "Regional tastings",
-            "Insights into local crafts and handed down knowledge, from coffee to cacao",
-            "Personal welcome pack"
-          ]
-        },
-        {
           "title": "Stay & meals",
           "items": [
             "Double room with private bathroom",
             "Daily breakfast",
             "Selected meals (6 dinners, 5 lunches)",
             "Wi-Fi"
+          ]
+        },
+        {
+          "title": "Experiences & culture",
+          "items": [
+            "Regional tastings",
+            "Insights into local crafts and handed down knowledge, from coffee to cacao",
+            "Personal welcome pack"
           ]
         }
       ]
@@ -949,7 +949,7 @@
       "heading": "Not included",
       "items": [
         "Flights to and from Pereira",
-        "Travel insurance (required)",
+        "Travel health insurance (required)",
         "Meals and drinks not listed (e.g. in cafés or restaurants)",
         "Personal expenses",
         "Individual travel planning before and after the trip",
@@ -963,10 +963,9 @@
         "Coffee tasting (+€30 per person)",
         "Painting workshop (+€30 per person)",
         "Birdwatching (+€20 per person)",
-        "Single room (+€300)",
-        "Professional photographer along the way (+€50 per person per day)"
+        "Single room (+€300)"
       ],
-      "note": "Prices for activities and the photographer apply from 4 participants. The more of you join in, the less each person pays."
+      "note": "Prices for activities apply from 4 participants. The more of you join in, the less each person pays."
     }
   },
   "tripFaq": {
