@@ -679,7 +679,7 @@
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Goldene Bambuswälder. Der Klang der Dämmerung."
+        "description": "Goldene Bambuswälder. Ein Bad im kalten, klaren Fluss."
       },
       "oro": {
         "name": "Sendero del Oro",
@@ -835,6 +835,8 @@
     "cursor": "{km} km · {ele} m",
     "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen.",
     "swipeHint": "Wisch über das Profil",
+    "detailsToggle": "Höhenprofil & Karte",
+    "detailsSummary": "{km} km · {ascent} bergauf · {difficulty}",
     "map": {
       "start": "Start",
       "finish": "Ziel",

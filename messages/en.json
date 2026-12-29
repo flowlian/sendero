@@ -679,7 +679,7 @@
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Golden bamboo forests. The sound of dusk."
+        "description": "Golden bamboo forests. A swim in a cold, clear river."
       },
       "oro": {
         "name": "Sendero del Oro",
@@ -835,6 +835,8 @@
     "cursor": "{km} km · {ele} m",
     "profileHint": "Move the mouse or your finger along the elevation profile to see the spot on the map.",
     "swipeHint": "Swipe along the profile",
+    "detailsToggle": "Elevation profile & map",
+    "detailsSummary": "{km} km · {ascent} of climbing · {difficulty}",
     "map": {
       "start": "Start",
       "finish": "Finish",

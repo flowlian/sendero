@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Pointer } from 'lucide-react';
+import { ChevronDown, Pointer } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import type { SenderoDifficulty, SenderoFigures, SenderoPlace } from '@/lib/data/senderos';
 import { kmsAtElevation, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
@@ -54,6 +54,8 @@ const round10 = (m: number) => Math.round(m / 10) * 10;
  * One sendero, everything at once: the photos edge to edge on top, then the name, the ride
  * and the experience, then the elevation profile beside the route map. The two
  * columns match the card grid above, so the blocks line up with the cards.
+ * On phones the profile and map start closed behind a button, with the key
+ * figures above it, to keep the page short.
  */
 export function SenderoBlock({
   senderoKey,
@@ -74,6 +76,12 @@ export function SenderoBlock({
   const tCards = useTranslations('tourGrid.cards');
   const locale = useLocale();
   const name = tCards(`${senderoKey}.name`);
+
+  // Phones only: from md up the profile and map are always shown (CSS)
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const detailsVisibility = detailsOpen ? '' : 'max-md:hidden';
+  const profileId = `${anchor}-profile`;
+  const mapId = `${anchor}-map`;
 
   // Draw the route once, when its cell comes into view
   const mapRef = useRef<HTMLDivElement>(null);
@@ -188,8 +196,33 @@ export function SenderoBlock({
             <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.experience`)}</p>
           </section>
 
+          <div className="md:hidden">
+            {figures.distanceKm !== undefined && figures.ascentM !== undefined && (
+              <p className="mb-4 text-base font-bold">
+                {t('detailsSummary', {
+                  km: formatKm(figures.distanceKm, locale),
+                  ascent: m(figures.ascentM),
+                  difficulty: t(`difficulty.${difficulty}`),
+                })}
+              </p>
+            )}
+            <button
+              type="button"
+              aria-expanded={detailsOpen}
+              aria-controls={`${profileId} ${mapId}`}
+              onClick={() => setDetailsOpen((open) => !open)}
+              className="flex h-12 w-full cursor-pointer items-center justify-between rounded-lg border border-foreground px-4 text-base font-medium text-foreground transition-colors active:bg-foreground active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+            >
+              {t('detailsToggle')}
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-5 transition-transform duration-200 motion-reduce:transition-none ${detailsOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+          </div>
+
           {profile ? (
-            <div className="@container flex flex-col">
+            <div id={profileId} className={`@container flex flex-col ${detailsVisibility}`}>
               <div className="flex flex-wrap items-center justify-between gap-x-3">
                 <h3 className="text-lg font-bold">{t('profileTitle')}</h3>
                 {routeMap && (
@@ -229,16 +262,17 @@ export function SenderoBlock({
               </div>
             </div>
           ) : (
-            <div className="flex flex-wrap content-start items-center gap-2">
+            <div id={profileId} className={`flex flex-wrap content-start items-center gap-2 ${detailsVisibility}`}>
               <SenderoStats items={stats} />
             </div>
           )}
 
           {/* Route map: difficulty top left, region bottom left */}
           <div
+            id={mapId}
             ref={mapRef}
             onPointerEnter={replayDraw}
-            className="relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px]"
+            className={`relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px] ${detailsVisibility}`}
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
             {/* Starts below the badge, so it never covers the line */}

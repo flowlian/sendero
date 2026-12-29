@@ -33,22 +33,25 @@ export function TripFaqSection() {
           {t('heading')}
         </h2>
 
-        <Accordion type="multiple" className="mt-10 max-w-heading">
-          {items.map((item, index) => (
-            <AccordionItem key={item.question} value={`${index}`}>
-              <AccordionTrigger headingLevel={3} icon="plus">{item.question}</AccordionTrigger>
-              <AccordionContent>
-                <div className="flex flex-col gap-4">
-                  {item.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="leading-[26px]">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+        {/* The floating WhatsApp button would sit on the plus signs on phones */}
+        <div data-whatsapp-clear>
+          <Accordion type="multiple" className="mt-10 max-w-heading">
+            {items.map((item, index) => (
+              <AccordionItem key={item.question} value={`${index}`}>
+                <AccordionTrigger headingLevel={3} icon="plus">{item.question}</AccordionTrigger>
+                <AccordionContent>
+                  <div className="flex flex-col gap-4">
+                    {item.paragraphs.map((paragraph) => (
+                      <p key={paragraph} className="leading-[26px]">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
 
         <p className="mt-10 max-w-text text-base leading-[26px]">
           {t('ctaQuestion')}{' '}
