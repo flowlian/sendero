@@ -5,6 +5,7 @@ import { TripFaqSection } from '@/components/features/tripFaq/TripFaqSection';
 import deMessages from '@/messages/de.json';
 
 const faq = deMessages.tripFaq;
+const items = faq.groups.flatMap((group) => group.items);
 
 jest.mock('next-intl', () => {
   const messages = jest.requireActual('@/messages/de.json').tripFaq;
@@ -33,10 +34,11 @@ describe('TripFaqSection', () => {
     expect(within(section).getByRole('heading', { level: 2, name: faq.heading })).toBeInTheDocument();
   });
 
-  it('lists every question as an h3 button, closed by default', () => {
+  it('lists every question as an h4 button under the h3 of its group, closed by default', () => {
     render(<TripFaqSection />);
-    const questions = screen.getAllByRole('heading', { level: 3 });
-    expect(questions.map((h) => h.textContent)).toEqual(faq.items.map((item) => item.question));
+    const names = (level: number) => screen.getAllByRole('heading', { level }).map((h) => h.textContent);
+    expect(names(3)).toEqual(['Die Reise', 'Sicherheit', 'Vorbereitung']);
+    expect(names(4)).toEqual(items.map((item) => item.question));
     screen.getAllByRole('button').forEach((button) => {
       expect(button).toHaveAttribute('aria-expanded', 'false');
     });
@@ -45,7 +47,7 @@ describe('TripFaqSection', () => {
   it('opens an answer in place and keeps the others closed', async () => {
     const user = userEvent.setup();
     render(<TripFaqSection />);
-    const [first, second] = faq.items;
+    const [first, second] = items;
 
     const trigger = screen.getByRole('button', { name: first.question });
     await user.click(trigger);
@@ -64,7 +66,7 @@ describe('TripFaqSection', () => {
   it('marks the questions with a + that turns into a −', async () => {
     const user = userEvent.setup();
     const { container } = render(<TripFaqSection />);
-    expect(container.querySelectorAll('svg[data-icon="plus"]')).toHaveLength(faq.items.length);
+    expect(container.querySelectorAll('svg[data-icon="plus"]')).toHaveLength(items.length);
     const first = screen.getAllByRole('button')[0];
     const bar = first.querySelectorAll('path')[1];
     expect(bar).not.toHaveClass('rotate-90');

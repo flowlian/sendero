@@ -50,6 +50,8 @@ export function PreiseSection() {
             <p className="text-h1 font-bold leading-tight">{t('card.price')}</p>
             <p className="mt-4 text-lg font-bold">{t('card.meta')}</p>
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.sevenDay')}</p>
+            <p className="mt-6 text-lg font-bold">{t('card.privateTitle')}</p>
+            <p className="mt-1 max-w-text text-base leading-[26px] text-gray-700">{t('card.privateText')}</p>
           </article>
 
           {/* Dates 2027: a list by season, or a calendar */}

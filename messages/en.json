@@ -889,7 +889,9 @@
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides",
       "price": "from €3,890 per person",
-      "sevenDay": "Also possible in 7 days."
+      "sevenDay": "Also possible in 7 days.",
+      "privateTitle": "Private trips",
+      "privateText": "We organise special trips for friends, families, clubs and companies, all year round."
     },
     "dates": {
       "heading": "Dates 2027",
@@ -970,44 +972,86 @@
   },
   "tripFaq": {
     "heading": "Questions about the trip",
-    "items": [
+    "groups": [
       {
-        "question": "Is this trip for me?",
-        "paragraphs": [
-          "If you enjoy being active, yes. You should be able to sit comfortably in the saddle for a few hours – no pressure to perform, but up for small challenges. You don't need to be a mountain bike pro: if you ride confidently and feel at ease on gravel, forest tracks and unpaved trails, you have everything you need.",
-          "The trip is made for people who are after landscapes and encounters as much as kilometres, who enjoy a small group, and who'd rather come home to one familiar place each evening than check into a new hotel. If you're chasing personal bests and long trail descents, or want to sleep somewhere new every night, another trip will make you happier."
+        "title": "The trip",
+        "items": [
+          {
+            "question": "Is this trip for me?",
+            "paragraphs": [
+              "If you ride with confidence and enjoy a few hours in the saddle, yes. Gravel, forest tracks and unpaved paths are part of it, but you don't need to be a pro. We ride at an easy pace, with time for the landscape and the people we meet."
+            ]
+          },
+          {
+            "question": "How many of us are there?",
+            "paragraphs": [
+              "At least 5 and at most 8 travellers. Then there's our trip host, the guide, who is also mechanic and driver, and a second driver."
+            ]
+          },
+          {
+            "question": "Can I book privately?",
+            "paragraphs": [
+              "Yes, with friends, family, your club or your company. We plan the dates, length, routes and programme together."
+            ]
+          }
         ]
       },
       {
-        "question": "How safe is the region?",
-        "paragraphs": [
-          "The mountains around Pereira are among the most stable regions in Colombia. We move within a network of partners, families and guides I know personally. I guide every trip myself, together with my local partner, a certified bike guide and mechanic. On the rides further from your accommodation, a support vehicle comes along.",
-          "There's a safety briefing on day one. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication. And if a ride is ever too much, we adjust the route: further out, you hop into the support vehicle; close to your accommodation, home is never far. Nobody gets left behind."
+        "title": "Safety",
+        "items": [
+          {
+            "question": "How safe is the region?",
+            "paragraphs": [
+              "The mountains around Pereira are among the most stable regions in Colombia. We travel with partners, families and guides we know personally."
+            ]
+          },
+          {
+            "question": "What happens in an emergency?",
+            "paragraphs": [
+              "There's a safety briefing every day. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication in remote areas."
+            ]
+          },
+          {
+            "question": "What if a ride is too much for me?",
+            "paragraphs": [
+              "Then we adapt it. On the rides further out, a support vehicle comes along and you can hop in at any time. Close to your accommodation, the house is never far. Nobody gets left behind."
+            ]
+          }
         ]
       },
       {
-        "question": "Where and how do I stay during the trip?",
-        "paragraphs": [
-          "At Casa Tacay, a family house in the mountains near Pereira. Your group stays there for the whole trip: you unpack once and only pack again when you leave.",
-          "Every room has its own bathroom, and there is Wi-Fi in the house. If you travel alone and want a single room, it costs an extra €300. Should Casa Tacay be full on your dates, we'll find you suitable accommodation of the same standard."
-        ]
-      },
-      {
-        "question": "Can I book the trip privately?",
-        "paragraphs": [
-          "Yes. For friends, family or your club, I'll plan your own trip – on your dates and at your pace. We shape the length, routes and programme together.",
-          "And in any season: close to the equator, the Andes have no winter, and the climate stays mild all year, usually between 16 and 24 °C."
-        ]
-      },
-      {
-        "question": "How many riders join each departure?",
-        "paragraphs": [
-          "At least 5 and at most 8. Then there's me, our guide, who is also mechanic and driver, and a second driver. Small enough to look out for each other, big enough for long evenings around one table."
+        "title": "Before you go",
+        "items": [
+          {
+            "question": "What's the weather like?",
+            "paragraphs": [
+              "Mild, all year round. Usually 16 to 24 °C in the mountains and up to 28 °C in the valleys. Sun, mist and short showers often take turns. Above 1,800 m and in the evenings it gets noticeably cooler."
+            ]
+          },
+          {
+            "question": "Which documents and vaccinations do I need?",
+            "paragraphs": [
+              "A passport, ideally valid for another 6 months when you arrive.",
+              "We recommend a yellow fever vaccination. Talk to your GP or a travel clinic 6 to 8 weeks before the trip, and check your government's current travel advice."
+            ]
+          },
+          {
+            "question": "Which insurance do I need?",
+            "paragraphs": [
+              "Travel health insurance is required. You take it out yourself and send us proof at least 14 days before the trip."
+            ]
+          },
+          {
+            "question": "What do I pack?",
+            "paragraphs": [
+              "Closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We provide the bike and helmet, and send you the full packing list once you've booked."
+            ]
+          }
         ]
       }
     ],
     "ctaQuestion": "Your question isn't here?",
-    "ctaLink": "Write to me."
+    "ctaLink": "Write to us."
   },
   "trailsMap": {
     "heading": "Our Trail Network",

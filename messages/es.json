@@ -889,7 +889,9 @@
     "card": {
       "meta": "9 días · 8 noches · 6 a 7 rodadas",
       "price": "desde 3.890 € por persona",
-      "sevenDay": "También es posible en 7 días."
+      "sevenDay": "También es posible en 7 días.",
+      "privateTitle": "Viajes privados",
+      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año."
     },
     "dates": {
       "heading": "Fechas 2027",
@@ -970,44 +972,86 @@
   },
   "tripFaq": {
     "heading": "Preguntas sobre el viaje",
-    "items": [
+    "groups": [
       {
-        "question": "¿Es este viaje para mí?",
-        "paragraphs": [
-          "Si te gusta moverte, sí. Deberías poder estar unas horas cómodo sobre la bici – sin presión de rendimiento, pero con ganas de pequeños retos. No necesitas ser profesional del mountain bike: si montas con seguridad y te sientes a gusto en gravilla, caminos de bosque y senderos destapados, tienes todo lo necesario.",
-          "El viaje está pensado para quien busca paisajes y encuentros tanto como kilómetros, disfruta viajar en grupo pequeño y prefiere volver cada tarde a un lugar conocido en vez de llegar a un hotel nuevo. Si buscas marcas personales y largos descensos de trail, o quieres dormir cada noche en un lugar distinto, otro viaje te hará más feliz."
+        "title": "El viaje",
+        "items": [
+          {
+            "question": "¿Es este viaje para mí?",
+            "paragraphs": [
+              "Si montas con seguridad y disfrutas unas horas sobre la bici, sí. Hay gravilla, caminos de bosque y senderos destapados, pero no necesitas ser profesional. Vamos a un ritmo tranquilo, con tiempo para el paisaje y los encuentros."
+            ]
+          },
+          {
+            "question": "¿Cuántas personas viajan?",
+            "paragraphs": [
+              "Mínimo 5 y máximo 8. Además van nuestro anfitrión de viaje, el guía, que también es mecánico y conductor, y un segundo conductor."
+            ]
+          },
+          {
+            "question": "¿Puedo reservar en privado?",
+            "paragraphs": [
+              "Sí, con amigos, familia, tu club o tu empresa. Las fechas, la duración, las rutas y el programa los definimos juntos."
+            ]
+          }
         ]
       },
       {
-        "question": "¿Qué tan segura es la región?",
-        "paragraphs": [
-          "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Nos movemos dentro de una red de socios, familias y guías que conozco personalmente. Acompaño personalmente cada viaje, junto a mi socio local, guía de bicicleta certificado y mecánico. En las rutas más lejos de tu alojamiento nos sigue un vehículo de apoyo.",
-          "El primer día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital. Y si alguna ruta se te hace mucho, la adaptamos: lejos del alojamiento te subes al vehículo de apoyo, y cerca de él la casa nunca queda lejos. Nadie se queda atrás."
+        "title": "Seguridad",
+        "items": [
+          {
+            "question": "¿Qué tan segura es la región?",
+            "paragraphs": [
+              "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Viajamos con socios, familias y guías que conocemos personalmente."
+            ]
+          },
+          {
+            "question": "¿Qué pasa en una emergencia?",
+            "paragraphs": [
+              "Cada día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital en zonas apartadas."
+            ]
+          },
+          {
+            "question": "¿Y si una ruta se me hace mucho?",
+            "paragraphs": [
+              "La adaptamos. En las rutas más lejanas nos sigue un vehículo de apoyo al que puedes subirte cuando quieras. Cerca del alojamiento, la casa nunca queda lejos. Nadie se queda atrás."
+            ]
+          }
         ]
       },
       {
-        "question": "¿Dónde y cómo me alojo durante el viaje?",
-        "paragraphs": [
-          "En la Casa Tacay, una casa familiar en la montaña cerca de Pereira. Tu grupo se queda allí todo el viaje: deshaces la maleta una vez y solo la vuelves a hacer al despedirte.",
-          "Todas las habitaciones tienen baño privado y en la casa hay Wi-Fi. Si viajas solo y quieres habitación individual, cuesta 300 € más. Si la Casa Tacay no tiene disponibilidad en tus fechas, te buscamos un alojamiento adecuado del mismo nivel."
-        ]
-      },
-      {
-        "question": "¿Puedo reservar el viaje en privado?",
-        "paragraphs": [
-          "Sí. Con amigos, familia o tu club, planeo tu propio viaje – en tus fechas y a tu ritmo. La duración, las rutas y el programa los definimos juntos.",
-          "Y en cualquier época del año: cerca de la línea del ecuador, los Andes no tienen invierno y el clima es templado todo el año, casi siempre entre 16 y 24 °C."
-        ]
-      },
-      {
-        "question": "¿Cuántas personas viajan en cada salida?",
-        "paragraphs": [
-          "Mínimo 5 y máximo 8. Además voy yo, nuestro guía, que también es mecánico y conductor, y un segundo conductor. Lo bastante pequeño para cuidarnos entre todos y lo bastante grande para largas noches alrededor de la misma mesa."
+        "title": "Antes de viajar",
+        "items": [
+          {
+            "question": "¿Cómo es el clima?",
+            "paragraphs": [
+              "Templado todo el año. En la montaña hace casi siempre entre 16 y 24 °C, en los valles hasta 28 °C. Sol, neblina y aguaceros cortos se turnan a menudo. A partir de los 1.800 m y en las noches hace bastante más frío."
+            ]
+          },
+          {
+            "question": "¿Qué documentos y vacunas necesito?",
+            "paragraphs": [
+              "Un pasaporte, ojalá con 6 meses más de vigencia al llegar.",
+              "Recomendamos la vacuna contra la fiebre amarilla. Habla con tu médico o un centro de medicina del viajero 6 a 8 semanas antes, y consulta las recomendaciones de viaje vigentes de tu país."
+            ]
+          },
+          {
+            "question": "¿Qué seguro necesito?",
+            "paragraphs": [
+              "El seguro médico de viaje es obligatorio. Lo contratas por tu cuenta y nos envías el comprobante a más tardar 14 días antes del viaje."
+            ]
+          },
+          {
+            "question": "¿Qué llevo?",
+            "paragraphs": [
+              "Zapatos cerrados con buen agarre, guantes de ciclismo, pantaloneta con badana, una chaqueta liviana para la lluvia y algo abrigado para la noche. La bici y el casco los ponemos nosotros; la lista completa te llega después de reservar."
+            ]
+          }
         ]
       }
     ],
     "ctaQuestion": "¿Tu pregunta no está aquí?",
-    "ctaLink": "Escríbeme."
+    "ctaLink": "Escríbenos."
   },
   "trailsMap": {
     "heading": "Nuestra Red de Rutas",
