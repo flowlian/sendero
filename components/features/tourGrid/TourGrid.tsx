@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
+import Image from 'next/image';
 import posthog from 'posthog-js';
 import { SenderoGlyph, hasGlyph } from './SenderoGlyph';
 
@@ -11,7 +12,7 @@ interface TourGridCardData {
   subtitle?: string;
   imageSrc: string;
   imageAlt: string;
-  /** CSS background-position of the photo */
+  /** CSS object-position of the photo */
   imagePosition?: string;
   /** 'light': less shading, for photos that are dark already */
   shade?: 'light';
@@ -72,16 +73,21 @@ function useTouchReveal() {
  */
 function TourCard({ id, title, subtitle, imageSrc, imageAlt, imagePosition, shade, href }: TourGridCardData) {
   const { ref, revealed } = useTouchReveal();
-  const backgroundStyle = {
-    background: `linear-gradient(360deg, rgba(0, 0, 0, ${shade === 'light' ? 0.4 : 0.6}) 27.66%, rgba(0, 0, 0, 0) 100%), url(${imageSrc})`,
-    backgroundSize: 'cover',
-    backgroundPosition: imagePosition ?? 'center',
-  };
+  const shading = `linear-gradient(360deg, rgba(0, 0, 0, ${shade === 'light' ? 0.4 : 0.6}) 27.66%, rgba(0, 0, 0, 0) 100%)`;
   const words = subtitle ? subtitle.split(/\s+/) : [];
 
   const content = (
     <>
-      <div className="absolute inset-0" style={backgroundStyle} role="img" aria-label={imageAlt} />
+      {/* The 3:2 photos are cropped to the card's height, so from md up they are wider than the card */}
+      <Image
+        src={imageSrc}
+        alt={imageAlt}
+        fill
+        sizes="(min-width: 1280px) 840px, (min-width: 768px) 75vw, 100vw"
+        className="object-cover"
+        style={{ objectPosition: imagePosition ?? 'center' }}
+      />
+      <div aria-hidden="true" className="absolute inset-0" style={{ background: shading }} />
       {/* Darkens the whole card while revealed, a little more while pressed */}
       <div aria-hidden="true" className="tour-card-overlay absolute inset-0 bg-black/40" />
       <div className="absolute inset-0 flex flex-col items-center justify-end gap-2 px-6 pb-[72px] lg:pb-[110px]">

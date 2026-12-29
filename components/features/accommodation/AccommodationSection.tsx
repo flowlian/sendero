@@ -74,6 +74,8 @@ function House({ house }: { house: Accommodation }) {
             </li>
           ))}
         </ul>
+        {/* The activities are add-ons; their prices are in Preise & Termine */}
+        <p className="mt-8 max-w-text text-base leading-[26px]">{t('activitiesNote')}</p>
       </Container>
     </article>
   );

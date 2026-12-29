@@ -861,6 +861,7 @@
         },
         "intro": "Your group stays at Casa Tacay for the whole trip: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to us. It is where you sleep between rides, and on the rest day it becomes a place to breathe. If the house isn't available on your dates, we'll find another place of the same standard that suits the trip.",
         "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
+        "activitiesNote": "Pick whatever you feel like: these activities are optional and cost extra. You’ll find the prices further down, under Add-ons.",
         "activities": {
           "yoga": {
             "title": "Yoga & breathwork",
@@ -899,8 +900,8 @@
         "few": "Few spots left",
         "soldOut": "Sold out"
       },
-      "request": "Book",
-      "requestLabel": "Book {range}",
+      "request": "Request",
+      "requestLabel": "Request {range}",
       "view": {
         "list": "List",
         "calendar": "Calendar"

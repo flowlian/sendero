@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import HeroStill from '@/components/HeroStill';
 import HeroVideo from '@/components/HeroVideo';
 import HeroTitle from '@/components/HeroTitle';
 import ScrollReveal from '@/components/ScrollReveal';
@@ -83,8 +84,9 @@ export default function HomePage() {
       <main id="main-content" className="flex-1">
         {/* Hero Section - Full Screen */}
         <section className="relative h-[100svh] min-h-[100svh] bg-black flex flex-col overflow-hidden hero-section">
-          {/* Background Video */}
-          <HeroVideo />
+          {/* First frame, then the video on top of it */}
+          <HeroStill />
+          <HeroVideo phoneWebmSrc="/hero-phone.webm" phoneMp4Src="/hero-phone.mp4" />
 
           {/* Content sits in the lower half: the spacer takes the upper half and only
               gives way on very short screens, so the text is never cut off */}

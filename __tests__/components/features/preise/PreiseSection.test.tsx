@@ -65,7 +65,7 @@ describe('PreiseSection', () => {
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('lists the dates by season as plain ranges with a "Buchen" link carrying the date', () => {
+  it('lists the dates by season as plain ranges with a "Anfragen" link carrying the date', () => {
     render(<PreiseSection />);
     const spring = screen.getByRole('heading', { name: 'Frühling' }).parentElement?.nextElementSibling as HTMLElement;
     const autumn = screen.getByRole('heading', { name: 'Herbst' }).parentElement?.nextElementSibling as HTMLElement;
@@ -74,9 +74,9 @@ describe('PreiseSection', () => {
     const first = within(spring).getAllByRole('listitem')[0];
     expect(within(first).getByText('08.04.2027 – 16.04.2027')).toBeInTheDocument();
     expect(first).not.toHaveTextContent(/vom|bis/);
-    const link = within(first).getByRole('link', { name: 'Termin 08.04. – 16.04.2027 buchen' });
+    const link = within(first).getByRole('link', { name: 'Termin 08.04. – 16.04.2027 anfragen' });
     expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-08');
-    expect(link).toHaveTextContent('Buchen');
+    expect(link).toHaveTextContent('Anfragen');
   });
 
   it('shows a status only when places are few or sold out, and no link when sold out', () => {
@@ -87,7 +87,7 @@ describe('PreiseSection', () => {
     expect(within(soldOut).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('switches to a calendar: pick a trip band, then book it', async () => {
+  it('switches to a calendar: pick a trip band, then request it', async () => {
     const user = userEvent.setup();
     render(<PreiseSection />);
     const list = screen.getByRole('button', { name: 'Liste' });
@@ -98,12 +98,12 @@ describe('PreiseSection', () => {
 
     // The first bookable trip is preselected; the sold-out one can't be picked
     expect(screen.getByRole('button', { name: '08.04. – 16.04.2027' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: 'Termin 08.04. – 16.04.2027 buchen' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Termin 08.04. – 16.04.2027 anfragen' })).toHaveAttribute(
       'href',
       '/anfragen?termin=2027-04-08',
     );
     await user.click(screen.getByRole('button', { name: '22.04. – 30.04.2027' }));
-    expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 buchen' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' })).toHaveAttribute(
       'href',
       '/anfragen?termin=2027-04-22',
     );

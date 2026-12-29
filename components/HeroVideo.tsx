@@ -1,13 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { PHONE_PORTRAIT } from '@/lib/media';
 
 interface HeroVideoProps {
   webmSrc?: string;
   mp4Src?: string;
+  /** Smaller portrait cut for phones held upright; used instead of the two above */
+  phoneWebmSrc?: string;
+  phoneMp4Src?: string;
 }
 
-export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4' }: HeroVideoProps) {
+
+export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4', phoneWebmSrc, phoneMp4Src }: HeroVideoProps) {
   const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -58,6 +63,8 @@ export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4'
         isVideoReady ? 'opacity-100' : 'opacity-0'
       }`}
     >
+      {phoneWebmSrc && <source src={phoneWebmSrc} type="video/webm" media={PHONE_PORTRAIT} />}
+      {phoneMp4Src && <source src={phoneMp4Src} type="video/mp4" media={PHONE_PORTRAIT} />}
       <source src={webmSrc} type="video/webm" />
       <source src={mp4Src} type="video/mp4" />
     </video>

@@ -4,7 +4,7 @@ import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 
 jest.mock('next/image', () => ({
   __esModule: true,
-  default: (props: any) => <img {...props} />,
+  default: ({ fill: _fill, ...props }: any) => <img {...props} />,
 }));
 
 const cards = [
@@ -31,6 +31,14 @@ describe('TourGrid', () => {
       screen.getByRole('heading', { name: 'More than bike trails.' })
     ).toBeInTheDocument();
     expect(screen.getByText('Paths that connect lives.')).toBeInTheDocument();
+  });
+
+  it('loads the photo through next/image, with its size hint and focus point', () => {
+    render(<TourGrid cards={[{ ...cards[0], imagePosition: '30% center' }]} />);
+    const photo = screen.getByRole('img', { name: 'Sendero del Tigre' });
+    expect(photo).toHaveAttribute('src', '/tours/sendero-tigre.webp');
+    expect(photo).toHaveAttribute('sizes', expect.stringContaining('100vw'));
+    expect(photo).toHaveStyle({ objectPosition: '30% center' });
   });
 
   it('renders the trail name in the card title', () => {

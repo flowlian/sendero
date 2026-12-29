@@ -861,6 +861,7 @@
         },
         "intro": "Tu grupo se queda todo el viaje en la Casa Tacay, una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí nos la abren. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar. Si la casa no está disponible en tus fechas, buscamos otro alojamiento del mismo nivel que encaje con el viaje.",
         "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
+        "activitiesNote": "Elige lo que más te provoque: estas actividades son opcionales y tienen un costo adicional. Los precios están más abajo, en Extras.",
         "activities": {
           "yoga": {
             "title": "Yoga y respiración",
@@ -899,8 +900,8 @@
         "few": "Pocos cupos",
         "soldOut": "Agotado"
       },
-      "request": "Reservar",
-      "requestLabel": "Reservar {range}",
+      "request": "Solicitar",
+      "requestLabel": "Solicitar {range}",
       "view": {
         "list": "Lista",
         "calendar": "Calendario"

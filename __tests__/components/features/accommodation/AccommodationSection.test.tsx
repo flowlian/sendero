@@ -49,6 +49,12 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
+  it('says below the activities that they are optional and cost extra', () => {
+    render(<AccommodationSection />);
+    const note = screen.getByText(`${casa}.activitiesNote`);
+    expect(screen.getByRole('list').compareDocumentPosition(note)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('follows the house with the Café photos, each with its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });

@@ -45,6 +45,7 @@ jest.mock('@/components/ui/Container', () => ({
 }));
 
 jest.mock('@/components/HeroVideo', () => () => <div data-testid="hero-video" />);
+jest.mock('@/components/HeroStill', () => () => <div data-testid="hero-still" />);
 jest.mock('@/components/ScrollIndicator', () => () => <div data-testid="scroll-indicator" />);
 jest.mock('@/components/ScrollReveal', () => ({
   __esModule: true,
