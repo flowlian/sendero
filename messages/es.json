@@ -71,6 +71,16 @@
         "quote": "Los paisajes, los pueblos apartados y la oportunidad de vivir un lado de Colombia que de otro modo quizás nunca verías hicieron de este un viaje realmente especial.",
         "name": "Matthew",
         "country": "Reino Unido"
+      },
+      "simeon": {
+        "quote": "¡Viví unos días realmente intensos y especiales en bicicleta de montaña por los Andes colombianos con Julian y su equipo! ¡Se lo recomendaría a cualquiera!",
+        "name": "Simeon",
+        "country": "Alemania"
+      },
+      "julian": {
+        "quote": "Paisajes hermosos, ciclismo exigente, una finca hermosa para descansar cada noche, comida deliciosa y un equipo muy agradable para vivir nuevas experiencias cada día. ¡Quiero repetirlo!",
+        "name": "Julian",
+        "country": "Colombia"
       }
     }
   },

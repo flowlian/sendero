@@ -1,4 +1,4 @@
-export type TestimonialKey = 'nora' | 'isabella' | 'franzis' | 'matthew';
+export type TestimonialKey = 'nora' | 'isabella' | 'franzis' | 'matthew' | 'simeon' | 'julian';
 
 export interface Testimonial {
   key: TestimonialKey;
@@ -28,4 +28,6 @@ export const testimonials: Testimonial[] = [
   { key: 'isabella', rating: 5, photo: '/images/testimonials/isabella.webp' },
   { key: 'franzis', rating: 5, photo: '/images/testimonials/franziska.webp' },
   { key: 'matthew', rating: 5, photo: '/images/testimonials/matthew.webp' },
+  { key: 'simeon', rating: 5, photo: '/images/testimonials/simeon.webp' },
+  { key: 'julian', rating: 5, photo: '/images/testimonials/julian.webp' },
 ];
