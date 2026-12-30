@@ -119,7 +119,7 @@ export default function HomePage() {
 
         {/* Guest quotes, or the intro paragraph while there are none */}
         <ScrollReveal>
-          <TestimonialsSection />
+          <TestimonialsSection page="home" />
         </ScrollReveal>
 
         {/* Tour Grid Section. threshold 0: stacked on phones the grid is taller than

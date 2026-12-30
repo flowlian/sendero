@@ -66,7 +66,7 @@ export default function AnfragenPage() {
           </Container>
         </section>
 
-        <TestimonialsSection />
+        <TestimonialsSection page="anfragen" />
       </main>
 
       <Footer />

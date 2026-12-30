@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
-import { testimonials, type TestimonialText } from '@/lib/data/testimonials';
+import { testimonials, type TestimonialPage, type TestimonialText } from '@/lib/data/testimonials';
 import { TestimonialRotator } from './TestimonialRotator';
 
 function WaveLine() {
@@ -18,10 +18,10 @@ function WaveLine() {
 }
 
 /**
- * "Kolumbien erwartet Dich!" with excerpts from Google reviews. Without
- * published reviews it shows the intro paragraph under the headline.
+ * "Kolumbien erwartet Dich!" with the Google review excerpts of the given
+ * page. Without any it shows the intro paragraph under the headline.
  */
-export function TestimonialsSection() {
+export function TestimonialsSection({ page }: { page: TestimonialPage }) {
   const tIntro = useTranslations('heroIntro');
   const t = useTranslations('testimonials');
 
@@ -29,7 +29,7 @@ export function TestimonialsSection() {
   const [firstWord, ...restWords] = tIntro('heading').split(' ');
 
   const texts = t.raw('items') as Record<string, TestimonialText>;
-  const items = testimonials.map(({ key, rating, photo }) => {
+  const items = testimonials.filter((item) => item.page === page).map(({ key, rating, photo }) => {
     const { name, country, quote } = texts[key];
     return {
       key,
