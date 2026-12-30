@@ -148,9 +148,10 @@ describe('PreiseSection', () => {
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
     expect(within(addons).getByText('Yoga & Atemarbeit')).toBeInTheDocument();
-    expect(addons.textContent).not.toMatch(/€|XX/);
+    // Only the single room has a public price; the other extras are priced on request
+    const priced = within(addons).getAllByRole('listitem').filter((li) => /€|XX|\d/.test(li.textContent ?? ''));
+    expect(priced.map((li) => li.textContent)).toEqual(['Einzelzimmer (+280 €, je nach Verfügbarkeit)']);
     expect(screen.getByText(/optional und gegen Aufpreis/)).toBeInTheDocument();
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Einzelzimmer')).toBeInTheDocument();
   });
 });
