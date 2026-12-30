@@ -49,7 +49,6 @@ export const accommodations: Accommodation[] = [
       { src: '/images/casa-tacay/15.webp', altKey: '15', focusX: '75%' },
       { src: '/images/casa-tacay/17.webp', altKey: '17', focus: '75%', focusX: '85%' },
       { src: '/images/casa-tacay/18.webp', altKey: '18', focus: '85%', focusX: '25%' },
-      { src: '/images/casa-tacay/08.webp', altKey: '08' },
       { src: '/images/casa-tacay/19.webp', altKey: '19', focus: '60%', focusX: '25%' },
       { src: '/images/casa-tacay/20.webp', altKey: '20', focus: '70%', focusX: '20%' },
       // A portrait photo: keep both faces in the 2:1 crop
@@ -59,7 +58,7 @@ export const accommodations: Accommodation[] = [
       { key: 'yoga', photo: '/images/casa-tacay/yoga-stretch.webp' },
       { key: 'tasting', photo: '/images/casa-tacay/tasting-cherries.webp' },
       { key: 'painting', photo: '/images/casa-tacay/painting-easel.webp' },
-      { key: 'birds', photo: '/images/casa-tacay/birds.webp', focus: '75% center' },
+      { key: 'birds', photo: '/images/casa-tacay/birds-red.webp' },
     ],
   },
 ];
