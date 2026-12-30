@@ -132,7 +132,7 @@ describe('PreiseSection', () => {
     // Only the poster until the band is near: the video must not load with the page
     expect(container.querySelector('video')).toBeNull();
     expect(screen.getByText('Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
-    expect(screen.getByText('Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)')).toBeInTheDocument();
+    expect(screen.getByText('Ausgewählte Mahlzeiten: 6 Abendessen und 5 Mittagessen')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
     expect(groups.map((g) => g.textContent)).toEqual([
@@ -141,15 +141,15 @@ describe('PreiseSection', () => {
       'Erlebnisse & Kultur',
     ]);
     groups.forEach((g) => expect(g).toHaveClass('text-lava'));
-    expect(screen.getByText('Vegan und glutenfrei möglich')).toBeInTheDocument();
+    expect(screen.getByText('Vegane und glutenfreie Verpflegung nach Absprache')).toBeInTheDocument();
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
     expect(screen.getByText('Auslandsreisekrankenversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
     const addons = screen.getByRole('heading', { name: 'Extras nach Absprache' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Yoga')).toBeInTheDocument();
+    expect(within(addons).getByText('Yoga & Atemarbeit')).toBeInTheDocument();
     expect(addons.textContent).not.toMatch(/€|XX/);
-    expect(screen.getByText(/Optional und gegen Aufpreis/)).toBeInTheDocument();
+    expect(screen.getByText(/optional und gegen Aufpreis/)).toBeInTheDocument();
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
     expect(within(addons).getByText('Einzelzimmer')).toBeInTheDocument();
   });

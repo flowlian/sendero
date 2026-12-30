@@ -3,7 +3,8 @@ import { render, screen, within } from '@testing-library/react';
 import { AccommodationSection } from '@/components/features/accommodation/AccommodationSection';
 
 jest.mock('next-intl', () => ({
-  useTranslations: (ns: string) => (key: string) => `${ns}.${key}`,
+  useTranslations: (ns: string) =>
+    Object.assign((key: string) => `${ns}.${key}`, { raw: () => ['Text 1', 'Text 2', 'Text 3', 'Text 4'] }),
 }));
 
 jest.mock('@/components/features/senderos/SenderoCarousel', () => ({
@@ -29,23 +30,25 @@ jest.mock('@/components/ui/Container', () => ({
 const casa = 'accommodation.houses.casaTacay';
 
 describe('AccommodationSection', () => {
-  it('has one heading, under the photos', () => {
+  it('has its heading under the photos', () => {
     render(<AccommodationSection />);
-    const heading = screen.getByRole('heading');
+    const heading = screen.getByRole('heading', { level: 2 });
     expect(heading).toHaveTextContent('accommodation.heading');
     expect(screen.getByTestId('carousel').compareDocumentPosition(heading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
-  it('shows Casa Tacay as the only house, with photos, two paragraphs and four activities', () => {
+  it('shows Casa Tacay as the only house, with photos, the text in two columns and four activities', () => {
     render(<AccommodationSection />);
     const ns = casa;
     expect(screen.getAllByRole('article')).toHaveLength(1);
     const house = screen.getByRole('article', { name: `${ns}.name` });
     expect(house).toHaveAttribute('id', 'casa-tacay');
     expect(within(house).getByTestId('carousel')).toHaveTextContent(`${ns}.name`);
-    expect(within(house).getByText(`${ns}.intro`).parentElement).toBe(
-      within(house).getByText(`${ns}.unwind`).parentElement
-    );
+    const column = (text: string) => within(house).getByText(text).parentElement;
+    expect(column('Text 1')).toBe(column('Text 2'));
+    expect(column('Text 3')).toBe(column('Text 4'));
+    expect(column('Text 1')).not.toBe(column('Text 3'));
+    expect(within(house).getByRole('heading', { level: 3 })).toHaveTextContent(`${ns}.activitiesHeading`);
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
@@ -63,17 +66,14 @@ describe('AccommodationSection', () => {
   it('shows the Casa Tacay photo and keeps the anchor the Café card leads to', () => {
     const { container } = render(<AccommodationSection />);
     expect(screen.getByRole('img', { name: `${casa}.photoAlt` })).toHaveAttribute('src', '/images/casa-tacay/01.webp');
-    const row = container.querySelector('#casa-tacay-ruhetag') as HTMLElement;
-    expect(within(row).getByRole('img', { name: `${casa}.activities.yoga.title` })).toHaveAttribute(
-      'src',
-      '/images/casa-tacay/yoga-three.webp'
-    );
-    const yoga = within(row).getByRole('img', { name: `${casa}.activities.yoga.title` });
+    const heading = container.querySelector('#casa-tacay-ruhetag') as HTMLElement;
+    const row = heading.nextElementSibling as HTMLElement;
+    const tile = (key: string) =>
+      within(row).getByRole('heading', { name: `${casa}.activities.${key}.title` }).closest('li') as HTMLElement;
+    const yoga = tile('yoga').querySelector('img') as HTMLElement;
+    expect(yoga).toHaveAttribute('src', '/images/casa-tacay/yoga-three.webp');
     expect(yoga.parentElement).toHaveClass('rounded-full');
-    expect(within(row).getByRole('img', { name: `${casa}.activities.tasting.title` })).toHaveAttribute(
-      'src',
-      '/images/casa-tacay/tasting-bag.webp'
-    );
+    expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-bag.webp');
     expect(within(row).getByText(`${casa}.activities.birds.text`)).toBeInTheDocument();
   });
 });

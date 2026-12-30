@@ -733,30 +733,22 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "Eine leichte erste Fahrt, um Deinen Rhythmus zu finden. Nach 35 Minuten im Auto führen <b>flache Straßen</b> durch Obstplantagen, <b>Palmentäler</b> und Wege, gesäumt von <b>riesigen Monstera</b>, während sich die grünen Berge langsam um Dich öffnen.",
-        "experience": "Ein Halt an einem atemberaubenden <b>Aussichtspunkt</b>, dann die <b>Finca Ganday</b>, der Biohof der Familie unseres Guides Patricio. Ein Gang durch Bananen und Zuckerrohr, ein langsam gegarter Caldo, danach Kakaonibs, Kaffee und eine Hängematte.",
+        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Rad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
+        "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier lernst Du ein Stück ihres Alltags kennen: Wir gehen zwischen Bananenstauden und Zuckerrohr hindurch, probieren, was gerade wächst, und setzen uns zusammen an den Tisch. Es gibt langsam gegarten Caldo und frisch gebrühten Kaffee. Und wenn die Zeit es erlaubt, wartet schon eine Hängematte im Schatten.</p>",
         "images": {
-          "01": "Radfahrende auf einem Schotterweg zwischen riesigen Monstera und Palmen",
-          "02": "Eine Person radelt an einer Reihe hoher Palmen vorbei, daneben grasen Kühe",
-          "03": "Die Gruppe fährt auf einer schattigen Landstraße unter großen Bäumen",
-          "04": "Eine Person fährt am üppig grünen Wegrand, die Gruppe dicht dahinter",
-          "05": "Radfahrende auf einem Feldweg an einem Teich, dahinter grüne Hügel",
-          "06": "Eine lachende Radfahrerin mit weißem Helm vor Palmen",
-          "07": "Die Gruppe sammelt sich vor dem Start an einem roten Pförtnerhäuschen",
-          "08": "Ein Guide schenkt bei einer Pause ein Getränk aus",
-          "09": "Frisch geerntete Guanábanas, aufgestapelt unter einem Unterstand der Finca",
-          "10": "Eine Person fotografiert einen Haufen Guanábanas auf der Finca",
-          "11": "Eine Frau steht in der Tür des Bauernhauses",
-          "12": "Ein hausgemachtes Mittagessen auf Bananenblättern unter einem Bambusdach",
-          "13": "Die Gruppe beim Mittagessen unter einem Bambusdach",
-          "14": "Hände halten eine geöffnete Kakaofrucht mit weißem Fruchtfleisch",
-          "15": "Zwei Menschen entspannen nach dem Essen in Hängematten",
-          "16": "Eine Frau hebt den Deckel von einem großen Topf über dem Holzfeuer, Dampf steigt auf"
+          "17": "Ein lachender Radfahrer von unten gesehen auf einem Schotterweg, hinter ihm zwei weitere Radfahrende",
+          "18": "Eine Person fotografiert einen Berg Guanábanas unter einem Unterstand der Finca",
+          "19": "Zwei Radfahrende auf einem Schotterweg zwischen Obstbäumen, dahinter grüne Hügel",
+          "20": "Zwei Radfahrer nebeneinander unter hohen Palmen, ein dritter folgt weiter hinten",
+          "21": "Vier Radfahrende hinter einer Reihe hoher Palmen, daneben grasen Rinder",
+          "22": "Eine Frau hebt den Deckel von einem großen Topf über dem Holzfeuer, Dampf steigt auf",
+          "23": "Drei Menschen essen Suppe an einem Tisch, über ihnen hängt eine Bananenstaude",
+          "24": "Zwei Menschen liegen lachend in Hängematten, darunter steht ein Hund"
         }
       },
       "cacao": {
-        "ride": "Eine <b>kurze, verspielte und kraftvolle Runde</b>. Kurvige, üppig grüne Straßen führen an Fincas und Häusern vorbei, unterwegs wird gegrüßt, und Du bekommst einen Eindruck vom ruhigen Alltag hier. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit, von der Kakaobohne bis zu Deiner <b>eigenen Schokoladentafel</b>. Mittags ein Lokal am Straßenrand, abends <b>Geschichten am Feuer</b>, mit Musik und Empanadas.",
+        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land – und davon, wie eng hier das Leben mit der Natur verbunden ist. Start und Ziel richten sich nach Deiner Unterkunft.</p>",
+        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
         "images": {
           "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
           "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
@@ -774,8 +766,8 @@
         }
       },
       "agua": {
-        "ride": "Radfahren steckt tief in der kolumbianischen Seele, und der Sonntag gehört dem Mountainbike. Nach 40 Minuten im Auto steigen wir in die <b>Nebelwälder</b> rund um La Florida auf, folgen <b>Flüssen</b> und gewundenen Trails, queren <b>Bäche und Brücken</b> durch dichte Vegetation und begegnen hier und da Wildtieren.",
-        "experience": "Spontane Stopps für <b>frisch gepresste Säfte</b> aus Früchten, deren Namen Du kaum aussprechen kannst. Zum Mittag gibt es <b>Fiambre</b>, ein traditionelles Essen aus den Bergen, versteckt zwischen den Bäumen eines Naturschutzgebiets am Fuß des Parque Nacional de los Nevados.",
+        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir steigen auf gewundenen Trails durch üppige Vegetation, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>. Zwischen den Bäumen zeigen sich mit etwas Glück Vögel und andere Bewohner des Waldes.</p>",
+        "experience": "<p>Unterwegs machen wir Halt, wenn uns eine besondere Frucht begegnet oder jemand <b>frisch gepresste Säfte</b> anbietet. Manche Namen wirst Du vielleicht zum ersten Mal hören, manche Geschmäcker ebenso.</p><p>Zum Mittag gibt es <b>Fiambre</b>, ein traditionelles Essen aus den Bergen, liebevoll in Blätter eingewickelt. Wir genießen es mitten im Grünen, in einem Naturschutzgebiet am Fuß des Parque Nacional de los Nevados. Um uns herum Wald, Wasser und das leise Leben der Berge.</p>",
         "images": {
           "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
           "02": "Ein Mann mit Hut und zwei Stöcken schaut drei Radfahrenden auf der Schotterstraße nach",
@@ -797,8 +789,8 @@
         }
       },
       "volcan": {
-        "ride": "Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum <b>Alto de La Línea (3.330 m)</b> und radeln durch La Carbonera, ein Hochtal voller <b>Wachspalmen</b>, manche bis zu 60 Meter hoch, mit Blick auf Vulkane in alle Richtungen. Eine <b>lange Abfahrt</b> bringt Dich zurück Richtung Salento.",
-        "experience": "Ein hausgemachtes Mittagessen in einer gemütlichen Pension auf dem Land, ein kurzer Spaziergang zu einem <b>Wasserfall</b> und ein <b>freier Nachmittag in Salento</b>, zwischen bunten Straßen und kleinen Läden.",
+        "ride": "<p>Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum <b>Alto de La Línea</b> auf 3.330 Metern. Dort beginnt eine besondere Fahrt durch La Carbonera: ein weites Hochtal, in dem die kolumbianische <b>Wachspalme</b> zu Hause ist. Manche dieser schlanken Riesen werden bis zu 60 Meter hoch. Sie stehen verstreut in der Landschaft, während sich ringsum die Berge und Vulkane zeigen.</p><p>Nach den offenen Höhen und weiten Ausblicken folgt eine <b>lange Abfahrt</b> zurück Richtung Salento. Ein Tag mit ordentlich Höhenluft und viel Raum zum Staunen.</p>",
+        "experience": "<p>Zur Mittagszeit kehren wir in einer gemütlichen Pension auf dem Land ein. Es gibt hausgemachtes Essen und einen Moment zum Ausruhen. Anschließend machen wir einen kurzen Spaziergang zu einem <b>Wasserfall</b>, bevor wir den <b>Nachmittag ganz entspannt in Salento</b> verbringen. Vielleicht bei einem Kaffee, beim Stöbern in kleinen Läden oder einfach beim Beobachten des bunten Treibens auf den Straßen.</p>",
         "images": {
           "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
           "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
@@ -818,8 +810,8 @@
         }
       },
       "oro": {
-        "ride": "Eine Runde über <b>Arabia, Betulia und Altagracia</b>. Ruhige Straßen und alte Verbindungswege durchqueren ein geschütztes Bodenschutzgebiet, im <b>Land der Quimbaya</b>. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "Unterwegs erfährst Du von den Quimbaya und ihrer <b>Goldschmiedekunst</b>. Gold war für sie nie Reichtum, sondern eine Art, die Natur zu lesen und ihr Gestalt zu geben.",
+        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist in dieser Region bis heute spürbar.</p>",
+        "experience": "<p>Unterwegs begegnen wir der Geschichte der Quimbaya und ihrer außergewöhnlichen <b>Goldschmiedekunst</b>. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe kulturelle und spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft, auf das, was Menschen aus ihr geschaffen haben, und auf die Geschichten, die bis heute weiterleben.</p>",
         "images": {
           "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
           "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
@@ -834,8 +826,8 @@
         }
       },
       "guadua": {
-        "ride": "Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>, auf ruhigen Straßen zwischen dichter Guadua, dem <b>Riesenbambus</b> der Region. Der Start hängt von Deiner Unterkunft ab.",
-        "experience": "Ein Bad in einem <b>kalten, klaren Fluss</b>, Zeit zum Ausruhen und ein gemeinsames <b>Abschiedsessen</b>.",
+        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile. Noch einmal gemeinsam unterwegs sein, die Landschaft genießen und die Reise langsam ausklingen lassen.</p>",
+        "experience": "<p>Am Balneario Sucre wartet ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
         "images": {
           "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Räder",
           "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
@@ -849,10 +841,13 @@
         }
       },
       "luminoso": {
-        "ride": "Eine kurze Fahrt, <b>wenn das Licht schwindet</b>. Langsam, nah am Zuhause, auf ruhigen Straßen und Wegen, die wir auswendig kennen, mit Licht am Rad und leisen Stimmen. Start und Ziel hängen von Deiner Unterkunft ab.",
-        "experience": "In der Dämmerung wird das Tal ein anderer Ort. Erst die <b>Frösche</b>, dann die <b>Grillen</b>, dann der ganze Wald. <b>Luciérnagas</b> blinken zwischen den Bäumen. Wir schalten die Lichter aus und hören zu.",
+        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Straßen und Wegen, die wir gut kennen. Die Räder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser.</p>",
+        "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
         "images": {
-          "01": "Eine Person fährt mit rotem Rücklicht durch dichten, dunklen Wald"
+          "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
+          "03": "Eine hohe Palme vor dem Abendhimmel, hinter den Bäumen geht die Sonne unter",
+          "04": "Ein Mountainbike lehnt an einem Bambusgeländer vor einem Teich",
+          "05": "Drei Radfahrende auf einem Schotterweg im Abendlicht, vorn rote Blüten"
         }
       }
     },
@@ -883,24 +878,29 @@
           "09": "Vier Menschen von hinten vor hohem Bambus, eine Person mit Strohhut",
           "10": "Eine Person mit Kappe und gelbem Eimer pflückt Kaffeekirschen zwischen dichten Sträuchern"
         },
-        "intro": "Deine Gruppe wohnt die ganze Reise über in der Casa Tacay, einem Familienhaus mitten in der Natur, mit einer langen Kaffeetradition. Die Menschen, die hier leben, öffnen es für uns. Hier schläfst Du zwischen den Fahrten, und am Ruhetag wird es zu einem Ort zum Durchatmen. Ist das Haus zu Deinem Termin nicht verfügbar, finden wir eine andere Unterkunft auf gleichem Niveau, die zur Reise passt.",
-        "unwind": "Dein Bett, Dein eigenes Bad, Deine Ruhe, und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Ein Kamin für die kühlen Abende, Blumen und Kunst, die inspirieren, jeden Morgen frische Früchte und in jeder Ecke ein Blick in die Berge. Am Tor wartet schon das vierbeinige Empfangskomitee.",
+        "paragraphs": [
+          "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause. Ein Familienhaus mitten in der Natur, umgeben von den grünen Bergen und mit einer Kaffeetradition, die bis ins Jahr 1912 zurückreicht.",
+          "Die Menschen, die hier leben, öffnen ihre Türen für uns und lassen uns ein Stück an ihrem Alltag teilhaben. Hier kommen wir nach den Fahrten wieder zusammen, sitzen am Feuer, tauschen Geschichten aus oder genießen einfach die Ruhe beim Lesen eines Buches. Am Ruhetag bleibt Zeit, die Finca und ihre besondere Atmosphäre kennenzulernen.",
+          "Du hast Dein eigenes Bett und Bad, Rückzugsorte für ruhige Stunden und großzügige Gemeinschaftsräume, wenn Du Gesellschaft suchst. Dazu Blumen und Kunst, frische Früchte am Morgen und aus vielen Ecken einen Blick auf die Berge. Und am Tor wartet meistens schon das Empfangskomitee auf vier Pfoten.",
+          "Die Casa Tacay ist mehr als ein Ort zum Übernachten. Sie ist ein Teil der Reise."
+        ],
+        "activitiesHeading": "Kleine Erlebnisse auf der Finca",
         "activities": {
           "yoga": {
             "title": "Yoga & Atemarbeit",
-            "text": "Yoga und Atemarbeit am Morgen, mit Vogelgesang im Hintergrund."
+            "text": "Den Morgen langsam beginnen, mit Yoga und Atemarbeit und dem Vogelgesang im Hintergrund."
           },
           "tasting": {
             "title": "Kaffeeverkostung",
-            "text": "Wie Kaffee wächst, wie er verarbeitet wird, wie er schmeckt."
+            "text": "Vom Strauch in die Tasse: Entdecke, wie Kaffee wächst, verarbeitet wird und seinen ganz eigenen Geschmack entwickelt."
           },
           "painting": {
             "title": "Kaffee-Malworkshop",
-            "text": "Ein Malworkshop am Nachmittag, mit Kaffee als Farbe."
+            "text": "Ein kreativer Nachmittag, an dem Kaffee nicht nur in die Tasse kommt, sondern auch zur Farbe wird."
           },
           "birds": {
             "title": "Vogelbeobachtung",
-            "text": "Vogelbeobachtung auf einem ruhigen Spaziergang über die Finca."
+            "text": "Ein ruhiger Spaziergang über die Finca, bei dem Du die vielfältige Vogelwelt Kolumbiens entdecken kannst."
           }
         }
       }
@@ -944,11 +944,11 @@
           "title": "Fahrrad & Mobilität",
           "items": [
             "Ausgestattetes Mountainbike und Bike-Ausrüstung",
-            "Tourbegleitung und Transfers",
+            "Mehrsprachige Tourbegleitung (DE, EN, ES)",
             "Flughafentransfers ab und bis Pereira",
-            "Technischer Bike-Support unterwegs",
-            "Fahrradhelm",
-            "Getränke und Snacks"
+            "Transfers und technischer Bike-Support unterwegs",
+            "Fahrradhelm und Lenkertasche",
+            "Getränke und Snacks während der Fahrten"
           ]
         },
         {
@@ -956,17 +956,19 @@
           "items": [
             "Doppelzimmer mit eigenem Bad",
             "Tägliches Frühstück",
-            "Ausgewählte Mahlzeiten (6 Abendessen, 5 Mittagessen)",
-            "Vegan und glutenfrei möglich",
-            "WLAN"
+            "Ausgewählte Mahlzeiten: 6 Abendessen und 5 Mittagessen",
+            "Vegane und glutenfreie Verpflegung nach Absprache",
+            "WLAN",
+            "Waschservice"
           ]
         },
         {
           "title": "Erlebnisse & Kultur",
           "items": [
-            "Regionale Verkostungen",
-            "Einblicke in lokales Handwerk und überliefertes Wissen, von Kaffee bis Kakao",
-            "Persönliches Willkommenspaket"
+            "Regionale Verkostungen unterwegs",
+            "Einblicke in lokales Handwerk und Wissen, von Kaffee bis Kakao",
+            "Persönliches Willkommenspaket",
+            "T-Shirt"
           ]
         }
       ]
@@ -976,7 +978,7 @@
       "items": [
         "Flüge nach und von Pereira",
         "Auslandsreisekrankenversicherung (verpflichtend)",
-        "Nicht aufgeführte Mahlzeiten und Getränke (z. B. in Cafés oder Restaurants)",
+        "Nicht aufgeführte Mahlzeiten und Getränke",
         "Persönliche Ausgaben",
         "Individuelle Reiseplanung vor und nach der Reise",
         "Alkoholische Getränke"
@@ -985,13 +987,13 @@
     "addons": {
       "heading": "Extras nach Absprache",
       "items": [
-        "Yoga",
+        "Yoga & Atemarbeit",
         "Kaffeeverkostung",
-        "Malworkshop",
+        "Kaffee-Malworkshop",
         "Vogelbeobachtung",
         "Einzelzimmer"
       ],
-      "note": "Optional und gegen Aufpreis. Die Preise nennen wir Dir gern auf Anfrage."
+      "note": "Alle Extras sind optional und gegen Aufpreis verfügbar. Die Preise nennen wir Dir gerne auf Anfrage."
     }
   },
   "tripFaq": {
@@ -1602,7 +1604,7 @@
       "title": "Diese Berge sind meine Heimat.",
       "paragraphs": [
         "Hier, zwischen Kaffeefincas und Nebelwäldern, nehme ich Dich mit in meine Welt auf zwei Rädern – auf Wege, die ich selbst kennen- und lieben gelernt habe.",
-        "Jede Reise plane ich persönlich – nach Deinem Tempo, Deinen Wünschen und dem, was Dich neugierig macht. Ich melde mich mit einem Vorschlag, der zu Dir passt."
+        "Hinter jeder Fahrt stehen Menschen, die diese Berge ihr Zuhause nennen. Unsere Guides, Gastgeber:innen und lokalen Partner teilen mit uns ihre Wege, ihre Geschichten und ihre Lieblingsorte. So lernst Du Kolumbien nicht nur von seiner schönsten Seite kennen, sondern auch durch die Menschen, die hier leben."
       ],
       "photoAlt": "Julian mit seinem Mountainbike"
     },
@@ -1710,23 +1712,6 @@
       "message": "Ich freue mich, dass Du dabei sein möchtest. Gleich bekommst Du eine Bestätigung per E-Mail – schau auch kurz in Deinen Spam-Ordner. Innerhalb der nächsten 48 Stunden melde ich mich bei Dir und schicke Dir einen Kalendertermin für einen kurzen Videocall.",
       "mailingList": "Und sobald neue Reisen buchbar sind, sage ich Dir Bescheid.",
       "closing": "Bis bald auf dem Trail."
-    },
-    "gallery": {
-      "heading": "Was Dich erwartet",
-      "items": [
-        {
-          "caption": "Wege, auf denen Pferde Vorfahrt haben",
-          "alt": "Ein Radfahrer fährt auf einem Schotterweg an drei Pferden vorbei, dahinter grüne Andenhänge"
-        },
-        {
-          "caption": "Gastfreundschaft, Becher für Becher",
-          "alt": "Ein Guide schenkt einem Radfahrer am Wegesrand etwas zu trinken ein"
-        },
-        {
-          "caption": "In Deinem Tempo – mit breitem Grinsen",
-          "alt": "Eine lächelnde Radfahrerin auf dem Mountainbike, hinter ihr ein weiterer Fahrer"
-        }
-      ]
     }
   }
 }

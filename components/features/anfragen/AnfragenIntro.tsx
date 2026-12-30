@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Signature } from './Signature';
 
 interface AnfragenIntroProps {
   title: string;
@@ -9,7 +8,7 @@ interface AnfragenIntroProps {
 
 const PHOTO_SRC = '/images/anfragen/julian-portrait.jpg';
 
-/** Julian's note next to the request form: portrait, message and signature, all in one narrow column. */
+/** Julian's note next to the request form: portrait and message in one narrow column. */
 export function AnfragenIntro({ title, paragraphs, photoAlt }: AnfragenIntroProps) {
   return (
     <div className="max-w-[300px]">
@@ -23,10 +22,6 @@ export function AnfragenIntro({ title, paragraphs, photoAlt }: AnfragenIntroProp
             {paragraph}
           </p>
         ))}
-        {/* The thank-you message carries its own signature */}
-        <div className="group-has-[[data-request-sent]]:hidden">
-          <Signature />
-        </div>
       </div>
     </div>
   );

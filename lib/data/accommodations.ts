@@ -27,7 +27,7 @@ export interface Accommodation {
   key: string;
   /** URL hash of the house */
   anchor: string;
-  /** URL hash of its activities row, when something links there */
+  /** URL hash of its activities, when something links there */
   activitiesAnchor?: string;
   /** Carousel photos; empty = neutral placeholder */
   photos: AccommodationPhoto[];

@@ -167,7 +167,7 @@ export function AnfragenForm() {
       className="scroll-mt-[calc(var(--header-height)+32px)]"
     >
       {submitted ? (
-        <div ref={successRef} data-request-sent tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
+        <div ref={successRef} tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
           <p className="text-caption font-semibold uppercase tracking-[0.16em] text-primary-500">
             {tSuccess('eyebrow')}
           </p>

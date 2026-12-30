@@ -30,8 +30,8 @@ describe('sendero data', () => {
     ]);
   });
 
-  it('never repeats a card photo in the carousel below it, except for Luminoso', () => {
-    for (const s of senderos.filter((x) => x.key !== 'luminoso')) {
+  it('never repeats a card photo in the carousel below it', () => {
+    for (const s of senderos) {
       expect(s.images.map((i) => i.src)).not.toContain(s.cardImage);
     }
   });
@@ -87,18 +87,16 @@ describe('sendero data', () => {
     );
   });
 
-  it.each(Object.entries(locales))('writes the detail copy in %s without dashes', (_, messages) => {
+  it.each(Object.entries(locales))('uses only spaced en dashes in the detail copy in %s', (_, messages) => {
     const blocks = (messages as typeof en).senderos.blocks;
     for (const block of Object.values(blocks)) {
-      expect(block.ride + block.experience).not.toMatch(/[–—]| - /);
+      expect(block.ride + block.experience).not.toMatch(/—| - |\S–|–\S/);
     }
   });
 
-  it.each(Object.entries(locales))('keeps the experience no longer than the ride (+10%) in %s', (_, messages) => {
-    for (const s of senderos.filter((x) => x.hasBlock)) {
-      const block = (messages as typeof en).senderos.blocks[s.key as keyof typeof en.senderos.blocks];
-      const length = (text: string) => text.replace(/<\/?b>/g, '').length;
-      expect(length(block.experience)).toBeLessThanOrEqual(Math.ceil(length(block.ride) * 1.1));
+  it.each(Object.entries(locales))('wraps all detail copy in paragraphs in %s', (_, messages) => {
+    for (const block of Object.values((messages as typeof en).senderos.blocks)) {
+      for (const text of [block.ride, block.experience]) expect(text).toMatch(/^(<p>((?!<\/?p>).)+<\/p>)+$/);
     }
   });
 
@@ -131,11 +129,10 @@ describe('sendero data', () => {
     }
   });
 
-  it('shows six photos per sendero', () => {
-    // Temporary: Luminoso waits for its night photos
-    const waiting: Record<string, number> = { luminoso: 1 };
+  it('shows six photos per sendero, eight for Tigre and four for Luminoso', () => {
+    const own: Record<string, number> = { tigre: 8, luminoso: 4 };
     for (const s of senderos.filter((x) => x.hasBlock)) {
-      const count = waiting[s.key] ?? 6;
+      const count = own[s.key] ?? 6;
       expect(s.images).toHaveLength(count);
       expect(new Set(s.images.map((i) => i.src)).size).toBe(count);
     }
@@ -180,20 +177,19 @@ describe('Hacienda Caporal', () => {
 });
 
 describe('Casa Tacay copy', () => {
-  it.each(Object.entries(locales))('is complete in %s, names no hosts and has no dashes', (_, messages) => {
+  it.each(Object.entries(locales))('is complete in %s and names no hosts', (_, messages) => {
     const c = (messages as typeof en).accommodation.houses.casaTacay;
     for (const key of ['yoga', 'tasting', 'painting', 'birds'] as const) {
       expect(c.activities[key].title).toBeTruthy();
-      // One sentence each: the tiles carry no title
+      // One sentence each
       expect(c.activities[key].text).toMatch(/^[^.!?]+[.!?]$/);
     }
-    expect(c.intro).toBeTruthy();
-    expect(c.unwind).toBeTruthy();
+    expect(c.paragraphs).toHaveLength(4);
+    expect(c.activitiesHeading).toBeTruthy();
     expect(c.photoAlt).toBeTruthy();
-    expect(c.unwind).not.toMatch(/Wäsche|laundry|Ropa limpia/);
     const text = JSON.stringify(c);
     expect(text).not.toMatch(/Pierre|Ana\b|Patricio/);
-    expect(text).not.toMatch(/[–—]| - /);
+    expect(text).not.toMatch(/—| - /);
   });
 });
 

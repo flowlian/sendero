@@ -41,7 +41,7 @@ describe('tripFaq translations', () => {
   it('shows no prices in the add-ons, but says that they cost extra', () => {
     [enMessages, deMessages, esMessages].forEach((m) => expect(JSON.stringify(m.preise.addons)).not.toMatch(/\d|€/));
     expect(deMessages.preise.addons.note).toMatch(/Aufpreis/);
-    expect(enMessages.preise.addons.note).toMatch(/extra cost/);
+    expect(enMessages.preise.addons.note).toMatch(/additional cost/);
     expect(esMessages.preise.addons.note).toMatch(/costo adicional/);
   });
 });

@@ -9,33 +9,33 @@ import { formatTerminRange, requestableTermine } from '../lib/data/termine';
  * The API is mocked — no emails or sheet rows are created.
  */
 
+const testimonialsHeading = { de: de.heroIntro.heading, en: en.heroIntro.heading, es: es.heroIntro.heading };
 const pages = { de: de.anfragenPage, en: en.anfragenPage, es: es.anfragenPage };
 
 test.describe('Anfragen page', () => {
   for (const [locale, copy] of Object.entries(pages)) {
-    test(`renders hero, form and gallery (${locale})`, async ({ page }) => {
+    test(`renders hero, form and guest quotes (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/anfragen`);
 
       await expect(page.getByRole('heading', { level: 1, name: copy.hero.title })).toBeVisible();
       await expect(page.getByRole('heading', { name: copy.form.heading })).toBeVisible();
-      await expect(page.getByRole('heading', { name: copy.gallery.heading })).toBeVisible();
+      await expect(page.getByRole('heading', { name: testimonialsHeading[locale as keyof typeof testimonialsHeading] })).toBeVisible();
       await expect(page.getByPlaceholder(copy.form.placeholders.firstName)).toBeVisible();
     });
 
-    test(`keeps the order steps, form, Julian, gallery (${locale})`, async ({ page }) => {
+    test(`keeps the order steps, form, Julian, guest quotes (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/anfragen`);
 
       await expect(page.locator('main h2')).toHaveText([
         copy.steps.heading,
         copy.form.heading,
         copy.intro.title,
-        copy.gallery.heading,
+        testimonialsHeading[locale as keyof typeof testimonialsHeading],
       ]);
 
       const section = page.getByRole('region', { name: copy.steps.heading });
       await expect(section.getByRole('heading', { level: 3 })).toHaveText(copy.steps.items.map((step) => step.title));
       await expect(section.getByRole('link')).toHaveCount(0);
-      await expect(page.locator('main figure')).toHaveCount(3);
     });
   }
 
@@ -74,7 +74,8 @@ test.describe('Anfragen page', () => {
 
     await page.goto('/de/anfragen');
     const signatures = page.locator('main img[src*="signature"]').filter({ visible: true });
-    await expect(signatures).toHaveCount(1);
+    // The signature belongs to the thank-you message only
+    await expect(signatures).toHaveCount(0);
     await page.getByRole('button', { name: form.buttons.submit }).click();
     await expect(page.getByText(form.errors.firstNameRequired)).toBeVisible();
 

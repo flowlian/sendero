@@ -11,11 +11,7 @@ describe.each(Object.entries(locales))('anfragenPage copy (%s)', (_, copy) => {
     expect(Math.max(...lengths) - Math.min(...lengths)).toBeLessThanOrEqual(3);
   });
 
-  it('has a caption and description for each of the three gallery photos', () => {
-    expect(copy.gallery.items).toHaveLength(3);
-    for (const item of copy.gallery.items) {
-      expect(item.caption).toBeTruthy();
-      expect(item.alt).toBeTruthy();
-    }
+  it('has two paragraphs next to the portrait', () => {
+    expect(copy.intro.paragraphs).toHaveLength(2);
   });
 });
