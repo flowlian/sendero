@@ -137,6 +137,9 @@ export const senderos: Sendero[] = [
       photo('agua', '20', '70%'),
       photo('agua', '21', '45%'),
       photo('agua', '22'),
+      photo('agua', '23', 'bottom'),
+      // Cropped on purpose: keep the people on the balcony out of the picture
+      photo('agua', '24'),
     ],
     hasBlock: true,
   },
