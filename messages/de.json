@@ -743,7 +743,9 @@
           "21": "Vier Radfahrende hinter einer Reihe hoher Palmen, daneben grasen Rinder",
           "22": "Eine Frau hebt den Deckel von einem großen Topf über dem Holzfeuer, Dampf steigt auf",
           "23": "Drei Menschen essen Suppe an einem Tisch, über ihnen hängt eine Bananenstaude",
-          "24": "Zwei Menschen liegen lachend in Hängematten, darunter steht ein Hund"
+          "24": "Zwei Menschen liegen lachend in Hängematten, darunter steht ein Hund",
+          "25": "Eine Frau mit Schürze lächelt in die Kamera, hinter ihr ein gemauerter Herd mit Töpfen",
+          "26": "Eine Frau lacht zwischen riesigen Blättern neben einer Bananenblüte, ein Mann fotografiert sie"
         }
       },
       "cacao": {
@@ -762,7 +764,8 @@
           "10": "Dunkle Kakaomasse quillt aus einer Handmühle",
           "11": "Selbst gemachte Schokolade mit Mandeln auf einem grünen Blatt",
           "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal",
-          "13": "Hände halten eine geöffnete gelbe Kakaofrucht mit weißem Fruchtfleisch"
+          "13": "Hände halten eine geöffnete gelbe Kakaofrucht mit weißem Fruchtfleisch",
+          "14": "Ein Mann mit Kappe probiert lächelnd ein Stück Kakao"
         }
       },
       "agua": {
@@ -786,7 +789,8 @@
           "21": "Ein bewaldeter Berg, davor eine Schotterstraße mit einer Person auf dem Fahrrad",
           "22": "Eine Person fährt durch ein Dorf, vorn im Bild ein großer Kaktus",
           "23": "Eine Person in weißem Shirt fährt auf einem Schotterweg zwischen mannshohem Gras auf den Wald zu",
-          "24": "Drei Radfahrer machen Halt vor einem gelben Haus mit blauer Markise, einer zeigt den Weg"
+          "24": "Drei Radfahrer machen Halt vor einem gelben Haus mit blauer Markise, einer zeigt den Weg",
+          "25": "Hände halten in Blätter gewickelte Fiambres auf einem weißen Tablett"
         }
       },
       "volcan": {
@@ -878,7 +882,12 @@
           "12": "Ein Mann steht lächelnd hinter einem langen Holztisch im Garten, gedeckt mit Pinseln und Papier",
           "13": "Vier Menschen malen an einem Holztisch mit Kaffee, vor ihnen Farbproben in Brauntönen",
           "14": "Eine Person öffnet die Glastür der Casa Tacay, daneben helle Ziegelwände und Kletterpflanzen",
-          "15": "Ein Schlafzimmer mit zwei Betten, roten Webdecken, hohen Holztüren und zwei gemalten Porträts an der weißen Ziegelwand"
+          "15": "Ein Schlafzimmer mit zwei Betten, roten Webdecken, hohen Holztüren und zwei gemalten Porträts an der weißen Ziegelwand",
+          "16": "Eine lachende Frau sitzt auf einer Holzterrasse neben einem großen schwarz-weißen Hund",
+          "17": "Ein Mann in Gummistiefeln geht über die Einfahrt, vorn hängen mehrere Fahrräder am Heck eines Autos",
+          "18": "Eine überdachte Terrasse mit Schaukelstühlen, einem langen Holztisch und einer Schale mit orangen Früchten, daneben der Garten",
+          "19": "Ein Wohnzimmer mit magentafarbenem Sofa, grauen Sesseln und einem Flügel, rundum hohe Fenster zum Garten",
+          "20": "Ein Mann mit weißem Hut und korallenrotem Shirt steht zwischen Kaffeesträuchern und schaut ins Tal, neben ihm eine Person mit Handy"
         },
         "paragraphs": [
           "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause. Ein Familienhaus mitten in der Natur, umgeben von den grünen Bergen und mit einer Kaffeetradition, die bis ins Jahr 1932 zurückreicht.",

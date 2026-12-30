@@ -54,7 +54,7 @@ export interface Sendero {
   /** Explicit values that win over the GPX */
   overrides?: SenderoFigures;
   difficulty: SenderoDifficulty;
-  /** Carousel photos for the detail block, in order; never the card photo */
+  /** Carousel photos for the detail block, in the order the copy tells the day; never the card photo */
   images: SenderoImage[];
   /** Named together with the start ("Start · Casa Tacay"), or with both on a loop */
   startPlace?: string;
@@ -101,11 +101,11 @@ export const senderos: Sendero[] = [
     difficulty: 'easy',
     images: [
       photo('tigre', '17', { focus: '36%', focusX: '20%' }),
-      photo('tigre', '18', { focusX: '65%' }),
       photo('tigre', '19', { focus: 'bottom', focusX: '70%' }),
-      photo('tigre', '20', { focusX: '70%' }),
       photo('tigre', '21'),
-      photo('tigre', '22', { focus: '90%', focusX: '35%' }),
+      photo('tigre', '18', { focusX: '65%' }),
+      photo('tigre', '26', { focus: '60%', focusX: '30%' }),
+      photo('tigre', '25', { focus: '60%' }),
       photo('tigre', '23', { focusX: '80%' }),
       photo('tigre', '24', { focusX: '15%' }),
     ],
@@ -122,11 +122,13 @@ export const senderos: Sendero[] = [
     difficulty: 'moderate',
     images: [
       photo('cacao', '01', { focus: 'bottom' }),
-      photo('cacao', '02', { focus: 'bottom' }),
-      photo('cacao', '13', { focusX: '40%' }),
+      photo('cacao', '03', { focus: '15%', focusX: '15%' }),
       photo('cacao', '07', { focus: 'top', focusX: '65%' }),
+      photo('cacao', '13', { focusX: '40%' }),
       photo('cacao', '09', { focusX: '60%' }),
+      photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
+      photo('cacao', '11', { focusX: '48%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
@@ -141,14 +143,15 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [
-      photo('agua', '18', { focus: 'top', focusX: '0%' }),
-      photo('agua', '19', { focus: '70%', focusX: '65%' }),
-      photo('agua', '20', { focus: '70%', focusX: '30%' }),
-      photo('agua', '21', { focus: '45%', focusX: '70%' }),
-      photo('agua', '22', { focusX: '5%' }),
-      photo('agua', '23', { focus: 'bottom' }),
       // Cropped on purpose: keep the people on the balcony out of the picture
       photo('agua', '24', { focusX: '35%' }),
+      photo('agua', '21', { focus: '45%', focusX: '70%' }),
+      photo('agua', '23', { focus: 'bottom' }),
+      photo('agua', '19', { focus: '70%', focusX: '65%' }),
+      photo('agua', '04', { focus: '30%', focusX: '60%' }),
+      photo('agua', '18', { focus: 'top', focusX: '0%' }),
+      photo('agua', '25', { focus: '90%', focusX: '60%' }),
+      photo('agua', '20', { focus: '70%', focusX: '30%' }),
     ],
     hasBlock: true,
   },
@@ -175,13 +178,17 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
     images: [
-      photo('volcan', '09', { focusX: '88%' }),
       // 02 without the blur
       photo('volcan', '13'),
-      photo('volcan', '08', { focus: 'bottom', focusX: '65%' }),
-      photo('volcan', '14', { focus: 'bottom', focusX: '100%' }),
       photo('volcan', '01', { focusX: '60%' }),
+      // On phones the crop leaves out the motorbike
+      photo('volcan', '04', { focus: '60%', focusX: '43%' }),
       photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '08', { focus: 'bottom', focusX: '65%' }),
+      photo('volcan', '09', { focusX: '88%' }),
+      // On phones the calves matter more than the rider
+      photo('volcan', '14', { focus: 'bottom', focusX: '5%' }),
+      photo('volcan', '11', { focusX: '25%' }),
     ],
     hasBlock: true,
   },
@@ -197,12 +204,14 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
     images: [
-      photo('oro', '02', { focusX: '75%' }),
-      photo('oro', '03', { focusX: '38%' }),
-      photo('oro', '04', { focusX: '20%' }),
+      photo('oro', '01', { focus: 'bottom', focusX: '20%' }),
       photo('oro', '10'),
-      photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
+      photo('oro', '04', { focusX: '20%' }),
+      photo('oro', '02', { focusX: '75%' }),
+      photo('oro', '03', { focusX: '85%' }),
       photo('oro', '08', { focusX: '30%' }),
+      photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
+      photo('oro', '09', { focus: '75%', focusX: '48%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
@@ -218,11 +227,12 @@ export const senderos: Sendero[] = [
     difficulty: 'easy',
     images: [
       photo('guadua', '03'),
+      photo('guadua', '07', { focus: 'top' }),
       photo('guadua', '06'),
       photo('guadua', '02', { focus: 'bottom', focusX: '70%' }),
+      photo('guadua', '05', { focusX: '85%' }),
       photo('guadua', '08'),
       photo('guadua', '09', { focusX: '25%' }),
-      photo('guadua', '05', { focusX: '85%' }),
     ],
     // The GPX goes on to the north and back to the house
     finishKm: 7.1,

@@ -743,7 +743,9 @@
           "21": "Four riders behind a row of tall palms, cattle grazing nearby",
           "22": "A woman lifts the lid off a big pot over a wood fire, steam rising",
           "23": "Three people eating soup at a table, a bunch of bananas hanging above them",
-          "24": "Two people laughing in hammocks, a dog standing below"
+          "24": "Two people laughing in hammocks, a dog standing below",
+          "25": "A woman in an apron smiles at the camera, behind her a brick stove with pots",
+          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo"
         }
       },
       "cacao": {
@@ -762,7 +764,8 @@
           "10": "Dark cacao paste coming out of a hand mill",
           "11": "Handmade chocolate with almonds on a green leaf",
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
-          "13": "Hands holding an opened yellow cacao pod with its white pulp"
+          "13": "Hands holding an opened yellow cacao pod with its white pulp",
+          "14": "A man in a cap smiles as he tastes a piece of cacao"
         }
       },
       "agua": {
@@ -786,7 +789,8 @@
           "21": "A forested mountain, in front of it a gravel road with a rider",
           "22": "A rider passes through a village, a large cactus in the foreground",
           "23": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
-          "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way"
+          "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way",
+          "25": "Hands holding fiambres wrapped in leaves on a white tray"
         }
       },
       "volcan": {
@@ -878,7 +882,12 @@
           "12": "A man stands smiling behind a long wooden table in the garden, laid out with brushes and paper",
           "13": "Four people paint with coffee at a wooden table, colour swatches in shades of brown in front of them",
           "14": "Someone opens the glass door of Casa Tacay, with pale brick walls and climbing plants around it",
-          "15": "A bedroom with two beds, red woven throws, tall wooden doors and two painted portraits on the white brick wall"
+          "15": "A bedroom with two beds, red woven throws, tall wooden doors and two painted portraits on the white brick wall",
+          "16": "A laughing woman sits on a wooden deck beside a big black and white dog",
+          "17": "A man in rubber boots walks across the drive, several bikes on the back of a car in the foreground",
+          "18": "A covered terrace with rocking chairs, a long wooden table and a bowl of orange fruit, the garden beside it",
+          "19": "A living room with a magenta sofa, grey armchairs and a grand piano, tall windows onto the garden all around",
+          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",
