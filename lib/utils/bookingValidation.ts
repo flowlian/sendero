@@ -1,8 +1,10 @@
 import {
+  DIET_OPTIONS,
   REQUEST_DATES,
   RIDING_LEVELS,
   TRAVELER_OPTIONS,
   type BookingFormData,
+  type Diet,
   type RequestDate,
   type RidingLevel,
   type Travelers,
@@ -20,7 +22,7 @@ export function isValidRequestDate(value: unknown): value is RequestDate {
 }
 
 /**
- * Parses a `?termin=` query value (e.g. "2027-04-08" or "2027-04-08,2027-05-06") into a
+ * Parses a `?termin=` query value (e.g. "2027-04-22" or "2027-04-22,2027-05-06") into a
  * valid date selection. Unknown values are dropped; "flexible" wins over specific dates.
  */
 export function parseRequestDates(raw: string | null | undefined): RequestDate[] {
@@ -44,8 +46,15 @@ export function isValidRidingLevel(value: unknown): value is RidingLevel {
 }
 
 /**
+ * Validates a food preference value
+ */
+export function isValidDiet(value: unknown): value is Diet {
+  return (DIET_OPTIONS as readonly unknown[]).includes(value);
+}
+
+/**
  * Validates the entire trip request form data.
- * Only first name and email are required; the rest is optional but must be well-formed.
+ * First name, email, dates and travelers are required; the rest is optional but must be well-formed.
  * Returns an array of validation errors (empty if valid)
  */
 export function validateBookingForm(data: Partial<BookingFormData>): ValidationError[] {
@@ -63,20 +72,26 @@ export function validateBookingForm(data: Partial<BookingFormData>): ValidationE
     errors.push({ field: 'email', message: 'emailInvalid' });
   }
 
-  if (data.months !== undefined) {
-    if (!Array.isArray(data.months) || !data.months.every(isValidRequestDate)) {
-      errors.push({ field: 'months', message: 'monthsInvalid' });
-    } else if (data.months.includes('flexible') && data.months.length > 1) {
-      errors.push({ field: 'months', message: 'monthsInvalid' });
-    }
+  if (data.months == null || (Array.isArray(data.months) && data.months.length === 0)) {
+    errors.push({ field: 'months', message: 'monthsRequired' });
+  } else if (!Array.isArray(data.months) || !data.months.every(isValidRequestDate)) {
+    errors.push({ field: 'months', message: 'monthsInvalid' });
+  } else if (data.months.includes('flexible') && data.months.length > 1) {
+    errors.push({ field: 'months', message: 'monthsInvalid' });
   }
 
-  if (data.travelers != null && !isValidTravelers(data.travelers)) {
+  if (data.travelers == null) {
+    errors.push({ field: 'travelers', message: 'travelersRequired' });
+  } else if (!isValidTravelers(data.travelers)) {
     errors.push({ field: 'travelers', message: 'travelersInvalid' });
   }
 
   if (data.level != null && !isValidRidingLevel(data.level)) {
     errors.push({ field: 'level', message: 'levelInvalid' });
+  }
+
+  if (data.diet !== undefined && (!Array.isArray(data.diet) || !data.diet.every(isValidDiet))) {
+    errors.push({ field: 'diet', message: 'dietInvalid' });
   }
 
   if (data.message !== undefined) {

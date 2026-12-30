@@ -18,6 +18,16 @@
 }
 
 @layer base {
+  /* Height of the fixed header (Header.tsx): 48px logo + vertical padding.
+     Used for jump link offsets and the space above page content. */
+  :root {
+    --header-height: 96px;
+
+    @media (width >= 48rem) {
+      --header-height: 116px;
+    }
+  }
+
   * {
     border-color: rgb(226 232 240);
   }
@@ -62,7 +72,32 @@
   }
 }
 
+@keyframes swipeHintNudge {
+  0%, 55%, 100% { transform: translateX(-6px); }
+  30% { transform: translateX(10px); }
+}
+
+@keyframes testimonialProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @layer components {
+  /* Guest quotes: the filling bar is the autoplay clock (TestimonialRotator).
+     Reduced motion: no animation, so no autoplay and a full bar. */
+  @media (prefers-reduced-motion: no-preference) {
+    .testimonial-progress {
+      animation: testimonialProgress 7s linear forwards;
+    }
+  }
+
+  /* Swipe hint on the photo carousels: a slow nudge sideways */
+  @media (prefers-reduced-motion: no-preference) {
+    .swipe-hint-nudge {
+      animation: swipeHintNudge 3.2s ease-in-out infinite;
+    }
+  }
+
   .hero-title-animate {
     animation: heroBlurIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
   }
@@ -375,30 +410,153 @@
     white-space: normal;
   }
 
-  /* Trail SVG draw-on + pulse animation */
+  /* Trail SVG draw-on (sendero route maps) */
   .trail-svg-wrapper path {
+    stroke-width: 2.5;
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     pathLength: 1;
   }
   .trail-svg-wrapper.trail-animate path {
-    animation: trail-draw 2.4s ease forwards, trail-stroke-pulse 2.5s ease-in-out 2.4s infinite;
+    animation: trail-draw 5s ease forwards;
   }
   @keyframes trail-draw {
     to { stroke-dashoffset: 0; }
   }
-  @keyframes trail-stroke-pulse {
-    0%   { stroke-width: 5; }
-    50%  { stroke-width: 7.5; }
-    100% { stroke-width: 5; }
-  }
 
-  /* Mobile (touch): show SVG path statically, no draw animation */
-  @media (pointer: coarse) {
+  /* Touch and reduced motion: show the route statically */
+  @media (pointer: coarse), (prefers-reduced-motion: reduce) {
     .trail-svg-wrapper.trail-animate path {
       animation: none;
       stroke-dashoffset: 0;
     }
+  }
+
+  /* Sendero cards (TourGrid): on hover / focus (mouse) or once almost half
+     in view (touch, data-revealed) the card darkens, the glyph draws itself in and
+     the one-liner appears word by word. Leaving reverses quickly; the
+     staggered timings only apply on the way in, and all of it is done in about a second. */
+  .tour-card {
+    --tour-card-shade: 0.75;
+    --tour-card-gradient: 0.6;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* Photo is dark already: less shading once revealed */
+  .tour-card[data-shade='light'] {
+    --tour-card-shade: 0.4;
+    --tour-card-gradient: 0.4;
+  }
+  /* Phones: lighter photos, since a card stays revealed once it was in view */
+  @media (width < 48rem) {
+    .tour-card {
+      --tour-card-shade: 0.45;
+      --tour-card-gradient: 0.4;
+    }
+    .tour-card[data-shade='light'] {
+      --tour-card-shade: 0.25;
+      --tour-card-gradient: 0.3;
+    }
+  }
+  .tour-card:active {
+    transform: scale(0.98);
+    transition-duration: 0.12s;
+    transition-timing-function: ease-out;
+  }
+  .tour-card-overlay {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .tour-card-glyph {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6) rotate(-10deg);
+    filter: blur(6px);
+    transition: opacity 0.2s ease, transform 0.25s ease, filter 0.2s ease;
+  }
+  .tour-card-glyph .glyph-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.2s ease;
+  }
+  .tour-card-glyph .glyph-dot {
+    opacity: 0;
+    transform: scale(0);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .tour-card-word {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease, filter 0.15s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tour-card:is(:hover, :focus-visible) .tour-card-overlay { opacity: var(--tour-card-shade); }
+    .tour-card:active .tour-card-overlay { opacity: 1; }
+    .tour-card:is(:hover, :focus-visible) .tour-card-glyph {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+      transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+    }
+    .tour-card:is(:hover, :focus-visible) .glyph-stroke {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .tour-card:is(:hover, :focus-visible) .glyph-dot {
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.2s ease 0.55s, transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1) 0.55s;
+    }
+    .tour-card:is(:hover, :focus-visible) .tour-card-word {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+      transition-delay: calc(var(--i, 0) * 40ms + 0.1s);
+    }
+  }
+
+  .tour-card[data-revealed] .tour-card-overlay { opacity: var(--tour-card-shade); transition-duration: 0.3s; }
+  .tour-card[data-revealed]:active .tour-card-overlay { opacity: 1; }
+  .tour-card[data-revealed] .tour-card-glyph {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+  }
+  .tour-card[data-revealed] .glyph-stroke {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .tour-card[data-revealed] .glyph-dot {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.2s ease 0.55s, transform 0.4s cubic-bezier(0.34, 1.8, 0.64, 1) 0.55s;
+  }
+  .tour-card[data-revealed] .tour-card-word {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+    transition-delay: calc(var(--i, 0) * 40ms + 0.1s);
+  }
+
+  /* Reduced motion: glyph, words and overlay simply there, no movement */
+  @media (prefers-reduced-motion: reduce) {
+    .tour-card,
+    .tour-card:active { transform: none; transition: none; }
+    .tour-card-overlay { opacity: var(--tour-card-shade); transition: none; }
+    .tour-card-glyph,
+    .tour-card-glyph .glyph-dot,
+    .tour-card-word {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .tour-card-glyph .glyph-stroke { stroke-dashoffset: 0 !important; transition: none !important; }
   }
 
   /* Tour grid flip card */

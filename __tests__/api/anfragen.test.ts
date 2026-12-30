@@ -31,9 +31,10 @@ const mockConsoleLog = jest.spyOn(console, 'log').mockImplementation(() => {});
 const validPayload = {
   firstName: ' Anna ',
   email: 'Anna@Example.de',
-  months: ['2027-04-08', '2027-10-28'],
+  months: ['2027-05-06', '2027-10-28'],
   travelers: '1',
   level: 'intermediate-light',
+  diet: ['vegetarian', 'other'],
   message: 'Schwarz, mit Panela.',
   mailingList: true,
   referral_note: '',
@@ -58,24 +59,43 @@ describe('POST /api/anfragen', () => {
     const response = await post(validPayload);
 
     expect(response.status).toBe(201);
-    expect(mockEmailSend).toHaveBeenCalledTimes(1);
 
     const email = mockEmailSend.mock.calls[0][0];
     expect(email.to).toBe('julian@senderobiketrails.com');
     expect(email.replyTo).toBe('anna@example.de');
     expect(email.subject).toBe('Neue Reiseanfrage – Anna');
-    expect(email.text).toContain('Termine: 08.04. – 16.04.2027, 28.10. – 05.11.2027');
+    expect(email.text).toContain('Termine: 06.05. – 14.05.2027, 28.10. – 05.11.2027');
     expect(email.text).toContain('Reisende: 1');
     expect(email.text).toContain('Level: intermediate-light');
+    expect(email.text).toContain('Essen: vegetarisch, etwas anderes');
     expect(email.text).toContain('Mailingliste: ja');
     expect(email.text).toContain('Schwarz, mit Panela.');
   });
 
-  it('accepts a minimal request with only first name and email', async () => {
-    const response = await post({ firstName: 'Anna', email: 'anna@example.de' });
+  it('accepts a minimal request without the optional answers', async () => {
+    const response = await post({
+      firstName: 'Anna',
+      email: 'anna@example.de',
+      months: ['flexible'],
+      travelers: '2',
+    });
 
     expect(response.status).toBe(201);
     expect(mockEmailSend.mock.calls[0][0].text).toContain('Mailingliste: nein');
+    expect(mockEmailSend.mock.calls[0][0].text).toContain('Essen: –');
+  });
+
+  it('rejects a request without a date or number of people', async () => {
+    expect((await post({ ...validPayload, months: [] })).status).toBe(400);
+    expect((await post({ ...validPayload, travelers: null })).status).toBe(400);
+    expect(mockEmailSend).not.toHaveBeenCalled();
+  });
+
+  it('keeps food preferences out of the logs', async () => {
+    mockConsoleLog.mockClear();
+    await post(validPayload);
+
+    expect(JSON.stringify(mockConsoleLog.mock.calls)).not.toContain('vegetarian');
   });
 
   it('rejects a missing first name', async () => {
@@ -97,6 +117,36 @@ describe('POST /api/anfragen', () => {
 
     expect(response.status).toBe(201);
     expect(mockEmailSend).not.toHaveBeenCalled();
+  });
+
+  describe('confirmation to the visitor', () => {
+    it('goes out after the email to Julian, without the free-text message', async () => {
+      await post(validPayload);
+
+      expect(mockEmailSend).toHaveBeenCalledTimes(2);
+      const email = mockEmailSend.mock.calls[1][0];
+      expect(email.from).toBe('Julian · sendero bike trails <julian@senderobiketrails.com>');
+      expect(email.to).toBe('anna@example.de');
+      expect(email.replyTo).toBe('julian@senderobiketrails.com');
+      expect(email.subject).toBe('Deine Anfrage ist angekommen');
+      expect(email.text).toContain('Hola Anna,');
+      expect(email.html + email.text).not.toContain('Panela');
+    });
+
+    it('does not fail the request when it cannot be sent', async () => {
+      mockEmailSend
+        .mockResolvedValueOnce({ data: { id: 'julian' }, error: null })
+        .mockResolvedValueOnce({ data: null, error: { message: 'quota' } });
+
+      expect((await post(validPayload)).status).toBe(201);
+    });
+
+    it('is not sent when the email to Julian fails', async () => {
+      mockEmailSend.mockResolvedValueOnce({ data: null, error: { message: 'quota' } });
+      await post(validPayload);
+
+      expect(mockEmailSend).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('mailing list opt-in', () => {
@@ -140,7 +190,7 @@ describe('POST /api/anfragen', () => {
       const response = await post(validPayload);
 
       expect(response.status).toBe(201);
-      expect(mockEmailSend).toHaveBeenCalledTimes(1);
+      expect(mockEmailSend).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -195,7 +245,7 @@ describe('POST /api/anfragen', () => {
 
     for (let i = 0; i < 5; i++) expect((await send()).status).toBe(201);
     expect((await send()).status).toBe(429);
-    expect(mockEmailSend).toHaveBeenCalledTimes(5);
+    expect(mockEmailSend).toHaveBeenCalledTimes(10); // two emails per request
   });
 });
 

@@ -179,12 +179,14 @@ middleware.ts               # Locale detection, routing & password protection
 - ✅ FAQ page with accordion component (`/faq`)
 
 #### Email (Resend)
-- ✅ **Waitlist confirmation** — HTML email sent to new signups from `RESEND_FROM_EMAIL` (fallback: `noreply@senderobiketrails.com`)
+- ✅ **Trip request confirmation** (`lib/email/bookingConfirmationEmail.ts`) — sent to the visitor after `/anfragen`, first person, with their dates and travellers. Never repeat the free-text message in it: anyone can enter someone else's address
+- ✅ **Mailing list confirmation** (`lib/email/waitlistEmail.ts`) — sent to new signups from `RESEND_FROM_EMAIL` (fallback: `julian@senderobiketrails.com`), "wir"
+- ✅ Both share `lib/email/layout.ts` (tables, inline styles) and the images in `public/images/email/`, and exist in EN, DE and ES
 - ✅ **Contact form notification** — plain text email sent to `info@senderobiketrails.com` from `Sendero Contact Form <contact@senderobiketrails.com>` (hardcoded)
 - ✅ Resend SDK v6.9.2 (`resend` npm package)
 - ✅ Configured via `RESEND_API_KEY` env var; `RESEND_FROM_EMAIL` used by waitlist route only
 - ✅ Anfragen + contact: the email is the only copy, so a failed send returns 502 and the form shows an error
-- ✅ Waitlist: the signup is already in the sheet, so a failed confirmation email is only logged
+- ✅ Confirmations to visitors: a failed send is only logged, the request or signup is already saved
 - ❗ Resend returns failures in `error` instead of throwing: always check it
 
 #### Password Protection
@@ -391,7 +393,7 @@ const t = useTranslations('form');
 
 **English (EN):**
 - Primary language and default
-- US English spelling and conventions
+- UK English spelling and conventions (travelling, colour, organise, autumn; dates "8 Apr 2027")
 - Source of truth for all translations
 
 ---

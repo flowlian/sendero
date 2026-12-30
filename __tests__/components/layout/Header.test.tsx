@@ -18,6 +18,8 @@ jest.mock('next-intl', () => ({
   useTranslations: () => (key: string) => {
     const translations: Record<string, string> = {
       'nav.buchen': 'Anfragen',
+      'nav.senderos': 'Die Strecken',
+      'nav.preise': 'Termine & Preise',
       'mobileMenu.toggle': 'Navigationsmenü umschalten',
       'mobileMenu.ariaLabel': 'Mobile Navigation',
       'mobileMenu.language': 'Sprache',
@@ -33,12 +35,12 @@ jest.mock('@/lib/i18n/routing', () => ({
     children,
     ...props
   }: {
-    href: string;
+    href: string | { pathname: string; hash?: string };
     children: React.ReactNode;
     className?: string;
     onClick?: () => void;
   }) => (
-    <a href={href} {...props}>
+    <a href={typeof href === 'string' ? href : `${href.pathname}${href.hash ? `#${href.hash}` : ''}`} {...props}>
       {children}
     </a>
   ),
@@ -59,8 +61,13 @@ describe('Header request button', () => {
     render(<Header />);
 
     const header = within(screen.getByRole('banner'));
-    expect(header.getByRole('link', { name: 'Anfragen' })).toHaveAttribute('href', '/anfragen');
-    expect(header.getAllByRole('link', { name: 'Anfragen' })).toHaveLength(1);
+    const cta = header.getByRole('link', { name: 'Anfragen' });
+    expect(cta).toHaveAttribute('href', '/anfragen');
+
+    const desktopNav = within(header.getByRole('navigation'));
+    expect(desktopNav.queryByRole('link', { name: 'Anfragen' })).not.toBeInTheDocument();
+    expect(desktopNav.getByRole('link', { name: 'Die Strecken' })).toHaveAttribute('href', '/#senderos');
+    expect(desktopNav.getByRole('link', { name: 'Termine & Preise' })).toHaveAttribute('href', '/#preise');
   });
 });
 
@@ -91,6 +98,8 @@ describe('Header mobile menu', () => {
     expect(toggle()).toHaveAttribute('aria-expanded', 'true');
     const nav = within(menu()!);
     expect(nav.getByRole('link', { name: 'Anfragen' })).toHaveAttribute('href', '/anfragen');
+    expect(nav.getByRole('link', { name: 'Die Strecken' })).toHaveAttribute('href', '/#senderos');
+    expect(nav.getByRole('link', { name: 'Termine & Preise' })).toHaveAttribute('href', '/#preise');
     expect(document.body.style.overflow).toBe('hidden');
   });
 

@@ -1,7 +1,9 @@
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { legalMetadata } from '@/lib/seo/legalMetadata';
 
 interface AgbClause {
   number?: string;
@@ -16,6 +18,10 @@ interface AgbSection {
   clauses: AgbClause[];
 }
 
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return legalMetadata('agb', params);
+}
+
 export default function AgbPage() {
   const t = useTranslations('agb');
   const scopeParagraphs = t.raw('scope.paragraphs') as string[];
@@ -25,7 +31,7 @@ export default function AgbPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
-      <main id="main-content" className="flex-1 pt-[116px]">
+      <main id="main-content" className="flex-1 pt-(--header-height)">
         <section className="py-16 md:py-24">
           <Container>
             <div className="max-w-text flex flex-col gap-8">

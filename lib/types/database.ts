@@ -103,6 +103,10 @@ export type Travelers = (typeof TRAVELER_OPTIONS)[number];
 export const RIDING_LEVELS = ['beginner', 'intermediate-light', 'intermediate'] as const;
 export type RidingLevel = (typeof RIDING_LEVELS)[number];
 
+/** Food preferences only. Allergies are health data and are asked in person (AGB 9.2). */
+export const DIET_OPTIONS = ['vegetarian', 'vegan', 'other'] as const;
+export type Diet = (typeof DIET_OPTIONS)[number];
+
 export interface BookingFormData {
   firstName: string;
   email: string;
@@ -110,6 +114,7 @@ export interface BookingFormData {
   months: RequestDate[];
   travelers: Travelers | null;
   level: RidingLevel | null;
+  diet?: Diet[];
   message?: string;
   mailingList: boolean;
   /** Honeypot — must be empty */

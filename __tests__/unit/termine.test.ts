@@ -20,12 +20,21 @@ describe('termine', () => {
     }
   });
 
+  it('runs the spring tours every two weeks from 22 April to 3 June', () => {
+    expect(termine.filter((t) => t.season === 'spring').map((t) => t.start)).toEqual([
+      '2027-04-22',
+      '2027-05-06',
+      '2027-05-20',
+      '2027-06-03',
+    ]);
+  });
+
   it('leaves five nights between two tours of a season', () => {
     const spring = termine.filter((t) => t.season === 'spring');
     for (let i = 1; i < spring.length; i++) expect(addDays(spring[i - 1].end, 6)).toBe(spring[i].start);
   });
 
-  it('groups April and May as spring, October and November as autumn', () => {
+  it('groups April to June as spring, October and November as autumn', () => {
     expect(termine.map((t) => t.season)).toEqual(['spring', 'spring', 'spring', 'spring', 'autumn', 'autumn', 'autumn']);
   });
 
@@ -36,8 +45,8 @@ describe('termine', () => {
 
   it('hides tours that have started', () => {
     expect(upcomingTermine('2027-01-01')).toHaveLength(7);
-    expect(upcomingTermine('2027-04-08').map((t) => t.start)[0]).toBe('2027-04-08');
-    expect(upcomingTermine('2027-04-09').map((t) => t.start)[0]).toBe('2027-04-22');
+    expect(upcomingTermine('2027-04-22').map((t) => t.start)[0]).toBe('2027-04-22');
+    expect(upcomingTermine('2027-04-23').map((t) => t.start)[0]).toBe('2027-05-06');
     expect(upcomingTermine('2027-11-26')).toHaveLength(0);
     expect(requestableTermine('2027-01-01').map((t) => t.start)).toEqual([...TERMIN_STARTS]);
   });
@@ -45,11 +54,11 @@ describe('termine', () => {
   it('formats the range per language', () => {
     const april = termine[0];
     const october = termine[4];
-    expect(formatTerminRange(april, 'de')).toBe('08.04. – 16.04.2027');
+    expect(formatTerminRange(april, 'de')).toBe('22.04. – 30.04.2027');
     expect(formatTerminRange(october, 'de')).toBe('28.10. – 05.11.2027');
-    expect(formatTerminRange(april, 'en')).toBe('8 – 16 Apr 2027');
+    expect(formatTerminRange(april, 'en')).toBe('22 – 30 Apr 2027');
     expect(formatTerminRange(october, 'en')).toBe('28 Oct – 5 Nov 2027');
-    expect(formatTerminRange(april, 'es')).toMatch(/^8 – 16 abr\.? 2027$/);
+    expect(formatTerminRange(april, 'es')).toMatch(/^22 – 30 abr\.? 2027$/);
     expect(formatTerminRange(october, 'es')).toMatch(/^28 oct\.? – 5 nov\.? 2027$/);
   });
 });

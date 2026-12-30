@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Check } from 'lucide-react';
 import { useTranslations, useLocale } from 'next-intl';
 import posthog from 'posthog-js';
@@ -12,9 +12,11 @@ import { isValidEmail, MAX_EMAIL_LENGTH, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH } f
 import { parseRequestDates } from '@/lib/utils/bookingValidation';
 import { formatTerminRange, requestableTermine } from '@/lib/data/termine';
 import {
+  DIET_OPTIONS,
   RIDING_LEVELS,
   TRAVELER_OPTIONS,
   type BookingFormData,
+  type Diet,
   type RequestDate,
   type RidingLevel,
   type Travelers,
@@ -35,20 +37,23 @@ export function AnfragenForm() {
   const [months, setMonths] = useState<RequestDate[]>([]);
   const [travelers, setTravelers] = useState<Travelers[]>([]);
   const [level, setLevel] = useState<RidingLevel[]>([]);
+  const [diet, setDiet] = useState<Diet[]>([]);
   const [message, setMessage] = useState('');
   const [mailingList, setMailingList] = useState(false);
   const [referralNote, setReferralNote] = useState('');
 
-  const [errors, setErrors] = useState<{ firstName?: string; email?: string }>({});
+  const [errors, setErrors] = useState<{ firstName?: string; email?: string; months?: string; travelers?: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const [submitted, setSubmitted] = useState<{ firstName: string; mailingList: boolean } | null>(null);
 
   const firstNameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const monthsRef = useRef<ComponentRef<'fieldset'>>(null);
+  const travelersRef = useRef<ComponentRef<'fieldset'>>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-08
+  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-22
   useEffect(() => {
     const prefill = parseRequestDates(new window.URLSearchParams(window.location.search).get('termin'));
     if (prefill.length > 0) setMonths(prefill);
@@ -76,11 +81,23 @@ export function AnfragenForm() {
     label: t(`levels.${value}.title`),
   }));
 
+  const dietOptions: ChipOption<Diet>[] = DIET_OPTIONS.map((value) => ({ value, label: t(`diets.${value}`) }));
+
   const levelInfoOptions = RIDING_LEVELS.map((value) => ({
     value,
     title: t(`levels.${value}.title`),
     text: t(`levels.${value}.text`),
   }));
+
+  const requiredMark = <span aria-hidden="true"> *</span>;
+  // A fieldset has no `required` attribute, so the legend says it
+  const requiredGroupMark = (
+    <>
+      {requiredMark}
+      <span className="sr-only"> ({t('marks.required')})</span>
+    </>
+  );
+  const optionalMark = <span className="font-normal normal-case text-gray-700"> {t('marks.optional')}</span>;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -91,10 +108,14 @@ export function AnfragenForm() {
     const nextErrors: typeof errors = {};
     if (!trimmedName) nextErrors.firstName = t('errors.firstNameRequired');
     if (!isValidEmail(trimmedEmail)) nextErrors.email = t('errors.emailInvalid');
+    if (months.length === 0) nextErrors.months = t('errors.monthsRequired');
+    if (travelers.length === 0) nextErrors.travelers = t('errors.travelersRequired');
     setErrors(nextErrors);
 
     if (nextErrors.firstName) return firstNameRef.current?.focus();
     if (nextErrors.email) return emailRef.current?.focus();
+    if (nextErrors.months) return monthsRef.current?.querySelector('button')?.focus();
+    if (nextErrors.travelers) return travelersRef.current?.querySelector('button')?.focus();
 
     const payload: BookingFormData & { locale: string } = {
       firstName: trimmedName,
@@ -102,6 +123,7 @@ export function AnfragenForm() {
       months,
       travelers: travelers[0] ?? null,
       level: level[0] ?? null,
+      diet,
       message: message.trim(),
       mailingList,
       referral_note: referralNote,
@@ -141,7 +163,8 @@ export function AnfragenForm() {
   return (
     <div
       id="anfrage"
-      className="mx-auto max-w-[720px] scroll-mt-28 rounded-[10px] bg-white px-6 py-14 sm:px-[clamp(24px,6vw,64px)]"
+      data-whatsapp-clear
+      className="scroll-mt-[calc(var(--header-height)+32px)]"
     >
       {submitted ? (
         <div ref={successRef} tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
@@ -160,9 +183,10 @@ export function AnfragenForm() {
         </div>
       ) : (
         <>
-          <h2 className="text-h2 mb-11 font-normal leading-[1.4] text-foreground">
+          <h2 className="mb-3 text-2xl font-bold leading-tight tracking-wide text-foreground">
             {t('heading')}
           </h2>
+          <p className="mb-8 text-caption text-gray-700">* {t('marks.required')}</p>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-9">
             <div className="grid gap-6 sm:grid-cols-2">
@@ -174,6 +198,7 @@ export function AnfragenForm() {
                 autoComplete="given-name"
                 maxLength={MAX_NAME_LENGTH}
                 label={t('labels.firstName')}
+                labelSuffix={requiredMark}
                 placeholder={t('placeholders.firstName')}
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -190,6 +215,7 @@ export function AnfragenForm() {
                 autoComplete="email"
                 maxLength={MAX_EMAIL_LENGTH}
                 label={t('labels.email')}
+                labelSuffix={requiredMark}
                 placeholder={t('placeholders.email')}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -200,22 +226,52 @@ export function AnfragenForm() {
               />
             </div>
 
-            <fieldset className="flex flex-col gap-3.5" aria-describedby="months-hint">
-              <legend className="label mb-3.5 text-label">{t('labels.months')}</legend>
-              <SelectChips options={monthOptions} selected={months} onChange={setMonths} multi disabled={isSubmitting} />
+            <fieldset
+              ref={monthsRef}
+              className="flex flex-col gap-3.5"
+              aria-describedby={errors.months ? 'months-error months-hint' : 'months-hint'}
+            >
+              <legend className="label mb-3.5 text-label">{t('labels.months')}{requiredGroupMark}</legend>
+              <SelectChips
+                options={monthOptions}
+                selected={months}
+                onChange={(next) => {
+                  setMonths(next);
+                  setErrors((current) => ({ ...current, months: undefined }));
+                }}
+                multi
+                disabled={isSubmitting}
+              />
+              {errors.months && (
+                <p id="months-error" className="text-label text-red-500">
+                  {errors.months}
+                </p>
+              )}
               <p id="months-hint" className="text-base leading-[26px] text-gray-700">
                 {t('hints.months')}
               </p>
             </fieldset>
 
-            <fieldset className="flex flex-col gap-3.5" aria-describedby="travelers-hint">
-              <legend className="label mb-3.5 text-label">{t('labels.travelers')}</legend>
+            <fieldset
+              ref={travelersRef}
+              className="flex flex-col gap-3.5"
+              aria-describedby={errors.travelers ? 'travelers-error travelers-hint' : 'travelers-hint'}
+            >
+              <legend className="label mb-3.5 text-label">{t('labels.travelers')}{requiredGroupMark}</legend>
               <SelectChips
                 options={travelerOptions}
                 selected={travelers}
-                onChange={setTravelers}
+                onChange={(next) => {
+                  setTravelers(next);
+                  setErrors((current) => ({ ...current, travelers: undefined }));
+                }}
                 disabled={isSubmitting}
               />
+              {errors.travelers && (
+                <p id="travelers-error" className="text-label text-red-500">
+                  {errors.travelers}
+                </p>
+              )}
               <p id="travelers-hint" className="text-base leading-[26px] text-gray-700">
                 {t('hints.travelers')}
               </p>
@@ -225,6 +281,7 @@ export function AnfragenForm() {
               <div className="flex items-center gap-1">
                 <span id="level-label" className="label text-label">
                   {t('labels.level')}
+                  {optionalMark}
                 </span>
                 <LevelInfo
                   options={levelInfoOptions}
@@ -241,9 +298,19 @@ export function AnfragenForm() {
               </p>
             </div>
 
+            {/* Food can hint at health or belief, so analytics must not record it */}
+            <fieldset className="ph-no-capture flex flex-col gap-3.5" aria-describedby="diet-hint">
+              <legend className="label mb-3.5 text-label">{t('labels.diet')}{optionalMark}</legend>
+              <SelectChips options={dietOptions} selected={diet} onChange={setDiet} multi disabled={isSubmitting} />
+              <p id="diet-hint" className="text-base leading-[26px] text-gray-700">
+                {t('hints.diet')}
+              </p>
+            </fieldset>
+
             <div className="flex flex-col gap-2.5">
               <label htmlFor="message" className="label text-label">
                 {t('labels.message')}
+                {optionalMark}
               </label>
               <Textarea
                 id="message"

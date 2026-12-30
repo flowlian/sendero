@@ -4,7 +4,7 @@ import type { BookingFormData } from '@/lib/types/database';
 const valid: BookingFormData = {
   firstName: 'Anna',
   email: 'anna@example.de',
-  months: ['2027-04-08', '2027-04-22'],
+  months: ['2027-05-06', '2027-04-22'],
   travelers: '1',
   level: 'intermediate-light',
   message: 'Schwarz, bitte.',
@@ -18,8 +18,24 @@ describe('validateBookingForm', () => {
     expect(validateBookingForm(valid)).toEqual([]);
   });
 
-  it('accepts a minimal request with only first name and email', () => {
-    expect(validateBookingForm({ firstName: 'Anna', email: 'anna@example.de' })).toEqual([]);
+  it('accepts a minimal request with name, email, date and people', () => {
+    expect(
+      validateBookingForm({ firstName: 'Anna', email: 'anna@example.de', months: ['flexible'], travelers: '2' })
+    ).toEqual([]);
+  });
+
+  it('requires a date and the number of people', () => {
+    expect(validateBookingForm({ ...valid, months: [], travelers: null })).toEqual([
+      { field: 'months', message: 'monthsRequired' },
+      { field: 'travelers', message: 'travelersRequired' },
+    ]);
+    expect(fields({ firstName: 'Anna', email: 'anna@example.de' })).toEqual(['months', 'travelers']);
+  });
+
+  it('accepts known food preferences only', () => {
+    expect(fields({ ...valid, diet: ['vegetarian', 'other'] })).toEqual([]);
+    expect(fields({ ...valid, diet: ['nuts' as never] })).toEqual(['diet']);
+    expect(fields({ ...valid, diet: 'vegan' as never })).toEqual(['diet']);
   });
 
   it('requires a first name', () => {
@@ -41,7 +57,7 @@ describe('validateBookingForm', () => {
   it('rejects unknown travelers and level values', () => {
     expect(fields({ ...valid, travelers: '7' as never })).toEqual(['travelers']);
     expect(fields({ ...valid, level: 'expert' as never })).toEqual(['level']);
-    expect(fields({ ...valid, travelers: null, level: null })).toEqual([]);
+    expect(fields({ ...valid, level: null })).toEqual([]);
   });
 
   it('caps the message length', () => {
@@ -52,7 +68,7 @@ describe('validateBookingForm', () => {
 describe('parseRequestDates', () => {
   it('keeps tour start dates and drops anything else', () => {
     expect(parseRequestDates('2027-04-22')).toEqual(['2027-04-22']);
-    expect(parseRequestDates('2027-04-08,2027-04,2027-04-08')).toEqual(['2027-04-08']);
+    expect(parseRequestDates('2027-05-06,2027-04,2027-05-06')).toEqual(['2027-05-06']);
     expect(parseRequestDates(null)).toEqual([]);
   });
 

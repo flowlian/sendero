@@ -3,9 +3,11 @@ import { getTranslations } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { AnfragenHero } from '@/components/features/anfragen/AnfragenHero';
 import { AnfragenIntro } from '@/components/features/anfragen/AnfragenIntro';
+import { BookingSteps } from '@/components/features/anfragen/BookingSteps';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
-import { AnfragenGallery } from '@/components/features/anfragen/AnfragenGallery';
+import { TestimonialsSection } from '@/components/features/testimonials/TestimonialsSection';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
@@ -43,24 +45,28 @@ export default function AnfragenPage() {
       <JsonLd data={breadcrumbs} />
       <Header />
 
-      <main id="main-content" className="flex-1 pt-[116px]">
-        <AnfragenIntro
-          eyebrow={t('intro.eyebrow')}
-          title={t('intro.title')}
-          paragraphs={t.raw('intro.paragraphs') as string[]}
-          photoAlt={t('intro.photoAlt')}
-        />
+      <main id="main-content" className="flex-1 pt-(--header-height)">
+        <AnfragenHero title={t('hero.title')} />
 
-        <section className="py-20">
+        <BookingSteps />
+
+        {/* The form comes first on phones and tablets, Julian's note stands to its left from lg */}
+        <section className="py-20 md:py-28">
           <Container>
-            <AnfragenForm />
+            <div className="grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
+              <div className="min-w-0 lg:order-last">
+                <AnfragenForm />
+              </div>
+              <AnfragenIntro
+                title={t('intro.title')}
+                paragraphs={t.raw('intro.paragraphs') as string[]}
+                photoAlt={t('intro.photoAlt')}
+              />
+            </div>
           </Container>
         </section>
 
-        <AnfragenGallery
-          heading={t('gallery.heading')}
-          items={t.raw('gallery.items') as { caption: string; alt: string }[]}
-        />
+        <TestimonialsSection />
       </main>
 
       <Footer />

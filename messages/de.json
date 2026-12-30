@@ -8,7 +8,9 @@
       "about": "Über uns",
       "howItWorks": "Wie es funktioniert",
       "trails": "Trails",
-      "buchen": "Anfragen"
+      "buchen": "Anfragen",
+      "senderos": "Die Strecken",
+      "preise": "Termine & Preise"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -37,9 +39,50 @@
     "discoverTrails": "TRAILS ENTDECKEN"
   },
   "heroIntro": {
-    "heading": "Kolumbien erwartet Dich.",
+    "heading": "Kolumbien erwartet Dich!",
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
-    "subtitle": "Erlebe einzigartige Mountainbike-Touren von 20 bis 35 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+    "subtitle": "Erlebe einzigartige Mountainbike-Touren von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+  },
+  "testimonials": {
+    "region": "Stimmen von unterwegs",
+    "carousel": "Karussell",
+    "slide": "Stimme",
+    "position": "Stimme {n} von {total}",
+    "quoted": "„{quote}“",
+    "rating": "{rating} von 5 Sternen",
+    "photoAlt": "Foto von {name}",
+    "items": {
+      "nora": {
+        "quote": "Das war die allererste Mountainbike-Tour meines Lebens, und ich hätte mir ehrlich keine bessere wünschen können. Vielleicht bin ich jetzt angefixt!",
+        "name": "Nora",
+        "country": "Deutschland"
+      },
+      "isabella": {
+        "quote": "Besonders schön waren die vielen kleinen Überraschungen unterwegs, wie die Tierwelt oder spontane Verkostungen von exotischen Früchten.",
+        "name": "Isabella",
+        "country": "Deutschland"
+      },
+      "franzis": {
+        "quote": "Wir haben sogar Brüllaffen und verschiedene Papageien auf den Strecken gesehen. Das war schon immer mein Traum.",
+        "name": "Franziska",
+        "country": "Deutschland"
+      },
+      "matthew": {
+        "quote": "Die Landschaft, die abgelegenen Dörfer und die Möglichkeit, eine Seite Kolumbiens zu erleben, die man sonst vielleicht nie sieht, haben diese Reise zu etwas ganz Besonderem gemacht.",
+        "name": "Matthew",
+        "country": "Großbritannien"
+      },
+      "simeon": {
+        "quote": "Ich hatte eine wirklich intensive und besondere Zeit beim Mountainbiking in den kolumbianischen Anden mit Julian und seinem Team! Würde ich jedem weiterempfehlen!",
+        "name": "Simeon",
+        "country": "Deutschland"
+      },
+      "julian": {
+        "quote": "Wunderschöne Landschaften, anspruchsvolles Radfahren, jeden Abend eine schöne Finca zum Ausruhen, leckeres Essen und eine nette Crew, um jeden Tag neue Erfahrungen zu sammeln! Ich will es noch mal machen!",
+        "name": "Julian B",
+        "country": "Kolumbien"
+      }
+    }
   },
   "howItWorks": {
     "heading": "Wie es funktioniert",
@@ -188,7 +231,8 @@
       "heading": "Rechtliches",
       "imprint": "Impressum",
       "privacy": "Datenschutz",
-      "terms": "AGB"
+      "terms": "AGB",
+      "cookies": "Cookie-Einstellungen"
     }
   },
   "thankYou": {
@@ -243,7 +287,7 @@
         "label": "Instagram",
         "handle": "@sendero.bike.trails"
       },
-      "responseTime": "Wir antworten in der Regel innerhalb von 24 Stunden"
+      "responseTime": "Wir antworten in der Regel innerhalb von 48 Stunden"
     },
     "form": {
       "heading": "Schreib uns eine Nachricht",
@@ -271,7 +315,7 @@
       },
       "success": {
         "title": "Nachricht gesendet!",
-        "message": "Vielen Dank für Deine Nachricht. Wir melden uns innerhalb von 24 Stunden bei Dir."
+        "message": "Vielen Dank für Deine Nachricht. Wir melden uns innerhalb von 48 Stunden bei Dir."
       }
     },
     "faqLink": {
@@ -469,7 +513,7 @@
   },
   "metadata": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
-    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, 20–35 km am Tag, organisiert von Einheimischen.",
+    "description": "Mit dem Mountainbike durch die kolumbianischen Anden: uralte Pfade, Nebelwälder und farbenfrohe Dörfer. Kleine Gruppen, circa 14–40 km am Tag, organisiert von Einheimischen.",
     "siteName": "sendero bike trails | 9 Tage ⋄ Kleine Gruppen ⋄ Uralte Pfade",
     "keywords": "mountainbike kolumbien, mtb reisen kolumbien, kolumbianische anden mountainbike, mehrtägige mountainbike-reisen, pereira mountainbike, nebelwald radreise"
   },
@@ -621,77 +665,419 @@
     "cards": {
       "tigre": {
         "name": "Sendero del Tigre",
-        "description": "Malerisches Panorama. Öko-Agrikultur erleben.",
-        "distance": "20 km",
-        "elevation": "1.400 m ü. M.",
-        "elevationGain": "320",
-        "difficulty": "Leicht"
+        "description": "Malerisches Panorama. Öko-Agrikultur erleben."
       },
       "cafe": {
         "name": "Sendero del Café",
-        "description": "Kaffeelandschaft. An den Wurzeln von Kolumbiens Kaffee.",
-        "distance": "27 km",
-        "elevation": "1.600 m ü. M.",
-        "elevationGain": "520",
-        "difficulty": "Mittel"
+        "description": "Kaffeelandschaft. An den Wurzeln von Kolumbiens Kaffee."
       },
       "agua": {
         "name": "Sendero del Agua",
-        "description": "Bergflüsse und Nebelwälder. Nah an uralten Geschichten.",
-        "distance": "30 km",
-        "elevation": "1.800 m ü. M.",
-        "elevationGain": "640",
-        "difficulty": "Mittel"
+        "description": "Bergflüsse und Nebelwälder. Nah an uralten Geschichten."
       },
       "cacao": {
         "name": "Sendero del Cacao",
-        "description": "Fruchtbares Land. Kakao und Schokolade wie Du sie nie erlebt hast.",
-        "distance": "37 km",
-        "elevation": "900 m ü. M.",
-        "elevationGain": "450",
-        "difficulty": "Mittel"
+        "description": "Fruchtbares Land. Kakao und Schokolade wie Du sie nie erlebt hast."
       },
       "volcan": {
         "name": "Sendero del Volcán",
-        "description": "Vulkanland. Palmen und Berge – die Riesen von Kolumbien.",
-        "distance": "45 km",
-        "elevation": "2.600 m ü. M.",
-        "elevationGain": "1.200",
-        "difficulty": "Schwer"
+        "description": "Vulkanland. Palmen und Berge – die Riesen von Kolumbien."
       },
       "paramo": {
         "name": "Sendero del Páramo",
-        "description": "Dach der Anden. Páramo – eine einzigartige Moorlandschaft.",
-        "distance": "32 km",
-        "elevation": "3.400 m ü. M.",
-        "elevationGain": "1.800",
-        "difficulty": "Schwer"
+        "description": "Dach der Anden. Páramo – eine einzigartige Moorlandschaft."
       },
       "guadua": {
         "name": "Sendero de la Guadua",
-        "description": "Goldene Bambuswälder. Der Klang der Dämmerung.",
-        "distance": "20 km",
-        "elevation": "1.300 m ü. M.",
-        "elevationGain": "240",
-        "difficulty": "Leicht"
+        "description": "Goldene Bambuswälder. Ein Bad im kalten, klaren Fluss."
       },
       "oro": {
         "name": "Sendero del Oro",
-        "description": "Farbenfrohe Dörfer. Geschichte, Kultur, Alltag, Menschen.",
-        "distance": "38 km",
-        "elevation": "1.550 m ü. M.",
-        "elevationGain": "580",
-        "difficulty": "Mittel"
+        "description": "Farbenfrohe Dörfer. Geschichte, Kultur, Alltag, Menschen."
       },
       "luminoso": {
         "name": "Sendero Luminoso",
-        "description": "Sanfte Hügel. Die Lichter der Nacht.",
-        "distance": "32 km",
-        "elevation": "1.200 m ü. M.",
-        "elevationGain": "280",
-        "difficulty": "Leicht"
+        "description": "Sanfte Hügel. Die Lichter der Nacht."
       }
     }
+  },
+  "senderos": {
+    "sectionLabel": "Die Senderos",
+    "rideHeading": "Die Strecke",
+    "experienceHeading": "Das Erlebnis",
+    "difficulty": {
+      "easy": "Einfach",
+      "moderate": "Mäßig",
+      "hard": "Schwer"
+    },
+    "facts": {
+      "distance": "Distanz",
+      "ascent": "Aufstieg",
+      "descent": "Abstieg",
+      "difficulty": "Schwierigkeit"
+    },
+    "carousel": {
+      "carousel": "Karussell",
+      "slide": "Foto",
+      "previous": "Vorheriges Foto",
+      "next": "Nächstes Foto",
+      "position": "Foto {n} von {total}"
+    },
+    "profile": "Höhenprofil: {min} bis {max} m auf {km} km",
+    "profileTitle": "Höhenprofil",
+    "stats": {
+      "ascent": "Anstieg",
+      "descent": "Abstieg",
+      "highest": "Höchster Punkt",
+      "lowest": "Tiefster Punkt"
+    },
+    "blocks": {
+      "tigre": {
+        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Rad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
+        "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier lernst Du ein Stück ihres Alltags kennen: Wir gehen zwischen Bananenstauden und Zuckerrohr hindurch, probieren, was gerade wächst, und setzen uns zusammen an den Tisch. Es gibt langsam gegarten Caldo und frisch gebrühten Kaffee. Und wenn die Zeit es erlaubt, wartet schon eine Hängematte im Schatten.</p>",
+        "images": {
+          "17": "Ein lachender Radfahrer von unten gesehen auf einem Schotterweg, hinter ihm zwei weitere Radfahrende",
+          "18": "Eine Person fotografiert einen Berg Guanábanas unter einem Unterstand der Finca",
+          "19": "Zwei Radfahrende auf einem Schotterweg zwischen Obstbäumen, dahinter grüne Hügel",
+          "20": "Zwei Radfahrer nebeneinander unter hohen Palmen, ein dritter folgt weiter hinten",
+          "21": "Vier Radfahrende hinter einer Reihe hoher Palmen, daneben grasen Rinder",
+          "22": "Eine Frau hebt den Deckel von einem großen Topf über dem Holzfeuer, Dampf steigt auf",
+          "23": "Drei Menschen essen Suppe an einem Tisch, über ihnen hängt eine Bananenstaude",
+          "24": "Zwei Menschen liegen lachend in Hängematten, darunter steht ein Hund"
+        }
+      },
+      "cacao": {
+        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land – und davon, wie eng hier das Leben mit der Natur verbunden ist. Start und Ziel richten sich nach Deiner Unterkunft.</p>",
+        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
+        "images": {
+          "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
+          "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
+          "03": "Eine lachende Frau mit Machete und Bambusrohr am Wegrand, hinter ihr ein Mann und zwei Radfahrende",
+          "04": "Radfahrende von hinten auf einem Weg zwischen hohen Hecken und einem riesigen Kaktus",
+          "05": "Eine Person radelt an einer langen Leine mit bunter Wäsche vorbei",
+          "06": "Eine ältere Frau mit Besen in der Tür eines Lokals, draußen fährt ein Radfahrer vorbei",
+          "07": "Ein Mann mit Hut und Gehstock reicht einer hockenden Frau etwas aus dem Garten",
+          "08": "Ein Mann hebt das weiße Fruchtfleisch aus einer geöffneten Kakaofrucht",
+          "09": "Die Gruppe steht um große Holzkästen, in denen Kakaobohnen trocknen",
+          "10": "Dunkle Kakaomasse quillt aus einer Handmühle",
+          "11": "Selbst gemachte Schokolade mit Mandeln auf einem grünen Blatt",
+          "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal",
+          "13": "Hände halten eine geöffnete gelbe Kakaofrucht mit weißem Fruchtfleisch"
+        }
+      },
+      "agua": {
+        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir steigen auf gewundenen Trails durch üppige Vegetation, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>. Zwischen den Bäumen zeigen sich mit etwas Glück Vögel und andere Bewohner des Waldes.</p>",
+        "experience": "<p>Unterwegs machen wir Halt, wenn uns eine besondere Frucht begegnet oder jemand <b>frisch gepresste Säfte</b> anbietet. Manche Namen wirst Du vielleicht zum ersten Mal hören, manche Geschmäcker ebenso.</p><p>Zum Mittag gibt es <b>Fiambre</b>, ein traditionelles Essen aus den Bergen, liebevoll in Blätter eingewickelt. Wir genießen es mitten im Grünen, in einem Naturschutzgebiet am Fuß des Parque Nacional de los Nevados. Um uns herum Wald, Wasser und das leise Leben der Berge.</p>",
+        "images": {
+          "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
+          "02": "Ein Mann mit Hut und zwei Stöcken schaut drei Radfahrenden auf der Schotterstraße nach",
+          "03": "Eine Person radelt an dichtem Grün und roten Helikonien vorbei",
+          "04": "Bananen und Ananas hängen an einem Stand, dahinter fährt eine Person auf dem Rad",
+          "05": "Radfahrende vor einem kleinen Laden mit bunten Wimpeln",
+          "06": "Blick über Felder und Fincas mit roten Dächern bis zu den Bergen",
+          "07": "Drei Radfahrende rollen an einem Haus mit blauem Balkon vorbei bergab",
+          "08": "Rosa Begonienblüten aus der Nähe",
+          "09": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
+          "10": "Zwei Radfahrende auf einem Waldweg zwischen hohen, schlanken Bäumen",
+          "12": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
+          "18": "Eine Tafel mit der Aufschrift Café Bianchi und einer gezeichneten Katzentasse, dahinter macht die Gruppe Pause",
+          "19": "Zwei rotbraune Brüllaffen sitzen auf einem Ast im grünen Blätterdach",
+          "20": "Ein geöffnetes Fiambre auf Blättern mit Reis, Fleisch und Ei, daneben ein Glas Saft",
+          "21": "Ein bewaldeter Berg, davor eine Schotterstraße mit einer Person auf dem Rad",
+          "22": "Eine Person fährt durch ein Dorf, vorn im Bild ein großer Kaktus",
+          "23": "Eine Person in weißem Shirt fährt auf einem Schotterweg zwischen mannshohem Gras auf den Wald zu",
+          "24": "Drei Radfahrer machen Halt vor einem gelben Haus mit blauer Markise, einer zeigt den Weg"
+        }
+      },
+      "volcan": {
+        "ride": "<p>Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum <b>Alto de La Línea</b> auf 3.330 Metern. Dort beginnt eine besondere Fahrt durch La Carbonera: ein weites Hochtal, in dem die kolumbianische <b>Wachspalme</b> zu Hause ist. Manche dieser schlanken Riesen werden bis zu 60 Meter hoch. Sie stehen verstreut in der Landschaft, während sich ringsum die Berge und Vulkane zeigen.</p><p>Nach den offenen Höhen und weiten Ausblicken folgt eine <b>lange Abfahrt</b> zurück Richtung Salento. Ein Tag mit ordentlich Höhenluft und viel Raum zum Staunen.</p>",
+        "experience": "<p>Zur Mittagszeit kehren wir in einer gemütlichen Pension auf dem Land ein. Es gibt hausgemachtes Essen und einen Moment zum Ausruhen. Anschließend machen wir einen kurzen Spaziergang zu einem <b>Wasserfall</b>, bevor wir den <b>Nachmittag ganz entspannt in Salento</b> verbringen. Vielleicht bei einem Kaffee, beim Stöbern in kleinen Läden oder einfach beim Beobachten des bunten Treibens auf den Straßen.</p>",
+        "images": {
+          "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
+          "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
+          "03": "Eine Person radelt an drei Pferden vorbei, unter ihnen öffnet sich das Tal",
+          "04": "Die Gruppe macht Pause unter hohen Wachspalmen",
+          "05": "Drei Radfahrende auf einem schmalen Weg zwischen steilen grünen Hängen, von oben gesehen",
+          "06": "Zwei Radfahrende auf der Schotterstraße, im Vordergrund grast ein weißes Pferd",
+          "07": "Eine Person zu Pferd treibt ein Rind den Weg entlang, ein Radfahrer fährt vorbei",
+          "08": "Ein Radfahrer auf einer Kuppe, hinter ihm eine einzelne Wachspalme vor den Wolken",
+          "09": "Vier Radfahrende hintereinander auf einem Weg durch dichten Bergwald",
+          "10": "Eine Radfahrerin mit weißem Helm blickt auf Berghänge und Wachspalmen",
+          "11": "Ein Mann steht lachend barfuß in einem kalten Bergbach",
+          "12": "Eine Radfahrerin fährt durch eine große Pfütze auf der Bergstraße",
+          "13": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
+          "14": "Zwei Kälber liegen am Rand der Schotterstraße, daneben fährt eine Person auf dem Mountainbike",
+          "15": "Eine lächelnde Radfahrerin auf einem Schotterweg, hinter ihr grüne Hänge und Bergketten"
+        }
+      },
+      "oro": {
+        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist in dieser Region bis heute spürbar.</p>",
+        "experience": "<p>Unterwegs begegnen wir der Geschichte der Quimbaya und ihrer außergewöhnlichen <b>Goldschmiedekunst</b>. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe kulturelle und spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft, auf das, was Menschen aus ihr geschaffen haben, und auf die Geschichten, die bis heute weiterleben.</p>",
+        "images": {
+          "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
+          "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
+          "03": "Radfahrende im Dorf vor einem großen Wandbild mit Frauengesicht und Blumen",
+          "04": "Ein Radfahrer fährt hinter einem Holztor und roten Blüten bergauf",
+          "05": "Eine Person radelt auf ein kleines weißes Haus mit gelber Mauer und Bambus zu",
+          "06": "Ein goldbrauner Hund steht auf dem Schotterweg, dahinter zwei Radfahrende",
+          "07": "Eine Radfahrerin fährt an einem Kiosk aus Bambus vorbei",
+          "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
+          "09": "Eine Radfahrerin ruht sich neben ihrem Rad im Gras aus",
+          "10": "Ein Radfahrer mit weißem Helm kommt hinter hohem, trockenem Gras die Straße herauf"
+        }
+      },
+      "guadua": {
+        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile. Noch einmal gemeinsam unterwegs sein, die Landschaft genießen und die Reise langsam ausklingen lassen.</p>",
+        "experience": "<p>Am Balneario Sucre wartet ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
+        "images": {
+          "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Räder",
+          "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
+          "03": "Zwei Radfahrende schlagen im Fahren die Fäuste aneinander",
+          "04": "Ein altes weißes Bauernhaus mit Ziegeldach, davor geht jemand mit einem Hund",
+          "05": "Blick aus einem kleinen Laden auf die Gruppe, die draußen mit den Rädern wartet",
+          "06": "Radfahrende überqueren eine Brücke zwischen hoher Guadua",
+          "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
+          "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
+          "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben"
+        }
+      },
+      "luminoso": {
+        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Straßen und Wegen, die wir gut kennen. Die Räder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser.</p>",
+        "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
+        "images": {
+          "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
+          "03": "Eine hohe Palme vor dem Abendhimmel, hinter den Bäumen geht die Sonne unter",
+          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg"
+        }
+      }
+    },
+    "cursor": "{km} km · {ele} m",
+    "profileHint": "Mit der Maus oder dem Finger über das Höhenprofil fahren, um die Stelle auf der Karte zu sehen.",
+    "swipeHint": "Wisch über das Profil",
+    "detailsToggle": "Höhenprofil & Karte",
+    "map": {
+      "start": "Start",
+      "finish": "Ziel",
+      "loop": "Start & Ziel"
+    }
+  },
+  "accommodation": {
+    "heading": "Dein Zuhause in den Bergen",
+    "houses": {
+      "casaTacay": {
+        "name": "Casa Tacay",
+        "photoAlt": "Die Casa Tacay zwischen Kaffeesträuchern und hohen Bäumen, mit rotem Ziegeldach",
+        "photoAlts": {
+          "02": "Vier Menschen und ein Hund gehen über den Rasen auf das Haus zu, rundum Palmen",
+          "03": "Zwei Menschen zwischen Kaffeesträuchern, auf einem T-Shirt die Namen der Senderos",
+          "04": "Ein Mann mit weißem Hut erklärt der Gruppe die Pflanzen im Schatten der Bäume",
+          "05": "Eine Person pflückt reife Kaffeekirschen in einen Eimer",
+          "08": "Zwei Menschen mit Pflückeimern kommen lachend aus dem Kaffeefeld",
+          "10": "Eine Person mit Kappe und gelbem Eimer pflückt Kaffeekirschen zwischen dichten Sträuchern",
+          "11": "Der Eingang der Casa Tacay mit Ziegeldach, davor ein Steinweg durch den tropischen Garten",
+          "12": "Ein Mann steht lächelnd hinter einem langen Holztisch im Garten, gedeckt mit Pinseln und Papier",
+          "13": "Vier Menschen malen an einem Holztisch mit Kaffee, vor ihnen Farbproben in Brauntönen",
+          "14": "Eine Person öffnet die Glastür der Casa Tacay, daneben helle Ziegelwände und Kletterpflanzen",
+          "15": "Ein Schlafzimmer mit zwei Betten, roten Webdecken, hohen Holztüren und zwei gemalten Porträts an der weißen Ziegelwand"
+        },
+        "paragraphs": [
+          "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause. Ein Familienhaus mitten in der Natur, umgeben von den grünen Bergen und mit einer Kaffeetradition, die bis ins Jahr 1932 zurückreicht.",
+          "Die Menschen, die hier leben, öffnen ihre Türen für uns und lassen uns ein Stück an ihrem Alltag teilhaben. Hier kommen wir nach den Fahrten wieder zusammen, sitzen am Feuer, tauschen Geschichten aus oder genießen einfach die Ruhe beim Lesen eines Buches. Am Ruhetag bleibt Zeit, die Finca und ihre besondere Atmosphäre kennenzulernen.",
+          "Du hast Dein eigenes Bett und Bad, Rückzugsorte für ruhige Stunden und großzügige Gemeinschaftsräume, wenn Du Gesellschaft suchst. Dazu Blumen und Kunst, frische Früchte am Morgen und aus vielen Ecken einen Blick auf die Berge. Und am Tor wartet meistens schon das Empfangskomitee auf vier Pfoten.",
+          "Die Casa Tacay ist mehr als ein Ort zum Übernachten. Sie ist ein Teil der Reise."
+        ],
+        "activitiesHeading": "Kleine Erlebnisse auf der Finca",
+        "activities": {
+          "yoga": {
+            "title": "Yoga & Atemarbeit",
+            "text": "Den Morgen langsam beginnen, mit Yoga und Atemarbeit und dem Vogelgesang im Hintergrund."
+          },
+          "tasting": {
+            "title": "Kaffeeverkostung",
+            "text": "Vom Strauch in die Tasse: Entdecke, wie Kaffee wächst, verarbeitet wird und seinen ganz eigenen Geschmack entwickelt."
+          },
+          "painting": {
+            "title": "Kaffee-Malworkshop",
+            "text": "Ein kreativer Nachmittag, an dem Kaffee nicht nur in die Tasse kommt, sondern auch zur Farbe wird."
+          },
+          "birds": {
+            "title": "Vogelbeobachtung",
+            "text": "Ein ruhiger Spaziergang über die Finca, bei dem Du die vielfältige Vogelwelt Kolumbiens entdecken kannst."
+          }
+        }
+      }
+    }
+  },
+  "preise": {
+    "sectionLabel": "Termine & Preise",
+    "heading": "Termine & Preise",
+    "card": {
+      "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag",
+      "price": "ab 3.890 € p. P.",
+      "sevenDay": "Auch 7 Tage möglich.",
+      "privateTitle": "Private Reisen",
+      "privateText": "Für Freunde, Familien, Vereine und Unternehmen organisieren wir eigene Reisen, das ganze Jahr über. Ab 5 Personen bekommt Deine Gruppe einen vergünstigten Sonderpreis."
+    },
+    "dates": {
+      "heading": "Termine 2027",
+      "spring": "Frühling",
+      "autumn": "Herbst",
+      "status": {
+        "available": "freie Plätze",
+        "few": "Wenige Plätze",
+        "soldOut": "Ausgebucht"
+      },
+      "request": "Anfragen",
+      "requestLabel": "Termin {range} anfragen",
+      "view": {
+        "list": "Liste",
+        "calendar": "Kalender"
+      },
+      "calendar": {
+        "previous": "Vorheriger Monat",
+        "next": "Nächster Monat",
+        "hint": "Wähle einen Termin im Kalender."
+      }
+    },
+    "included": {
+      "heading": "Das ist inklusive",
+      "groups": [
+        {
+          "title": "Fahrrad & Mobilität",
+          "items": [
+            "Ausgestattetes Mountainbike und Bike-Ausrüstung",
+            "Mehrsprachige Tourbegleitung (DE, EN, ES)",
+            "Flughafentransfers ab und bis Pereira",
+            "Transfers und technischer Bike-Support unterwegs",
+            "Fahrradhelm und Lenkertasche",
+            "Getränke und Snacks während der Fahrten"
+          ]
+        },
+        {
+          "title": "Unterkunft & Verpflegung",
+          "items": [
+            "Doppelzimmer mit eigenem Bad",
+            "Tägliches Frühstück",
+            "Ausgewählte Mahlzeiten: 6 Abendessen und 5 Mittagessen",
+            "Vegane und glutenfreie Verpflegung nach Absprache",
+            "WLAN",
+            "Waschservice"
+          ]
+        },
+        {
+          "title": "Erlebnisse & Kultur",
+          "items": [
+            "Regionale Verkostungen unterwegs",
+            "Einblicke in lokales Handwerk und Wissen, von Kaffee bis Kakao",
+            "Persönliches Willkommenspaket",
+            "T-Shirt"
+          ]
+        }
+      ]
+    },
+    "excluded": {
+      "heading": "Nicht inklusive",
+      "items": [
+        "Flüge nach und von Pereira",
+        "Auslandsreisekrankenversicherung (verpflichtend)",
+        "Nicht aufgeführte Mahlzeiten und Getränke",
+        "Persönliche Ausgaben",
+        "Individuelle Reiseplanung vor und nach der Reise",
+        "Alkoholische Getränke"
+      ]
+    },
+    "addons": {
+      "heading": "Extras nach Absprache",
+      "items": [
+        "Yoga & Atemarbeit",
+        "Kaffeeverkostung",
+        "Kaffee-Malworkshop",
+        "Vogelbeobachtung",
+        "Einzelzimmer"
+      ],
+      "note": "Alle Extras sind optional und gegen Aufpreis verfügbar. Die Preise nennen wir Dir gerne auf Anfrage."
+    }
+  },
+  "tripFaq": {
+    "heading": "Fragen zur Reise",
+    "groups": [
+      {
+        "title": "Die Reise",
+        "items": [
+          {
+            "question": "Ist das etwas für mich?",
+            "paragraphs": [
+              "Wenn Du sicher Rad fährst und gerne ein paar Stunden im Sattel sitzt, ja. Schotterstraßen, Waldwege und unbefestigte Pfade gehören dazu. Ein Profi musst Du nicht sein. Wir fahren in entspanntem Tempo und nehmen uns Zeit für die Landschaft und die Begegnungen unterwegs."
+            ]
+          },
+          {
+            "question": "Wie viele sind dabei?",
+            "paragraphs": [
+              "Wir reisen in kleinen Gruppen mit mindestens 5 und höchstens 8 Gästen. Dazu kommen unsere deutschsprachige Reisebegleitung, ein lokaler Guide, der zugleich Mechaniker und Fahrer ist, sowie ein weiterer Fahrer."
+            ]
+          },
+          {
+            "question": "Kann ich privat buchen?",
+            "paragraphs": [
+              "Ja, gerne. Ob mit Freunden, Familie, Deinem Verein oder Deiner Firma – Termin, Dauer, Strecken und Programm stimmen wir gemeinsam auf Eure Wünsche ab."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Sicherheit & Unterstützung",
+        "items": [
+          {
+            "question": "Wie ist es, in der Region unterwegs zu sein?",
+            "paragraphs": [
+              "Die Region rund um Pereira ist ein vielseitiges Reiseziel, das wir gut kennen. Wir bewegen uns auf sorgfältig ausgewählten Routen und arbeiten mit lokalen Familien, Partnern und Guides zusammen, zu denen wir persönliche Beziehungen aufgebaut haben. So bist Du unterwegs nicht auf Dich allein gestellt."
+            ]
+          },
+          {
+            "question": "Was, wenn etwas nicht nach Plan läuft?",
+            "paragraphs": [
+              "Wir sind auf unterschiedliche Situationen vorbereitet. Vor Ort können wir auf ein Netzwerk lokaler Partner zurückgreifen, die uns bei Bedarf unterstützen. Und wenn das Wetter oder andere Umstände eine geplante Tour nicht zulassen, haben wir eine Alternative parat."
+            ]
+          },
+          {
+            "question": "Was, wenn ich eine Strecke nicht schaffe?",
+            "paragraphs": [
+              "Dann finden wir gemeinsam eine Lösung. Auf den Touren außerhalb der unmittelbaren Umgebung fährt ein Begleitfahrzeug mit, in das Du jederzeit einsteigen kannst. Rund um unsere Unterkunft sind die Wege kurz. Niemand muss eine Strecke um jeden Preis zu Ende fahren."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Vorbereitung",
+        "items": [
+          {
+            "question": "Wie wird das Wetter?",
+            "paragraphs": [
+              "Das Klima ist das ganze Jahr über angenehm mild. In den Bergen liegen die Temperaturen meist zwischen 16 und 24 °C, in den Tälern können sie bis auf 28 °C steigen. Sonne, Nebel und kurze Regenschauer wechseln sich häufig ab. Ab etwa 1.800 Metern und am Abend kann es deutlich kühler werden."
+            ]
+          },
+          {
+            "question": "Welche Papiere und Impfungen brauche ich?",
+            "paragraphs": [
+              "Du benötigst einen gültigen Reisepass. Wir empfehlen, dass er bei der Einreise noch mindestens sechs Monate gültig ist. Bitte informiere Dich vor der Abreise über die aktuellen Einreisebestimmungen.",
+              "Eine Gelbfieberimpfung empfehlen wir ebenfalls. Lass Dich dazu am besten 6 bis 8 Wochen vor der Reise in Deiner Hausarztpraxis oder einer tropenmedizinischen Beratungsstelle beraten. Aktuelle Reise- und Gesundheitshinweise findest Du beim Auswärtigen Amt."
+            ]
+          },
+          {
+            "question": "Welche Versicherung brauche ich?",
+            "paragraphs": [
+              "Eine Auslandsreisekrankenversicherung ist für die Teilnahme verpflichtend. Du schließt sie selbst ab und schickst uns den Versicherungsnachweis spätestens 14 Tage vor Reisebeginn."
+            ]
+          },
+          {
+            "question": "Was packe ich ein?",
+            "paragraphs": [
+              "Wichtig sind geschlossene Schuhe mit griffiger Sohle, Radhandschuhe, eine gepolsterte Radhose, eine leichte Regenjacke und etwas Warmes für den Abend. Fahrrad und Helm stellen wir Dir zur Verfügung. Die ausführliche Packliste erhältst Du nach der Buchung."
+            ]
+          }
+        ]
+      }
+    ]
   },
   "trailsMap": {
     "heading": "Unser Streckennetz",
@@ -704,9 +1090,10 @@
   },
   "impressum": {
     "title": "Impressum",
-    "metaTitle": "Impressum — Sendero",
+    "metaTitle": "Impressum – sendero bike trails",
+    "metaDescription": "Impressum von sendero bike trails: Anbieter, Kontakt und Verantwortung für den Inhalt.",
     "backAriaLabel": "Zurück zur Startseite",
-    "legalInfo": "Angaben gemäß § 5 TMG",
+    "legalInfo": "Angaben gemäß § 5 DDG",
     "contact": "Kontakt",
     "responsible": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
     "liabilityContentTitle": "Haftung für Inhalte",
@@ -717,37 +1104,45 @@
     "copyrightText": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht."
   },
   "datenschutz": {
-    "title": "Datenschutzerklärung",
-    "metaTitle": "Datenschutz — Sendero",
-    "backAriaLabel": "Zurück zur Startseite",
-    "generalTitle": "Allgemeine Hinweise",
-    "generalText": "Wir freuen uns über Dein Interesse an sendero bike trails. Der Schutz Deiner persönlichen Daten ist uns wichtig. Im Folgenden informieren wir Dich darüber, welche Daten wir erheben, wie wir sie verwenden und welche Rechte Du hast.",
-    "controllerTitle": "Verantwortlicher",
-    "collectionTitle": "Erhebung und Speicherung personenbezogener Daten",
-    "collectionText": "Wir erheben personenbezogene Daten nur, wenn Du sie uns freiwillig mitteilst. Auf dieser Website betrifft das insbesondere Deine E-Mail-Adresse, wenn Du Dich über das Formular einträgst.",
-    "purposeTitle": "Zweck der Datenverarbeitung",
-    "purposeText1": "Wir verwenden Deine Daten ausschließlich, um Dir Informationen und Updates zu unseren Bike Tours zu senden sowie um Dich im Zusammenhang mit Deinem Interesse an unseren Angeboten zu kontaktieren.",
-    "purposeText2": "Die Verarbeitung erfolgt nur auf Grundlage Deiner Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO.",
-    "storageTitle": "Speicherung der Daten",
-    "storageText1": "Deine Daten werden in einer internen Liste gespeichert und nicht an Dritte weitergegeben.",
-    "storageText2": "Wir speichern Deine Daten nur so lange, wie es für die genannten Zwecke erforderlich ist oder bis Du Deine Einwilligung widerrufst.",
-    "transferTitle": "Weitergabe von Daten",
-    "transferText": "Wir geben Deine personenbezogenen Daten nicht an Dritte weiter und verkaufen sie nicht.",
-    "securityTitle": "Datensicherheit",
-    "securityText": "Wir treffen angemessene technische und organisatorische Maßnahmen, um Deine Daten vor Verlust, Missbrauch oder unbefugtem Zugriff zu schützen.",
-    "rightsTitle": "Deine Rechte",
-    "rightsText1": "Du hast jederzeit das Recht auf Auskunft über Deine gespeicherten Daten, auf Berichtigung unrichtiger Daten, auf Löschung Deiner Daten, auf Einschränkung der Verarbeitung sowie auf Widerruf Deiner Einwilligung.",
-    "rightsText2": "Zur Ausübung Deiner Rechte genügt eine E-Mail an:",
-    "cookiesTitle": "Cookies",
-    "cookiesText": "Diese Website verwendet Analyse-Cookies (Vercel Analytics und PostHog), um zu verstehen, wie Besucher unsere Website nutzen, und um Ihr Erlebnis zu verbessern. Ihre Cookie-Einstellungen können Sie über das Banner verwalten, das bei Ihrem ersten Besuch angezeigt wird.",
-    "whatsappTitle": "WhatsApp",
-    "whatsappText": "Unsere Website verlinkt auf WhatsApp, einen Dienst der WhatsApp Ireland Limited (Meta). Beim Besuch unserer Seiten werden keine Daten an WhatsApp übertragen. Erst wenn Sie auf einen WhatsApp-Button tippen, öffnet sich die App oder WhatsApp Web; ab dann gilt die Datenschutzerklärung von WhatsApp. Was Sie uns schreiben, nutzen wir nur, um Ihre Frage zu beantworten oder Ihre Reise zu planen.",
-    "changesTitle": "Änderungen dieser Datenschutzerklärung",
-    "changesText": "Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen, um sie an rechtliche Anforderungen oder Änderungen unserer Leistungen anzupassen."
+    "title": "Datenschutz\u00aderklärung",
+    "metaTitle": "Datenschutzerklärung – sendero bike trails",
+    "metaDescription": "Welche Daten sendero bike trails verarbeitet, wofür, wie lange, und welche Rechte Du hast.",
+    "controller": {
+      "title": "Verantwortlicher",
+      "city": "10247 Berlin, Deutschland",
+      "emailLabel": "E-Mail"
+    },
+    "visit": {
+      "title": "Besuch der Website",
+      "text": "Beim Aufruf unserer Website werden technische Daten wie Deine IP-Adresse verarbeitet, damit sie sicher funktioniert. Seitenaufrufe zählen wir ohne Cookies (Art. 6 Abs. 1 lit. f DSGVO)."
+    },
+    "requests": {
+      "title": "Anfragen und Nachrichten",
+      "text": "Was Du uns schickst, nutzen wir, um Dir zu antworten und Deine Reise zu planen (Art. 6 Abs. 1 lit. b und f DSGVO). Kommt keine Reise zustande, löschen wir Deine Anfrage spätestens nach einem Jahr. Neuigkeiten schicken wir Dir nur mit Deiner Einwilligung, bis Du sie widerrufst (Art. 6 Abs. 1 lit. a DSGVO). WhatsApp öffnet sich erst, wenn Du darauf tippst; dann gilt dessen Datenschutzerklärung."
+    },
+    "trip": {
+      "title": "Buchung und Reise",
+      "text": "Für Deine Reise geben wir nötige Daten an unsere Partner vor Ort in Kolumbien weiter (Art. 6 Abs. 1 lit. b, Art. 49 Abs. 1 lit. b DSGVO). Für Kolumbien gibt es keinen Angemessenheitsbeschluss der EU. Gesundheitsangaben verarbeiten wir nur mit Deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO) und löschen sie spätestens 3 Monate nach der Reise. Rechnungsdaten bewahren wir so lange auf, wie es das Gesetz verlangt (Art. 6 Abs. 1 lit. c DSGVO)."
+    },
+    "cookies": {
+      "title": "Cookies und Statistik",
+      "text": "Notwendig sind nur Deine Sprache und Deine Cookie-Auswahl. Mit Deiner Einwilligung zeigt uns PostHog, wie die Website genutzt wird, auch mit Bildschirmaufzeichnungen; Deine Eingaben sind dabei unkenntlich (Art. 6 Abs. 1 lit. a DSGVO, § 25 TDDDG). Aufzeichnungen werden nach 30 Tagen gelöscht, andere Daten nach einem Jahr. Deine Auswahl kannst Du jederzeit ändern:"
+    },
+    "recipients": {
+      "title": "Wer Deine Daten erhält",
+      "text": "Wir verkaufen Deine Daten nicht. Dienstleister für Hosting, E-Mail, Tabellen und Statistik verarbeiten sie für unsere Website, zum Teil auch außerhalb der EU. Welche das sind und wie Deine Daten dort geschützt sind, sagen wir Dir gern auf Anfrage."
+    },
+    "rights": {
+      "title": "Deine Rechte",
+      "overview": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung Deiner Daten verlangen und Einwilligungen jederzeit widerrufen.",
+      "objection": "Einer Verarbeitung aus berechtigtem Interesse kannst Du aus Gründen Deiner besonderen Situation widersprechen, der Nutzung für Werbung jederzeit und ohne Begründung.",
+      "contact": "Schreib uns einfach an julian@senderobiketrails.com. Beschweren kannst Du Dich bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit."
+    }
   },
   "agb": {
     "title": "Allgemeine Reisebedingungen – sendero bike trails",
-    "metaTitle": "AGB — sendero bike trails",
+    "metaTitle": "AGB – sendero bike trails",
+    "metaDescription": "Die Allgemeinen Reisebedingungen von sendero bike trails: Buchung, Zahlung, Rücktritt, Versicherung und Haftung.",
     "backAriaLabel": "Zurück zur Startseite",
     "scope": {
       "title": "Geltungsbereich",
@@ -797,7 +1192,7 @@
           },
           {
             "number": "2.2",
-            "text": "Nach Vertragsschluss und Erhalt des Sicherungsscheins wird eine Anzahlung von 20 % des Reisepreises innerhalb von 7 Tagen fällig."
+            "text": "Nach Vertragsschluss und Erhalt des Sicherungsscheins wird eine Anzahlung von 30 % des Reisepreises innerhalb von 7 Tagen fällig."
           },
           {
             "number": "2.3",
@@ -884,7 +1279,7 @@
             "table": [
               {
                 "label": "bis 31 Tage vor Reisebeginn",
-                "value": "20 %"
+                "value": "30 %"
               },
               {
                 "label": "30. bis 15. Tag vor Reisebeginn",
@@ -949,7 +1344,7 @@
           {
             "number": "8.1",
             "lead": "Mindestteilnehmerzahl",
-            "text": "sendero bike trails kann vom Vertrag zurücktreten, wenn die in der Reiseausschreibung und der Reisebestätigung genannte Mindestteilnehmerzahl nicht erreicht wird. Sofern dort nicht anders angegeben, beträgt sie 4 Reisende. Der Rücktritt ist spätestens 30 Tage vor Reisebeginn zu erklären. Ist früher absehbar, dass die Zahl nicht erreicht wird, informiert sendero bike trails unverzüglich. Geleistete Zahlungen werden innerhalb von 14 Tagen erstattet. sendero bike trails kann alternativ die Durchführung zu einem angepassten Preis oder eine Ersatzreise anbieten; der Reisende ist nicht verpflichtet, dies anzunehmen."
+            "text": "sendero bike trails kann vom Vertrag zurücktreten, wenn die in der Reiseausschreibung und der Reisebestätigung genannte Mindestteilnehmerzahl nicht erreicht wird. Sofern dort nicht anders angegeben, beträgt sie 5 Reisende. Der Rücktritt ist spätestens 30 Tage vor Reisebeginn zu erklären. Ist früher absehbar, dass die Zahl nicht erreicht wird, informiert sendero bike trails unverzüglich. Geleistete Zahlungen werden innerhalb von 14 Tagen erstattet. sendero bike trails kann alternativ die Durchführung zu einem angepassten Preis oder eine Ersatzreise anbieten; der Reisende ist nicht verpflichtet, dies anzunehmen."
           },
           {
             "number": "8.2",
@@ -1182,7 +1577,7 @@
         "Steuernummer: 14/468/08405"
       ]
     },
-    "lastUpdated": "Stand: 23.11.2026"
+    "lastUpdated": "Stand: 30.12.2026"
   },
   "whatsapp": {
     "button": {
@@ -1199,26 +1594,46 @@
     }
   },
   "cookieBanner": {
-    "text": "Wir nutzen Cookies, um zu verstehen, wie Du unsere Seite verwendest – und sie für Dich besser zu machen.",
+    "text": "Mit Deiner Zustimmung setzen wir Cookies für Statistik. So sehen wir, wie Du die Seite benutzt und was wir besser machen können. Du kannst das jederzeit ändern.",
     "accept": "Akzeptieren",
     "decline": "Ablehnen",
-    "learnMore": "Datenschutz"
+    "learnMore": "Datenschutz",
+    "ariaLabel": "Cookie-Einstellungen"
   },
   "anfragenPage": {
     "title": "Reise anfragen",
     "description": "Erzähl mir von Dir und Deiner Wunschreise – ich plane Deine Mountainbike-Reise durch die Anden Kolumbiens persönlich mit Dir.",
     "hero": {
-      "title": "Kolumbien erwartet Dich.",
-      "subtitle": "Erzähl mir von Dir – den Rest planen wir gemeinsam."
+      "title": "Manche Reisen suchen sich ihre Menschen aus. Diese hier hat Dich bereits gefunden."
     },
     "intro": {
-      "eyebrow": "Persönlich geplant",
       "title": "Diese Berge sind meine Heimat.",
       "paragraphs": [
         "Hier, zwischen Kaffeefincas und Nebelwäldern, nehme ich Dich mit in meine Welt auf zwei Rädern – auf Wege, die ich selbst kennen- und lieben gelernt habe.",
-        "Jede Reise plane ich persönlich – nach Deinem Tempo, Deinen Wünschen und dem, was Dich neugierig macht. Ich melde mich mit einem Vorschlag, der zu Dir passt."
+        "Hinter jeder Fahrt stehen Menschen, die diese Berge ihr Zuhause nennen. Unsere Guides, Gastgeber:innen und lokalen Partner teilen mit uns ihre Wege, ihre Geschichten und ihre Lieblingsorte. So lernst Du Kolumbien nicht nur von seiner schönsten Seite kennen, sondern auch durch die Menschen, die hier leben."
       ],
       "photoAlt": "Julian mit seinem Mountainbike"
+    },
+    "steps": {
+      "heading": "So kommst Du mit",
+      "items": [
+        {
+          "title": "Erzähl uns von Deiner Reise",
+          "text": "Füll das Formular aus oder schreib uns auf WhatsApp: wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Ganz unverbindlich."
+        },
+        {
+          "title": "Wir lernen uns kennen",
+          "text": "Wir melden uns und verabreden einen kurzen Videocall. Dabei klären wir Termin, Gruppe und Erwartungen und schauen, ob die Reise zu Dir passt."
+        },
+        {
+          "title": "Du bekommst Dein Angebot",
+          "text": "Du erhältst Deinen Reiseverlauf mit allen Leistungen, einem klaren Preis und allem, was Du vor der Buchung wissen musst. Lies es in Ruhe durch."
+        },
+        {
+          "title": "Du sicherst Dir Deinen Platz",
+          "text": "Nach Deiner Zusage bekommst Du Bestätigung, Sicherungsschein und Bankdaten. Zahl 30 % in 7 Tagen, den Rest 30 Tage vorher oder alles auf einmal."
+        }
+      ]
     },
     "form": {
       "heading": "Erzähle mir von Dir",
@@ -1228,6 +1643,7 @@
         "months": "Wann passt es Dir?",
         "travelers": "Wer kommt mit?",
         "level": "Welche Wege fährst Du am liebsten?",
+        "diet": "Besondere Wünsche beim Essen?",
         "message": "Ein paar Worte über Dich"
       },
       "placeholders": {
@@ -1237,12 +1653,15 @@
       },
       "errors": {
         "firstNameRequired": "Bitte gib Deinen Vornamen an.",
-        "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an."
+        "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+        "monthsRequired": "Bitte wähle einen Termin oder „Ich bin flexibel“.",
+        "travelersRequired": "Bitte gib an, wie viele Ihr seid."
       },
       "hints": {
         "months": "Jede Reise dauert neun Tage, von Donnerstag bis Freitag.",
         "travelers": "Allein unterwegs? Sehr gern – Du wirst schnell Teil der Gruppe.",
-        "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus."
+        "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus.",
+        "diet": "Allergien und Unverträglichkeiten besprechen wir vor der Reise persönlich."
       },
       "months": {
         "flexible": "Ich bin flexibel"
@@ -1264,6 +1683,15 @@
           "text": "Steile Stücke, Steine, lange Anstiege. Je mehr Trail, desto besser."
         }
       },
+      "diets": {
+        "vegetarian": "Vegetarisch",
+        "vegan": "Vegan",
+        "other": "Etwas anderes"
+      },
+      "marks": {
+        "required": "Pflichtfeld",
+        "optional": "(optional)"
+      },
       "levelInfo": {
         "trigger": "Was bedeuten die Stufen?",
         "title": "Welche Wege passen zu Dir?",
@@ -1279,7 +1707,7 @@
       },
       "legal": {
         "response": "Ich melde mich innerhalb von 48 Stunden persönlich bei Dir.",
-        "text": "Deine Daten nutze ich nur, um Dir zu antworten.",
+        "text": "Deine Daten nutze ich nur, um Dir zu antworten und Deine Reise zu planen.",
         "privacy": "Datenschutz"
       },
       "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>."
@@ -1287,30 +1715,9 @@
     "success": {
       "eyebrow": "Anfrage erhalten",
       "title": "Danke, {name}!",
-      "message": "Ich freue mich, dass Du dabei sein möchtest. In den nächsten 48 Stunden melde ich mich persönlich bei Dir – schau auch kurz in Deinen Spam-Ordner, falls nichts ankommt.",
+      "message": "Ich freue mich, dass Du dabei sein möchtest. Gleich bekommst Du eine Bestätigung per E-Mail – schau auch kurz in Deinen Spam-Ordner. Innerhalb der nächsten 48 Stunden melde ich mich bei Dir und schicke Dir einen Kalendertermin für einen kurzen Videocall.",
       "mailingList": "Und sobald neue Reisen buchbar sind, sage ich Dir Bescheid.",
       "closing": "Bis bald auf dem Trail."
-    },
-    "gallery": {
-      "heading": "Was Dich erwartet",
-      "items": [
-        {
-          "caption": "Pfade, die in keinem Reiseführer stehen",
-          "alt": "Drei Mountainbiker auf einem Schotterweg zwischen Monstera und Palmen"
-        },
-        {
-          "caption": "Pausen, die nach Guanábana schmecken",
-          "alt": "Ein Radfahrer fotografiert einen Berg frischer Guanábanas an einem Hof"
-        },
-        {
-          "caption": "Gastfreundschaft, Becher für Becher",
-          "alt": "Ein Guide schenkt einem Radfahrer am Wegesrand etwas zu trinken ein"
-        },
-        {
-          "caption": "In Deinem Tempo – mit breitem Grinsen",
-          "alt": "Eine lächelnde Radfahrerin auf dem Mountainbike, hinter ihr ein weiterer Fahrer"
-        }
-      ]
     }
   }
 }

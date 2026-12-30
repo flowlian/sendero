@@ -15,11 +15,11 @@ import { RequestTripCta } from '@/components/RequestTripCta';
  * itself the trip request is a button (`RequestTripCta`), not a text link.
  */
 const navItems = [
-  { href: '/anfragen', labelKey: 'nav.buchen' },
+  // Home page section; the object form keeps the locale prefix and adds the hash
+  { id: 'senderos', href: { pathname: '/', hash: 'senderos' }, labelKey: 'nav.senderos' },
+  { id: 'preise', href: { pathname: '/', hash: 'preise' }, labelKey: 'nav.preise' },
+  { id: 'anfragen', href: '/anfragen', labelKey: 'nav.buchen' },
 ] as const;
-
-/** Text links on the bar: everything except the trip request. */
-const barNavItems = navItems.filter((item) => item.href !== '/anfragen');
 
 interface HeaderProps {
   /** Translucent bar while at the top of the page, for hero media. */
@@ -86,11 +86,11 @@ export function Header({ overlay = false }: HeaderProps) {
         }`}
       >
         <Container>
-          <div className="flex py-[34px] gap-6 items-center justify-between">
+          <div className="flex py-6 md:py-[34px] gap-3 max-[374px]:gap-2 md:gap-6 items-center justify-between">
             {/* Logo */}
             <Link
               href="/"
-              className="group flex items-center gap-3 focus-visible:outline-none"
+              className="group flex flex-none items-center gap-3 max-[374px]:gap-2 focus-visible:outline-none"
               aria-label={t('ariaLabel')}
             >
               <LogoMark
@@ -98,29 +98,28 @@ export function Header({ overlay = false }: HeaderProps) {
                 className="h-12 w-12 flex-none rounded-full text-foreground transition-colors group-hover:text-white group-active:text-white group-focus-visible:text-white group-focus-visible:ring-2 group-focus-visible:ring-primary-500 group-focus-visible:ring-offset-2"
                 circleClassName="fill-transparent group-hover:fill-primary-500 group-hover:stroke-primary-500 group-active:fill-primary-500 group-active:stroke-primary-500 group-focus-visible:fill-primary-500 group-focus-visible:stroke-primary-500"
               />
-              <span className="text-caption font-medium leading-tight tracking-[0.06em] uppercase text-foreground">
+              {/* Smaller, then hidden, on the narrowest phones so the bar never overflows */}
+              <span className="whitespace-nowrap text-caption font-medium leading-tight tracking-[0.06em] uppercase text-foreground max-[374px]:text-[12px] max-[359px]:hidden">
                 Sendero<br />Bike Trails
               </span>
             </Link>
 
-            <div className="flex items-center gap-3 md:gap-8">
+            <div className="flex flex-none items-center gap-3 max-[374px]:gap-2 md:gap-5 lg:gap-8">
               {/* Nav */}
-              {barNavItems.length > 0 && (
-                <nav className="hidden md:flex items-center gap-6" aria-label={t('ariaLabel')}>
-                  {barNavItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
-                    >
-                      {t(item.labelKey)}
-                    </Link>
-                  ))}
-                </nav>
-              )}
+              <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label={t('ariaLabel')}>
+                {navItems.filter((item) => item.id !== 'anfragen').map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className="whitespace-nowrap text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
+                  >
+                    {t(item.labelKey)}
+                  </Link>
+                ))}
+              </nav>
 
               {/* Trip request: the main CTA, visible at every breakpoint */}
-              <RequestTripCta label={t('nav.buchen')} source="header" size="compact" />
+              <RequestTripCta label={t('nav.buchen')} source="header" size="nav" />
 
               {/* Language Switcher */}
               <div className="hidden md:block">
@@ -151,12 +150,12 @@ export function Header({ overlay = false }: HeaderProps) {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-[116px] pb-10 sm:px-10 md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-(--header-height) pb-10 sm:px-10 md:hidden"
         >
           <nav className="flex flex-col gap-6 pt-8" aria-label={t('mobileMenu.ariaLabel')}>
             {navItems.map((item) => (
               <Link
-                key={item.href}
+                key={item.id}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="text-h3 text-foreground transition-colors hover:text-primary-500"

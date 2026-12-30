@@ -1,0 +1,107 @@
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
+import { Container } from '@/components/ui/Container';
+import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
+import { accommodations, type Accommodation } from '@/lib/data/accommodations';
+
+/**
+ * One house, built like a sendero block: the photos edge to edge on top, the section
+ * heading and the text below, then its activities as square photos with a title and one sentence each.
+ */
+function House({ house }: { house: Accommodation }) {
+  const tSection = useTranslations('accommodation');
+  const t = useTranslations(`accommodation.houses.${house.key}`);
+  const tCarousel = useTranslations('senderos.carousel');
+  const paragraphs = t.raw('paragraphs') as string[];
+  const half = Math.ceil(paragraphs.length / 2);
+
+  return (
+    <article id={house.anchor} aria-label={t('name')} className="scroll-mt-(--header-height)">
+      <SenderoCarousel
+        images={house.photos.map(({ src, altKey, focus }) => ({
+          src,
+          focus,
+          alt: altKey ? t(`photoAlts.${altKey}`) : t('photoAlt'),
+        }))}
+        name={t('name')}
+        autoplayMs={7000}
+        labels={{
+          carousel: tCarousel('carousel'),
+          slide: tCarousel('slide'),
+          previous: tCarousel('previous'),
+          next: tCarousel('next'),
+          position: tCarousel('position', { n: '{n}', total: '{total}' }),
+        }}
+        className="aspect-[3/2] w-full md:aspect-[2/1]"
+      />
+
+      <Container>
+        <h2
+          id="unterkunft-title"
+          className="mt-10 text-h2 font-bold leading-tight tracking-wide text-balance md:mt-14"
+        >
+          {tSection('heading')}
+        </h2>
+
+        {/* The text in the same two columns as Ride | Erlebnis */}
+        <div className="mt-6 grid gap-x-8 gap-y-4 md:mt-8 md:grid-cols-2">
+          {[paragraphs.slice(0, half), paragraphs.slice(half)].map((column, i) => (
+            <div key={i} className="flex max-w-text flex-col gap-4 text-base leading-[26px]">
+              {column.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <h3 id={house.activitiesAnchor} className="mt-12 scroll-mt-[calc(var(--header-height)+32px)] text-lg font-bold md:mt-14">
+          {t('activitiesHeading')}
+        </h3>
+
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
+          {house.activities.map(({ key, photo, focus }) => (
+            <li key={key} className="flex flex-col gap-4 text-center">
+              {photo ? (
+                <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
+                  <Image
+                    src={photo}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 264px, (min-width: 768px) 25vw, 50vw"
+                    className="object-cover"
+                    style={focus ? { objectPosition: focus } : undefined}
+                  />
+                </div>
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
+                />
+              )}
+              <div>
+                <h4 className="text-balance text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
+                <p className="mt-1 text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </article>
+  );
+}
+
+/**
+ * Where the group stays for the whole trip. The section heading sits inside the house, under
+ * its photos, so a second house would need a heading of its own.
+ */
+export function AccommodationSection() {
+  return (
+    <section id="unterkunft" aria-labelledby="unterkunft-title" className="scroll-mt-(--header-height) bg-gray-100 pb-14 md:pb-20">
+      <div className="flex flex-col gap-20 md:gap-28">
+        {accommodations.map((house) => (
+          <House key={house.key} house={house} />
+        ))}
+      </div>
+    </section>
+  );
+}
