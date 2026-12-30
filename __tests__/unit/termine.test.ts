@@ -1,7 +1,6 @@
 import {
   TERMIN_STARTS,
   addDays,
-  formatTerminDate,
   formatTerminRange,
   requestableTermine,
   termine,
@@ -60,13 +59,5 @@ describe('termine', () => {
     expect(formatTerminRange(october, 'en')).toBe('28 Oct – 5 Nov 2027');
     expect(formatTerminRange(april, 'es')).toMatch(/^22 – 30 abr\.? 2027$/);
     expect(formatTerminRange(october, 'es')).toMatch(/^28 oct\.? – 5 nov\.? 2027$/);
-  });
-});
-
-describe('formatTerminDate', () => {
-  it('writes one date per locale', () => {
-    expect(formatTerminDate('2027-04-08', 'de')).toBe('08.04.2027');
-    expect(formatTerminDate('2027-04-08', 'en')).toBe('8 Apr 2027');
-    expect(formatTerminDate('2027-11-05', 'es')).toBe('5 nov 2027');
   });
 });

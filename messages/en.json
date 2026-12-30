@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Colombia is waiting for you!",
     "subheading": "9 days. Small groups. Ancient paths.",
-    "subtitle": "Experience one-of-a-kind mountain bike tours of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
+    "subtitle": "Experience one-of-a-kind mountain bike routes of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
   },
   "testimonials": {
     "region": "Voices from the trail",
@@ -134,7 +134,7 @@
   },
   "waitlist": {
     "heading": "Stay in the Loop!",
-    "description": "Be the first to know when tours open up. No spam, just adventure.",
+    "description": "Be the first to know when trips open up. No spam, just adventure.",
     "becomeAPioneer": "Join",
     "nextDate": "",
     "nextDateLabel": "",
@@ -272,7 +272,7 @@
   "contactPage": {
     "title": "Contact Us",
     "subtitle": "Get in Touch",
-    "description": "Have questions about our tours? We're here to help!",
+    "description": "Have questions about our routes? We're here to help!",
     "contactInfo": {
       "heading": "Contact Information",
       "email": {
@@ -305,8 +305,8 @@
       },
       "subjects": {
         "general": "General Inquiry",
-        "tour": "Tour Question",
-        "custom": "Custom Tour Request",
+        "tour": "Question about the routes",
+        "custom": "Plan my own trip",
         "feedback": "Feedback"
       },
       "buttons": {
@@ -322,7 +322,7 @@
       "text": "Looking for quick answers?",
       "linkText": "Check our FAQ"
     },
-    "whatsappMessage": "Hello! I'm interested in learning more about Sendero bike trails."
+    "whatsappMessage": "Hello! I'm interested in the trips by sendero bike trails."
   },
   "faqPage": {
     "title": "Frequently Asked Questions",
@@ -916,7 +916,7 @@
       "price": "from €3,890 per person",
       "sevenDay": "Also possible in 7 days.",
       "privateTitle": "Private trips",
-      "privateText": "We organise special trips for friends, families, clubs and companies, all year round. From 5 people, your group gets a special discounted price."
+      "privateText": "We organise special trips for friends, families, clubs and companies, all year round. From 5 people, your group pays less."
     },
     "dates": {
       "heading": "Dates 2027",
@@ -946,9 +946,9 @@
           "title": "Bikes & transport",
           "items": [
             "Fully equipped mountain bike and cycling gear",
-            "Multilingual tour guidance (DE, EN, ES)",
+            "Guiding in German, English and Spanish",
             "Airport transfers to and from Pereira",
-            "Transfers and technical bike support along the way",
+            "Local transfers and technical help with your bike",
             "Bike helmet and handlebar bag",
             "Drinks and snacks during the rides"
           ]
@@ -958,8 +958,8 @@
           "items": [
             "Double room with private bathroom",
             "Daily breakfast",
-            "Selected meals: 6 dinners and 5 lunches",
-            "Vegan and gluten-free meals available upon request",
+            "6 dinners and 5 lunches",
+            "Vegan or gluten-free on request",
             "Wi-Fi",
             "Laundry service"
           ]
@@ -979,23 +979,21 @@
       "heading": "What’s not included",
       "items": [
         "Flights to and from Pereira",
-        "International travel health insurance (mandatory)",
-        "Meals and drinks not listed as included",
+        "Travel health insurance (you'll need it to join)",
+        "Any other meals and drinks, including alcoholic ones",
         "Personal expenses",
-        "Individual travel planning before and after the journey",
-        "Alcoholic beverages"
+        "Individual travel planning before and after the journey"
       ]
     },
     "addons": {
-      "heading": "Optional extras",
+      "heading": "Extras you can add to your trip",
       "items": [
         "Yoga & breathwork",
         "Coffee tasting",
         "Coffee painting workshop",
         "Birdwatching",
         "Single room (+€280, subject to availability)"
-      ],
-      "note": "All extras are optional and available at an additional cost. We're happy to share prices for the other extras upon request."
+      ]
     }
   },
   "tripFaq": {
@@ -1036,7 +1034,7 @@
           {
             "question": "What if something doesn't go to plan?",
             "paragraphs": [
-              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather or other circumstances rule out a planned ride, we have an alternative ready."
+              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather turns or something comes up, we have other good ideas for the day."
             ]
           },
           {
@@ -1066,13 +1064,13 @@
           {
             "question": "Which insurance do I need?",
             "paragraphs": [
-              "Travel health insurance is required to take part. You take it out yourself and send us proof of cover at least 14 days before the trip starts."
+              "You need travel health insurance; without it, you sadly can't join. You arrange it yourself and send us proof at least 14 days before the trip."
             ]
           },
           {
             "question": "What do I pack?",
             "paragraphs": [
-              "The essentials are closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We provide the bike and helmet. You'll receive the full packing list once you've booked."
+              "The essentials are closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We bring the bike and helmet. We'll send you the full packing list once you've booked."
             ]
           }
         ]
@@ -1710,7 +1708,11 @@
         "text": "I only use your details to reply to you and plan your trip.",
         "privacy": "Privacy policy"
       },
-      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>."
+      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>.",
+      "climateTip": {
+        "title": "It's spring here all year round",
+        "text": "In the mountains it's usually 16 to 24 °C, whichever month you come. Just pick the date that suits you."
+      }
     },
     "success": {
       "eyebrow": "Request received",

@@ -21,6 +21,9 @@ import {
   type RidingLevel,
   type Travelers,
 } from '@/lib/types/database';
+import { CloudSun } from 'lucide-react';
+import { TerminSelectCards } from '@/components/features/termine/TerminCards';
+import { TrailTip } from '@/components/ui/TrailTip';
 import { SelectChips, type ChipOption } from './SelectChips';
 import { LevelInfo } from './LevelInfo';
 import { Signature } from './Signature';
@@ -232,14 +235,13 @@ export function AnfragenForm() {
               aria-describedby={errors.months ? 'months-error months-hint' : 'months-hint'}
             >
               <legend className="label mb-3.5 text-label">{t('labels.months')}{requiredGroupMark}</legend>
-              <SelectChips
+              <TerminSelectCards
                 options={monthOptions}
                 selected={months}
                 onChange={(next) => {
                   setMonths(next);
                   setErrors((current) => ({ ...current, months: undefined }));
                 }}
-                multi
                 disabled={isSubmitting}
               />
               {errors.months && (
@@ -250,6 +252,9 @@ export function AnfragenForm() {
               <p id="months-hint" className="text-base leading-[26px] text-gray-700">
                 {t('hints.months')}
               </p>
+              <TrailTip icon={CloudSun} title={t('climateTip.title')}>
+                {t('climateTip.text')}
+              </TrailTip>
             </fieldset>
 
             <fieldset

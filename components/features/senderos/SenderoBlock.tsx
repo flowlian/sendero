@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronDown, Pointer } from 'lucide-react';
+import { Pointer } from 'lucide-react';
+import { ACCORDION_SURFACE, ACCORDION_TRIGGER, PlusMinus } from '@/components/ui/Accordion';
 import { Container } from '@/components/ui/Container';
 import type { SenderoFigures } from '@/lib/data/senderos';
 import { kmsAtElevation, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
@@ -198,13 +199,10 @@ export function SenderoBlock({
               aria-expanded={detailsOpen}
               aria-controls={`${profileId} ${mapId}`}
               onClick={() => setDetailsOpen((open) => !open)}
-              className="flex h-12 w-full cursor-pointer items-center justify-between rounded-lg border border-foreground px-4 text-base font-medium text-foreground transition-colors active:bg-foreground active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              className={`${ACCORDION_SURFACE} ${ACCORDION_TRIGGER} text-body font-medium text-foreground`}
             >
               {t('detailsToggle')}
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-5 transition-transform duration-200 motion-reduce:transition-none ${detailsOpen ? 'rotate-180' : ''}`}
-              />
+              <PlusMinus open={detailsOpen} />
             </button>
           </div>
 

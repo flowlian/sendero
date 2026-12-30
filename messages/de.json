@@ -20,7 +20,7 @@
   },
   "hero": {
     "title": "Fahrraderlebnisse in Kolumbiens Andenwäldern",
-    "subtitle": "Wir verbinden Dich auf dem Rad mit den Bergen und gestalten einzigartige Augenblicke für all Deine Sinne.",
+    "subtitle": "Wir verbinden Dich auf dem Fahrrad mit den Bergen und gestalten einzigartige Augenblicke für all Deine Sinne.",
     "description": "Anfängerfreundliche, nachhaltige Wander- und Radtouren durch die atemberaubenden Landschaften Pereiras. E-Bikes, reine Frauengruppen und authentische Kaffeefarmerlebnisse.",
     "features": {
       "eBikes": "E-Bikes verfügbar",
@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Kolumbien erwartet Dich!",
     "subheading": "9 Tage. Kleine Gruppen. Uralte Pfade.",
-    "subtitle": "Erlebe einzigartige Mountainbike-Touren von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
+    "subtitle": "Erlebe einzigartige Mountainbike-Strecken von circa 14 bis 40 km bei angenehmen Temperaturen von ganzjährig 16–24 °C. Geführt, kuratiert, unverwechselbar."
   },
   "testimonials": {
     "region": "Stimmen von unterwegs",
@@ -134,7 +134,7 @@
   },
   "waitlist": {
     "heading": "Bleib auf dem Laufenden!",
-    "description": "Erfahre als Erste/r, wenn die Touren starten. Kein Spam, nur Abenteuer.",
+    "description": "Erfahre als Erste/r, wenn die Reisen starten. Kein Spam, nur Abenteuer.",
     "becomeAPioneer": "Mitmachen",
     "nextDate": "",
     "nextDateLabel": "",
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "Du bist auf der Liste!",
-    "message": "Danke, dass Du Dich zur Sendero Bike Trails Warteliste angemeldet hast. Wir melden uns, wenn Touren starten, mit exklusivem Frühzugang für Wartelistenmitglieder.",
+    "message": "Danke, dass Du Dich zur Sendero Bike Trails Warteliste angemeldet hast. Wir melden uns, wenn die Reisen starten, mit exklusivem Frühzugang für Wartelistenmitglieder.",
     "whatHappensNext": {
       "heading": "Was passiert als Nächstes?",
       "steps": {
@@ -247,7 +247,7 @@
         },
         "stayTuned": {
           "title": "Dran bleiben",
-          "description": "Wir halten Dich über Tourdaten und Pakete auf dem Laufenden"
+          "description": "Wir halten Dich über Reisetermine auf dem Laufenden"
         },
         "beFirst": {
           "title": "Gehöre zu den Ersten",
@@ -272,7 +272,7 @@
   "contactPage": {
     "title": "Kontakt",
     "subtitle": "Kontaktiere uns",
-    "description": "Hast Du Fragen zu unseren Touren? Wir helfen Dir gerne weiter!",
+    "description": "Hast Du Fragen zu unseren Strecken? Wir helfen Dir gerne weiter!",
     "contactInfo": {
       "heading": "Kontaktinformationen",
       "email": {
@@ -305,8 +305,8 @@
       },
       "subjects": {
         "general": "Allgemeine Anfrage",
-        "tour": "Tourfrage",
-        "custom": "Individuelle Touranfrage",
+        "tour": "Frage zu den Strecken",
+        "custom": "Eigene Reise planen",
         "feedback": "Feedback"
       },
       "buttons": {
@@ -322,7 +322,7 @@
       "text": "Suchst Du schnelle Antworten?",
       "linkText": "Schau Dir unsere FAQ an"
     },
-    "whatsappMessage": "Hallo! Ich interessiere mich für Sendero Radtouren."
+    "whatsappMessage": "Hallo! Ich interessiere mich für die Reisen von sendero bike trails."
   },
   "faqPage": {
     "title": "Häufig gestellte Fragen",
@@ -733,7 +733,7 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Rad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
+        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Fahrrad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
         "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier lernst Du ein Stück ihres Alltags kennen: Wir gehen zwischen Bananenstauden und Zuckerrohr hindurch, probieren, was gerade wächst, und setzen uns zusammen an den Tisch. Es gibt langsam gegarten Caldo und frisch gebrühten Kaffee. Und wenn die Zeit es erlaubt, wartet schon eine Hängematte im Schatten.</p>",
         "images": {
           "17": "Ein lachender Radfahrer von unten gesehen auf einem Schotterweg, hinter ihm zwei weitere Radfahrende",
@@ -754,7 +754,7 @@
           "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
           "03": "Eine lachende Frau mit Machete und Bambusrohr am Wegrand, hinter ihr ein Mann und zwei Radfahrende",
           "04": "Radfahrende von hinten auf einem Weg zwischen hohen Hecken und einem riesigen Kaktus",
-          "05": "Eine Person radelt an einer langen Leine mit bunter Wäsche vorbei",
+          "05": "Eine Person fährt an einer langen Leine mit bunter Wäsche vorbei",
           "06": "Eine ältere Frau mit Besen in der Tür eines Lokals, draußen fährt ein Radfahrer vorbei",
           "07": "Ein Mann mit Hut und Gehstock reicht einer hockenden Frau etwas aus dem Garten",
           "08": "Ein Mann hebt das weiße Fruchtfleisch aus einer geöffneten Kakaofrucht",
@@ -771,8 +771,8 @@
         "images": {
           "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
           "02": "Ein Mann mit Hut und zwei Stöcken schaut drei Radfahrenden auf der Schotterstraße nach",
-          "03": "Eine Person radelt an dichtem Grün und roten Helikonien vorbei",
-          "04": "Bananen und Ananas hängen an einem Stand, dahinter fährt eine Person auf dem Rad",
+          "03": "Eine Person fährt an dichtem Grün und roten Helikonien vorbei",
+          "04": "Bananen und Ananas hängen an einem Stand, dahinter fährt eine Person auf dem Fahrrad",
           "05": "Radfahrende vor einem kleinen Laden mit bunten Wimpeln",
           "06": "Blick über Felder und Fincas mit roten Dächern bis zu den Bergen",
           "07": "Drei Radfahrende rollen an einem Haus mit blauem Balkon vorbei bergab",
@@ -783,7 +783,7 @@
           "18": "Eine Tafel mit der Aufschrift Café Bianchi und einer gezeichneten Katzentasse, dahinter macht die Gruppe Pause",
           "19": "Zwei rotbraune Brüllaffen sitzen auf einem Ast im grünen Blätterdach",
           "20": "Ein geöffnetes Fiambre auf Blättern mit Reis, Fleisch und Ei, daneben ein Glas Saft",
-          "21": "Ein bewaldeter Berg, davor eine Schotterstraße mit einer Person auf dem Rad",
+          "21": "Ein bewaldeter Berg, davor eine Schotterstraße mit einer Person auf dem Fahrrad",
           "22": "Eine Person fährt durch ein Dorf, vorn im Bild ein großer Kaktus",
           "23": "Eine Person in weißem Shirt fährt auf einem Schotterweg zwischen mannshohem Gras auf den Wald zu",
           "24": "Drei Radfahrer machen Halt vor einem gelben Haus mit blauer Markise, einer zeigt den Weg"
@@ -795,7 +795,7 @@
         "images": {
           "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
           "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
-          "03": "Eine Person radelt an drei Pferden vorbei, unter ihnen öffnet sich das Tal",
+          "03": "Eine Person fährt an drei Pferden vorbei, unter ihnen öffnet sich das Tal",
           "04": "Die Gruppe macht Pause unter hohen Wachspalmen",
           "05": "Drei Radfahrende auf einem schmalen Weg zwischen steilen grünen Hängen, von oben gesehen",
           "06": "Zwei Radfahrende auf der Schotterstraße, im Vordergrund grast ein weißes Pferd",
@@ -818,11 +818,11 @@
           "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
           "03": "Radfahrende im Dorf vor einem großen Wandbild mit Frauengesicht und Blumen",
           "04": "Ein Radfahrer fährt hinter einem Holztor und roten Blüten bergauf",
-          "05": "Eine Person radelt auf ein kleines weißes Haus mit gelber Mauer und Bambus zu",
+          "05": "Eine Person fährt auf ein kleines weißes Haus mit gelber Mauer und Bambus zu",
           "06": "Ein goldbrauner Hund steht auf dem Schotterweg, dahinter zwei Radfahrende",
           "07": "Eine Radfahrerin fährt an einem Kiosk aus Bambus vorbei",
           "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
-          "09": "Eine Radfahrerin ruht sich neben ihrem Rad im Gras aus",
+          "09": "Eine Radfahrerin ruht sich neben ihrem Fahrrad im Gras aus",
           "10": "Ein Radfahrer mit weißem Helm kommt hinter hohem, trockenem Gras die Straße herauf"
         }
       },
@@ -830,11 +830,11 @@
         "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile. Noch einmal gemeinsam unterwegs sein, die Landschaft genießen und die Reise langsam ausklingen lassen.</p>",
         "experience": "<p>Am Balneario Sucre wartet ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
         "images": {
-          "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Räder",
+          "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Fahrräder",
           "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
           "03": "Zwei Radfahrende schlagen im Fahren die Fäuste aneinander",
           "04": "Ein altes weißes Bauernhaus mit Ziegeldach, davor geht jemand mit einem Hund",
-          "05": "Blick aus einem kleinen Laden auf die Gruppe, die draußen mit den Rädern wartet",
+          "05": "Blick aus einem kleinen Laden auf die Gruppe, die draußen mit den Fahrrädern wartet",
           "06": "Radfahrende überqueren eine Brücke zwischen hoher Guadua",
           "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
           "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
@@ -842,7 +842,7 @@
         }
       },
       "luminoso": {
-        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Straßen und Wegen, die wir gut kennen. Die Räder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser.</p>",
+        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Straßen und Wegen, die wir gut kennen. Die Fahrräder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser.</p>",
         "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
         "images": {
           "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
@@ -916,7 +916,7 @@
       "price": "ab 3.890 € p. P.",
       "sevenDay": "Auch 7 Tage möglich.",
       "privateTitle": "Private Reisen",
-      "privateText": "Für Freunde, Familien, Vereine und Unternehmen organisieren wir eigene Reisen, das ganze Jahr über. Ab 5 Personen bekommt Deine Gruppe einen vergünstigten Sonderpreis."
+      "privateText": "Für Freunde, Familien, Vereine und Unternehmen organisieren wir eigene Reisen, das ganze Jahr über. Ab 5 Personen wird es für Deine Gruppe günstiger."
     },
     "dates": {
       "heading": "Termine 2027",
@@ -946,9 +946,9 @@
           "title": "Fahrrad & Mobilität",
           "items": [
             "Ausgestattetes Mountainbike und Bike-Ausrüstung",
-            "Mehrsprachige Tourbegleitung (DE, EN, ES)",
+            "Begleitung auf Deutsch, Englisch und Spanisch",
             "Flughafentransfers ab und bis Pereira",
-            "Transfers und technischer Bike-Support unterwegs",
+            "Alle Fahrten vor Ort und technische Hilfe am Fahrrad",
             "Fahrradhelm und Lenkertasche",
             "Getränke und Snacks während der Fahrten"
           ]
@@ -958,8 +958,8 @@
           "items": [
             "Doppelzimmer mit eigenem Bad",
             "Tägliches Frühstück",
-            "Ausgewählte Mahlzeiten: 6 Abendessen und 5 Mittagessen",
-            "Vegane und glutenfreie Verpflegung nach Absprache",
+            "6 Abendessen und 5 Mittagessen",
+            "Auf Wunsch vegan oder glutenfrei",
             "WLAN",
             "Waschservice"
           ]
@@ -976,26 +976,24 @@
       ]
     },
     "excluded": {
-      "heading": "Nicht inklusive",
+      "heading": "Nicht dabei",
       "items": [
         "Flüge nach und von Pereira",
-        "Auslandsreisekrankenversicherung (verpflichtend)",
-        "Nicht aufgeführte Mahlzeiten und Getränke",
+        "Auslandsreisekrankenversicherung (brauchst Du für die Reise)",
+        "Alle weiteren Mahlzeiten und Getränke, auch alkoholische",
         "Persönliche Ausgaben",
-        "Individuelle Reiseplanung vor und nach der Reise",
-        "Alkoholische Getränke"
+        "Individuelle Reiseplanung vor und nach der Reise"
       ]
     },
     "addons": {
-      "heading": "Extras nach Absprache",
+      "heading": "Extras, die Du dazubuchen kannst",
       "items": [
         "Yoga & Atemarbeit",
         "Kaffeeverkostung",
         "Kaffee-Malworkshop",
         "Vogelbeobachtung",
         "Einzelzimmer (+280 €, je nach Verfügbarkeit)"
-      ],
-      "note": "Alle Extras sind optional und gegen Aufpreis verfügbar. Die Preise der übrigen Extras nennen wir Dir gerne auf Anfrage."
+      ]
     }
   },
   "tripFaq": {
@@ -1007,7 +1005,7 @@
           {
             "question": "Ist das etwas für mich?",
             "paragraphs": [
-              "Wenn Du sicher Rad fährst und gerne ein paar Stunden im Sattel sitzt, ja. Schotterstraßen, Waldwege und unbefestigte Pfade gehören dazu. Ein Profi musst Du nicht sein. Wir fahren in entspanntem Tempo und nehmen uns Zeit für die Landschaft und die Begegnungen unterwegs."
+              "Wenn Du sicher Fahrrad fährst und gerne ein paar Stunden im Sattel sitzt, ja. Schotterstraßen, Waldwege und unbefestigte Pfade gehören dazu. Ein Profi musst Du nicht sein. Wir fahren in entspanntem Tempo und nehmen uns Zeit für die Landschaft und die Begegnungen unterwegs."
             ]
           },
           {
@@ -1036,13 +1034,13 @@
           {
             "question": "Was, wenn etwas nicht nach Plan läuft?",
             "paragraphs": [
-              "Wir sind auf unterschiedliche Situationen vorbereitet. Vor Ort können wir auf ein Netzwerk lokaler Partner zurückgreifen, die uns bei Bedarf unterstützen. Und wenn das Wetter oder andere Umstände eine geplante Tour nicht zulassen, haben wir eine Alternative parat."
+              "Wir sind auf unterschiedliche Situationen vorbereitet. Vor Ort können wir auf ein Netzwerk lokaler Partner zurückgreifen, die uns bei Bedarf unterstützen. Und wenn das Wetter nicht mitspielt oder etwas dazwischenkommt, haben wir andere schöne Ideen für den Tag."
             ]
           },
           {
             "question": "Was, wenn ich eine Strecke nicht schaffe?",
             "paragraphs": [
-              "Dann finden wir gemeinsam eine Lösung. Auf den Touren außerhalb der unmittelbaren Umgebung fährt ein Begleitfahrzeug mit, in das Du jederzeit einsteigen kannst. Rund um unsere Unterkunft sind die Wege kurz. Niemand muss eine Strecke um jeden Preis zu Ende fahren."
+              "Dann finden wir gemeinsam eine Lösung. Auf den Strecken außerhalb der unmittelbaren Umgebung fährt ein Begleitfahrzeug mit, in das Du jederzeit einsteigen kannst. Rund um unsere Unterkunft sind die Wege kurz. Niemand muss eine Strecke um jeden Preis zu Ende fahren."
             ]
           }
         ]
@@ -1066,13 +1064,13 @@
           {
             "question": "Welche Versicherung brauche ich?",
             "paragraphs": [
-              "Eine Auslandsreisekrankenversicherung ist für die Teilnahme verpflichtend. Du schließt sie selbst ab und schickst uns den Versicherungsnachweis spätestens 14 Tage vor Reisebeginn."
+              "Du brauchst eine Auslandsreisekrankenversicherung, ohne sie kannst Du leider nicht mitfahren. Du schließt sie selbst ab und schickst uns den Nachweis bis 14 Tage vor der Reise."
             ]
           },
           {
             "question": "Was packe ich ein?",
             "paragraphs": [
-              "Wichtig sind geschlossene Schuhe mit griffiger Sohle, Radhandschuhe, eine gepolsterte Radhose, eine leichte Regenjacke und etwas Warmes für den Abend. Fahrrad und Helm stellen wir Dir zur Verfügung. Die ausführliche Packliste erhältst Du nach der Buchung."
+              "Wichtig sind geschlossene Schuhe mit griffiger Sohle, Fahrradhandschuhe, eine gepolsterte Fahrradhose, eine leichte Regenjacke und etwas Warmes für den Abend. Fahrrad und Helm bekommst Du von uns. Die ausführliche Packliste schicken wir Dir nach der Buchung."
             ]
           }
         ]
@@ -1590,7 +1588,7 @@
       "close": "Schließen"
     },
     "message": {
-      "opening": "Hi! Ich würde gerne mehr über eure Raderlebnisse in Kolumbien erfahren. 🚲⛰️🍃"
+      "opening": "Hi! Ich würde gerne mehr über Eure Fahrraderlebnisse in Kolumbien erfahren. 🚲⛰️🍃"
     }
   },
   "cookieBanner": {
@@ -1710,7 +1708,11 @@
         "text": "Deine Daten nutze ich nur, um Dir zu antworten und Deine Reise zu planen.",
         "privacy": "Datenschutz"
       },
-      "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>."
+      "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>.",
+      "climateTip": {
+        "title": "Hier ist das ganze Jahr Frühling",
+        "text": "In den Bergen sind es meist 16 bis 24 °C, egal in welchem Monat Du kommst. Such Dir einfach den Termin aus, der Dir passt."
+      }
     },
     "success": {
       "eyebrow": "Anfrage erhalten",

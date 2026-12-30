@@ -8,7 +8,7 @@
       "about": "Acerca de",
       "howItWorks": "Cómo Funciona",
       "trails": "Senderos",
-      "buchen": "Solicitar",
+      "buchen": "Quiero ir",
       "senderos": "Las rutas",
       "preise": "Fechas y precios"
     },
@@ -134,7 +134,7 @@
   },
   "waitlist": {
     "heading": "¡Mantente al Día!",
-    "description": "Sé el primero en saber cuándo abrimos los tours. Sin spam, solo aventura.",
+    "description": "Sé el primero en saber cuándo abrimos los viajes. Sin spam, solo aventura.",
     "becomeAPioneer": "Únete",
     "nextDate": "",
     "nextDateLabel": "",
@@ -145,7 +145,7 @@
   "nextTrips": {
     "heading": "Tu próximo viaje",
     "continuesText": "Siete fechas en primavera y otoño de 2027 te esperan.",
-    "requestCta": "Solicitar viaje",
+    "requestCta": "Quiero ir",
     "waitlistCta": "Mantenerme informado"
   },
   "form": {
@@ -272,7 +272,7 @@
   "contactPage": {
     "title": "Contacto",
     "subtitle": "Ponte en Contacto",
-    "description": "¿Tienes preguntas sobre nuestros tours? ¡Estamos aquí para ayudarte!",
+    "description": "¿Tienes preguntas sobre nuestras rutas? ¡Estamos aquí para ayudarte!",
     "contactInfo": {
       "heading": "Información de Contacto",
       "email": {
@@ -305,8 +305,8 @@
       },
       "subjects": {
         "general": "Consulta General",
-        "tour": "Pregunta sobre Tours",
-        "custom": "Solicitud de Tour Personalizado",
+        "tour": "Pregunta sobre las rutas",
+        "custom": "Planear mi propio viaje",
         "feedback": "Comentarios"
       },
       "buttons": {
@@ -322,7 +322,7 @@
       "text": "¿Buscas respuestas rápidas?",
       "linkText": "Consulta nuestro FAQ"
     },
-    "whatsappMessage": "¡Hola! Me interesa saber más sobre los senderos de bicicleta de Sendero."
+    "whatsappMessage": "¡Hola! Me interesan los viajes de sendero bike trails."
   },
   "faqPage": {
     "title": "Preguntas Frecuentes",
@@ -916,7 +916,7 @@
       "price": "desde 3.890 € por persona",
       "sevenDay": "También es posible en 7 días.",
       "privateTitle": "Viajes privados",
-      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año. A partir de 5 personas, tu grupo tiene un precio especial con descuento."
+      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año. Desde 5 personas, a tu grupo le sale mejor el precio."
     },
     "dates": {
       "heading": "Fechas 2027",
@@ -927,8 +927,8 @@
         "few": "Pocos cupos",
         "soldOut": "Agotado"
       },
-      "request": "Solicitar",
-      "requestLabel": "Solicitar {range}",
+      "request": "Quiero ir",
+      "requestLabel": "Quiero ir: {range}",
       "view": {
         "list": "Lista",
         "calendar": "Calendario"
@@ -946,9 +946,9 @@
           "title": "Bici y movilidad",
           "items": [
             "Bicicleta de montaña equipada y equipo de bici",
-            "Acompañamiento en varios idiomas (DE, EN, ES)",
+            "Te acompañamos en alemán, inglés y español",
             "Traslados al aeropuerto desde y hasta Pereira",
-            "Traslados y soporte técnico de bici en el camino",
+            "Traslados en la zona y ayuda técnica con la bici",
             "Casco y bolso de manubrio",
             "Bebidas y snacks durante las rodadas"
           ]
@@ -958,8 +958,8 @@
           "items": [
             "Habitación doble con baño privado",
             "Desayuno diario",
-            "Comidas seleccionadas: 6 cenas y 5 almuerzos",
-            "Comida vegana y sin gluten, previo acuerdo",
+            "6 cenas y 5 almuerzos",
+            "Opción vegana o sin gluten, si nos avisas antes",
             "Wifi",
             "Servicio de lavandería"
           ]
@@ -976,26 +976,24 @@
       ]
     },
     "excluded": {
-      "heading": "No incluye",
+      "heading": "Qué no incluye",
       "items": [
         "Vuelos hacia y desde Pereira",
-        "Seguro médico de viaje internacional (obligatorio)",
-        "Comidas y bebidas no mencionadas",
+        "Seguro médico de viaje (lo necesitas para venir)",
+        "Las demás comidas y bebidas, también las alcohólicas",
         "Gastos personales",
-        "Planeación individual del viaje antes y después",
-        "Bebidas alcohólicas"
+        "Planeación individual del viaje antes y después"
       ]
     },
     "addons": {
-      "heading": "Extras, a convenir",
+      "heading": "Extras que puedes sumar a tu viaje",
       "items": [
         "Yoga y respiración",
         "Cata de café",
         "Taller de pintura con café",
         "Avistamiento de aves",
         "Habitación individual (+280 €, según disponibilidad)"
-      ],
-      "note": "Todos los extras son opcionales y tienen un costo adicional. Con gusto te damos los precios de los demás extras si nos preguntas."
+      ]
     }
   },
   "tripFaq": {
@@ -1036,7 +1034,7 @@
           {
             "question": "¿Y si algo no sale según el plan?",
             "paragraphs": [
-              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si el clima u otras circunstancias no permiten una ruta, tenemos una alternativa lista."
+              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si el clima no ayuda o se presenta algo, tenemos otros buenos planes para el día."
             ]
           },
           {
@@ -1066,13 +1064,13 @@
           {
             "question": "¿Qué seguro necesito?",
             "paragraphs": [
-              "El seguro médico de viaje es obligatorio para participar. Lo contratas por tu cuenta y nos envías el comprobante a más tardar 14 días antes del inicio del viaje."
+              "Necesitas un seguro médico de viaje; sin él, lamentablemente no puedes venir. Lo contratas tú y nos envías el comprobante hasta 14 días antes del viaje."
             ]
           },
           {
             "question": "¿Qué llevo?",
             "paragraphs": [
-              "Lo importante: zapatos cerrados con buen agarre, guantes de ciclismo, pantaloneta con badana, una chaqueta liviana para la lluvia y algo abrigado para la noche. La bici y el casco los ponemos nosotros. La lista completa te llega después de reservar."
+              "Lo importante: zapatos cerrados con buen agarre, guantes de ciclismo, pantaloneta con badana, una chaqueta liviana para la lluvia y algo abrigado para la noche. La bici y el casco los ponemos nosotros. Después de reservar te mandamos la lista completa."
             ]
           }
         ]
@@ -1601,7 +1599,7 @@
     "ariaLabel": "Configuración de cookies"
   },
   "anfragenPage": {
-    "title": "Solicita tu viaje",
+    "title": "Planea tu viaje",
     "description": "Cuéntame de ti y del viaje que tienes en mente – planeo contigo, de forma personal, tu viaje en bicicleta de montaña por los Andes colombianos.",
     "hero": {
       "title": "Algunos viajes encuentran a su gente. Este ya te encontró a ti."
@@ -1631,7 +1629,7 @@
         },
         {
           "title": "Aseguras tu lugar",
-          "text": "Cuando nos dices que sí, te enviamos confirmación, certificado de protección y datos de pago. Así tu reserva queda confirmada."
+          "text": "Cuando nos dices que sí, te enviamos confirmación, certificado de protección y datos de pago. Con eso tu reserva es en firme."
         }
       ]
     },
@@ -1710,7 +1708,11 @@
         "text": "Solo uso tus datos para responderte y planear tu viaje.",
         "privacy": "Privacidad"
       },
-      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>."
+      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>.",
+      "climateTip": {
+        "title": "Aquí es primavera todo el año",
+        "text": "En la montaña hace casi siempre entre 16 y 24 °C, vengas en el mes que vengas. Elige la fecha que mejor te quede."
+      }
     },
     "success": {
       "eyebrow": "Solicitud recibida",
