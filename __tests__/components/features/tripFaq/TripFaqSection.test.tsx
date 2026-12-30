@@ -37,7 +37,7 @@ describe('TripFaqSection', () => {
   it('lists every question as an h4 button under the h3 of its group, closed by default', () => {
     render(<TripFaqSection />);
     const names = (level: number) => screen.getAllByRole('heading', { level }).map((h) => h.textContent);
-    expect(names(3)).toEqual(['Die Reise', 'Gut begleitet', 'Vorbereitung']);
+    expect(names(3)).toEqual(['Die Reise', 'Sicherheit & Unterstützung', 'Vorbereitung']);
     expect(names(4)).toEqual(items.map((item) => item.question));
     screen.getAllByRole('button').forEach((button) => {
       expect(button).toHaveAttribute('aria-expanded', 'false');
