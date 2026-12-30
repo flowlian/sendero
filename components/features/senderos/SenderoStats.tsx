@@ -20,7 +20,7 @@ export interface SenderoStat {
 /**
  * The route figures: icon + value in the size of the headings, names for screen
  * readers and as tooltip. Two by two in a narrow column, else all in one row.
- * Needs an `@container` around it.
+ * Needs an `@container` around it and `--sendero-color` for the icons.
  */
 export function SenderoStats({ items }: { items: SenderoStat[] }) {
   if (items.length === 0) return null;
@@ -31,7 +31,7 @@ export function SenderoStats({ items }: { items: SenderoStat[] }) {
         return (
           <div key={item.key} title={item.label} className="flex items-center gap-1.5">
             <dt>
-              <Icon aria-hidden="true" className="size-5 text-lava" />
+              <Icon aria-hidden="true" className="size-5 text-(--sendero-color)" />
               <span className="sr-only">{item.label}</span>
             </dt>
             <dd className="text-lg font-bold tabular-nums">{item.value}</dd>

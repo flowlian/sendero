@@ -67,6 +67,7 @@ jest.mock('@/components/features/senderos/TrailPath', () => ({
 const base = {
   senderoKey: 'tigre',
   anchor: 'sendero-tigre',
+  color: '#d84900',
   images: [{ src: '/tours/sendero-tigre.webp', alt: 'Sendero del Tigre' }],
   pathSrc: '/svg/trails/elements/path-tigre.svg',
   figures: { distanceKm: 20, ascentM: 320 },
@@ -251,13 +252,13 @@ describe('SenderoBlock', () => {
       expect(start - finish).toBeGreaterThan(200);
     });
 
-    it('puts the figures below the chart, as large as its heading, with orange icons', () => {
+    it('puts the figures below the chart, as large as its heading, with icons in its colour', () => {
       render(<SenderoBlock {...base} {...route} />);
       const figures = screen.getByText('Höchster Punkt').closest('dl')!;
       const after = Node.DOCUMENT_POSITION_FOLLOWING;
       expect(screen.getByRole('img', { name: /Höhenprofil:/ }).compareDocumentPosition(figures) & after).toBeTruthy();
       expect(figures.querySelector('dd')).toHaveClass('text-lg', 'font-bold');
-      figures.querySelectorAll('svg').forEach((icon) => expect(icon).toHaveClass('text-lava'));
+      figures.querySelectorAll('svg').forEach((icon) => expect(icon).toHaveClass('text-(--sendero-color)'));
     });
 
     it('marks where the route crosses a height while its number is hovered', () => {

@@ -35,6 +35,7 @@ export function SenderosSection() {
               key={s.key}
               senderoKey={s.key}
               anchor={s.anchor}
+              color={s.color}
               pathSrc={trailPathSrc(s.key)}
               figures={resolveFigures(s.figures, profile, s.overrides)}
               profile={profile}

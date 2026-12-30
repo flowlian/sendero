@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Pointer } from 'lucide-react';
 import { ACCORDION_SURFACE, ACCORDION_TRIGGER, PlusMinus } from '@/components/ui/Accordion';
@@ -22,6 +22,8 @@ export interface SenderoBlockProps {
   /** Messages key under `senderos.blocks` and `tourGrid.cards` */
   senderoKey: string;
   anchor: string;
+  /** The sendero's own colour, for the name, the route line, the profile and the icons */
+  color: string;
   images: CarouselImage[];
   pathSrc: string;
   figures: SenderoFigures;
@@ -34,13 +36,13 @@ export interface SenderoBlockProps {
   tone?: 'day' | 'dusk';
 }
 
-/** "Sendero del Tigre" → light "Sendero del" + bold "Tigre", like the grid cards */
+/** "Sendero del Tigre" → light "Sendero del" + bold "Tigre" in its colour */
 function NameParts({ name }: { name: string }) {
   const cut = name.lastIndexOf(' ');
-  if (cut === -1) return <strong className="font-bold">{name}</strong>;
+  if (cut === -1) return <strong className="font-bold text-(--sendero-color)">{name}</strong>;
   return (
     <>
-      {name.slice(0, cut)} <strong className="font-bold">{name.slice(cut + 1)}</strong>
+      {name.slice(0, cut)} <strong className="font-bold text-(--sendero-color)">{name.slice(cut + 1)}</strong>
     </>
   );
 }
@@ -64,6 +66,7 @@ const round10 = (m: number) => Math.round(m / 10) * 10;
 export function SenderoBlock({
   senderoKey,
   anchor,
+  color,
   images,
   pathSrc,
   figures,
@@ -160,7 +163,12 @@ export function SenderoBlock({
       ].filter((s): s is SenderoStat => Boolean(s));
 
   return (
-    <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-(--header-height) pb-14 md:pb-20">
+    <article
+      id={anchor}
+      aria-labelledby={`${anchor}-title`}
+      className="scroll-mt-(--header-height) pb-14 md:pb-20"
+      style={{ '--sendero-color': color } as CSSProperties}
+    >
       {/* Edge to edge: tall 4:5 photos on phones, 2:1 from tablets up */}
       <SenderoCarousel
         images={images}

@@ -237,10 +237,10 @@ export function ElevationProfile({
             </g>
           );
         })}
-        <path d={area} className="fill-primary-500/15" />
+        <path d={area} className="fill-(--sendero-color)" fillOpacity={0.15} />
         <path
           d={line}
-          className="fill-none stroke-primary-500"
+          className="fill-none stroke-(--sendero-color)"
           strokeWidth={3}
           vectorEffect="non-scaling-stroke"
           strokeLinejoin="round"

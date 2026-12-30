@@ -16,6 +16,8 @@
  * as in the komoot link.
  */
 
+import { colors, landscape } from '@/lib/design-tokens/colors';
+
 export type SenderoDifficulty = 'easy' | 'moderate' | 'hard';
 
 export interface SenderoImage {
@@ -39,6 +41,8 @@ export interface Sendero {
   key: string;
   /** URL hash of the detail block: `#sendero-<key>` */
   anchor: string;
+  /** Its own colour: name, route line, profile and icons in the detail block */
+  color: string;
   /** Card photo in the grid */
   cardImage: string;
   /** Card photo focus point (CSS background-position) */
@@ -88,6 +92,7 @@ export const senderos: Sendero[] = [
   {
     key: 'tigre',
     anchor: 'sendero-tigre',
+    color: landscape.naranjo.lava,
     // The palm avenue
     cardImage: '/images/senderos/tigre/02.webp',
     cardFocus: '30% center',
@@ -109,6 +114,7 @@ export const senderos: Sendero[] = [
   {
     key: 'cacao',
     anchor: 'sendero-cacao',
+    color: landscape.cacao.pulpa,
     cardImage: '/tours/sendero_cacao.webp',
     cardFocus: '30% center',
     figures: { distanceKm: 11.7, ascentM: 130 },
@@ -128,6 +134,7 @@ export const senderos: Sendero[] = [
   {
     key: 'agua',
     anchor: 'sendero-agua',
+    color: landscape.azul.niebla,
     cardImage: '/tours/sendero_agua.webp',
     cardFocus: '18% center',
     figures: { distanceKm: 28.5, ascentM: 800 },
@@ -148,6 +155,7 @@ export const senderos: Sendero[] = [
   {
     key: 'cafe',
     anchor: 'sendero-cafe',
+    color: landscape.cafe.arcilla,
     cardImage: '/tours/sendero_cafe.webp',
     cardFocus: '25% 35%',
     figures: { distanceKm: 27, ascentM: 520 },
@@ -159,6 +167,8 @@ export const senderos: Sendero[] = [
   {
     key: 'volcan',
     anchor: 'sendero-volcan',
+    // The wooded slopes of Cerro Machín and La Carbonera
+    color: landscape.verde.bosque,
     cardImage: '/tours/sendero_volcan.webp',
     cardFocus: '65% center',
     figures: { distanceKm: 42.7, ascentM: 1030 },
@@ -178,6 +188,8 @@ export const senderos: Sendero[] = [
   {
     key: 'oro',
     anchor: 'sendero-oro',
+    // Darker than the brand gold, which is too light on white
+    color: colors['secondary-oro'][600],
     // Photos swapped with Luminoso (Julian, round 7)
     cardImage: '/tours/sendero_luminoso.webp',
     cardFocus: '25% center',
@@ -198,6 +210,7 @@ export const senderos: Sendero[] = [
   {
     key: 'guadua',
     anchor: 'sendero-guadua',
+    color: landscape.verde.musgo,
     cardImage: '/tours/sendero_guadua.webp',
     cardFocus: '82% center',
     figures: { distanceKm: 20.6, ascentM: 220 },
@@ -219,6 +232,7 @@ export const senderos: Sendero[] = [
   {
     key: 'luminoso',
     anchor: 'sendero-luminoso',
+    color: landscape.lila.flor,
     cardImage: '/images/senderos/luminoso/01.webp',
     cardFocus: '42% center',
     cardShade: 'light',
