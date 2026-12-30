@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/lib/i18n/routing';
 import { locales } from '@/lib/i18n/config';
 import posthog from 'posthog-js';
@@ -12,27 +12,30 @@ export const localeLabels: Record<string, string> = {
   es: 'ES',
 };
 
-/** Switches to another locale on the current path, keeping the scroll position. */
+/** Switches to another locale on the current path, keeping the query (e.g. `?termin=`) and the scroll position. */
 export function useSwitchLocale() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
 
   return (newLocale: string) => {
-    if (newLocale !== locale) {
+    // PostHog only runs after cookie consent; capturing before that logs an error
+    if (newLocale !== locale && posthog.__loaded) {
       posthog.capture('language_switched', { from: locale, to: newLocale });
     }
     sessionStorage.setItem('scrollAfterLocaleSwitch', window.scrollY.toString());
     const cleanPath = pathname.replace(new RegExp(`^/(${locales.join('|')})`), '') || '/';
-    router.replace(cleanPath, { locale: newLocale });
+    router.replace(`${cleanPath}${window.location.search}`, { locale: newLocale });
   };
 }
 
 export default function LanguageSwitcher() {
+  const t = useTranslations('header');
   const locale = useLocale();
   const switchTo = useSwitchLocale();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const switchLocale = (newLocale: string) => {
     switchTo(newLocale);
@@ -51,14 +54,29 @@ export default function LanguageSwitcher() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // Close dropdown on Escape and give the focus back to the button
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setIsOpen(false);
+      buttonRef.current?.focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   return (
     <div className="relative" ref={dropdownRef}>
       {/* Dropdown Button */}
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-1.5 rounded-lg border border-foreground px-2.5 py-1 text-caption font-medium text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 cursor-pointer"
-        aria-label="Language selector"
+        aria-label={`${t('mobileMenu.language')}: ${localeLabels[locale]}`}
         aria-expanded={isOpen}
       >
         <span>{localeLabels[locale]}</span>
