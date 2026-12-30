@@ -1596,11 +1596,10 @@
     "title": "Reise anfragen",
     "description": "Erzähl mir von Dir und Deiner Wunschreise – ich plane Deine Mountainbike-Reise durch die Anden Kolumbiens persönlich mit Dir.",
     "hero": {
-      "title": "Kolumbien erwartet Dich.",
-      "subtitle": "Erzähl mir von Dir – den Rest planen wir gemeinsam."
+      "title": "Manche Reisen suchen sich ihre Menschen aus. Diese hier hat Dich bereits gefunden."
     },
     "intro": {
-      "eyebrow": "Persönlich geplant",
+      "eyebrow": "Warum mit uns reisen",
       "title": "Diese Berge sind meine Heimat.",
       "paragraphs": [
         "Hier, zwischen Kaffeefincas und Nebelwäldern, nehme ich Dich mit in meine Welt auf zwei Rädern – auf Wege, die ich selbst kennen- und lieben gelernt habe.",
@@ -1613,44 +1612,21 @@
       "items": [
         {
           "title": "Erzähl uns von Deiner Reise",
-          "text": "Füll das Formular aus oder schreib uns auf WhatsApp: wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Deine Anfrage ist unverbindlich."
+          "text": "Füll das Formular aus oder schreib uns auf WhatsApp: wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Ganz unverbindlich."
         },
         {
           "title": "Wir lernen uns kennen",
-          "text": "Wir melden uns und verabreden einen kurzen Videocall. Dabei klären wir Termin, Gruppengröße und Erwartungen und schauen, ob die Reise zu Dir passt."
+          "text": "Wir melden uns und verabreden einen kurzen Videocall. Dabei klären wir Termin, Gruppe und Erwartungen und schauen, ob die Reise zu Dir passt."
         },
         {
           "title": "Du bekommst Dein Angebot",
-          "text": "Reiseverlauf, Leistungen und ein klarer Preis, dazu alle Informationen, die Du vor der Buchung brauchst. Lies alles in Ruhe durch."
+          "text": "Du erhältst Deinen Reiseverlauf mit allen Leistungen, einem klaren Preis und allem, was Du vor der Buchung wissen musst. Lies es in Ruhe durch."
         },
         {
           "title": "Du sicherst Dir Deinen Platz",
-          "text": "Sag uns zu, und Du bekommst die Reisebestätigung, den Sicherungsschein und unsere Bankverbindung. Danach überweist Du 20 % innerhalb von 7 Tagen, den Rest bis 30 Tage vor der Reise."
+          "text": "Nach Deiner Zusage schicken wir Dir Bestätigung, Sicherungsschein und Bankdaten. 20 % zahlst Du in 7 Tagen an, den Rest 30 Tage vor der Reise."
         }
-      ],
-      "links": {
-        "form": "Zum Formular",
-        "whatsapp": "Auf WhatsApp schreiben",
-        "terms": "Alle Bedingungen in den AGB"
-      },
-      "whatsappMessage": "Hola! Ich möchte gern mit Euch durch die kolumbianischen Anden fahren.\n\nWann: \nWie viele wir sind: \nWas mir wichtig ist: ",
-      "goodToKnow": {
-        "heading": "Gut zu wissen",
-        "items": [
-          {
-            "title": "Flug",
-            "text": "Buch ihn am besten erst, wenn wir Dir bestätigt haben, dass die Reise stattfindet."
-          },
-          {
-            "title": "Versicherung",
-            "text": "Eine Auslandsreisekrankenversicherung, die Mountainbiken abdeckt, ist Pflicht. Eine Reiserücktrittsversicherung empfehlen wir Dir sehr."
-          },
-          {
-            "title": "Falls etwas dazwischenkommt",
-            "text": "Du kannst jederzeit vor der Reise zurücktreten. Bis 31 Tage vorher fallen in der Regel 20 % des Reisepreises an, danach stufenweise mehr."
-          }
-        ]
-      }
+      ]
     },
     "form": {
       "heading": "Erzähle mir von Dir",
@@ -1740,12 +1716,8 @@
       "heading": "Was Dich erwartet",
       "items": [
         {
-          "caption": "Pfade, die in keinem Reiseführer stehen",
-          "alt": "Drei Mountainbiker auf einem Schotterweg zwischen Monstera und Palmen"
-        },
-        {
-          "caption": "Pausen, die nach Guanábana schmecken",
-          "alt": "Ein Radfahrer fotografiert einen Berg frischer Guanábanas an einem Hof"
+          "caption": "Wege, auf denen Pferde Vorfahrt haben",
+          "alt": "Ein Radfahrer fährt auf einem Schotterweg an drei Pferden vorbei, dahinter grüne Andenhänge"
         },
         {
           "caption": "Gastfreundschaft, Becher für Becher",

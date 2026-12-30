@@ -13,30 +13,29 @@ const pages = { de: de.anfragenPage, en: en.anfragenPage, es: es.anfragenPage };
 
 test.describe('Anfragen page', () => {
   for (const [locale, copy] of Object.entries(pages)) {
-    test(`renders intro, form and gallery (${locale})`, async ({ page }) => {
+    test(`renders hero, form and gallery (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/anfragen`);
 
-      await expect(page.getByRole('heading', { level: 1, name: copy.intro.title })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: copy.hero.title })).toBeVisible();
       await expect(page.getByRole('heading', { name: copy.form.heading })).toBeVisible();
       await expect(page.getByRole('heading', { name: copy.gallery.heading })).toBeVisible();
       await expect(page.getByPlaceholder(copy.form.placeholders.firstName)).toBeVisible();
     });
 
-    test(`explains the way to a booked trip (${locale})`, async ({ page }) => {
+    test(`explains the steps before the form, Julian after it (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/anfragen`);
 
-      const section = page.getByRole('region', { name: copy.steps.heading });
-      for (const step of copy.steps.items) {
-        await expect(section.getByRole('heading', { name: step.title })).toBeVisible();
-      }
-      await expect(section.getByRole('link', { name: copy.steps.links.whatsapp })).toHaveAttribute(
-        'href',
-        `https://api.whatsapp.com/send?phone=4917631470193&text=${encodeURIComponent(copy.steps.whatsappMessage)}`
-      );
-      await expect(section.getByRole('link', { name: copy.steps.links.terms })).toHaveAttribute('href', `/${locale}/agb`);
+      await expect(page.locator('main h2')).toHaveText([
+        copy.steps.heading,
+        copy.form.heading,
+        copy.intro.title,
+        copy.gallery.heading,
+      ]);
 
-      await section.getByRole('link', { name: copy.steps.links.form }).click();
-      await expect(page.getByRole('heading', { name: copy.form.heading })).toBeInViewport();
+      const section = page.getByRole('region', { name: copy.steps.heading });
+      await expect(section.getByRole('heading', { level: 3 })).toHaveText(copy.steps.items.map((step) => step.title));
+      await expect(section.getByRole('link')).toHaveCount(0);
+      await expect(page.locator('main figure')).toHaveCount(3);
     });
   }
 

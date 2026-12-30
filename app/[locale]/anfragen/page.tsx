@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { AnfragenHero } from '@/components/features/anfragen/AnfragenHero';
 import { AnfragenIntro } from '@/components/features/anfragen/AnfragenIntro';
 import { BookingSteps } from '@/components/features/anfragen/BookingSteps';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
@@ -45,12 +46,7 @@ export default function AnfragenPage() {
       <Header />
 
       <main id="main-content" className="flex-1 pt-(--header-height)">
-        <AnfragenIntro
-          eyebrow={t('intro.eyebrow')}
-          title={t('intro.title')}
-          paragraphs={t.raw('intro.paragraphs') as string[]}
-          photoAlt={t('intro.photoAlt')}
-        />
+        <AnfragenHero title={t('hero.title')} />
 
         <BookingSteps />
 
@@ -59,6 +55,13 @@ export default function AnfragenPage() {
             <AnfragenForm />
           </Container>
         </section>
+
+        <AnfragenIntro
+          eyebrow={t('intro.eyebrow')}
+          title={t('intro.title')}
+          paragraphs={t.raw('intro.paragraphs') as string[]}
+          photoAlt={t('intro.photoAlt')}
+        />
 
         <AnfragenGallery
           heading={t('gallery.heading')}

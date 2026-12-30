@@ -1596,11 +1596,10 @@
     "title": "Request a Trip",
     "description": "Tell me about yourself and the trip you have in mind – I'll personally plan your mountain bike trip through Colombia's Andes with you.",
     "hero": {
-      "title": "Colombia awaits you.",
-      "subtitle": "Tell me about yourself – we'll plan the rest together."
+      "title": "Some journeys find their people. This one has already found you."
     },
     "intro": {
-      "eyebrow": "Personally planned",
+      "eyebrow": "Why travel with us",
       "title": "These mountains are my home.",
       "paragraphs": [
         "Here, between coffee farms and cloud forests, I'll take you into my world on two wheels – along trails I've come to know and love myself.",
@@ -1613,44 +1612,21 @@
       "items": [
         {
           "title": "Tell us about your trip",
-          "text": "Fill in the form or message us on WhatsApp: when you'd like to travel, how many of you there are and what matters to you. Your request is non-binding."
+          "text": "Fill in the form or message us on WhatsApp: when you'd like to travel, how many of you there are and what matters to you. No commitment at all."
         },
         {
           "title": "We get to know each other",
-          "text": "We'll get in touch to arrange a short video call. Together we go over dates, group size and expectations, and make sure the trip is right for you."
+          "text": "We'll get in touch to arrange a short video call. Together we go over dates, group size and expectations, and see if the trip is right for you."
         },
         {
           "title": "You receive your quote",
-          "text": "Your itinerary, what's included and a clear price, plus everything you need to know before booking. Take your time with it."
+          "text": "You get your itinerary with everything that's included, a clear price and all you need to know before booking. Take your time to read through it."
         },
         {
           "title": "You reserve your place",
-          "text": "Say yes, and we'll send your booking confirmation, the insolvency protection certificate and our bank details. You then transfer 20% within 7 days and the balance 30 days before the trip."
+          "text": "Once you say yes, we send your confirmation, insolvency certificate and bank details. You pay 20% within 7 days, the rest 30 days before the trip."
         }
-      ],
-      "links": {
-        "form": "Go to the form",
-        "whatsapp": "Message us on WhatsApp",
-        "terms": "Full terms and conditions"
-      },
-      "whatsappMessage": "Hola! I'd love to ride through the Colombian Andes with you.\n\nWhen: \nHow many of us: \nWhat matters to me: ",
-      "goodToKnow": {
-        "heading": "Good to know",
-        "items": [
-          {
-            "title": "Flights",
-            "text": "It's best to book once we've confirmed that the trip is going ahead."
-          },
-          {
-            "title": "Insurance",
-            "text": "Travel health insurance that covers mountain biking is mandatory. We strongly recommend cancellation cover too."
-          },
-          {
-            "title": "If something comes up",
-            "text": "You can cancel at any time before the trip. Up to 31 days before, the fee is normally 20% of the trip price; after that it rises in stages."
-          }
-        ]
-      }
+      ]
     },
     "form": {
       "heading": "Tell me about yourself",
@@ -1740,12 +1716,8 @@
       "heading": "What to expect",
       "items": [
         {
-          "caption": "Trails no guidebook knows about",
-          "alt": "Three mountain bikers on a gravel track between monstera and palm trees"
-        },
-        {
-          "caption": "Breaks that taste of soursop",
-          "alt": "A rider photographs a pile of fresh soursop at a farm stop"
+          "caption": "Trails where horses have right of way",
+          "alt": "A cyclist rides past three horses on a gravel road, with green Andean slopes behind"
         },
         {
           "caption": "Hospitality, one cup at a time",
