@@ -5,7 +5,7 @@ import { generateBookingConfirmationEmail } from '@/lib/email/bookingConfirmatio
 
 const messages = { de: deMessages, en: enMessages, es: esMessages };
 
-/** The AGB, the steps on /anfragen and the confirmation email must state the same payment terms. */
+/** The AGB and the confirmation email must state the same payment terms; the steps on /anfragen leave them out. */
 describe.each(Object.entries(messages))('payment terms (%s)', (locale, copy) => {
   const clause = (number: string) =>
     copy.agb.sections.flatMap((section) => section.clauses).find((c) => 'number' in c && c.number === number)!.text;
@@ -19,16 +19,17 @@ describe.each(Object.entries(messages))('payment terms (%s)', (locale, copy) => 
 
   it('names the same deposit everywhere', () => {
     expect(clause('2.2').match(deposit)?.[1]).toBe('30');
-    expect(lastStep.match(deposit)?.[1]).toBe('30');
     expect(emailStep.match(deposit)?.[1]).toBe('30');
   });
 
   it('names the same deadlines everywhere', () => {
     expect(clause('2.2')).toMatch(depositDays);
     expect(clause('2.3')).toMatch(balanceDays);
-    for (const text of [lastStep, emailStep]) {
-      expect(text).toMatch(depositDays);
-      expect(text).toMatch(balanceDays);
-    }
+    expect(emailStep).toMatch(depositDays);
+    expect(emailStep).toMatch(balanceDays);
+  });
+
+  it('leaves the figures out of the steps on /anfragen', () => {
+    expect(lastStep).not.toMatch(/\d/);
   });
 });

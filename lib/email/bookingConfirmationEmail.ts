@@ -20,7 +20,7 @@ const INSTAGRAM_URL = 'https://www.instagram.com/sendero.bike.trails/';
 /** Photos from the Instagram profile. They don't update by themselves: replace the files to change them. */
 const INSTAGRAM_PHOTOS = ['trail', 'fruit', 'bird'] as const;
 
-/** The last step repeats the payment terms of the AGB (2.2, 2.3) and of the steps on /anfragen. */
+/** The last step repeats the payment terms of the AGB (2.2, 2.3), so change both together. */
 interface Copy {
   subject: string;
   preheader: string;
@@ -52,7 +52,7 @@ const content: Record<Locale, Copy> = {
       heading: 'Wie es weitergeht',
       items: [
         'Ich melde mich innerhalb der nächsten 48 Stunden und schicke Dir einen Kalendertermin.',
-        'In einem kurzen Videocall besprechen wir Deine Erwartungen.',
+        'In einem kurzen Videoanruf besprechen wir Deine Erwartungen.',
         'Du bekommst Dein passendes Angebot mit allen Konditionen.',
         'Sagst Du zu, bekommst Du Deine Reisebestätigung und unsere Bankdaten. Mit 30 % Anzahlung innerhalb von 7 Tagen sicherst Du Dir Deinen Platz, den Rest zahlst Du bis 30 Tage vor der Reise. Wenn Du möchtest, kannst Du auch alles auf einmal zahlen.',
       ],

@@ -8,9 +8,9 @@ interface Step {
 }
 
 /**
- * How a request becomes a booked trip, in four steps. Step 4 repeats the
- * deposit and balance terms of the AGB (section 2), as does the confirmation
- * email (lib/email/bookingConfirmationEmail.ts), so change all three together.
+ * How a request becomes a booked trip, in four steps. The booking is binding
+ * with the trip confirmation, not with the deposit (AGB 1.3). Deposit and
+ * deadlines are left to the AGB (section 2) and the confirmation email.
  * The texts are kept about equally long, so the columns end on the same line.
  */
 export function BookingSteps() {

@@ -1619,19 +1619,19 @@
       "items": [
         {
           "title": "Erzähl uns von Deiner Reise",
-          "text": "Füll das Formular aus oder schreib uns auf WhatsApp: wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Ganz unverbindlich."
+          "text": "Sag uns per Formular oder WhatsApp, wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Das ist unverbindlich."
         },
         {
           "title": "Wir lernen uns kennen",
-          "text": "Wir melden uns und verabreden einen kurzen Videocall. Dabei klären wir Termin, Gruppe und Erwartungen und schauen, ob die Reise zu Dir passt."
+          "text": "Wir melden uns und vereinbaren einen kurzen Videoanruf. Wir sprechen über Deine Wünsche und schauen, ob die Reise zu Dir passt."
         },
         {
           "title": "Du bekommst Dein Angebot",
-          "text": "Du erhältst Deinen Reiseverlauf mit allen Leistungen, einem klaren Preis und allem, was Du vor der Buchung wissen musst. Lies es in Ruhe durch."
+          "text": "Du erhältst Deinen Reiseverlauf mit allen Leistungen, Gesamtpreis und Reisebedingungen. So weißt Du genau, was Dich erwartet."
         },
         {
           "title": "Du sicherst Dir Deinen Platz",
-          "text": "Nach Deiner Zusage bekommst Du Bestätigung, Sicherungsschein und Bankdaten. Zahl 30 % in 7 Tagen, den Rest 30 Tage vorher oder alles auf einmal."
+          "text": "Nach Deiner Zusage schicken wir Dir Reisebestätigung, Sicherungsschein und Zahlungsinfos. Damit ist Deine Buchung verbindlich."
         }
       ]
     },
@@ -1715,7 +1715,7 @@
     "success": {
       "eyebrow": "Anfrage erhalten",
       "title": "Danke, {name}!",
-      "message": "Ich freue mich, dass Du dabei sein möchtest. Gleich bekommst Du eine Bestätigung per E-Mail – schau auch kurz in Deinen Spam-Ordner. Innerhalb der nächsten 48 Stunden melde ich mich bei Dir und schicke Dir einen Kalendertermin für einen kurzen Videocall.",
+      "message": "Ich freue mich, dass Du dabei sein möchtest. Gleich bekommst Du eine Bestätigung per E-Mail – schau auch kurz in Deinen Spam-Ordner. Innerhalb der nächsten 48 Stunden melde ich mich bei Dir und schicke Dir einen Kalendertermin für einen kurzen Videoanruf.",
       "mailingList": "Und sobald neue Reisen buchbar sind, sage ich Dir Bescheid.",
       "closing": "Bis bald auf dem Trail."
     }
