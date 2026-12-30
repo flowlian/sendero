@@ -15,6 +15,12 @@ const languageLabel: Record<(typeof locales)[number], string> = {
   es: 'Idioma',
 };
 
+const menuToggle: Record<(typeof locales)[number], string> = {
+  en: 'Toggle navigation menu',
+  de: 'Navigationsmenü umschalten',
+  es: 'Alternar menú de navegación',
+};
+
 const routes = [
   '',
   '/contact',
@@ -28,7 +34,7 @@ const routes = [
 test.describe('Header renders on every page and locale', () => {
   for (const locale of locales) {
     for (const path of routes) {
-      test(`${locale}${path || '/'} shows the header with the dark logo`, async ({ page }) => {
+      test(`${locale}${path || '/'} shows the header with the dark logo and the languages`, async ({ page, isMobile }) => {
         await page.goto(`/${locale}${path}`);
 
         const header = page.locator('header');
@@ -37,7 +43,21 @@ test.describe('Header renders on every page and locale', () => {
         const logo = header.locator('svg[role="img"]').first();
         await expect(logo).toBeVisible();
 
-        await expect(header.getByLabel(languageLabel[locale])).toBeVisible();
+        const switcher = header.getByLabel(languageLabel[locale]);
+        if (!isMobile) {
+          await expect(switcher).toBeVisible();
+          return;
+        }
+
+        // Below md the languages live in the burger menu instead of the bar
+        await expect(switcher).toBeHidden();
+        await header.getByRole('button', { name: menuToggle[locale] }).click();
+
+        const languages = page.locator('#mobile-menu').getByRole('group', { name: languageLabel[locale] });
+        for (const code of locales) {
+          await expect(languages.getByRole('button', { name: code.toUpperCase() })).toBeVisible();
+        }
+        await expect(languages.locator('[aria-current="true"]')).toHaveText(locale.toUpperCase());
       });
     }
   }
@@ -103,12 +123,6 @@ test.describe('Header background on scroll', () => {
 });
 
 test.describe('Mobile menu', () => {
-  const menuToggle: Record<(typeof locales)[number], string> = {
-    en: 'Toggle navigation menu',
-    de: 'Navigationsmenü umschalten',
-    es: 'Alternar menú de navegación',
-  };
-
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
   });
