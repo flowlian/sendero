@@ -779,13 +779,12 @@
           "08": "Flores rosadas de begonia de cerca",
           "09": "Una persona avanza hacia el bosque entre pastos más altos que ella",
           "10": "Dos ciclistas en un camino de bosque entre árboles altos y delgados",
-          "11": "Un hombre sonriente, descalzo en una quebrada de montaña",
           "12": "Una persona avanza hacia el bosque entre pastos más altos que ella",
-          "13": "Una persona de camiseta blanca avanza hacia el bosque por un camino destapado entre pastos altos",
-          "14": "Dos ciclistas de cerca, detrás una casa roja con materas colgantes",
-          "15": "Piñas y bananos colgados en un puesto, detrás el grupo hace una pausa",
-          "16": "Tres ciclistas bajan junto a una casa de balcón azul",
-          "17": "Una mano abre un fiambre envuelto en hojas"
+          "18": "Un tablero que dice Café Bianchi con el dibujo de una taza con cara de gato, detrás el grupo hace una pausa",
+          "19": "Dos monos aulladores de pelaje rojizo en una rama, entre el follaje verde",
+          "20": "Un fiambre abierto sobre hojas con arroz, carne y huevo, al lado un vaso de jugo",
+          "21": "Una montaña cubierta de bosque y delante un camino destapado con una persona en bicicleta",
+          "22": "Una persona pasa en bicicleta por un pueblo, en primer plano un cactus grande"
         }
       },
       "volcan": {
@@ -846,8 +845,7 @@
         "images": {
           "02": "Una persona avanza con luz por un camino verde y oscuro, con luciérnagas a los lados",
           "03": "Una palma alta contra el cielo del atardecer, el sol se esconde detrás de los árboles",
-          "04": "Una bicicleta de montaña apoyada en una baranda de guadua frente a un lago",
-          "05": "Tres ciclistas en un camino destapado con luz de atardecer, en primer plano flores rojas"
+          "06": "Una iguana verde de cola rayada toma el sol en un camino destapado"
         }
       }
     },
@@ -876,7 +874,8 @@
           "10": "Una persona con gorra y balde amarillo recoge café entre cafetos tupidos",
           "11": "La entrada de Casa Tacay con techo de teja y un camino de piedra por el jardín tropical",
           "12": "Un hombre sonríe detrás de una mesa larga de madera en el jardín, lista con pinceles y papel",
-          "13": "Cuatro personas pintan con café en una mesa de madera, con muestras de tonos marrones"
+          "13": "Cuatro personas pintan con café en una mesa de madera, con muestras de tonos marrones",
+          "14": "Una persona abre la puerta de vidrio de Casa Tacay, entre muros de ladrillo claro y enredaderas"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida. Una casa familiar en plena naturaleza, rodeada de montañas verdes y con una tradición cafetera que viene desde 1932.",

@@ -779,13 +779,12 @@
           "08": "Pink begonia flowers up close",
           "09": "A rider heads towards a forest between grass taller than they are",
           "10": "Two riders on a forest road between tall, slender trees",
-          "11": "A smiling man stands barefoot in a mountain stream",
           "12": "A rider heads towards a forest between grass taller than they are",
-          "13": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
-          "14": "Two cyclists up close, behind them a red house with hanging flower baskets",
-          "15": "Pineapples and bananas hanging at a stall, the group taking a break behind",
-          "16": "Three riders roll downhill past a house with a blue balcony",
-          "17": "A hand opens a fiambre wrapped in leaves"
+          "18": "A chalkboard reading Café Bianchi with a drawing of a cat-shaped cup, the group taking a break behind",
+          "19": "Two reddish-brown howler monkeys sit on a branch in the green canopy",
+          "20": "An open fiambre on leaves with rice, meat and egg, a glass of juice beside it",
+          "21": "A forested mountain, in front of it a gravel road with a rider",
+          "22": "A rider passes through a village, a large cactus in the foreground"
         }
       },
       "volcan": {
@@ -846,8 +845,7 @@
         "images": {
           "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
           "03": "A tall palm against the evening sky, the sun setting behind the trees",
-          "04": "A mountain bike leaning on a bamboo railing by a pond",
-          "05": "Three riders on a gravel road in the evening light, red flowers in the foreground"
+          "06": "A green iguana with a striped tail basks on a gravel road"
         }
       }
     },
@@ -876,7 +874,8 @@
           "10": "Someone in a cap, with a yellow bucket, picks coffee cherries among dense bushes",
           "11": "The entrance to Casa Tacay under its tiled roof, a stone path leading through the tropical garden",
           "12": "A man stands smiling behind a long wooden table in the garden, laid out with brushes and paper",
-          "13": "Four people paint with coffee at a wooden table, colour swatches in shades of brown in front of them"
+          "13": "Four people paint with coffee at a wooden table, colour swatches in shades of brown in front of them",
+          "14": "Someone opens the glass door of Casa Tacay, with pale brick walls and climbing plants around it"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",

@@ -779,13 +779,12 @@
           "08": "Rosa Begonienblüten aus der Nähe",
           "09": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
           "10": "Zwei Radfahrende auf einem Waldweg zwischen hohen, schlanken Bäumen",
-          "11": "Ein Mann steht lachend barfuß in einem kalten Bergbach",
           "12": "Eine Person fährt zwischen mannshohem Gras auf einen Wald zu",
-          "13": "Eine Person in weißem Shirt fährt auf einem Schotterweg zwischen mannshohem Gras auf den Wald zu",
-          "14": "Zwei Radfahrer aus der Nähe, hinter ihnen ein rotes Haus mit Blumenampeln",
-          "15": "Ananas und Bananen hängen an einem Stand, dahinter macht die Gruppe Pause",
-          "16": "Drei Radfahrende rollen bergab, vorbei an einem Haus mit blauem Balkon",
-          "17": "Eine Hand öffnet ein in Blätter gewickeltes Fiambre"
+          "18": "Eine Tafel mit der Aufschrift Café Bianchi und einer gezeichneten Katzentasse, dahinter macht die Gruppe Pause",
+          "19": "Zwei rotbraune Brüllaffen sitzen auf einem Ast im grünen Blätterdach",
+          "20": "Ein geöffnetes Fiambre auf Blättern mit Reis, Fleisch und Ei, daneben ein Glas Saft",
+          "21": "Ein bewaldeter Berg, davor eine Schotterstraße mit einer Person auf dem Rad",
+          "22": "Eine Person fährt durch ein Dorf, vorn im Bild ein großer Kaktus"
         }
       },
       "volcan": {
@@ -846,8 +845,7 @@
         "images": {
           "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
           "03": "Eine hohe Palme vor dem Abendhimmel, hinter den Bäumen geht die Sonne unter",
-          "04": "Ein Mountainbike lehnt an einem Bambusgeländer vor einem Teich",
-          "05": "Drei Radfahrende auf einem Schotterweg im Abendlicht, vorn rote Blüten"
+          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg"
         }
       }
     },
@@ -876,7 +874,8 @@
           "10": "Eine Person mit Kappe und gelbem Eimer pflückt Kaffeekirschen zwischen dichten Sträuchern",
           "11": "Der Eingang der Casa Tacay mit Ziegeldach, davor ein Steinweg durch den tropischen Garten",
           "12": "Ein Mann steht lächelnd hinter einem langen Holztisch im Garten, gedeckt mit Pinseln und Papier",
-          "13": "Vier Menschen malen an einem Holztisch mit Kaffee, vor ihnen Farbproben in Brauntönen"
+          "13": "Vier Menschen malen an einem Holztisch mit Kaffee, vor ihnen Farbproben in Brauntönen",
+          "14": "Eine Person öffnet die Glastür der Casa Tacay, daneben helle Ziegelwände und Kletterpflanzen"
         },
         "paragraphs": [
           "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause. Ein Familienhaus mitten in der Natur, umgeben von den grünen Bergen und mit einer Kaffeetradition, die bis ins Jahr 1932 zurückreicht.",

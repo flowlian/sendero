@@ -40,11 +40,13 @@ export const accommodations: Accommodation[] = [
     anchor: 'casa-tacay',
     // The Café card in the grid leads here
     activitiesAnchor: CASA_TACAY_REST_DAY_ANCHOR,
-    // Picking coffee, the house and its garden, the coffee walk, then the painting workshop
+    // The entrance and the front door, picking coffee, the house, the coffee walk, then the painting workshop
     photos: [
+      { src: '/images/casa-tacay/11.webp', altKey: '11' },
+      { src: '/images/casa-tacay/14.webp', altKey: '14' },
       { src: '/images/casa-tacay/10.webp', altKey: '10' },
       { src: '/images/casa-tacay/01.webp' },
-      ...['11', '02', '04', '05', '08', '12', '13'].map((n) => ({
+      ...['02', '04', '05', '08', '12', '13'].map((n) => ({
         src: `/images/casa-tacay/${n}.webp`,
         altKey: n,
         // Keep the dog (02) and the hat (05) in the picture

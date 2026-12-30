@@ -52,17 +52,16 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('opens with the coffee picking, then the house and garden, and ends with the workshop, each with its own alt text', () => {
+  it('opens at the front door, ends with the workshop, and gives each photo its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });
     const photos = within(within(house).getByTestId('carousel')).getAllByRole('img');
-    expect(photos).toHaveLength(9);
-    expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/10.webp');
-    expect(photos[0]).toHaveAttribute('alt', `${casa}.photoAlts.10`);
-    expect(photos[1]).toHaveAttribute('alt', `${casa}.photoAlt`);
-    expect(photos.slice(2).map((p) => p.getAttribute('alt'))).toEqual(
-      ['11', '02', '04', '05', '08', '12', '13'].map((n) => `${casa}.photoAlts.${n}`)
-    );
+    expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/11.webp');
+    expect(photos.map((p) => p.getAttribute('alt'))).toEqual([
+      ...['11', '14', '10'].map((n) => `${casa}.photoAlts.${n}`),
+      `${casa}.photoAlt`,
+      ...['02', '04', '05', '08', '12', '13'].map((n) => `${casa}.photoAlts.${n}`),
+    ]);
   });
 
   it('shows the Casa Tacay photo and keeps the anchor the Café card leads to', () => {
