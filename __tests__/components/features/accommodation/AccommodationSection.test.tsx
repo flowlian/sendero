@@ -58,7 +58,7 @@ describe('AccommodationSection', () => {
     const photos = within(within(house).getByTestId('carousel')).getAllByRole('img');
     expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/11.webp');
     expect(photos.map((p) => p.getAttribute('alt'))).toEqual([
-      ...['11', '14', '10'].map((n) => `${casa}.photoAlts.${n}`),
+      ...['11', '14', '15', '10'].map((n) => `${casa}.photoAlts.${n}`),
       `${casa}.photoAlt`,
       ...['02', '04', '05', '08', '12', '13'].map((n) => `${casa}.photoAlts.${n}`),
     ]);
