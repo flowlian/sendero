@@ -52,7 +52,7 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('opens with the coffee picking, then the house and the Café photos, each with its own alt text', () => {
+  it('opens with the coffee picking, then the house and garden, and ends with the workshop, each with its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });
     const photos = within(within(house).getByTestId('carousel')).getAllByRole('img');
@@ -60,7 +60,9 @@ describe('AccommodationSection', () => {
     expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/10.webp');
     expect(photos[0]).toHaveAttribute('alt', `${casa}.photoAlts.10`);
     expect(photos[1]).toHaveAttribute('alt', `${casa}.photoAlt`);
-    expect(photos[2]).toHaveAttribute('alt', `${casa}.photoAlts.02`);
+    expect(photos.slice(2).map((p) => p.getAttribute('alt'))).toEqual(
+      ['11', '02', '04', '05', '08', '12', '13'].map((n) => `${casa}.photoAlts.${n}`)
+    );
   });
 
   it('shows the Casa Tacay photo and keeps the anchor the Café card leads to', () => {
@@ -72,8 +74,10 @@ describe('AccommodationSection', () => {
       within(row).getByRole('heading', { name: `${casa}.activities.${key}.title` }).closest('li') as HTMLElement;
     const yoga = tile('yoga').querySelector('img') as HTMLElement;
     expect(yoga).toHaveAttribute('src', '/images/casa-tacay/yoga-three.webp');
-    expect(yoga.parentElement).toHaveClass('rounded-full');
+    expect(yoga.parentElement).toHaveClass('aspect-square');
+    expect(yoga.parentElement).not.toHaveClass('rounded-full');
     expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-bag.webp');
+    expect(tile('painting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/painting.webp');
     expect(within(row).getByText(`${casa}.activities.birds.text`)).toBeInTheDocument();
   });
 });

@@ -6,7 +6,7 @@ import { accommodations, type Accommodation } from '@/lib/data/accommodations';
 
 /**
  * One house, built like a sendero block: the photos edge to edge on top, the section
- * heading and the text below, then its activities as round photos with a title and one sentence each.
+ * heading and the text below, then its activities as square photos with a title and one sentence each.
  */
 function House({ house }: { house: Accommodation }) {
   const tSection = useTranslations('accommodation');
@@ -62,7 +62,7 @@ function House({ house }: { house: Accommodation }) {
           {house.activities.map(({ key, photo, focus }) => (
             <li key={key} className="flex flex-col gap-4 text-center">
               {photo ? (
-                <div className="relative aspect-square w-full overflow-hidden rounded-full bg-gray-200">
+                <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
                   <Image
                     src={photo}
                     alt=""
@@ -75,7 +75,7 @@ function House({ house }: { house: Accommodation }) {
               ) : (
                 <div
                   aria-hidden="true"
-                  className="aspect-square w-full rounded-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
+                  className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
                 />
               )}
               <div>
