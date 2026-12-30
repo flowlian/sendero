@@ -17,6 +17,7 @@ import {
 const INSTAGRAM_HANDLE = '@sendero.bike.trails';
 const INSTAGRAM_URL = 'https://www.instagram.com/sendero.bike.trails/';
 
+/** The last step repeats the payment terms of the AGB (2.2, 2.3) and of the steps on /anfragen. */
 interface Copy {
   subject: string;
   preheader: string;
@@ -49,7 +50,7 @@ const content: Record<Locale, Copy> = {
         'Ich melde mich innerhalb der nächsten 48 Stunden und schicke Dir einen Kalendertermin.',
         'In einem kurzen Videocall besprechen wir Deine Erwartungen.',
         'Du bekommst Dein passendes Angebot mit allen Konditionen.',
-        'Sagst Du zu, bekommst Du Deine Reisebestätigung. Mit der Anzahlung oder dem vollen Betrag sicherst Du Dir dann Deinen Platz.',
+        'Sagst Du zu, bekommst Du Deine Reisebestätigung und unsere Bankdaten. Mit 30 % Anzahlung innerhalb von 7 Tagen sicherst Du Dir Deinen Platz, den Rest zahlst Du bis 30 Tage vor der Reise. Wenn Du möchtest, kannst Du auch alles auf einmal zahlen.',
       ],
     },
     instagram: 'Folge uns auf Instagram und bleib auf dem Laufenden.',
@@ -75,7 +76,7 @@ const content: Record<Locale, Copy> = {
         "I'll reply within the next 48 hours and send you a calendar invite.",
         'On a short video call, we talk about your expectations.',
         'You receive a quote that suits you, with all the terms.',
-        'If you say yes, you receive your booking confirmation. You then secure your place with the deposit or the full amount.',
+        'If you say yes, you receive your booking confirmation and our bank details. A 30% deposit within 7 days secures your place, and the rest is due 30 days before the trip. If you prefer, you can also pay everything at once.',
       ],
     },
     instagram: 'Follow us on Instagram to stay in the loop.',
@@ -101,7 +102,7 @@ const content: Record<Locale, Copy> = {
         'Te respondo en las próximas 48 horas y te envío una invitación de calendario.',
         'En una videollamada corta hablamos de tus expectativas.',
         'Recibes una propuesta a tu medida, con todas las condiciones.',
-        'Si dices que sí, recibes la confirmación del viaje. Luego aseguras tu lugar con el anticipo o el pago completo.',
+        'Si dices que sí, recibes la confirmación del viaje y nuestros datos bancarios. Con un anticipo del 30 % en los 7 días siguientes aseguras tu lugar, y el resto lo pagas a más tardar 30 días antes del viaje. Si prefieres, también puedes pagar todo de una vez.',
       ],
     },
     instagram: 'Síguenos en Instagram para estar al tanto.',

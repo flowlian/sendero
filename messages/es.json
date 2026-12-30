@@ -1184,7 +1184,7 @@
           },
           {
             "number": "2.2",
-            "text": "Una vez celebrado el contrato y recibido el certificado de protección, se debe pagar un anticipo del 20 % del precio del viaje dentro de un plazo de 7 días."
+            "text": "Una vez celebrado el contrato y recibido el certificado de protección, se debe pagar un anticipo del 30 % del precio del viaje dentro de un plazo de 7 días."
           },
           {
             "number": "2.3",
@@ -1623,7 +1623,7 @@
         },
         {
           "title": "Aseguras tu lugar",
-          "text": "Si dices que sí, recibes confirmación, certificado de protección por insolvencia y datos bancarios. Paga 20 % en 7 días, el resto 30 días antes."
+          "text": "Recibes confirmación, certificado de protección por insolvencia y datos bancarios. Paga 30 % en 7 días, el resto 30 días antes, o todo junto."
         }
       ]
     },
