@@ -1623,7 +1623,7 @@
         },
         {
           "title": "You reserve your place",
-          "text": "Once you say yes, we send your confirmation, insolvency certificate and bank details. You pay 20% within 7 days, the rest 30 days before the trip."
+          "text": "Once you say yes, you get your confirmation, insolvency protection certificate and bank details. Pay 20% within 7 days, the rest 30 days before."
         }
       ]
     },
@@ -1707,7 +1707,7 @@
     "success": {
       "eyebrow": "Request received",
       "title": "Thanks, {name}!",
-      "message": "I'm so glad you want to join. I'll get back to you personally within the next 48 hours to arrange a short video call – please also check your spam folder in case nothing arrives.",
+      "message": "I'm so glad you want to join. You'll get a confirmation by email in a moment – please also check your spam folder. Within the next 48 hours I'll reply to you personally and send you a calendar invite for a short video call.",
       "mailingList": "And I'll let you know as soon as new trips open for booking.",
       "closing": "See you on the trail."
     },

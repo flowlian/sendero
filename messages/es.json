@@ -1623,7 +1623,7 @@
         },
         {
           "title": "Aseguras tu lugar",
-          "text": "Cuando nos digas que sí, te enviamos confirmación, certificado de insolvencia y datos bancarios. Pagas 20 % en 7 días y el resto 30 días antes."
+          "text": "Si dices que sí, recibes confirmación, certificado de protección por insolvencia y datos bancarios. Paga 20 % en 7 días, el resto 30 días antes."
         }
       ]
     },
@@ -1707,7 +1707,7 @@
     "success": {
       "eyebrow": "Solicitud recibida",
       "title": "¡Gracias, {name}!",
-      "message": "Me alegra mucho que quieras venir. En las próximas 48 horas te escribo personalmente para acordar una videollamada corta – revisa también tu carpeta de spam por si no te llega nada.",
+      "message": "Me alegra mucho que quieras venir. En un momento te llega una confirmación por correo – revisa también tu carpeta de spam. En las próximas 48 horas te respondo y te envío una invitación de calendario para una videollamada corta.",
       "mailingList": "Y te aviso apenas haya nuevos viajes disponibles para reservar.",
       "closing": "Nos vemos en el sendero."
     },

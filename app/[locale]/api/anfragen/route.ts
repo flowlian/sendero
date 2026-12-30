@@ -3,6 +3,8 @@ import { Resend } from 'resend';
 import { validateBookingForm } from '@/lib/utils/bookingValidation';
 import { toSingleLine } from '@/lib/utils/validation';
 import { generateBookingEmail } from '@/lib/email/bookingEmail';
+import { generateBookingConfirmationEmail } from '@/lib/email/bookingConfirmationEmail';
+import { JULIAN_EMAIL, SENDER_NAME } from '@/lib/email/layout';
 import { addToMailingList } from '@/lib/mailingList';
 import { logEvent, emailDomain } from '@/lib/utils/log';
 import { isRateLimited } from '@/lib/utils/rateLimit';
@@ -10,6 +12,37 @@ import type { BookingFormData, Diet, ApiSuccessResponse, ApiErrorResponse } from
 
 // Initialize Resend only if API key is available
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+/** Confirmation to the visitor, with their dates and the next steps */
+async function sendConfirmation(formData: BookingFormData, locale: string, request_id: string) {
+  try {
+    if (!resend) throw new Error('resend_not_configured');
+    const { subject, html, text } = generateBookingConfirmationEmail(formData, locale);
+    const { error } = await resend.emails.send({
+      from: `${SENDER_NAME} <${JULIAN_EMAIL}>`,
+      to: formData.email,
+      replyTo: JULIAN_EMAIL,
+      subject,
+      html,
+      text,
+    });
+    if (error) throw new Error(error.message);
+  } catch (err) {
+    logEvent({ event: 'anfragen_confirmation', request_id, status: 'fail', error: err instanceof Error ? err.message : String(err) });
+  }
+}
+
+/** Mailing list opt-in */
+async function joinMailingList(email: string, request_id: string) {
+  try {
+    const result = await addToMailingList(email);
+    if (!result.ok) {
+      logEvent({ event: 'anfragen_mailing_list', request_id, status: 'fail', reason: result.reason, sheets_status: 'status' in result ? result.status : undefined });
+    }
+  } catch (err) {
+    logEvent({ event: 'anfragen_mailing_list', request_id, status: 'fail', error: err instanceof Error ? err.message : String(err) });
+  }
+}
 
 /**
  * POST /api/anfragen
@@ -103,19 +136,11 @@ export async function POST(
       return NextResponse.json(errorResponse, { status: 502 });
     }
 
-    // Mailing list opt-in — non-blocking, the request itself already reached Julian.
-    if (formData.mailingList) {
-      try {
-        const result = await addToMailingList(formData.email);
-        if (!result.ok) {
-          logEvent({ event: 'anfragen_mailing_list', request_id, status: 'fail', reason: result.reason, sheets_status: 'status' in result ? result.status : undefined });
-        }
-      } catch (listError) {
-        logEvent({ event: 'anfragen_mailing_list', request_id, status: 'fail', error: listError instanceof Error ? listError.message : String(listError) });
-      }
-    }
-
-    // TODO: auto-reply to the requester from Julian's address (first-person copy to be written separately).
+    // The request already reached Julian, so neither of these can fail it: problems are only logged.
+    await Promise.all([
+      sendConfirmation(formData, locale, request_id),
+      formData.mailingList ? joinMailingList(formData.email, request_id) : null,
+    ]);
 
     logEvent({
       event,

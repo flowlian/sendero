@@ -59,7 +59,6 @@ describe('POST /api/anfragen', () => {
     const response = await post(validPayload);
 
     expect(response.status).toBe(201);
-    expect(mockEmailSend).toHaveBeenCalledTimes(1);
 
     const email = mockEmailSend.mock.calls[0][0];
     expect(email.to).toBe('julian@senderobiketrails.com');
@@ -120,6 +119,36 @@ describe('POST /api/anfragen', () => {
     expect(mockEmailSend).not.toHaveBeenCalled();
   });
 
+  describe('confirmation to the visitor', () => {
+    it('goes out after the email to Julian, without the free-text message', async () => {
+      await post(validPayload);
+
+      expect(mockEmailSend).toHaveBeenCalledTimes(2);
+      const email = mockEmailSend.mock.calls[1][0];
+      expect(email.from).toBe('Julian · sendero bike trails <julian@senderobiketrails.com>');
+      expect(email.to).toBe('anna@example.de');
+      expect(email.replyTo).toBe('julian@senderobiketrails.com');
+      expect(email.subject).toBe('Deine Anfrage ist angekommen');
+      expect(email.text).toContain('Hola Anna,');
+      expect(email.html + email.text).not.toContain('Panela');
+    });
+
+    it('does not fail the request when it cannot be sent', async () => {
+      mockEmailSend
+        .mockResolvedValueOnce({ data: { id: 'julian' }, error: null })
+        .mockResolvedValueOnce({ data: null, error: { message: 'quota' } });
+
+      expect((await post(validPayload)).status).toBe(201);
+    });
+
+    it('is not sent when the email to Julian fails', async () => {
+      mockEmailSend.mockResolvedValueOnce({ data: null, error: { message: 'quota' } });
+      await post(validPayload);
+
+      expect(mockEmailSend).toHaveBeenCalledTimes(1);
+    });
+  });
+
   describe('mailing list opt-in', () => {
     const webhookUrl = 'https://script.google.com/test-webhook';
 
@@ -161,7 +190,7 @@ describe('POST /api/anfragen', () => {
       const response = await post(validPayload);
 
       expect(response.status).toBe(201);
-      expect(mockEmailSend).toHaveBeenCalledTimes(1);
+      expect(mockEmailSend).toHaveBeenCalledTimes(2);
     });
   });
 
@@ -216,7 +245,7 @@ describe('POST /api/anfragen', () => {
 
     for (let i = 0; i < 5; i++) expect((await send()).status).toBe(201);
     expect((await send()).status).toBe(429);
-    expect(mockEmailSend).toHaveBeenCalledTimes(5);
+    expect(mockEmailSend).toHaveBeenCalledTimes(10); // two emails per request
   });
 });
 

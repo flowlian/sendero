@@ -1623,7 +1623,7 @@
         },
         {
           "title": "Du sicherst Dir Deinen Platz",
-          "text": "Nach Deiner Zusage schicken wir Dir Bestätigung, Sicherungsschein und Bankdaten. 20 % zahlst Du in 7 Tagen an, den Rest 30 Tage vor der Reise."
+          "text": "Nach Deiner Zusage bekommst Du Bestätigung, Sicherungsschein und unsere Bankdaten. 20 % zahlst Du in 7 Tagen an, den Rest 30 Tage vor der Reise."
         }
       ]
     },
@@ -1707,7 +1707,7 @@
     "success": {
       "eyebrow": "Anfrage erhalten",
       "title": "Danke, {name}!",
-      "message": "Ich freue mich, dass Du dabei sein möchtest. In den nächsten 48 Stunden melde ich mich persönlich bei Dir, um einen kurzen Videocall zu verabreden – schau auch kurz in Deinen Spam-Ordner, falls nichts ankommt.",
+      "message": "Ich freue mich, dass Du dabei sein möchtest. Gleich bekommst Du eine Bestätigung per E-Mail – schau auch kurz in Deinen Spam-Ordner. Innerhalb der nächsten 48 Stunden melde ich mich bei Dir und schicke Dir einen Kalendertermin für einen kurzen Videocall.",
       "mailingList": "Und sobald neue Reisen buchbar sind, sage ich Dir Bescheid.",
       "closing": "Bis bald auf dem Trail."
     },
