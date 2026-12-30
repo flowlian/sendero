@@ -4,6 +4,7 @@ import { validateWaitlistForm } from '@/lib/utils/validation';
 import { logEvent, emailDomain } from '@/lib/utils/log';
 import { isRateLimited } from '@/lib/utils/rateLimit';
 import { generateWaitlistEmail } from '@/lib/email/waitlistEmail';
+import { JULIAN_EMAIL, SENDER_NAME } from '@/lib/email/layout';
 import { addToMailingList } from '@/lib/mailingList';
 import type { WaitlistFormData, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
 
@@ -77,9 +78,12 @@ export async function POST(
     try {
       if (!resend) throw new Error('resend_not_configured');
       const emailContent = generateWaitlistEmail(locale);
+      const fromEmail = process.env.RESEND_FROM_EMAIL || JULIAN_EMAIL;
       const { error } = await resend.emails.send({
-        from: process.env.RESEND_FROM_EMAIL ?? 'julian@senderobiketrails.com',
+        from: fromEmail.includes('<') ? fromEmail : `${SENDER_NAME} <${fromEmail}>`,
         to: formData.email.toLowerCase().trim(),
+        replyTo: JULIAN_EMAIL,
+        headers: { 'List-Unsubscribe': `<mailto:${JULIAN_EMAIL}?subject=Abmelden>` },
         subject: emailContent.subject,
         html: emailContent.html,
         text: emailContent.text,

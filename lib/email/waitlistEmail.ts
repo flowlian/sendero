@@ -1,69 +1,84 @@
 import type { Locale } from '@/lib/i18n/config';
+import { localizedUrl } from '@/lib/seo/canonical';
+import { button, escapeHtml, paragraph, renderLayout, resolveEmailLocale, textFooter, type EmailContent } from './layout';
 
-interface WaitlistEmailContent {
+interface Copy {
   subject: string;
-  html: string;
-  text: string;
+  preheader: string;
+  greeting: string;
+  paragraphs: string[];
+  cta: string;
+  signOff: string;
+  unsubscribe: string;
 }
 
-const content: Record<Locale, WaitlistEmailContent> = {
-  en: {
-    subject: 'Welcome to the Sendero Bike Trails waitlist!',
-    html: `
-      <h2>You're on the list!</h2>
-      <p>Thanks for joining the <strong>Sendero Bike Trails</strong> waitlist. We'll be in touch as soon as our first tours are ready to book.</p>
-      <p>Get ready — adventure in Colombia's Coffee Region is on its way.</p>
-      <br/>
-      <p>— Julián</p>
-    `,
-    text: `You're on the list!
-
-Thanks for joining the Sendero Bike Trails waitlist. We'll be in touch as soon as our first tours are ready to book.
-
-Get ready — adventure in Colombia's Coffee Region is on its way.
-
-— Julián`,
-  },
+const content: Record<Locale, Copy> = {
   de: {
-    subject: 'Willkommen auf der Warteliste von Sendero Bike Trails!',
-    html: `
-      <h2>Du stehst auf der Liste!</h2>
-      <p>Danke, dass Du Dich auf die Warteliste von <strong>Sendero Bike Trails</strong> eingetragen hast. Wir melden uns, sobald unsere ersten Touren buchbar sind.</p>
-      <p>Mach Dich bereit — das Abenteuer in Kolumbiens Kaffeeregion steht bevor.</p>
-      <br/>
-      <p>— Julián</p>
-    `,
-    text: `Du stehst auf der Liste!
-
-Danke, dass Du Dich auf die Warteliste von Sendero Bike Trails eingetragen hast. Wir melden uns, sobald unsere ersten Touren buchbar sind.
-
-Mach Dich bereit — das Abenteuer in Kolumbiens Kaffeeregion steht bevor.
-
-— Julián`,
+    subject: 'Schön, dass Du dabei bist',
+    preheader: 'Sobald neue Reisen buchbar sind, schreiben wir Dir.',
+    greeting: 'Hola!',
+    paragraphs: [
+      'Danke, dass Du Dich eingetragen hast. Sobald neue Reisen buchbar sind, schreiben wir Dir.',
+      'Bis dahin kannst Du Dir die Senderos schon ansehen: alte Pfade durch die kolumbianischen Anden, neun Tage, in einer kleinen Gruppe und in Deinem Tempo.',
+    ],
+    cta: 'Senderos und Termine ansehen',
+    signOff: 'Bis bald',
+    unsubscribe: 'Du möchtest keine Nachrichten mehr? Antworte mit „Abmelden“, und wir nehmen Dich von der Liste.',
+  },
+  en: {
+    subject: 'Good to have you with us',
+    preheader: "As soon as new trips can be booked, we'll write to you.",
+    greeting: 'Hola!',
+    paragraphs: [
+      "Thank you for signing up. As soon as new trips can be booked, we'll write to you.",
+      'Until then, have a look at the senderos: old paths through the Colombian Andes, nine days, in a small group and at your own pace.',
+    ],
+    cta: 'See the senderos and dates',
+    signOff: 'See you soon',
+    unsubscribe: "No more messages? Reply with “Unsubscribe” and we'll take you off the list.",
   },
   es: {
-    subject: '¡Bienvenido a la lista de espera de Sendero Bike Trails!',
-    html: `
-      <h2>¡Ya estás en la lista!</h2>
-      <p>Gracias por unirte a la lista de espera de <strong>Sendero Bike Trails</strong>. Te contactaremos en cuanto nuestros primeros tours estén listos para reservar.</p>
-      <p>Prepárate — la aventura en la Región Cafetera de Colombia está en camino.</p>
-      <br/>
-      <p>— Julián</p>
-    `,
-    text: `¡Ya estás en la lista!
-
-Gracias por unirte a la lista de espera de Sendero Bike Trails. Te contactaremos en cuanto nuestros primeros tours estén listos para reservar.
-
-Prepárate — la aventura en la Región Cafetera de Colombia está en camino.
-
-— Julián`,
+    subject: 'Qué bueno tenerte aquí',
+    preheader: 'Apenas se puedan reservar nuevos viajes, te escribimos.',
+    greeting: '¡Hola!',
+    paragraphs: [
+      'Gracias por inscribirte. Apenas se puedan reservar nuevos viajes, te escribimos.',
+      'Mientras tanto, puedes conocer los senderos: caminos antiguos por los Andes colombianos, nueve días, en un grupo pequeño y a tu ritmo.',
+    ],
+    cta: 'Ver senderos y fechas',
+    signOff: 'Nos vemos pronto,',
+    unsubscribe: '¿No quieres más mensajes? Responde “Cancelar” y te sacamos de la lista.',
   },
 };
 
 /**
- * Generates the waitlist confirmation email content for a given locale,
+ * Generates the mailing list confirmation email for a given locale,
  * falling back to English for unrecognized locales.
  */
-export function generateWaitlistEmail(locale: string): WaitlistEmailContent {
-  return content[locale as Locale] ?? content.en;
+export function generateWaitlistEmail(requestedLocale: string): EmailContent {
+  const locale = resolveEmailLocale(requestedLocale);
+  const copy = content[locale];
+  const homeUrl = localizedUrl(locale);
+
+  return {
+    subject: copy.subject,
+    html: renderLayout({
+      locale,
+      title: copy.subject,
+      preheader: copy.preheader,
+      signOff: copy.signOff,
+      footerNote: copy.unsubscribe,
+      body: [
+        ...[copy.greeting, ...copy.paragraphs].map((p) => paragraph(escapeHtml(p))),
+        button(copy.cta, homeUrl),
+      ].join('\n'),
+    }),
+    text: [
+      copy.greeting,
+      ...copy.paragraphs,
+      `${copy.cta}: ${homeUrl}`,
+      `${copy.signOff}\nJulian`,
+      textFooter(locale, copy.unsubscribe),
+    ].join('\n\n'),
+  };
 }

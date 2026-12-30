@@ -1732,7 +1732,7 @@
     "success": {
       "eyebrow": "Request received",
       "title": "Thanks, {name}!",
-      "message": "I'm so glad you want to join. I'll get back to you personally within the next 48 hours to arrange a short video call – please also check your spam folder in case nothing arrives.",
+      "message": "I'm so glad you want to join. You'll get a confirmation by email in a moment – please also check your spam folder. Within the next 48 hours I'll reply to you personally and send you a calendar invite for a short video call.",
       "mailingList": "And I'll let you know as soon as new trips open for booking.",
       "closing": "See you on the trail."
     },
