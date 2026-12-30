@@ -58,6 +58,19 @@ describe('SenderoCarousel', () => {
     expect(live).toHaveTextContent('Foto 1 von 3');
   });
 
+  it('hides the arrows on phones', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    expect(screen.getByRole('button', { name: 'Vorheriges Foto' })).toHaveClass('max-md:hidden');
+    expect(screen.getByRole('button', { name: 'Nächstes Foto' })).toHaveClass('max-md:hidden');
+  });
+
+  it('keeps the chosen part of a cropped photo', () => {
+    const cropped = [{ ...images[0], focus: 'bottom' as const, focusX: '20%' as const }, images[1]];
+    render(<SenderoCarousel images={cropped} name="Sendero del Tigre" labels={labels} />);
+    expect(screen.getByAltText('Monstera am Weg').style.objectPosition).toBe('20% bottom');
+    expect(screen.getAllByAltText('Finca Ganday')[0].style.objectPosition).toBe('center center');
+  });
+
   it('swipes with a horizontal drag', () => {
     render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
     const region = screen.getByRole('region', { name: 'Sendero del Tigre' });

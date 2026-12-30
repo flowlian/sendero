@@ -18,9 +18,10 @@ function House({ house }: { house: Accommodation }) {
   return (
     <article id={house.anchor} aria-label={t('name')} className="scroll-mt-(--header-height)">
       <SenderoCarousel
-        images={house.photos.map(({ src, altKey, focus }) => ({
+        images={house.photos.map(({ src, altKey, focus, focusX }) => ({
           src,
           focus,
+          focusX,
           alt: altKey ? t(`photoAlts.${altKey}`) : t('photoAlt'),
         }))}
         name={t('name')}
@@ -32,7 +33,7 @@ function House({ house }: { house: Accommodation }) {
           next: tCarousel('next'),
           position: tCarousel('position', { n: '{n}', total: '{total}' }),
         }}
-        className="aspect-[3/2] w-full md:aspect-[2/1]"
+        className="aspect-[4/5] w-full md:aspect-[2/1]"
       />
 
       <Container>

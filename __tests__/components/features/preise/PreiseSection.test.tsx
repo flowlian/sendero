@@ -59,7 +59,7 @@ describe('PreiseSection', () => {
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('img')).not.toBeInTheDocument();
     expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
-    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag')).toBeInTheDocument();
+    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag')).toBeInTheDocument();
     expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
     expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
     expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
@@ -67,24 +67,23 @@ describe('PreiseSection', () => {
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
   });
 
-  it('lists the dates by season as plain ranges with a "Anfragen" link carrying the date', () => {
+  it('lists the dates by season as cards, each a link carrying the date', () => {
     render(<PreiseSection />);
     const spring = screen.getByRole('heading', { name: 'Frühling' }).parentElement?.nextElementSibling as HTMLElement;
     const autumn = screen.getByRole('heading', { name: 'Herbst' }).parentElement?.nextElementSibling as HTMLElement;
     expect(within(spring).getAllByRole('listitem')).toHaveLength(4);
     expect(within(autumn).getAllByRole('listitem')).toHaveLength(3);
     const first = within(spring).getAllByRole('listitem')[0];
-    expect(within(first).getByText('22.04.2027 – 30.04.2027')).toBeInTheDocument();
+    expect(within(first).getByText('22.04. – 30.04.2027')).toBeInTheDocument();
     expect(first).not.toHaveTextContent(/vom|bis/);
     const link = within(first).getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' });
     expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22');
-    expect(link).toHaveTextContent('Anfragen');
   });
 
   it('shows a status only when places are few or sold out, and no link when sold out', () => {
     render(<PreiseSection />);
     expect(screen.queryByText('freie Plätze')).not.toBeInTheDocument();
-    expect(screen.getByText('Wenige Plätze')).toHaveClass('text-secondary-oro-600');
+    expect(screen.getByText('Wenige Plätze')).toHaveClass('text-secondary-oro-700');
     const soldOut = screen.getByText('Ausgebucht').closest('li') as HTMLElement;
     expect(within(soldOut).queryByRole('link')).not.toBeInTheDocument();
   });
@@ -125,14 +124,14 @@ describe('PreiseSection', () => {
   it('shows included, not included and the add-ons as bullet lists, then the video instead of a photo grid', () => {
     const { container } = render(<PreiseSection />);
     const video = screen.getByTestId('preise-video');
-    const included = screen.getByRole('heading', { name: 'Das ist inklusive' });
+    const included = screen.getByRole('heading', { name: 'Das ist dabei' });
     expect(included.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('Flüge nach und von Pereira').closest('ul')).not.toHaveClass('text-gray-700');
     expect(container.querySelectorAll('li.aspect-square')).toHaveLength(0);
     // Only the poster until the band is near: the video must not load with the page
     expect(container.querySelector('video')).toBeNull();
     expect(screen.getByText('Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
-    expect(screen.getByText('Ausgewählte Mahlzeiten: 6 Abendessen und 5 Mittagessen')).toBeInTheDocument();
+    expect(screen.getByText('6 Abendessen und 5 Mittagessen')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
     expect(groups.map((g) => g.textContent)).toEqual([
@@ -141,16 +140,16 @@ describe('PreiseSection', () => {
       'Erlebnisse & Kultur',
     ]);
     groups.forEach((g) => expect(g).toHaveClass('text-lava'));
-    expect(screen.getByText('Vegane und glutenfreie Verpflegung nach Absprache')).toBeInTheDocument();
+    expect(screen.getByText('Auf Wunsch vegan oder glutenfrei')).toBeInTheDocument();
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
-    expect(screen.getByText('Auslandsreisekrankenversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
-    const addons = screen.getByRole('heading', { name: 'Extras nach Absprache' }).nextElementSibling as HTMLElement;
+    expect(screen.getByText('Auslandsreisekrankenversicherung (brauchst Du für die Reise)').closest('ul')).toHaveClass('list-disc');
+    const addons = screen.getByRole('heading', { name: 'Extras, die Du dazubuchen kannst' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
     expect(within(addons).getByText('Yoga & Atemarbeit')).toBeInTheDocument();
-    expect(addons.textContent).not.toMatch(/€|XX/);
-    expect(screen.getByText(/optional und gegen Aufpreis/)).toBeInTheDocument();
+    // Only the single room has a public price; the prices of the other extras follow
+    const priced = within(addons).getAllByRole('listitem').filter((li) => /€|XX|\d/.test(li.textContent ?? ''));
+    expect(priced.map((li) => li.textContent)).toEqual(['Einzelzimmer (+280 €, je nach Verfügbarkeit)']);
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Einzelzimmer')).toBeInTheDocument();
   });
 });

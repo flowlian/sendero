@@ -2,13 +2,13 @@
   "header": {
     "skipToContent": "Saltar al contenido",
     "logoAlt": "Logo de Sendero",
-    "brandName": "Sendero Bike Trails",
-    "ariaLabel": "Inicio de Sendero Bike Trails",
+    "brandName": "sendero bike trails",
+    "ariaLabel": "Inicio de sendero bike trails",
     "nav": {
       "about": "Acerca de",
       "howItWorks": "Cómo Funciona",
       "trails": "Senderos",
-      "buchen": "Solicitar",
+      "buchen": "Quiero ir",
       "senderos": "Las rutas",
       "preise": "Fechas y precios"
     },
@@ -134,7 +134,7 @@
   },
   "waitlist": {
     "heading": "¡Mantente al Día!",
-    "description": "Sé el primero en saber cuándo abrimos los tours. Sin spam, solo aventura.",
+    "description": "Sé el primero en saber cuándo abrimos los viajes. Sin spam, solo aventura.",
     "becomeAPioneer": "Únete",
     "nextDate": "",
     "nextDateLabel": "",
@@ -145,7 +145,7 @@
   "nextTrips": {
     "heading": "Tu próximo viaje",
     "continuesText": "Siete fechas en primavera y otoño de 2027 te esperan.",
-    "requestCta": "Solicitar viaje",
+    "requestCta": "Quiero ir",
     "waitlistCta": "Mantenerme informado"
   },
   "form": {
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "¡Estás en la Lista!",
-    "message": "Gracias por unirte a la lista de espera de Sendero Bike Trails. Te contactaremos cuando los tours abran con acceso anticipado exclusivo para miembros de la lista de espera.",
+    "message": "Gracias por unirte a la lista de espera de sendero bike trails. Te contactaremos cuando los tours abran con acceso anticipado exclusivo para miembros de la lista de espera.",
     "whatHappensNext": {
       "heading": "¿Qué sigue?",
       "steps": {
@@ -265,14 +265,14 @@
         "twitter": "Twitter",
         "facebook": "Facebook"
       },
-      "shareText": "¡Mira Sendero Bike Trails - vacaciones ciclistas curadas en los Andes colombianos. Sumérgete en las montañas!"
+      "shareText": "¡Mira sendero bike trails - vacaciones ciclistas curadas en los Andes colombianos. Sumérgete en las montañas!"
     },
     "backToHome": "Volver al Inicio"
   },
   "contactPage": {
     "title": "Contacto",
     "subtitle": "Ponte en Contacto",
-    "description": "¿Tienes preguntas sobre nuestros tours? ¡Estamos aquí para ayudarte!",
+    "description": "¿Tienes preguntas sobre nuestras rutas? ¡Estamos aquí para ayudarte!",
     "contactInfo": {
       "heading": "Información de Contacto",
       "email": {
@@ -305,8 +305,8 @@
       },
       "subjects": {
         "general": "Consulta General",
-        "tour": "Pregunta sobre Tours",
-        "custom": "Solicitud de Tour Personalizado",
+        "tour": "Pregunta sobre las rutas",
+        "custom": "Planear mi propio viaje",
         "feedback": "Comentarios"
       },
       "buttons": {
@@ -322,7 +322,7 @@
       "text": "¿Buscas respuestas rápidas?",
       "linkText": "Consulta nuestro FAQ"
     },
-    "whatsappMessage": "¡Hola! Me interesa saber más sobre los senderos de bicicleta de Sendero."
+    "whatsappMessage": "¡Hola! Me interesan los viajes de sendero bike trails."
   },
   "faqPage": {
     "title": "Preguntas Frecuentes",
@@ -338,7 +338,7 @@
       "tryDifferent": "Intente buscar con otras palabras clave"
     },
     "metadata": {
-      "title": "FAQ - Sendero Bike Trails",
+      "title": "FAQ - sendero bike trails",
       "description": "Respuestas a preguntas comunes sobre nuestros tours de ciclismo para principiantes en la Región Cafetera de Colombia. Seguridad, clima, nivel físico y más."
     },
     "sections": {
@@ -481,7 +481,7 @@
     "sectionsCount": "{{count}} secciones con {{questionCount}} preguntas"
   },
   "aboutPage": {
-    "title": "Acerca de Sendero Bike Trails",
+    "title": "Acerca de sendero bike trails",
     "description": "Conoce nuestra misión de ofrecer tours de bicicleta sostenibles y para principiantes en la Región Cafetera de Colombia.",
     "heading": "[PLACEHOLDER] Sobre Nosotros",
     "subtitle": "[TODO: Agregar contenido] Descubre la historia detrás de Sendero y nuestro compromiso con el turismo sostenible en la hermosa Región Cafetera de Colombia.",
@@ -743,7 +743,9 @@
           "21": "Cuatro ciclistas detrás de una hilera de palmas altas, con ganado pastando al lado",
           "22": "Una señora levanta la tapa de una olla grande sobre el fogón de leña, entre el vapor",
           "23": "Tres personas toman sopa en una mesa, sobre ellas cuelga un racimo de plátanos",
-          "24": "Dos personas sonríen en hamacas, debajo hay un perro"
+          "24": "Dos personas sonríen en hamacas, debajo hay un perro",
+          "25": "Una señora con delantal sonríe a la cámara, detrás un fogón de ladrillo con ollas",
+          "26": "Una mujer ríe entre hojas gigantes junto a una flor de plátano mientras un hombre le toma una foto"
         }
       },
       "cacao": {
@@ -762,7 +764,8 @@
           "10": "Pasta oscura de cacao saliendo de un molino de mano",
           "11": "Chocolate hecho a mano con almendras sobre una hoja verde",
           "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo",
-          "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista"
+          "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista",
+          "14": "Un hombre con gorra sonríe mientras prueba un trozo de cacao"
         }
       },
       "agua": {
@@ -786,7 +789,8 @@
           "21": "Una montaña cubierta de bosque y delante un camino destapado con una persona en bicicleta",
           "22": "Una persona pasa en bicicleta por un pueblo, en primer plano un cactus grande",
           "23": "Una persona de camiseta blanca avanza hacia el bosque por un camino destapado entre pastos altos",
-          "24": "Tres ciclistas hacen una parada frente a una casa amarilla con toldo azul, uno señala el camino"
+          "24": "Tres ciclistas hacen una parada frente a una casa amarilla con toldo azul, uno señala el camino",
+          "25": "Unas manos sostienen fiambres envueltos en hojas sobre una bandeja blanca"
         }
       },
       "volcan": {
@@ -878,7 +882,12 @@
           "12": "Un hombre sonríe detrás de una mesa larga de madera en el jardín, lista con pinceles y papel",
           "13": "Cuatro personas pintan con café en una mesa de madera, con muestras de tonos marrones",
           "14": "Una persona abre la puerta de vidrio de Casa Tacay, entre muros de ladrillo claro y enredaderas",
-          "15": "Una habitación con dos camas, tejidos rojos, puertas altas de madera y dos retratos pintados en la pared de ladrillo blanco"
+          "15": "Una habitación con dos camas, tejidos rojos, puertas altas de madera y dos retratos pintados en la pared de ladrillo blanco",
+          "16": "Una mujer sonriente sentada en una terraza de madera junto a un perro grande blanco y negro",
+          "17": "Un hombre con botas de caucho camina por la entrada, en primer plano varias bicicletas en la parte trasera de un carro",
+          "18": "Una terraza cubierta con mecedoras, una mesa larga de madera y un plato con frutas naranjas, al lado el jardín",
+          "19": "Una sala con sofá magenta, sillones grises y un piano de cola, rodeada de ventanales al jardín",
+          "20": "Un hombre de sombrero blanco y camiseta coral mira el valle entre los cafetos, a su lado una persona con el celular"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida. Una casa familiar en plena naturaleza, rodeada de montañas verdes y con una tradición cafetera que viene desde 1932.",
@@ -916,7 +925,7 @@
       "price": "desde 3.890 € por persona",
       "sevenDay": "También es posible en 7 días.",
       "privateTitle": "Viajes privados",
-      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año. A partir de 5 personas, tu grupo tiene un precio especial con descuento."
+      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año. Desde 5 personas, a tu grupo le sale mejor el precio."
     },
     "dates": {
       "heading": "Fechas 2027",
@@ -927,8 +936,8 @@
         "few": "Pocos cupos",
         "soldOut": "Agotado"
       },
-      "request": "Solicitar",
-      "requestLabel": "Solicitar {range}",
+      "request": "Quiero ir",
+      "requestLabel": "Quiero ir: {range}",
       "view": {
         "list": "Lista",
         "calendar": "Calendario"
@@ -946,9 +955,9 @@
           "title": "Bici y movilidad",
           "items": [
             "Bicicleta de montaña equipada y equipo de bici",
-            "Acompañamiento en varios idiomas (DE, EN, ES)",
+            "Te acompañamos en alemán, inglés y español",
             "Traslados al aeropuerto desde y hasta Pereira",
-            "Traslados y soporte técnico de bici en el camino",
+            "Traslados en la zona y ayuda técnica con la bici",
             "Casco y bolso de manubrio",
             "Bebidas y snacks durante las rodadas"
           ]
@@ -958,8 +967,8 @@
           "items": [
             "Habitación doble con baño privado",
             "Desayuno diario",
-            "Comidas seleccionadas: 6 cenas y 5 almuerzos",
-            "Comida vegana y sin gluten, previo acuerdo",
+            "6 cenas y 5 almuerzos",
+            "Opción vegana o sin gluten, si nos avisas antes",
             "Wifi",
             "Servicio de lavandería"
           ]
@@ -976,26 +985,24 @@
       ]
     },
     "excluded": {
-      "heading": "No incluye",
+      "heading": "Qué no incluye",
       "items": [
         "Vuelos hacia y desde Pereira",
-        "Seguro médico de viaje internacional (obligatorio)",
-        "Comidas y bebidas no mencionadas",
+        "Seguro médico de viaje (lo necesitas para venir)",
+        "Las demás comidas y bebidas, también las alcohólicas",
         "Gastos personales",
-        "Planeación individual del viaje antes y después",
-        "Bebidas alcohólicas"
+        "Planeación individual del viaje antes y después"
       ]
     },
     "addons": {
-      "heading": "Extras, a convenir",
+      "heading": "Extras que puedes sumar a tu viaje",
       "items": [
         "Yoga y respiración",
         "Cata de café",
         "Taller de pintura con café",
         "Avistamiento de aves",
-        "Habitación individual"
-      ],
-      "note": "Todos los extras son opcionales y tienen un costo adicional. Con gusto te damos los precios si nos preguntas."
+        "Habitación individual (+280 €, según disponibilidad)"
+      ]
     }
   },
   "tripFaq": {
@@ -1036,7 +1043,7 @@
           {
             "question": "¿Y si algo no sale según el plan?",
             "paragraphs": [
-              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si el clima u otras circunstancias no permiten una ruta, tenemos una alternativa lista."
+              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si el clima no ayuda o se presenta algo, tenemos otros buenos planes para el día."
             ]
           },
           {
@@ -1066,13 +1073,13 @@
           {
             "question": "¿Qué seguro necesito?",
             "paragraphs": [
-              "El seguro médico de viaje es obligatorio para participar. Lo contratas por tu cuenta y nos envías el comprobante a más tardar 14 días antes del inicio del viaje."
+              "Necesitas un seguro médico de viaje; sin él, lamentablemente no puedes venir. Lo contratas tú y nos envías el comprobante hasta 14 días antes del viaje."
             ]
           },
           {
             "question": "¿Qué llevo?",
             "paragraphs": [
-              "Lo importante: zapatos cerrados con buen agarre, guantes de ciclismo, pantaloneta con badana, una chaqueta liviana para la lluvia y algo abrigado para la noche. La bici y el casco los ponemos nosotros. La lista completa te llega después de reservar."
+              "Lo importante: zapatos cerrados con buen agarre, guantes de ciclismo, pantaloneta con badana, una chaqueta liviana para la lluvia y algo abrigado para la noche. La bici y el casco los ponemos nosotros. Después de reservar te mandamos la lista completa."
             ]
           }
         ]
@@ -1601,7 +1608,7 @@
     "ariaLabel": "Configuración de cookies"
   },
   "anfragenPage": {
-    "title": "Solicita tu viaje",
+    "title": "Planea tu viaje",
     "description": "Cuéntame de ti y del viaje que tienes en mente – planeo contigo, de forma personal, tu viaje en bicicleta de montaña por los Andes colombianos.",
     "hero": {
       "title": "Algunos viajes encuentran a su gente. Este ya te encontró a ti."
@@ -1631,7 +1638,7 @@
         },
         {
           "title": "Aseguras tu lugar",
-          "text": "Cuando nos dices que sí, te enviamos confirmación, certificado de protección y datos de pago. Así tu reserva queda confirmada."
+          "text": "Cuando nos dices que sí, te enviamos confirmación, certificado de protección y datos de pago. Con eso tu reserva es en firme."
         }
       ]
     },
@@ -1658,7 +1665,6 @@
         "travelersRequired": "Por favor dinos cuántas personas son."
       },
       "hints": {
-        "months": "Cada viaje dura nueve días, de jueves a viernes.",
         "travelers": "¿Viajas solo? Con mucho gusto – pronto serás parte del grupo.",
         "level": "¿No estás seguro? Déjalo abierto – lo descubrimos juntos.",
         "diet": "Las alergias e intolerancias las hablamos contigo antes del viaje."
@@ -1710,7 +1716,11 @@
         "text": "Solo uso tus datos para responderte y planear tu viaje.",
         "privacy": "Privacidad"
       },
-      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>."
+      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>.",
+      "climateTip": {
+        "title": "Aquí es primavera todo el año",
+        "text": "En la montaña hace casi siempre entre 16 y 24 °C, vengas en el mes que vengas."
+      }
     },
     "success": {
       "eyebrow": "Solicitud recibida",

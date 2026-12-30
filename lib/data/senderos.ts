@@ -16,6 +16,8 @@
  * as in the komoot link.
  */
 
+import { colors, landscape } from '@/lib/design-tokens/colors';
+
 export type SenderoDifficulty = 'easy' | 'moderate' | 'hard';
 
 export interface SenderoImage {
@@ -24,6 +26,8 @@ export interface SenderoImage {
   altKey?: string;
   /** Part the 2:1 crop keeps: an edge or a height in %; default: centre */
   focus?: 'top' | 'bottom' | `${number}%`;
+  /** Part the 4:5 phone crop keeps, from left (0%) to right (100%); default: centre */
+  focusX?: `${number}%`;
 }
 
 export interface SenderoFigures {
@@ -37,6 +41,8 @@ export interface Sendero {
   key: string;
   /** URL hash of the detail block: `#sendero-<key>` */
   anchor: string;
+  /** Its own colour: name, route line, profile and icons in the detail block */
+  color: string;
   /** Card photo in the grid */
   cardImage: string;
   /** Card photo focus point (CSS background-position) */
@@ -48,7 +54,7 @@ export interface Sendero {
   /** Explicit values that win over the GPX */
   overrides?: SenderoFigures;
   difficulty: SenderoDifficulty;
-  /** Carousel photos for the detail block, in order; never the card photo */
+  /** Carousel photos for the detail block, in the order the copy tells the day; never the card photo */
   images: SenderoImage[];
   /** Named together with the start ("Start · Casa Tacay"), or with both on a loop */
   startPlace?: string;
@@ -77,8 +83,8 @@ export function trailPathSrc(key: string): string {
 }
 
 /** Shorthand for a carousel photo `/images/senderos/<key>/<n>.webp` with its alt text key */
-function photo(key: string, n: string, focus?: SenderoImage['focus']): SenderoImage {
-  return { src: `/images/senderos/${key}/${n}.webp`, altKey: n, focus };
+function photo(key: string, n: string, crop: Pick<SenderoImage, 'focus' | 'focusX'> = {}): SenderoImage {
+  return { src: `/images/senderos/${key}/${n}.webp`, altKey: n, ...crop };
 }
 
 /** Itinerary order: the grid and the blocks both follow it. */
@@ -86,6 +92,7 @@ export const senderos: Sendero[] = [
   {
     key: 'tigre',
     anchor: 'sendero-tigre',
+    color: landscape.naranjo.lava,
     // The palm avenue
     cardImage: '/images/senderos/tigre/02.webp',
     cardFocus: '30% center',
@@ -93,32 +100,35 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 24.9, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
-      photo('tigre', '17', '36%'),
-      photo('tigre', '18'),
-      photo('tigre', '19', 'bottom'),
-      photo('tigre', '20'),
+      photo('tigre', '17', { focus: '36%', focusX: '20%' }),
+      photo('tigre', '19', { focus: 'bottom', focusX: '70%' }),
       photo('tigre', '21'),
-      photo('tigre', '22', '90%'),
-      photo('tigre', '23'),
-      photo('tigre', '24'),
+      photo('tigre', '18', { focusX: '65%' }),
+      photo('tigre', '26', { focus: '60%', focusX: '30%' }),
+      photo('tigre', '25', { focus: '60%' }),
+      photo('tigre', '23', { focusX: '80%' }),
+      photo('tigre', '24', { focusX: '15%' }),
     ],
     hasBlock: true,
   },
   {
     key: 'cacao',
     anchor: 'sendero-cacao',
+    color: landscape.cacao.pulpa,
     cardImage: '/tours/sendero_cacao.webp',
     cardFocus: '30% center',
     figures: { distanceKm: 11.7, ascentM: 130 },
     overrides: { distanceKm: 11.7, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
     images: [
-      photo('cacao', '01', 'bottom'),
-      photo('cacao', '02', 'bottom'),
-      photo('cacao', '13'),
-      photo('cacao', '07', 'top'),
-      photo('cacao', '09'),
-      photo('cacao', '10', 'bottom'),
+      photo('cacao', '01', { focus: 'bottom' }),
+      photo('cacao', '03', { focus: '15%', focusX: '15%' }),
+      photo('cacao', '07', { focus: 'top', focusX: '65%' }),
+      photo('cacao', '13', { focusX: '40%' }),
+      photo('cacao', '09', { focusX: '60%' }),
+      photo('cacao', '14', { focus: 'top', focusX: '75%' }),
+      photo('cacao', '10', { focus: 'bottom' }),
+      photo('cacao', '11', { focusX: '48%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
@@ -126,26 +136,29 @@ export const senderos: Sendero[] = [
   {
     key: 'agua',
     anchor: 'sendero-agua',
+    color: landscape.azul.niebla,
     cardImage: '/tours/sendero_agua.webp',
     cardFocus: '18% center',
     figures: { distanceKm: 28.5, ascentM: 800 },
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [
-      photo('agua', '18', 'top'),
-      photo('agua', '19', '70%'),
-      photo('agua', '20', '70%'),
-      photo('agua', '21', '45%'),
-      photo('agua', '22'),
-      photo('agua', '23', 'bottom'),
       // Cropped on purpose: keep the people on the balcony out of the picture
-      photo('agua', '24'),
+      photo('agua', '24', { focusX: '35%' }),
+      photo('agua', '21', { focus: '45%', focusX: '70%' }),
+      photo('agua', '23', { focus: 'bottom' }),
+      photo('agua', '19', { focus: '70%', focusX: '65%' }),
+      photo('agua', '04', { focus: '30%', focusX: '60%' }),
+      photo('agua', '18', { focus: 'top', focusX: '0%' }),
+      photo('agua', '25', { focus: '90%', focusX: '60%' }),
+      photo('agua', '20', { focus: '70%', focusX: '30%' }),
     ],
     hasBlock: true,
   },
   {
     key: 'cafe',
     anchor: 'sendero-cafe',
+    color: landscape.cafe.arcilla,
     cardImage: '/tours/sendero_cafe.webp',
     cardFocus: '25% 35%',
     figures: { distanceKm: 27, ascentM: 520 },
@@ -157,25 +170,33 @@ export const senderos: Sendero[] = [
   {
     key: 'volcan',
     anchor: 'sendero-volcan',
+    // The wooded slopes of Cerro Machín and La Carbonera
+    color: landscape.verde.bosque,
     cardImage: '/tours/sendero_volcan.webp',
     cardFocus: '65% center',
     figures: { distanceKm: 42.7, ascentM: 1030 },
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
     images: [
-      photo('volcan', '09'),
       // 02 without the blur
       photo('volcan', '13'),
-      photo('volcan', '08', 'bottom'),
-      photo('volcan', '14', 'bottom'),
-      photo('volcan', '01'),
-      photo('volcan', '15'),
+      photo('volcan', '01', { focusX: '60%' }),
+      // On phones the crop leaves out the motorbike
+      photo('volcan', '04', { focus: '60%', focusX: '43%' }),
+      photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '08', { focus: 'bottom', focusX: '65%' }),
+      photo('volcan', '09', { focusX: '88%' }),
+      // On phones the calves matter more than the rider
+      photo('volcan', '14', { focus: 'bottom', focusX: '5%' }),
+      photo('volcan', '11', { focusX: '25%' }),
     ],
     hasBlock: true,
   },
   {
     key: 'oro',
     anchor: 'sendero-oro',
+    // Darker than the brand gold, which is too light on white
+    color: colors['secondary-oro'][600],
     // Photos swapped with Luminoso (Julian, round 7)
     cardImage: '/tours/sendero_luminoso.webp',
     cardFocus: '25% center',
@@ -183,12 +204,14 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
     images: [
-      photo('oro', '02'),
-      photo('oro', '03'),
-      photo('oro', '04'),
+      photo('oro', '01', { focus: 'bottom', focusX: '20%' }),
       photo('oro', '10'),
-      photo('oro', '06', 'bottom'),
-      photo('oro', '08'),
+      photo('oro', '04', { focusX: '20%' }),
+      photo('oro', '02', { focusX: '75%' }),
+      photo('oro', '03', { focusX: '85%' }),
+      photo('oro', '08', { focusX: '30%' }),
+      photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
+      photo('oro', '09', { focus: '75%', focusX: '48%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
@@ -196,6 +219,7 @@ export const senderos: Sendero[] = [
   {
     key: 'guadua',
     anchor: 'sendero-guadua',
+    color: landscape.verde.musgo,
     cardImage: '/tours/sendero_guadua.webp',
     cardFocus: '82% center',
     figures: { distanceKm: 20.6, ascentM: 220 },
@@ -203,11 +227,12 @@ export const senderos: Sendero[] = [
     difficulty: 'easy',
     images: [
       photo('guadua', '03'),
+      photo('guadua', '07', { focus: 'top' }),
       photo('guadua', '06'),
-      photo('guadua', '02', 'bottom'),
+      photo('guadua', '02', { focus: 'bottom', focusX: '70%' }),
+      photo('guadua', '05', { focusX: '85%' }),
       photo('guadua', '08'),
-      photo('guadua', '09'),
-      photo('guadua', '05'),
+      photo('guadua', '09', { focusX: '25%' }),
     ],
     // The GPX goes on to the north and back to the house
     finishKm: 7.1,
@@ -217,6 +242,7 @@ export const senderos: Sendero[] = [
   {
     key: 'luminoso',
     anchor: 'sendero-luminoso',
+    color: landscape.lila.flor,
     cardImage: '/images/senderos/luminoso/01.webp',
     cardFocus: '42% center',
     cardShade: 'light',
@@ -224,9 +250,9 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 13.3, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
-      photo('luminoso', '02'),
-      photo('luminoso', '03', 'bottom'),
-      photo('luminoso', '06'),
+      photo('luminoso', '02', { focusX: '60%' }),
+      photo('luminoso', '03', { focus: 'bottom', focusX: '35%' }),
+      photo('luminoso', '06', { focusX: '80%' }),
     ],
     tone: 'dusk',
     startPlace: 'Casa Tacay',

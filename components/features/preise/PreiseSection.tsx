@@ -77,7 +77,6 @@ export function PreiseSection() {
               <Bullets items={excluded} className="mt-6" />
               <h3 className="mt-12 text-h2 font-bold leading-tight tracking-wide">{t('addons.heading')}</h3>
               <Bullets items={addons} className="mt-6" />
-              <p className="mt-4 max-w-text text-caption text-gray-700">{t('addons.note')}</p>
             </div>
           </div>
         </div>

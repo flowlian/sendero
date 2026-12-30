@@ -98,6 +98,18 @@
     }
   }
 
+  /* Contour lines behind the route map: a long fade on all four sides into the page */
+  .map-surface-fade {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+      linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+      linear-gradient(to bottom, transparent, #000 28%, #000 72%, transparent);
+    mask-composite: intersect;
+  }
+
   .hero-title-animate {
     animation: heroBlurIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s backwards;
   }

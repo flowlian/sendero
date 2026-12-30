@@ -2,8 +2,8 @@
   "header": {
     "skipToContent": "Skip to content",
     "logoAlt": "Sendero logo",
-    "brandName": "Sendero Bike Trails",
-    "ariaLabel": "Sendero Bike Trails home",
+    "brandName": "sendero bike trails",
+    "ariaLabel": "sendero bike trails home",
     "nav": {
       "about": "About",
       "howItWorks": "How It Works",
@@ -41,7 +41,7 @@
   "heroIntro": {
     "heading": "Colombia is waiting for you!",
     "subheading": "9 days. Small groups. Ancient paths.",
-    "subtitle": "Experience one-of-a-kind mountain bike tours of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
+    "subtitle": "Experience one-of-a-kind mountain bike routes of around 14 to 40 km in pleasant temperatures of 16–24 °C all year round. Guided, curated, unmistakable."
   },
   "testimonials": {
     "region": "Voices from the trail",
@@ -134,7 +134,7 @@
   },
   "waitlist": {
     "heading": "Stay in the Loop!",
-    "description": "Be the first to know when tours open up. No spam, just adventure.",
+    "description": "Be the first to know when trips open up. No spam, just adventure.",
     "becomeAPioneer": "Join",
     "nextDate": "",
     "nextDateLabel": "",
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "You're on the List!",
-    "message": "Thank you for joining the Sendero Bike Trails waitlist. We'll be in touch when tours open up with exclusive early access for waitlist members.",
+    "message": "Thank you for joining the sendero bike trails waitlist. We'll be in touch when tours open up with exclusive early access for waitlist members.",
     "whatHappensNext": {
       "heading": "What happens next?",
       "steps": {
@@ -265,14 +265,14 @@
         "twitter": "Twitter",
         "facebook": "Facebook"
       },
-      "shareText": "Check out Sendero Bike Trails - curated cycling holidays in the Colombian Andes. Dive deep into the mountains."
+      "shareText": "Check out sendero bike trails - curated cycling holidays in the Colombian Andes. Dive deep into the mountains."
     },
     "backToHome": "Back to Home"
   },
   "contactPage": {
     "title": "Contact Us",
     "subtitle": "Get in Touch",
-    "description": "Have questions about our tours? We're here to help!",
+    "description": "Have questions about our routes? We're here to help!",
     "contactInfo": {
       "heading": "Contact Information",
       "email": {
@@ -305,8 +305,8 @@
       },
       "subjects": {
         "general": "General Inquiry",
-        "tour": "Tour Question",
-        "custom": "Custom Tour Request",
+        "tour": "Question about the routes",
+        "custom": "Plan my own trip",
         "feedback": "Feedback"
       },
       "buttons": {
@@ -322,7 +322,7 @@
       "text": "Looking for quick answers?",
       "linkText": "Check our FAQ"
     },
-    "whatsappMessage": "Hello! I'm interested in learning more about Sendero bike trails."
+    "whatsappMessage": "Hello! I'm interested in the trips by sendero bike trails."
   },
   "faqPage": {
     "title": "Frequently Asked Questions",
@@ -338,7 +338,7 @@
       "tryDifferent": "Try searching with different keywords"
     },
     "metadata": {
-      "title": "FAQ - Sendero Bike Trails",
+      "title": "FAQ - sendero bike trails",
       "description": "Answers to common questions about our beginner-friendly bike tours in Colombia's Coffee Region. Safety, weather, fitness levels, and more."
     },
     "sections": {
@@ -481,7 +481,7 @@
     "sectionsCount": "{{count}} sections with {{questionCount}} questions"
   },
   "aboutPage": {
-    "title": "About Sendero Bike Trails",
+    "title": "About sendero bike trails",
     "description": "Learn about our mission to provide sustainable, beginner-friendly bike tours in Colombia's Coffee Region.",
     "heading": "[PLACEHOLDER] About Us",
     "subtitle": "[TODO: Add content] Discover the story behind Sendero and our commitment to sustainable tourism in Colombia's beautiful Coffee Region.",
@@ -743,7 +743,9 @@
           "21": "Four riders behind a row of tall palms, cattle grazing nearby",
           "22": "A woman lifts the lid off a big pot over a wood fire, steam rising",
           "23": "Three people eating soup at a table, a bunch of bananas hanging above them",
-          "24": "Two people laughing in hammocks, a dog standing below"
+          "24": "Two people laughing in hammocks, a dog standing below",
+          "25": "A woman in an apron smiles at the camera, behind her a brick stove with pots",
+          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo"
         }
       },
       "cacao": {
@@ -762,7 +764,8 @@
           "10": "Dark cacao paste coming out of a hand mill",
           "11": "Handmade chocolate with almonds on a green leaf",
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
-          "13": "Hands holding an opened yellow cacao pod with its white pulp"
+          "13": "Hands holding an opened yellow cacao pod with its white pulp",
+          "14": "A man in a cap smiles as he tastes a piece of cacao"
         }
       },
       "agua": {
@@ -786,7 +789,8 @@
           "21": "A forested mountain, in front of it a gravel road with a rider",
           "22": "A rider passes through a village, a large cactus in the foreground",
           "23": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
-          "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way"
+          "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way",
+          "25": "Hands holding fiambres wrapped in leaves on a white tray"
         }
       },
       "volcan": {
@@ -878,7 +882,12 @@
           "12": "A man stands smiling behind a long wooden table in the garden, laid out with brushes and paper",
           "13": "Four people paint with coffee at a wooden table, colour swatches in shades of brown in front of them",
           "14": "Someone opens the glass door of Casa Tacay, with pale brick walls and climbing plants around it",
-          "15": "A bedroom with two beds, red woven throws, tall wooden doors and two painted portraits on the white brick wall"
+          "15": "A bedroom with two beds, red woven throws, tall wooden doors and two painted portraits on the white brick wall",
+          "16": "A laughing woman sits on a wooden deck beside a big black and white dog",
+          "17": "A man in rubber boots walks across the drive, several bikes on the back of a car in the foreground",
+          "18": "A covered terrace with rocking chairs, a long wooden table and a bowl of orange fruit, the garden beside it",
+          "19": "A living room with a magenta sofa, grey armchairs and a grand piano, tall windows onto the garden all around",
+          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",
@@ -916,7 +925,7 @@
       "price": "from €3,890 per person",
       "sevenDay": "Also possible in 7 days.",
       "privateTitle": "Private trips",
-      "privateText": "We organise special trips for friends, families, clubs and companies, all year round. From 5 people, your group gets a special discounted price."
+      "privateText": "We organise special trips for friends, families, clubs and companies, all year round. From 5 people, your group pays less."
     },
     "dates": {
       "heading": "Dates 2027",
@@ -946,9 +955,9 @@
           "title": "Bikes & transport",
           "items": [
             "Fully equipped mountain bike and cycling gear",
-            "Multilingual tour guidance (DE, EN, ES)",
+            "Guiding in German, English and Spanish",
             "Airport transfers to and from Pereira",
-            "Transfers and technical bike support along the way",
+            "Local transfers and technical help with your bike",
             "Bike helmet and handlebar bag",
             "Drinks and snacks during the rides"
           ]
@@ -958,8 +967,8 @@
           "items": [
             "Double room with private bathroom",
             "Daily breakfast",
-            "Selected meals: 6 dinners and 5 lunches",
-            "Vegan and gluten-free meals available upon request",
+            "6 dinners and 5 lunches",
+            "Vegan or gluten-free on request",
             "Wi-Fi",
             "Laundry service"
           ]
@@ -979,23 +988,21 @@
       "heading": "What’s not included",
       "items": [
         "Flights to and from Pereira",
-        "International travel health insurance (mandatory)",
-        "Meals and drinks not listed as included",
+        "Travel health insurance (you'll need it to join)",
+        "Any other meals and drinks, including alcoholic ones",
         "Personal expenses",
-        "Individual travel planning before and after the journey",
-        "Alcoholic beverages"
+        "Individual travel planning before and after the journey"
       ]
     },
     "addons": {
-      "heading": "Optional extras",
+      "heading": "Extras you can add to your trip",
       "items": [
         "Yoga & breathwork",
         "Coffee tasting",
         "Coffee painting workshop",
         "Birdwatching",
-        "Single room"
-      ],
-      "note": "All extras are optional and available at an additional cost. We're happy to share prices upon request."
+        "Single room (+€280, subject to availability)"
+      ]
     }
   },
   "tripFaq": {
@@ -1036,7 +1043,7 @@
           {
             "question": "What if something doesn't go to plan?",
             "paragraphs": [
-              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather or other circumstances rule out a planned ride, we have an alternative ready."
+              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather turns or something comes up, we have other good ideas for the day."
             ]
           },
           {
@@ -1066,13 +1073,13 @@
           {
             "question": "Which insurance do I need?",
             "paragraphs": [
-              "Travel health insurance is required to take part. You take it out yourself and send us proof of cover at least 14 days before the trip starts."
+              "You need travel health insurance; without it, you sadly can't join. You arrange it yourself and send us proof at least 14 days before the trip."
             ]
           },
           {
             "question": "What do I pack?",
             "paragraphs": [
-              "The essentials are closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We provide the bike and helmet. You'll receive the full packing list once you've booked."
+              "The essentials are closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We bring the bike and helmet. We'll send you the full packing list once you've booked."
             ]
           }
         ]
@@ -1658,7 +1665,6 @@
         "travelersRequired": "Please tell us how many of you there are."
       },
       "hints": {
-        "months": "Every trip runs nine days, Thursday to Friday.",
         "travelers": "Travelling solo? Great – you'll quickly become part of the group.",
         "level": "Not sure? Just leave it open – we'll figure it out together.",
         "diet": "We'll talk about allergies and intolerances in person before the trip."
@@ -1710,7 +1716,11 @@
         "text": "I only use your details to reply to you and plan your trip.",
         "privacy": "Privacy policy"
       },
-      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>."
+      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>.",
+      "climateTip": {
+        "title": "It's spring here all year round",
+        "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
+      }
     },
     "success": {
       "eyebrow": "Request received",

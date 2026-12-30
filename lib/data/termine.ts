@@ -89,16 +89,3 @@ export function formatTerminRange(termin: Pick<Termin, 'start' | 'end'>, locale:
   const start = sameMonth ? `${s.getUTCDate()}` : `${s.getUTCDate()} ${month(s)}`;
   return `${start} – ${e.getUTCDate()} ${month(e)} ${year}`;
 }
-
-/**
- * One date of a tour: "08.04.2027" (de), "8 Apr 2027" (en, UK English), "8 abr 2027" (es).
- * Used by the date rows on the home page ("vom … bis …").
- */
-export function formatTerminDate(iso: string, locale: string): string {
-  const d = parseIso(iso);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  if (locale === 'de') return `${pad(d.getUTCDate())}.${pad(d.getUTCMonth() + 1)}.${d.getUTCFullYear()}`;
-  const monthLocale = locale === 'en' ? 'en-GB' : locale;
-  const month = new Intl.DateTimeFormat(monthLocale, { month: 'short', timeZone: 'UTC' }).format(d).replace('.', '');
-  return `${d.getUTCDate()} ${month} ${d.getUTCFullYear()}`;
-}

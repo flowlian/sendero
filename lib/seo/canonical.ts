@@ -3,7 +3,7 @@ import { locales, defaultLocale, type Locale } from '@/lib/i18n/config';
 const FALLBACK_SITE_URL = 'https://www.senderobiketrails.com';
 
 export const ogImages = [
-  { url: '/opengraph-image.png', width: 1200, height: 630, alt: 'Sendero Bike Trails' },
+  { url: '/opengraph-image.png', width: 1200, height: 630, alt: 'sendero bike trails' },
 ];
 
 export function getSiteUrl(): string {

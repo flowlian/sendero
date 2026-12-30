@@ -38,10 +38,12 @@ describe('tripFaq translations', () => {
     expect(answers(esMessages.tripFaq)).not.toMatch(/(^|\s)(yo|mi|mis|conmigo)(\s|[.,])/i);
   });
 
-  it('shows no prices in the add-ons, but says that they cost extra', () => {
-    [enMessages, deMessages, esMessages].forEach((m) => expect(JSON.stringify(m.preise.addons)).not.toMatch(/\d|€/));
-    expect(deMessages.preise.addons.note).toMatch(/Aufpreis/);
-    expect(enMessages.preise.addons.note).toMatch(/additional cost/);
-    expect(esMessages.preise.addons.note).toMatch(/costo adicional/);
+  it('prices only the single room in the add-ons', () => {
+    [enMessages, deMessages, esMessages].forEach((m) => {
+      const { items } = m.preise.addons;
+      const priced = items.filter((item) => /\d|€/.test(item));
+      expect(priced).toEqual([items[items.length - 1]]);
+      expect(priced[0]).toMatch(/\+(€280|280 €)/);
+    });
   });
 });

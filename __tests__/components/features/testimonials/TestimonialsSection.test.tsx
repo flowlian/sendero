@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { TestimonialsSection } from '@/components/features/testimonials/TestimonialsSection';
-import { testimonials } from '@/lib/data/testimonials';
+import { testimonials, type TestimonialPage } from '@/lib/data/testimonials';
 import de from '@/messages/de.json';
 
 jest.mock('next/image', () => ({
@@ -25,7 +25,7 @@ jest.mock('next-intl', () => {
 });
 jest.mock('@/lib/data/testimonials', () => ({ testimonials: [] }));
 
-const show = () => render(<TestimonialsSection />);
+const show = (page: TestimonialPage = 'home') => render(<TestimonialsSection page={page} />);
 
 afterEach(() => {
   testimonials.length = 0;
@@ -40,12 +40,19 @@ describe('TestimonialsSection', () => {
   });
 
   it('shows the review instead once there is one', () => {
-    testimonials.push({ key: 'nora', rating: 5 });
+    testimonials.push({ key: 'nora', page: 'home', rating: 5 });
     show();
     expect(screen.getByRole('heading', { name: de.heroIntro.heading })).toBeInTheDocument();
     expect(screen.getByText('„Testzitat“')).toBeInTheDocument();
     expect(screen.getByText('Testname, Testland')).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '5 von 5 Sternen' })).toBeInTheDocument();
     expect(screen.queryByText(de.heroIntro.subtitle)).not.toBeInTheDocument();
+  });
+
+  it('leaves out the reviews of the other page', () => {
+    testimonials.push({ key: 'nora', page: 'home', rating: 5 });
+    show('anfragen');
+    expect(screen.queryByText('„Testzitat“')).not.toBeInTheDocument();
+    expect(screen.getByText(de.heroIntro.subtitle)).toBeInTheDocument();
   });
 });

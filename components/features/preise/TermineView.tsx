@@ -4,15 +4,10 @@ import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { CalendarDays, ChevronLeft, ChevronRight, List } from 'lucide-react';
 import { RequestTripCta } from '@/components/RequestTripCta';
-import { formatTerminDate, formatTerminRange, type Season, type Termin, type TerminStatus } from '@/lib/data/termine';
+import { TerminLinkCards } from '@/components/features/termine/TerminCards';
+import { formatTerminRange, type Season, type Termin } from '@/lib/data/termine';
 
 const SEASONS: Season[] = ['spring', 'autumn'];
-
-/** Status under the button, only when it tells something */
-const STATUS_STYLE: Partial<Record<TerminStatus, string>> = {
-  few: 'text-secondary-oro-600',
-  soldOut: 'text-gray-700',
-};
 
 type View = 'list' | 'calendar';
 
@@ -122,34 +117,6 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
 function SeasonHeading({ season }: { season: Season }) {
   const t = useTranslations('preise.dates');
   return <h4 className="text-xl font-bold text-lava">{t(season)}</h4>;
-}
-
-function DateRow({ termin }: { termin: Termin }) {
-  const t = useTranslations('preise.dates');
-  const locale = useLocale();
-  const range = formatTerminRange(termin, locale);
-  const statusStyle = STATUS_STYLE[termin.status];
-  return (
-    <li className="flex items-center justify-between gap-4 py-[21px]">
-      <p className="text-lg font-bold tabular-nums md:text-xl">
-        {formatTerminDate(termin.start, locale)} – {formatTerminDate(termin.end, locale)}
-      </p>
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        {termin.status !== 'soldOut' && (
-          <RequestTripCta
-            size="compact"
-            label={t('request')}
-            ariaLabel={t('requestLabel', { range })}
-            source="home_preise_date"
-            termin={termin.start}
-          />
-        )}
-        {statusStyle && (
-          <p className={`text-sm font-bold leading-5 ${statusStyle}`}>{t(`status.${termin.status}`)}</p>
-        )}
-      </div>
-    </li>
-  );
 }
 
 function TermineCalendar({
@@ -300,11 +267,9 @@ export function TermineView({ termine }: { termine: Termin[] }) {
                 <SeasonHeading season={season} />
                 {i === 0 && <ViewToggle view={view} onChange={setView} />}
               </div>
-              <ul className="mt-2 divide-y divide-foreground/15 border-y border-foreground/15">
-                {list.map((termin) => (
-                  <DateRow key={termin.start} termin={termin} />
-                ))}
-              </ul>
+              <div className="mt-3">
+                <TerminLinkCards termine={list} source="home_preise_date" />
+              </div>
             </div>
           ))}
         </div>
@@ -326,7 +291,7 @@ export function TermineView({ termine }: { termine: Termin[] }) {
           {selected ? (
             <div className="flex items-center justify-between gap-4 border-b border-foreground/15 py-[18px]">
               <p className="text-lg font-bold tabular-nums md:text-xl">
-                {formatTerminDate(selected.start, locale)} – {formatTerminDate(selected.end, locale)}
+                {formatTerminRange(selected, locale)}
               </p>
               <div className="flex shrink-0 flex-col items-end gap-1">
                 <RequestTripCta

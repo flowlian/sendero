@@ -42,6 +42,11 @@ describe('sendero data', () => {
     expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/01.webp');
   });
 
+  it('gives every sendero a colour of its own', () => {
+    expect(new Set(senderos.map((s) => s.color)).size).toBe(senderos.length);
+    senderos.forEach((s) => expect(s.color).toMatch(/^#[0-9a-f]{6}$/));
+  });
+
   it('has unique anchors', () => {
     const anchors = senderos.map((s) => s.anchor);
     expect(new Set(anchors).size).toBe(anchors.length);
@@ -129,10 +134,10 @@ describe('sendero data', () => {
     }
   });
 
-  it('shows six photos per sendero, eight for Tigre, seven for Agua and three for Luminoso', () => {
-    const own: Record<string, number> = { tigre: 8, agua: 7, luminoso: 3 };
+  it('shows eight photos per sendero, seven for Guadua and three for Luminoso', () => {
+    const own: Record<string, number> = { guadua: 7, luminoso: 3 };
     for (const s of senderos.filter((x) => x.hasBlock)) {
-      const count = own[s.key] ?? 6;
+      const count = own[s.key] ?? 8;
       expect(s.images).toHaveLength(count);
       expect(new Set(s.images.map((i) => i.src)).size).toBe(count);
     }

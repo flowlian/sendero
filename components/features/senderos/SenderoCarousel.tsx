@@ -12,6 +12,8 @@ export interface CarouselImage {
   alt: string;
   /** Part to keep when the frame is wider than the photo: an edge or a height in %; default: centre */
   focus?: PhotoFocus;
+  /** Part to keep when the frame is narrower than the photo (phones), from left to right; default: centre */
+  focusX?: `${number}%`;
 }
 
 export interface SenderoCarouselLabels {
@@ -39,11 +41,17 @@ interface SenderoCarouselProps {
   className?: string;
 }
 
-/** Bare chevrons close to the photo's edges, always visible, with a shadow so they show on light photos */
+/** Bare chevrons close to the photo's edges, from tablets up (phones swipe), with a shadow so they show on light photos */
 const ARROW =
-  'absolute top-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer md:h-16 md:w-16';
-const ARROW_LEFT = 'left-0 md:left-3';
-const ARROW_RIGHT = 'right-0 md:right-3';
+  'absolute top-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer max-md:hidden';
+const ARROW_LEFT = 'left-3';
+const ARROW_RIGHT = 'right-3';
+
+/**
+ * The 4:5 phone frame draws a 3:2 photo about 190vw wide. 155vw stays just under that, so
+ * 3x phones load the 1920/2048 px file instead of the full-size original.
+ */
+const DEFAULT_SIZES = '(min-width: 768px) 100vw, 155vw';
 
 /** Shortest drag that changes the photo; wide frames ask for DRAG_SHARE of their width */
 const SWIPE_PX = 40;
@@ -82,7 +90,7 @@ export function SenderoCarousel({
   labels,
   tone = 'day',
   autoplayMs = 0,
-  sizes = '100vw',
+  sizes = DEFAULT_SIZES,
   className = '',
 }: SenderoCarouselProps) {
   const count = images.length;
@@ -306,7 +314,7 @@ export function SenderoCarousel({
                   loading={warm ? 'eager' : 'lazy'}
                   draggable={false}
                   className="object-cover"
-                  style={image.focus ? { objectPosition: `center ${image.focus}` } : undefined}
+                  style={{ objectPosition: `${image.focusX ?? 'center'} ${image.focus ?? 'center'}` }}
                 />
               </div>
             );
@@ -326,7 +334,7 @@ export function SenderoCarousel({
             aria-label={labels.previous}
             className={`${ARROW} ${ARROW_LEFT}`}
           >
-            <ChevronLeft className="h-10 w-10 md:h-12 md:w-12" aria-hidden="true" />
+            <ChevronLeft className="h-12 w-12" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -334,7 +342,7 @@ export function SenderoCarousel({
             aria-label={labels.next}
             className={`${ARROW} ${ARROW_RIGHT}`}
           >
-            <ChevronRight className="h-10 w-10 md:h-12 md:w-12" aria-hidden="true" />
+            <ChevronRight className="h-12 w-12" aria-hidden="true" />
           </button>
 
           {/* Dots inside the bottom of the frame, as sketched */}

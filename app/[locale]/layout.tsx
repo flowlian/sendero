@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t('title'),
     description: t('description'),
     keywords: t('keywords').split(', '),
-    authors: [{ name: 'Sendero Bike Trails' }],
+    authors: [{ name: 'sendero bike trails' }],
     openGraph: {
       title: t('title'),
       description: t('description'),

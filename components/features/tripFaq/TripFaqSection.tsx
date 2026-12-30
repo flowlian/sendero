@@ -30,7 +30,7 @@ export function TripFaqSection() {
     <section
       id={TRIP_FAQ_ANCHOR}
       aria-labelledby="trip-faq-title"
-      className="scroll-mt-(--header-height) bg-gray-100 py-20 md:py-28"
+      className="scroll-mt-(--header-height) bg-white py-20 md:py-28"
     >
       <Container>
         <h2 id="trip-faq-title" className="text-h2 font-bold leading-tight tracking-wide text-balance">
@@ -41,11 +41,11 @@ export function TripFaqSection() {
         <div data-whatsapp-clear className="mt-10 flex flex-col gap-10 md:gap-14">
           {groups.map((group) => (
             <div key={group.title} className="grid gap-x-8 gap-y-4 lg:grid-cols-[1fr_2fr]">
-              <h3 className="text-lg font-bold text-primary-500 lg:pt-3">{group.title}</h3>
+              <h3 className="text-lg font-bold text-lava lg:pt-3">{group.title}</h3>
               <Accordion type="multiple">
                 {group.items.map((item) => (
                   <AccordionItem key={item.question} value={item.question}>
-                    <AccordionTrigger headingLevel={4} icon="plus">{item.question}</AccordionTrigger>
+                    <AccordionTrigger headingLevel={4}>{item.question}</AccordionTrigger>
                     <AccordionContent>
                       <div className="flex flex-col gap-4">
                         {item.paragraphs.map((paragraph) => (

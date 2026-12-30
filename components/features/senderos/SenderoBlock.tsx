@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ChevronDown, Pointer } from 'lucide-react';
+import { Pointer } from 'lucide-react';
+import { ACCORDION_SURFACE, ACCORDION_TRIGGER, PlusMinus } from '@/components/ui/Accordion';
 import { Container } from '@/components/ui/Container';
 import type { SenderoFigures } from '@/lib/data/senderos';
 import { kmsAtElevation, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
@@ -21,6 +22,8 @@ export interface SenderoBlockProps {
   /** Messages key under `senderos.blocks` and `tourGrid.cards` */
   senderoKey: string;
   anchor: string;
+  /** The sendero's own colour, for the name, the route line, the profile and the icons */
+  color: string;
   images: CarouselImage[];
   pathSrc: string;
   figures: SenderoFigures;
@@ -33,13 +36,13 @@ export interface SenderoBlockProps {
   tone?: 'day' | 'dusk';
 }
 
-/** "Sendero del Tigre" → light "Sendero del" + bold "Tigre", like the grid cards */
+/** "Sendero del Tigre" → light "Sendero del" + bold "Tigre" in its colour */
 function NameParts({ name }: { name: string }) {
   const cut = name.lastIndexOf(' ');
-  if (cut === -1) return <strong className="font-bold">{name}</strong>;
+  if (cut === -1) return <strong className="font-bold text-(--sendero-color)">{name}</strong>;
   return (
     <>
-      {name.slice(0, cut)} <strong className="font-bold">{name.slice(cut + 1)}</strong>
+      {name.slice(0, cut)} <strong className="font-bold text-(--sendero-color)">{name.slice(cut + 1)}</strong>
     </>
   );
 }
@@ -63,6 +66,7 @@ const round10 = (m: number) => Math.round(m / 10) * 10;
 export function SenderoBlock({
   senderoKey,
   anchor,
+  color,
   images,
   pathSrc,
   figures,
@@ -159,8 +163,13 @@ export function SenderoBlock({
       ].filter((s): s is SenderoStat => Boolean(s));
 
   return (
-    <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-(--header-height) pb-14 md:pb-20">
-      {/* Edge to edge: whole 3:2 photos on phones, 2:1 from tablets up */}
+    <article
+      id={anchor}
+      aria-labelledby={`${anchor}-title`}
+      className="scroll-mt-(--header-height) pb-14 md:pb-20"
+      style={{ '--sendero-color': color } as CSSProperties}
+    >
+      {/* Edge to edge: tall 4:5 photos on phones, 2:1 from tablets up */}
       <SenderoCarousel
         images={images}
         name={name}
@@ -173,7 +182,7 @@ export function SenderoBlock({
           next: t('carousel.next'),
           position: t('carousel.position', { n: '{n}', total: '{total}' }),
         }}
-        className="aspect-[3/2] w-full md:aspect-[2/1]"
+        className="aspect-[4/5] w-full md:aspect-[2/1]"
       />
 
       <Container>
@@ -198,13 +207,10 @@ export function SenderoBlock({
               aria-expanded={detailsOpen}
               aria-controls={`${profileId} ${mapId}`}
               onClick={() => setDetailsOpen((open) => !open)}
-              className="flex h-12 w-full cursor-pointer items-center justify-between rounded-lg border border-foreground px-4 text-base font-medium text-foreground transition-colors active:bg-foreground active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+              className={`${ACCORDION_SURFACE} ${ACCORDION_TRIGGER} text-body font-medium text-foreground`}
             >
               {t('detailsToggle')}
-              <ChevronDown
-                aria-hidden="true"
-                className={`size-5 transition-transform duration-200 motion-reduce:transition-none ${detailsOpen ? 'rotate-180' : ''}`}
-              />
+              <PlusMinus open={detailsOpen} />
             </button>
           </div>
 
@@ -253,14 +259,19 @@ export function SenderoBlock({
             </div>
           )}
 
-          {/* Route map: just the line with its start and finish */}
+          {/* Route map: just the line with its start and finish, on contour lines that fade into the page */}
           <div
             id={mapId}
             ref={mapRef}
             onPointerEnter={replayDraw}
-            className={`relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px] ${detailsVisibility}`}
-            style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
+            className={`relative min-h-[300px] overflow-hidden ${detailsVisibility}`}
           >
+            <div
+              aria-hidden="true"
+              data-testid="map-surface"
+              className="map-surface-fade absolute inset-0 bg-repeat bg-[length:245px_245px]"
+              style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
+            />
             <div className="absolute inset-x-4 inset-y-8 flex items-center justify-center md:inset-x-6">
               {routeMap ? (
                 <RouteMapLine

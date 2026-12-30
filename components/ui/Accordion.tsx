@@ -1,7 +1,6 @@
 'use client';
 
 import React, { createContext, useContext, useId, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
 
 /**
  * Accordion Component
@@ -163,7 +162,7 @@ export function AccordionItem({ value, children, className = '' }: AccordionItem
       value={{ value, triggerId: `${baseId}-trigger`, contentId: `${baseId}-content` }}
     >
       <div
-        className={`rounded-lg border border-gray-300 bg-white overflow-hidden ${className}`.trim()}
+        className={`${ACCORDION_SURFACE} overflow-hidden ${className}`.trim()}
         data-state={isOpen ? 'open' : 'closed'}
       >
         {children}
@@ -182,13 +181,17 @@ export interface AccordionTriggerProps {
 
   /** Heading level wrapping the button; match the page outline. Default 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6;
-
-  /** Open/closed marker: a chevron that flips (default) or a + that becomes − */
-  icon?: 'chevron' | 'plus';
 }
 
+/** Border and surface shared by everything that folds open */
+export const ACCORDION_SURFACE = 'rounded-lg border border-gray-300 bg-white';
+
+/** The button row inside it */
+export const ACCORDION_TRIGGER =
+  'flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left transition-colors duration-200 motion-reduce:transition-none hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2';
+
 /** + that turns into −: the vertical bar turns flat and fades */
-function PlusMinus({ open }: { open: boolean }) {
+export function PlusMinus({ open }: { open: boolean }) {
   return (
     <svg viewBox="0 0 20 20" aria-hidden="true" data-icon="plus" className="h-5 w-5 flex-shrink-0 text-gray-700">
       <path d="M4 10h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -205,7 +208,7 @@ function PlusMinus({ open }: { open: boolean }) {
   );
 }
 
-export function AccordionTrigger({ children, className = '', headingLevel = 3, icon = 'chevron' }: AccordionTriggerProps) {
+export function AccordionTrigger({ children, className = '', headingLevel = 3 }: AccordionTriggerProps) {
   const context = useAccordionContext();
 
   // Get the value from parent AccordionItem
@@ -225,29 +228,13 @@ export function AccordionTrigger({ children, className = '', headingLevel = 3, i
         id={triggerId}
         aria-expanded={isOpen}
         aria-controls={contentId}
-        className={`
-          flex w-full items-center justify-between gap-4 px-6 py-4 text-left
-          transition-colors duration-200 motion-reduce:transition-none
-          hover:bg-muted/40
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2
-          ${className}
-        `.trim()}
+        className={`${ACCORDION_TRIGGER} ${className}`.trim()}
         onClick={() => context.toggleItem(value)}
       >
         <span className="text-body font-medium text-foreground">
           {children}
         </span>
-        {icon === 'plus' ? (
-          <PlusMinus open={isOpen} />
-        ) : (
-          <ChevronDown
-            className={`
-              h-5 w-5 flex-shrink-0 text-gray-700 transition-transform duration-200 motion-reduce:transition-none
-              ${isOpen ? 'rotate-180' : ''}
-            `.trim()}
-            aria-hidden="true"
-          />
-        )}
+        <PlusMinus open={isOpen} />
       </button>
     </Heading>
   );

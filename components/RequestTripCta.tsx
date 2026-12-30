@@ -3,22 +3,33 @@
 import { Button } from '@/components/ui/Button';
 import { Link } from '@/lib/i18n/routing';
 import posthog from 'posthog-js';
+import type { ReactNode } from 'react';
 
 interface RequestTripCtaProps {
-  label: string;
+  label: ReactNode;
   /** Where the CTA is placed, sent with the PostHog event */
   source: string;
   /** Tour start date to preselect in the form (`/anfragen?termin=2027-04-22`) */
   termin?: string;
   /** Accessible name when the visible label alone is ambiguous (one per date row) */
   ariaLabel?: string;
-  /** compact: a small pill link for lists (the date rows); nav: the header pill, text like the nav links; default: the hero CTA button */
-  size?: 'default' | 'compact' | 'nav';
+  /** compact: a small pill link for lists (the date rows); nav: the header pill, text like the nav links; card: the bare link, styled by className (the date cards); default: the hero CTA button */
+  size?: 'default' | 'compact' | 'nav' | 'card';
+  /** Only for size "card" */
+  className?: string;
 }
 
-export function RequestTripCta({ label, source, termin, ariaLabel, size = 'default' }: RequestTripCtaProps) {
+export function RequestTripCta({ label, source, termin, ariaLabel, size = 'default', className }: RequestTripCtaProps) {
   const href = termin ? { pathname: '/anfragen', query: { termin } } : '/anfragen';
   const track = () => posthog.capture('request_trip_cta_clicked', termin ? { source, termin } : { source });
+
+  if (size === 'card') {
+    return (
+      <Link href={href} aria-label={ariaLabel} onClick={track} className={className}>
+        {label}
+      </Link>
+    );
+  }
 
   if (size !== 'default') {
     return (

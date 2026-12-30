@@ -35,6 +35,7 @@ export function SenderosSection() {
               key={s.key}
               senderoKey={s.key}
               anchor={s.anchor}
+              color={s.color}
               pathSrc={trailPathSrc(s.key)}
               figures={resolveFigures(s.figures, profile, s.overrides)}
               profile={profile}
@@ -45,6 +46,7 @@ export function SenderosSection() {
               images={s.images.map((img) => ({
                 src: img.src,
                 focus: img.focus,
+                focusX: img.focusX,
                 alt: img.altKey ? t(`blocks.${s.key}.images.${img.altKey}`) : name,
               }))}
             />

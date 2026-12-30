@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { isLoop, pointAtKm, type RouteMap } from '@/lib/senderos/gpx';
 import { LINE_PX as LABEL_LINE_PX, placeLabels } from '@/lib/senderos/labels';
 
-/** Same colour as the drawn route exports (path-<key>.svg) */
-const ROUTE_COLOUR = '#1E6A62';
 /** Room around the line so the marker ring never clips */
 const PAD = 8;
 /** Line width on screen, the same for every route however far it is scaled */
@@ -110,7 +108,7 @@ export function RouteMapLine({
           d={d}
           pathLength={1}
           fill="none"
-          stroke={ROUTE_COLOUR}
+          className="stroke-(--sendero-color)"
           style={{ strokeWidth: LINE_PX / scale }}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -123,7 +121,7 @@ export function RouteMapLine({
           cy={finish.y}
           r={6 / scale}
           fill="white"
-          stroke={ROUTE_COLOUR}
+          className="stroke-(--sendero-color)"
           strokeWidth={LINE_PX / scale}
         />
       )}
@@ -132,7 +130,7 @@ export function RouteMapLine({
         cx={start.x}
         cy={start.y}
         r={7 / scale}
-        fill={ROUTE_COLOUR}
+        className="fill-(--sendero-color)"
         stroke="white"
         strokeWidth={2 / scale}
       />
