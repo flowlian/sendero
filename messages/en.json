@@ -1588,7 +1588,7 @@
     }
   },
   "cookieBanner": {
-    "text": "With your consent, PostHog sets cookies. They show us how you use the site and what we can improve. You can change this at any time.",
+    "text": "With your consent, we use cookies for statistics. They show us how you use the site and what we can improve. You can change this at any time.",
     "accept": "Accept",
     "decline": "Decline",
     "learnMore": "Privacy Policy",

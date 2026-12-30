@@ -1588,7 +1588,7 @@
     }
   },
   "cookieBanner": {
-    "text": "Con tu permiso, PostHog guarda cookies. Así vemos cómo usas el sitio y qué podemos mejorar. Puedes cambiarlo cuando quieras.",
+    "text": "Con tu permiso, usamos cookies de estadística. Así vemos cómo usas el sitio y qué podemos mejorar. Puedes cambiarlo cuando quieras.",
     "accept": "Aceptar",
     "decline": "Rechazar",
     "learnMore": "Privacidad",
