@@ -1,7 +1,9 @@
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { legalMetadata } from '@/lib/seo/legalMetadata';
 
 interface AgbClause {
   number?: string;
@@ -14,6 +16,10 @@ interface AgbClause {
 interface AgbSection {
   title: string;
   clauses: AgbClause[];
+}
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return legalMetadata('agb', params);
 }
 
 export default function AgbPage() {

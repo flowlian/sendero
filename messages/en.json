@@ -1088,7 +1088,8 @@
   },
   "impressum": {
     "title": "Legal Notice",
-    "metaTitle": "Legal Notice — Sendero",
+    "metaTitle": "Legal Notice – sendero bike trails",
+    "metaDescription": "Legal notice of sendero bike trails: provider, contact and responsibility for content.",
     "backAriaLabel": "Back to home",
     "legalInfo": "Information according to § 5 DDG",
     "contact": "Contact",
@@ -1102,6 +1103,8 @@
   },
   "datenschutz": {
     "title": "Privacy policy",
+    "metaTitle": "Privacy policy – sendero bike trails",
+    "metaDescription": "Which data sendero bike trails processes, what for, for how long, and what rights you have.",
     "controller": {
       "title": "Controller",
       "city": "10247 Berlin, Germany",
@@ -1136,7 +1139,8 @@
   },
   "agb": {
     "title": "General Terms and Conditions of Travel – sendero bike trails",
-    "metaTitle": "Terms & Conditions — sendero bike trails",
+    "metaTitle": "Terms & Conditions – sendero bike trails",
+    "metaDescription": "The travel terms and conditions of sendero bike trails: booking, payment, cancellation, insurance and liability.",
     "backAriaLabel": "Back to home",
     "scope": {
       "title": "Scope",

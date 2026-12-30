@@ -1088,7 +1088,8 @@
   },
   "impressum": {
     "title": "Aviso Legal",
-    "metaTitle": "Aviso Legal — Sendero",
+    "metaTitle": "Aviso Legal – sendero bike trails",
+    "metaDescription": "Aviso legal de sendero bike trails: titular, contacto y responsable del contenido.",
     "backAriaLabel": "Volver al inicio",
     "legalInfo": "Información según § 5 DDG",
     "contact": "Contacto",
@@ -1102,6 +1103,8 @@
   },
   "datenschutz": {
     "title": "Política de privacidad",
+    "metaTitle": "Política de privacidad – sendero bike trails",
+    "metaDescription": "Qué datos trata sendero bike trails, para qué, por cuánto tiempo y qué derechos tienes.",
     "controller": {
       "title": "Responsable",
       "city": "10247 Berlín, Alemania",
@@ -1136,7 +1139,8 @@
   },
   "agb": {
     "title": "Condiciones Generales de Viaje – sendero bike trails",
-    "metaTitle": "Términos y Condiciones — sendero bike trails",
+    "metaTitle": "Términos y Condiciones – sendero bike trails",
+    "metaDescription": "Las condiciones generales de viaje de sendero bike trails: reserva, pago, cancelación, seguros y responsabilidad.",
     "backAriaLabel": "Volver al inicio",
     "scope": {
       "title": "Ámbito de aplicación",

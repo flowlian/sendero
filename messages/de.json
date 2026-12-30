@@ -1088,7 +1088,8 @@
   },
   "impressum": {
     "title": "Impressum",
-    "metaTitle": "Impressum — Sendero",
+    "metaTitle": "Impressum – sendero bike trails",
+    "metaDescription": "Impressum von sendero bike trails: Anbieter, Kontakt und Verantwortung für den Inhalt.",
     "backAriaLabel": "Zurück zur Startseite",
     "legalInfo": "Angaben gemäß § 5 DDG",
     "contact": "Kontakt",
@@ -1102,6 +1103,8 @@
   },
   "datenschutz": {
     "title": "Datenschutz\u00aderklärung",
+    "metaTitle": "Datenschutzerklärung – sendero bike trails",
+    "metaDescription": "Welche Daten sendero bike trails verarbeitet, wofür, wie lange, und welche Rechte Du hast.",
     "controller": {
       "title": "Verantwortlicher",
       "city": "10247 Berlin, Deutschland",
@@ -1136,7 +1139,8 @@
   },
   "agb": {
     "title": "Allgemeine Reisebedingungen – sendero bike trails",
-    "metaTitle": "AGB — sendero bike trails",
+    "metaTitle": "AGB – sendero bike trails",
+    "metaDescription": "Die Allgemeinen Reisebedingungen von sendero bike trails: Buchung, Zahlung, Rücktritt, Versicherung und Haftung.",
     "backAriaLabel": "Zurück zur Startseite",
     "scope": {
       "title": "Geltungsbereich",

@@ -1,7 +1,13 @@
+import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { legalMetadata } from '@/lib/seo/legalMetadata';
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return legalMetadata('impressum', params);
+}
 
 export default function ImpressumPage() {
   const t = useTranslations('impressum');
