@@ -9,6 +9,12 @@ import { test, expect } from '@playwright/test';
 
 const locales = ['en', 'de', 'es'] as const;
 
+const languageLabel: Record<(typeof locales)[number], string> = {
+  en: 'Language',
+  de: 'Sprache',
+  es: 'Idioma',
+};
+
 const routes = [
   '',
   '/contact',
@@ -31,7 +37,7 @@ test.describe('Header renders on every page and locale', () => {
         const logo = header.locator('svg[role="img"]').first();
         await expect(logo).toBeVisible();
 
-        await expect(header.getByLabel('Language selector')).toBeVisible();
+        await expect(header.getByLabel(languageLabel[locale])).toBeVisible();
       });
     }
   }
@@ -112,7 +118,7 @@ test.describe('Mobile menu', () => {
       await page.goto(`/${locale}`);
 
       const header = page.locator('header');
-      await expect(header.getByLabel('Language selector')).toBeHidden();
+      await expect(header.getByLabel(languageLabel[locale])).toBeHidden();
 
       const toggle = header.getByRole('button', { name: menuToggle[locale] });
       await toggle.click();

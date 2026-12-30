@@ -14,8 +14,8 @@ describe('tripFaq translations', () => {
     expect(shape(faq)).toEqual(shape(enMessages.tripFaq));
   });
 
-  it.each(locales)('%s has non-empty heading, questions, answers and call to action', (_, faq) => {
-    [faq.heading, faq.ctaQuestion, faq.ctaLink].forEach((s) => expect(s.trim()).not.toBe(''));
+  it.each(locales)('%s has non-empty heading, questions and answers', (_, faq) => {
+    expect(faq.heading.trim()).not.toBe('');
     faq.groups.forEach((group) => {
       expect(group.title.trim()).not.toBe('');
       group.items.forEach((item) => {
@@ -38,9 +38,10 @@ describe('tripFaq translations', () => {
     expect(answers(esMessages.tripFaq)).not.toMatch(/(^|\s)(yo|mi|mis|conmigo)(\s|[.,])/i);
   });
 
-  it('states the single-room supplement in the add-ons', () => {
-    [enMessages, deMessages, esMessages].forEach((m) =>
-      expect(m.preise.addons.items.some((item) => item.includes('300'))).toBe(true)
-    );
+  it('shows no prices in the add-ons, but says that they cost extra', () => {
+    [enMessages, deMessages, esMessages].forEach((m) => expect(JSON.stringify(m.preise.addons)).not.toMatch(/\d|€/));
+    expect(deMessages.preise.addons.note).toMatch(/Aufpreis/);
+    expect(enMessages.preise.addons.note).toMatch(/extra cost/);
+    expect(esMessages.preise.addons.note).toMatch(/costo adicional/);
   });
 });

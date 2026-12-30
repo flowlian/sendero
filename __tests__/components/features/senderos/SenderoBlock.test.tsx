@@ -7,13 +7,11 @@ const messages: Record<string, string> = {
   'tourGrid.cards.tigre.name': 'Sendero del Tigre',
   'senderos.rideHeading': 'Die Strecke',
   'senderos.experienceHeading': 'Das Erlebnis',
-  'senderos.blocks.tigre.ride': 'Eine leichte erste Fahrt.',
+  'senderos.blocks.tigre.ride': 'Eine <b>leichte</b> erste Fahrt.',
   'senderos.blocks.tigre.experience': 'Ein Halt an einem Aussichtspunkt.',
   'senderos.facts.distance': 'Distanz',
   'senderos.facts.ascent': 'Aufstieg',
   'senderos.facts.descent': 'Abstieg',
-  'senderos.facts.difficulty': 'Schwierigkeit',
-  'senderos.difficulty.easy': 'Einfach',
   'senderos.profile': 'Höhenprofil: {min} bis {max} m auf {km} km',
   'senderos.profileTitle': 'Höhenprofil',
   'senderos.stats.ascent': 'Anstieg',
@@ -32,15 +30,22 @@ const messages: Record<string, string> = {
   'senderos.map.start': 'Start',
   'senderos.map.finish': 'Ziel',
   'senderos.map.loop': 'Start & Ziel',
-  'senderos.map.places': 'Orte an der Strecke',
 };
 
 jest.mock('next-intl', () => ({
   useLocale: () => 'de',
-  useTranslations: (ns: string) => (key: string, values?: Record<string, string | number>) =>
-    (messages[`${ns}.${key}`] ?? `${ns}.${key}`).replace(/\{(\w+)\}/g, (_: string, k: string) =>
-      String(values?.[k] ?? `{${k}}`)
-    ),
+  useTranslations: (ns: string) => {
+    const t = (key: string, values?: Record<string, string | number>) =>
+      (messages[`${ns}.${key}`] ?? `${ns}.${key}`).replace(/\{(\w+)\}/g, (_: string, k: string) =>
+        String(values?.[k] ?? `{${k}}`)
+      );
+    // Only <b> is used in the copy
+    t.rich = (key: string, tags: { b: (chunks: React.ReactNode) => React.ReactNode }) =>
+      t(key)
+        .split(/<b>(.*?)<\/b>/)
+        .map((part, i) => <React.Fragment key={i}>{i % 2 ? tags.b(part) : part}</React.Fragment>);
+    return t;
+  },
 }));
 
 jest.mock('next/image', () => ({
@@ -58,7 +63,6 @@ const base = {
   images: [{ src: '/tours/sendero-tigre.webp', alt: 'Sendero del Tigre' }],
   pathSrc: '/svg/trails/elements/path-tigre.svg',
   figures: { distanceKm: 20, ascentM: 320 },
-  difficulty: 'easy' as const,
   profile: null,
 };
 
@@ -66,7 +70,7 @@ const gpxText = (points: [number, number][]) =>
   `<gpx>${points.map(([lat, ele]) => `<trkpt lat="${lat}" lon="-75.7"><ele>${ele}</ele></trkpt>`).join('')}</gpx>`;
 const gpx = (points: [number, number][]) => buildRouteProfile(gpxText(points));
 
-/** Figure in the pill by its (screen reader) label */
+/** Figure by its (screen reader) label */
 const figure = (label: string) => screen.getByText(label).closest('div')?.querySelector('dd')?.textContent;
 
 // jsdom has no PointerEvent: without it fireEvent.pointerMove drops clientX
@@ -116,18 +120,16 @@ describe('SenderoBlock', () => {
     panels.forEach((panel) => expect(panel).toHaveClass('max-md:hidden'));
   });
 
-  it('shows everything at once: photos, ride, experience, route with its difficulty', () => {
+  it('shows everything at once: photos, ride with its keywords in bold, experience, route', () => {
     render(<SenderoBlock {...base} />);
     expect(screen.getByRole('region', { name: 'Sendero del Tigre' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Die Strecke' })).toBeInTheDocument();
     expect(screen.getByText('Ein Halt an einem Aussichtspunkt.')).toBeInTheDocument();
     expect(screen.getByTestId('trail-path')).toBeInTheDocument();
-    expect(screen.getByText('Einfach')).toHaveClass('bg-landscape-verde-musgo', 'text-white');
+    expect(screen.getByText('leichte').tagName).toBe('STRONG');
     // Route on the surface pattern from Figma
     const map = screen.getByTestId('trail-path').closest('[style]') as HTMLElement;
     expect(map.style.backgroundImage).toContain('/svg/trails/surface.svg');
-    // Difficulty top left on the map
-    expect(map).toContainElement(screen.getByText('Einfach'));
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
@@ -209,15 +211,14 @@ describe('SenderoBlock', () => {
     ];
     const route = { profile: gpx(points), routeMap: buildRouteMap(gpxText(points)), figures: { distanceKm: 2.2 } };
 
-    it('marks start, finish and the places on the way, and lists them for screen readers', () => {
+    it('marks only start and finish, with the house beside the start', () => {
       render(
-        <SenderoBlock {...base} {...route} region="Pereira, Risaralda" places={[{ name: 'Arabia', km: 1 }]} finishPlace="Salento" />
+        <SenderoBlock {...base} {...route} startPlace="Casa Tacay" />
       );
       const map = screen.getByTestId('route-map');
-      expect([...map.querySelectorAll('text')].map((n) => n.textContent)).toEqual(['Start', 'ZielSalento', 'Arabia']);
+      expect([...map.querySelectorAll('text')].map((n) => n.textContent)).toEqual(['StartCasa Tacay', 'Ziel']);
       expect(screen.getByTestId('route-finish')).toBeInTheDocument();
-      expect(screen.getByText('Pereira, Risaralda')).toBeInTheDocument();
-      expect(screen.getAllByRole('listitem').map((n) => n.textContent)).toEqual(expect.arrayContaining(['Arabia', 'Salento']));
+      expect(map.querySelectorAll('circle')).toHaveLength(2);
     });
 
     it('shows one marker when the route ends where it began', () => {
@@ -229,23 +230,24 @@ describe('SenderoBlock', () => {
 
     it('names the place of a loop, and splits start and finish when the ride ends on the way', () => {
       const pts: [number, number][] = [[4.8, 1154], [4.81, 1253], [4.8, 1154]];
-      const loop = { ...route, profile: gpx(pts), routeMap: buildRouteMap(gpxText(pts)), finishPlace: 'Balneario Sucre' };
+      const loop = { ...route, profile: gpx(pts), routeMap: buildRouteMap(gpxText(pts)), startPlace: 'Casa Tacay' };
       const { rerender } = render(<SenderoBlock {...base} {...loop} />);
       // jsdom has no layout, so the map counts as narrow and the place gets its own line
-      expect(screen.getByText('Start & Ziel').closest('text')).toHaveTextContent('Start & ZielBalneario Sucre');
+      expect(screen.getByText('Start & Ziel').closest('text')).toHaveTextContent('Start & ZielCasa Tacay');
       rerender(<SenderoBlock {...base} {...loop} finishKm={1.1} />);
-      expect(screen.getByText('Start')).toBeInTheDocument();
-      expect(screen.getByText('Ziel').closest('text')).toHaveTextContent('ZielBalneario Sucre');
+      expect(screen.getByText('Start').closest('text')).toHaveTextContent('StartCasa Tacay');
+      expect(screen.getByText('Ziel').closest('text')).toHaveTextContent(/^Ziel$/);
       const [start, finish] = ['route-start', 'route-finish'].map((id) => Number(screen.getByTestId(id).getAttribute('cy')));
       expect(start - finish).toBeGreaterThan(200);
     });
 
-    it('puts the figures below the chart, and the difficulty once, on the map', () => {
+    it('puts the figures below the chart, as large as its heading, with orange icons', () => {
       render(<SenderoBlock {...base} {...route} />);
-      const pill = screen.getByText('Höchster Punkt').closest('dl')!;
+      const figures = screen.getByText('Höchster Punkt').closest('dl')!;
       const after = Node.DOCUMENT_POSITION_FOLLOWING;
-      expect(screen.getByRole('img', { name: /Höhenprofil:/ }).compareDocumentPosition(pill) & after).toBeTruthy();
-      expect(screen.getByText('Einfach').closest('p')).toHaveClass('left-3', 'top-3');
+      expect(screen.getByRole('img', { name: /Höhenprofil:/ }).compareDocumentPosition(figures) & after).toBeTruthy();
+      expect(figures.querySelector('dd')).toHaveClass('text-lg', 'font-bold');
+      figures.querySelectorAll('svg').forEach((icon) => expect(icon).toHaveClass('text-lava'));
     });
 
     it('marks where the route crosses a height while its number is hovered', () => {

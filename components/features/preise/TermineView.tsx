@@ -121,7 +121,7 @@ function ViewToggle({ view, onChange }: { view: View; onChange: (v: View) => voi
 
 function SeasonHeading({ season }: { season: Season }) {
   const t = useTranslations('preise.dates');
-  return <h4 className="text-sm font-bold uppercase tracking-[0.08em] text-primary-500">{t(season)}</h4>;
+  return <h4 className="text-xl font-bold text-lava">{t(season)}</h4>;
 }
 
 function DateRow({ termin }: { termin: Termin }) {

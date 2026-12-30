@@ -6,7 +6,7 @@ import { accommodations, type Accommodation } from '@/lib/data/accommodations';
 
 /**
  * One house, built like a sendero block: the photos edge to edge on top, the section
- * heading and two paragraphs below, then its activities as square photos with one sentence each.
+ * heading and two paragraphs below, then its activities as round photos with one sentence each.
  */
 function House({ house }: { house: Accommodation }) {
   const tSection = useTranslations('accommodation');
@@ -51,31 +51,30 @@ function House({ house }: { house: Accommodation }) {
           id={house.activitiesAnchor}
           className="mt-12 grid scroll-mt-[calc(var(--header-height)+32px)] grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
         >
-          {house.activities.map(({ key, photo }) => (
-            <li key={key} className="flex flex-col gap-3">
+          {house.activities.map(({ key, photo, focus }) => (
+            <li key={key} className="flex flex-col gap-4 text-center">
               {photo ? (
-                <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
+                <div className="relative aspect-square w-full overflow-hidden rounded-full bg-gray-200">
                   <Image
                     src={photo}
                     alt={t(`activities.${key}.title`)}
                     fill
                     sizes="(min-width: 1280px) 264px, (min-width: 768px) 25vw, 50vw"
                     className="object-cover"
+                    style={focus ? { objectPosition: focus } : undefined}
                   />
                 </div>
               ) : (
                 <div
                   role="img"
                   aria-label={t(`activities.${key}.title`)}
-                  className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
+                  className="aspect-square w-full rounded-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
                 />
               )}
-              <p className="text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+              <p className="text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
             </li>
           ))}
         </ul>
-        {/* The activities are add-ons; their prices are in Termine & Preise */}
-        <p className="mt-8 max-w-text text-base leading-[26px]">{t('activitiesNote')}</p>
       </Container>
     </article>
   );

@@ -66,7 +66,7 @@ export function PreiseSection() {
               <div className="mt-6 flex flex-col gap-6">
                 {groups.map((group) => (
                   <div key={group.title}>
-                    <h4 className="text-base font-bold text-primary-500">{group.title}</h4>
+                    <h4 className="text-xl font-bold text-lava">{group.title}</h4>
                     <Bullets items={group.items} className="mt-2" />
                   </div>
                 ))}

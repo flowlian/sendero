@@ -30,11 +30,14 @@ describe('sendero data', () => {
     ]);
   });
 
-  it('uses the palm avenue on the Tigre card, out of its carousel, and the right photos for Oro and Luminoso', () => {
-    const tigre = senderos.find((s) => s.key === 'tigre')!;
-    expect(tigre.cardImage).toBe('/images/senderos/tigre/02.webp');
-    expect(tigre.images).toHaveLength(14);
-    expect(tigre.images.map((i) => i.src)).not.toContain('/images/senderos/tigre/02.webp');
+  it('never repeats a card photo in the carousel below it, except for Luminoso', () => {
+    for (const s of senderos.filter((x) => x.key !== 'luminoso')) {
+      expect(s.images.map((i) => i.src)).not.toContain(s.cardImage);
+    }
+  });
+
+  it('uses the right card photos for Tigre, Oro and Luminoso', () => {
+    expect(senderos.find((s) => s.key === 'tigre')?.cardImage).toBe('/images/senderos/tigre/02.webp');
     expect(senderos.find((s) => s.key === 'oro')?.cardImage).toBe('/tours/sendero_luminoso.webp');
     expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/01.webp');
   });
@@ -94,7 +97,20 @@ describe('sendero data', () => {
   it.each(Object.entries(locales))('keeps the experience no longer than the ride (+10%) in %s', (_, messages) => {
     for (const s of senderos.filter((x) => x.hasBlock)) {
       const block = (messages as typeof en).senderos.blocks[s.key as keyof typeof en.senderos.blocks];
-      expect(block.experience.length).toBeLessThanOrEqual(Math.ceil(block.ride.length * 1.1));
+      const length = (text: string) => text.replace(/<\/?b>/g, '').length;
+      expect(length(block.experience)).toBeLessThanOrEqual(Math.ceil(length(block.ride) * 1.1));
+    }
+  });
+
+  it.each(Object.entries(locales))('marks the same number of keywords in %s as in English', (_, messages) => {
+    const blocks = (messages as typeof en).senderos.blocks;
+    for (const key of Object.keys(en.senderos.blocks) as (keyof typeof en.senderos.blocks)[]) {
+      for (const field of ['ride', 'experience'] as const) {
+        const count = (text: string, tag: string) => text.split(tag).length - 1;
+        expect(count(blocks[key][field], '<b>')).toBe(count(en.senderos.blocks[key][field], '<b>'));
+        expect(count(blocks[key][field], '<b>')).toBeGreaterThan(0);
+        expect(count(blocks[key][field], '</b>')).toBe(count(blocks[key][field], '<b>'));
+      }
     }
   });
 
@@ -115,9 +131,13 @@ describe('sendero data', () => {
     }
   });
 
-  it('shows at least 8 photos per sendero, except Luminoso, which has no shoot yet', () => {
-    for (const s of senderos.filter((x) => x.hasBlock && x.key !== 'luminoso')) {
-      expect(s.images.length).toBeGreaterThanOrEqual(8);
+  it('shows six photos per sendero', () => {
+    // Temporary: Luminoso waits for its night photos
+    const waiting: Record<string, number> = { luminoso: 1 };
+    for (const s of senderos.filter((x) => x.hasBlock)) {
+      const count = waiting[s.key] ?? 6;
+      expect(s.images).toHaveLength(count);
+      expect(new Set(s.images.map((i) => i.src)).size).toBe(count);
     }
   });
 
@@ -277,29 +297,20 @@ describe('heights along the route', () => {
   });
 });
 
-describe('map places', () => {
-  it('lie on their route and have a region', () => {
-    for (const s of senderos.filter((x) => x.hasBlock)) {
-      const text = fs.readFileSync(path.join(process.cwd(), 'data', 'routes', `${s.key}.gpx`), 'utf8');
-      const { distanceKm } = buildRouteProfile(text)!;
-      expect(s.region).toBeTruthy();
-      for (const p of s.places ?? []) {
-        expect(p.km).toBeGreaterThan(0);
-        expect(p.km).toBeLessThan(distanceKm);
-      }
-    }
+describe('map labels', () => {
+  it('names Casa Tacay at the start of the rides that leave from the house', () => {
+    expect(senderos.filter((s) => s.startPlace).map((s) => [s.key, s.startPlace])).toEqual(
+      ['cacao', 'oro', 'guadua', 'luminoso'].map((key) => [key, 'Casa Tacay'])
+    );
   });
 
-  it('ends on the route, and puts Alto de La Línea on the highest point of Volcán', () => {
+  it('ends on the route', () => {
     const load = (key: string) =>
       buildRouteProfile(fs.readFileSync(path.join(process.cwd(), 'data', 'routes', `${key}.gpx`), 'utf8'))!;
     for (const s of senderos.filter((x) => x.finishKm)) {
       expect(s.finishKm).toBeGreaterThan(0);
       expect(s.finishKm).toBeLessThan(load(s.key).distanceKm);
     }
-    const volcan = load('volcan');
-    const alto = senderos.find((s) => s.key === 'volcan')!.places!.find((p) => p.name === 'Alto de La Línea')!;
-    expect(volcan.maxEle - pointAtKm(volcan.points, alto.km, (p) => [p.ele])[0]).toBeLessThan(10);
   });
 
   it('keeps labels inside the map and apart from each other', () => {
