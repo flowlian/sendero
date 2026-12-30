@@ -73,6 +73,8 @@ test.describe('Anfragen page', () => {
     });
 
     await page.goto('/de/anfragen');
+    const signatures = page.locator('main img[src*="signature"]').filter({ visible: true });
+    await expect(signatures).toHaveCount(1);
     await page.getByRole('button', { name: form.buttons.submit }).click();
     await expect(page.getByText(form.errors.firstNameRequired)).toBeVisible();
 
@@ -89,6 +91,7 @@ test.describe('Anfragen page', () => {
     await page.getByRole('button', { name: form.buttons.submit }).click();
 
     await expect(page.getByRole('heading', { name: 'Danke, Anna!' })).toBeVisible();
+    await expect(signatures).toHaveCount(1);
     expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: [termin.start], travelers: '2', diet: ['vegan'], locale: 'de' });
   });
 });

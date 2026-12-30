@@ -23,7 +23,10 @@ export function AnfragenIntro({ title, paragraphs, photoAlt }: AnfragenIntroProp
             {paragraph}
           </p>
         ))}
-        <Signature />
+        {/* The thank-you message carries its own signature */}
+        <div className="group-has-[[data-request-sent]]:hidden">
+          <Signature />
+        </div>
       </div>
     </div>
   );

@@ -53,7 +53,7 @@ export default function AnfragenPage() {
         {/* The form comes first on phones and tablets, Julian's note stands to its left from lg */}
         <section className="py-20 md:py-28">
           <Container>
-            <div className="grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
+            <div className="group grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
               <div className="min-w-0 lg:order-last">
                 <AnfragenForm />
               </div>
