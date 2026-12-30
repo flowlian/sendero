@@ -2,11 +2,13 @@ import React from 'react';
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  /** Shown after the label, e.g. a mandatory mark */
+  labelSuffix?: React.ReactNode;
   error?: string;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, className = '', id, ...props }, ref) => {
+  ({ label, labelSuffix, error, className = '', id, ...props }, ref) => {
     const inputId = id || `input-${label?.toLowerCase().replace(/\s+/g, '-')}`;
 
     return (
@@ -14,6 +16,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label htmlFor={inputId} className="label mb-2 block text-label">
             {label}
+            {labelSuffix}
           </label>
         )}
         <input

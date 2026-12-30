@@ -21,6 +21,23 @@ test.describe('Anfragen page', () => {
       await expect(page.getByRole('heading', { name: copy.gallery.heading })).toBeVisible();
       await expect(page.getByPlaceholder(copy.form.placeholders.firstName)).toBeVisible();
     });
+
+    test(`explains the way to a booked trip (${locale})`, async ({ page }) => {
+      await page.goto(`/${locale}/anfragen`);
+
+      const section = page.getByRole('region', { name: copy.steps.heading });
+      for (const step of copy.steps.items) {
+        await expect(section.getByRole('heading', { name: step.title })).toBeVisible();
+      }
+      await expect(section.getByRole('link', { name: copy.steps.links.whatsapp })).toHaveAttribute(
+        'href',
+        `https://api.whatsapp.com/send?phone=4917631470193&text=${encodeURIComponent(copy.steps.whatsappMessage)}`
+      );
+      await expect(section.getByRole('link', { name: copy.steps.links.terms })).toHaveAttribute('href', `/${locale}/agb`);
+
+      await section.getByRole('link', { name: copy.steps.links.form }).click();
+      await expect(page.getByRole('heading', { name: copy.form.heading })).toBeInViewport();
+    });
   }
 
   test('level info overlay opens on click, picks a level and closes', async ({ page }) => {
@@ -67,8 +84,12 @@ test.describe('Anfragen page', () => {
     test.skip(!termin, 'No requestable tour dates left in lib/data/termine.ts');
     await page.getByRole('button', { name: formatTerminRange(termin, 'de'), exact: true }).click();
     await page.getByRole('button', { name: form.buttons.submit }).click();
+    await expect(page.getByText(form.errors.travelersRequired)).toBeVisible();
+    await page.getByRole('button', { name: '2', exact: true }).click();
+    await page.getByRole('button', { name: form.diets.vegan, exact: true }).click();
+    await page.getByRole('button', { name: form.buttons.submit }).click();
 
     await expect(page.getByRole('heading', { name: 'Danke, Anna!' })).toBeVisible();
-    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: [termin.start], locale: 'de' });
+    expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: [termin.start], travelers: '2', diet: ['vegan'], locale: 'de' });
   });
 });

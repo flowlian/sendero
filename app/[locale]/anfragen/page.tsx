@@ -4,6 +4,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
 import { AnfragenIntro } from '@/components/features/anfragen/AnfragenIntro';
+import { BookingSteps } from '@/components/features/anfragen/BookingSteps';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
 import { AnfragenGallery } from '@/components/features/anfragen/AnfragenGallery';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -50,6 +51,8 @@ export default function AnfragenPage() {
           paragraphs={t.raw('intro.paragraphs') as string[]}
           photoAlt={t('intro.photoAlt')}
         />
+
+        <BookingSteps />
 
         <section className="py-20">
           <Container>

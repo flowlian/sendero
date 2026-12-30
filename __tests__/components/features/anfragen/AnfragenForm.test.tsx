@@ -64,7 +64,16 @@ jest.mock('posthog-js', () => ({ capture: jest.fn() }));
 const form = de.anfragenPage.form;
 const success = de.anfragenPage.success;
 
+const required = (label: string) => `${label} *`;
+const requiredGroup = (label: string) => `${label} (${form.marks.required})`;
+const optional = (label: string) => `${label} ${form.marks.optional}`;
+
 const pressed = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
+
+const pickDateAndPeople = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(screen.getByRole('button', { name: form.months.flexible }));
+  await user.click(screen.getByRole('button', { name: '2' }));
+};
 
 describe('AnfragenForm', () => {
   beforeEach(() => {
@@ -77,12 +86,13 @@ describe('AnfragenForm', () => {
   it('renders all fields with the mailing list unchecked by default', () => {
     render(<AnfragenForm />);
 
-    expect(screen.getByLabelText(form.labels.firstName)).toHaveAttribute('autocomplete', 'given-name');
-    expect(screen.getByLabelText(form.labels.email)).toHaveAttribute('autocomplete', 'email');
-    expect(screen.getByRole('group', { name: form.labels.months })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: form.labels.travelers })).toBeInTheDocument();
-    expect(screen.getByRole('group', { name: form.labels.level })).toBeInTheDocument();
-    expect(screen.getByLabelText(form.labels.message)).toHaveAttribute('placeholder', form.placeholders.message);
+    expect(screen.getByLabelText(required(form.labels.firstName))).toHaveAttribute('autocomplete', 'given-name');
+    expect(screen.getByLabelText(required(form.labels.email))).toHaveAttribute('autocomplete', 'email');
+    expect(screen.getByRole('group', { name: requiredGroup(form.labels.months) })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: requiredGroup(form.labels.travelers) })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: optional(form.labels.level) })).toBeInTheDocument();
+    expect(screen.getByRole('group', { name: optional(form.labels.diet) })).toHaveClass('ph-no-capture');
+    expect(screen.getByLabelText(optional(form.labels.message))).toHaveAttribute('placeholder', form.placeholders.message);
     expect(screen.getByRole('checkbox')).not.toBeChecked();
     expect(screen.getByRole('link', { name: form.legal.privacy })).toHaveAttribute('href', '/datenschutz');
   });
@@ -132,18 +142,40 @@ describe('AnfragenForm', () => {
 
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
-    const firstName = screen.getByLabelText(form.labels.firstName);
+    const firstName = screen.getByLabelText(required(form.labels.firstName));
     expect(firstName).toHaveFocus();
     expect(firstName).toHaveAttribute('aria-invalid', 'true');
     expect(screen.getByText(form.errors.firstNameRequired)).toBeInTheDocument();
     expect(global.fetch).not.toHaveBeenCalled();
 
     await user.type(firstName, 'Anna');
-    await user.type(screen.getByLabelText(form.labels.email), 'anna@');
+    await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@');
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
-    expect(screen.getByLabelText(form.labels.email)).toHaveFocus();
+    expect(screen.getByLabelText(required(form.labels.email))).toHaveFocus();
     expect(screen.getByText(form.errors.emailInvalid)).toBeInTheDocument();
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('asks for the date and the number of people before submitting', async () => {
+    const user = userEvent.setup();
+    render(<AnfragenForm />);
+
+    await user.type(screen.getByLabelText(required(form.labels.firstName)), 'Anna');
+    await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
+    await user.click(screen.getByRole('button', { name: form.buttons.submit }));
+
+    expect(screen.getByRole('button', { name: D1 })).toHaveFocus();
+    expect(screen.getByRole('group', { name: requiredGroup(form.labels.months) })).toHaveAccessibleDescription(
+      `${form.errors.monthsRequired} ${form.hints.months}`
+    );
+
+    await user.click(screen.getByRole('button', { name: form.months.flexible }));
+    expect(screen.queryByText(form.errors.monthsRequired)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: form.buttons.submit }));
+    expect(screen.getByRole('button', { name: form.travelers['1'] })).toHaveFocus();
+    expect(screen.getByText(form.errors.travelersRequired)).toBeInTheDocument();
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
@@ -151,11 +183,13 @@ describe('AnfragenForm', () => {
     const user = userEvent.setup();
     render(<AnfragenForm />);
 
-    await user.type(screen.getByLabelText(form.labels.firstName), 'Anna Maria');
-    await user.type(screen.getByLabelText(form.labels.email), 'anna@example.de');
+    await user.type(screen.getByLabelText(required(form.labels.firstName)), 'Anna Maria');
+    await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
     await user.click(screen.getByRole('button', { name: D2 }));
     await user.click(screen.getByRole('button', { name: form.travelers['1'] }));
     await user.click(screen.getByRole('button', { name: form.levels.beginner.title }));
+    await user.click(screen.getByRole('button', { name: form.diets.vegetarian }));
+    await user.click(screen.getByRole('button', { name: form.diets.vegan }));
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
     await screen.findByRole('heading', { name: 'Danke, Anna!' });
@@ -169,6 +203,7 @@ describe('AnfragenForm', () => {
       months: ['2027-05-06'],
       travelers: '1',
       level: 'beginner',
+      diet: ['vegetarian', 'vegan'],
       message: '',
       mailingList: false,
       referral_note: '',
@@ -181,8 +216,9 @@ describe('AnfragenForm', () => {
     const user = userEvent.setup();
     render(<AnfragenForm />);
 
-    await user.type(screen.getByLabelText(form.labels.firstName), 'Anna');
-    await user.type(screen.getByLabelText(form.labels.email), 'anna@example.de');
+    await user.type(screen.getByLabelText(required(form.labels.firstName)), 'Anna');
+    await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
+    await pickDateAndPeople(user);
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
@@ -194,8 +230,9 @@ describe('AnfragenForm', () => {
     const user = userEvent.setup();
     render(<AnfragenForm />);
 
-    await user.type(screen.getByLabelText(form.labels.firstName), 'Anna');
-    await user.type(screen.getByLabelText(form.labels.email), 'anna@example.de');
+    await user.type(screen.getByLabelText(required(form.labels.firstName)), 'Anna');
+    await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
+    await pickDateAndPeople(user);
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
     const alert = await screen.findByRole('alert');

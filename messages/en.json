@@ -1336,7 +1336,7 @@
           {
             "number": "8.1",
             "lead": "Minimum number of participants",
-            "text": "sendero bike trails may withdraw from the contract if the minimum number of participants stated in the trip description and the trip confirmation is not reached. Unless stated otherwise there, the minimum is 4 Travellers. The cancellation must be declared no later than 30 days before departure. If it becomes clear earlier that the number will not be reached, sendero bike trails will inform the Traveller without undue delay. Payments made are refunded within 14 days. Alternatively, sendero bike trails may offer to run the trip at an adjusted price or offer an alternative trip; the Traveller is not obliged to accept."
+            "text": "sendero bike trails may withdraw from the contract if the minimum number of participants stated in the trip description and the trip confirmation is not reached. Unless stated otherwise there, the minimum is 5 Travellers. The cancellation must be declared no later than 30 days before departure. If it becomes clear earlier that the number will not be reached, sendero bike trails will inform the Traveller without undue delay. Payments made are refunded within 14 days. Alternatively, sendero bike trails may offer to run the trip at an adjusted price or offer an alternative trip; the Traveller is not obliged to accept."
           },
           {
             "number": "8.2",
@@ -1569,7 +1569,7 @@
         "Tax number: 14/468/08405"
       ]
     },
-    "lastUpdated": "Last updated: November 23, 2026"
+    "lastUpdated": "Last updated: December 30, 2026"
   },
   "whatsapp": {
     "button": {
@@ -1608,6 +1608,50 @@
       ],
       "photoAlt": "Julian with his mountain bike"
     },
+    "steps": {
+      "heading": "How to join us",
+      "items": [
+        {
+          "title": "Tell us about your trip",
+          "text": "Fill in the form or message us on WhatsApp: when you'd like to travel, how many of you there are and what matters to you. Your request is non-binding."
+        },
+        {
+          "title": "We get to know each other",
+          "text": "We'll get in touch to arrange a short video call. Together we go over dates, group size and expectations, and make sure the trip is right for you."
+        },
+        {
+          "title": "You receive your quote",
+          "text": "Your itinerary, what's included and a clear price, plus everything you need to know before booking. Take your time with it."
+        },
+        {
+          "title": "You reserve your place",
+          "text": "Say yes, and we'll send your booking confirmation, the insolvency protection certificate and our bank details. You then transfer 20% within 7 days and the balance 30 days before the trip."
+        }
+      ],
+      "links": {
+        "form": "Go to the form",
+        "whatsapp": "Message us on WhatsApp",
+        "terms": "Full terms and conditions"
+      },
+      "whatsappMessage": "Hola! I'd love to ride through the Colombian Andes with you.\n\nWhen: \nHow many of us: \nWhat matters to me: ",
+      "goodToKnow": {
+        "heading": "Good to know",
+        "items": [
+          {
+            "title": "Flights",
+            "text": "It's best to book once we've confirmed that the trip is going ahead."
+          },
+          {
+            "title": "Insurance",
+            "text": "Travel health insurance that covers mountain biking is mandatory. We strongly recommend cancellation cover too."
+          },
+          {
+            "title": "If something comes up",
+            "text": "You can cancel at any time before the trip. Up to 31 days before, the fee is normally 20% of the trip price; after that it rises in stages."
+          }
+        ]
+      }
+    },
     "form": {
       "heading": "Tell me about yourself",
       "labels": {
@@ -1616,6 +1660,7 @@
         "months": "When works for you?",
         "travelers": "Who's coming?",
         "level": "Which trails do you like best?",
+        "diet": "Any dietary needs?",
         "message": "A few words about you"
       },
       "placeholders": {
@@ -1625,12 +1670,15 @@
       },
       "errors": {
         "firstNameRequired": "Please enter your first name.",
-        "emailInvalid": "Please enter a valid email address."
+        "emailInvalid": "Please enter a valid email address.",
+        "monthsRequired": "Please choose a date or “I'm flexible”.",
+        "travelersRequired": "Please tell us how many of you there are."
       },
       "hints": {
         "months": "Every trip runs nine days, Thursday to Friday.",
         "travelers": "Travelling solo? Great – you'll quickly become part of the group.",
-        "level": "Not sure? Just leave it open – we'll figure it out together."
+        "level": "Not sure? Just leave it open – we'll figure it out together.",
+        "diet": "We'll talk about allergies and intolerances in person before the trip."
       },
       "months": {
         "flexible": "I'm flexible"
@@ -1652,6 +1700,15 @@
           "text": "Steep sections, rocks, long climbs. The more trail, the better."
         }
       },
+      "diets": {
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "other": "Something else"
+      },
+      "marks": {
+        "required": "Required",
+        "optional": "(optional)"
+      },
       "levelInfo": {
         "trigger": "What do the levels mean?",
         "title": "Which trails suit you?",
@@ -1667,7 +1724,7 @@
       },
       "legal": {
         "response": "I'll get back to you personally within 48 hours.",
-        "text": "I only use your details to reply to you.",
+        "text": "I only use your details to reply to you and plan your trip.",
         "privacy": "Privacy policy"
       },
       "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>."
@@ -1675,7 +1732,7 @@
     "success": {
       "eyebrow": "Request received",
       "title": "Thanks, {name}!",
-      "message": "I'm so glad you want to join. I'll get back to you personally within the next 48 hours – please also check your spam folder in case nothing arrives.",
+      "message": "I'm so glad you want to join. I'll get back to you personally within the next 48 hours to arrange a short video call – please also check your spam folder in case nothing arrives.",
       "mailingList": "And I'll let you know as soon as new trips open for booking.",
       "closing": "See you on the trail."
     },
