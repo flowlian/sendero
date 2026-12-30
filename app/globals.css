@@ -72,6 +72,11 @@
   }
 }
 
+@keyframes swipeHintNudge {
+  0%, 55%, 100% { transform: translateX(-6px); }
+  30% { transform: translateX(10px); }
+}
+
 @keyframes testimonialProgress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -83,6 +88,13 @@
   @media (prefers-reduced-motion: no-preference) {
     .testimonial-progress {
       animation: testimonialProgress 7s linear forwards;
+    }
+  }
+
+  /* Swipe hint on the photo carousels: a slow nudge sideways */
+  @media (prefers-reduced-motion: no-preference) {
+    .swipe-hint-nudge {
+      animation: swipeHintNudge 3.2s ease-in-out infinite;
     }
   }
 

@@ -7,8 +7,8 @@ const messages: Record<string, string> = {
   'tourGrid.cards.tigre.name': 'Sendero del Tigre',
   'senderos.rideHeading': 'Die Strecke',
   'senderos.experienceHeading': 'Das Erlebnis',
-  'senderos.blocks.tigre.ride': 'Eine <b>leichte</b> erste Fahrt.',
-  'senderos.blocks.tigre.experience': 'Ein Halt an einem Aussichtspunkt.',
+  'senderos.blocks.tigre.ride': '<p>Eine <b>leichte</b> erste Fahrt.</p><p>Und dann ein Ausblick.</p>',
+  'senderos.blocks.tigre.experience': '<p>Ein Halt an einem Aussichtspunkt.</p>',
   'senderos.facts.distance': 'Distanz',
   'senderos.facts.ascent': 'Aufstieg',
   'senderos.facts.descent': 'Abstieg',
@@ -39,11 +39,18 @@ jest.mock('next-intl', () => ({
       (messages[`${ns}.${key}`] ?? `${ns}.${key}`).replace(/\{(\w+)\}/g, (_: string, k: string) =>
         String(values?.[k] ?? `{${k}}`)
       );
-    // Only <b> is used in the copy
-    t.rich = (key: string, tags: { b: (chunks: React.ReactNode) => React.ReactNode }) =>
-      t(key)
-        .split(/<b>(.*?)<\/b>/)
-        .map((part, i) => <React.Fragment key={i}>{i % 2 ? tags.b(part) : part}</React.Fragment>);
+    // Only <p> with <b> inside is used in the copy
+    type Tag = (chunks: React.ReactNode) => React.ReactNode;
+    t.rich = (key: string, tags: { p: Tag; b: Tag }) =>
+      [...t(key).matchAll(/<p>(.*?)<\/p>/g)].map(([, text], n) => (
+        <React.Fragment key={n}>
+          {tags.p(
+            text
+              .split(/<b>(.*?)<\/b>/)
+              .map((part, i) => <React.Fragment key={i}>{i % 2 ? tags.b(part) : part}</React.Fragment>)
+          )}
+        </React.Fragment>
+      ));
     return t;
   },
 }));
@@ -127,6 +134,7 @@ describe('SenderoBlock', () => {
     expect(screen.getByText('Ein Halt an einem Aussichtspunkt.')).toBeInTheDocument();
     expect(screen.getByTestId('trail-path')).toBeInTheDocument();
     expect(screen.getByText('leichte').tagName).toBe('STRONG');
+    expect(screen.getByText('Und dann ein Ausblick.').tagName).toBe('P');
     // Route on the surface pattern from Figma
     const map = screen.getByTestId('trail-path').closest('[style]') as HTMLElement;
     expect(map.style.backgroundImage).toContain('/svg/trails/surface.svg');

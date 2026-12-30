@@ -36,4 +36,11 @@ describe('datenschutz translations', () => {
     expect(JSON.stringify([en.datenschutz, en.cookieBanner])).not.toMatch(/\b(I|me|my)\b/);
     expect(JSON.stringify([es.datenschutz, es.cookieBanner])).not.toMatch(/\b(yo|me|mi|mis)\b/i);
   });
+
+  it('names the statistics tool in the privacy policy, not in the cookie banner', () => {
+    for (const messages of [en, de, es]) {
+      expect(JSON.stringify(messages.cookieBanner)).not.toMatch(/posthog/i);
+      expect(messages.datenschutz.cookies.text).toContain('PostHog');
+    }
+  });
 });

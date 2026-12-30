@@ -44,8 +44,12 @@ function NameParts({ name }: { name: string }) {
   );
 }
 
-/** Keywords in the copy: `<b>` in the messages */
-const bold = { b: (chunks: ReactNode) => <strong className="font-bold">{chunks}</strong> };
+/** Paragraphs and keywords in the copy: `<p>` and `<b>` in the messages */
+const copyTags = {
+  p: (chunks: ReactNode) => <p>{chunks}</p>,
+  b: (chunks: ReactNode) => <strong className="font-bold">{chunks}</strong>,
+};
+const COPY = 'flex max-w-text flex-col gap-4 text-base leading-[26px]';
 
 /** komoot rounds highest and lowest point to 10 m; so do we */
 const round10 = (m: number) => Math.round(m / 10) * 10;
@@ -181,11 +185,11 @@ export function SenderoBlock({
         <div className="mt-6 grid gap-x-8 gap-y-10 md:mt-8 md:grid-cols-2 md:gap-y-14">
           <section>
             <h3 className="mb-3 text-lg font-bold">{t('rideHeading')}</h3>
-            <p className="max-w-text text-base leading-[26px]">{t.rich(`blocks.${senderoKey}.ride`, bold)}</p>
+            <div className={COPY}>{t.rich(`blocks.${senderoKey}.ride`, copyTags)}</div>
           </section>
           <section>
             <h3 className="mb-3 text-lg font-bold">{t('experienceHeading')}</h3>
-            <p className="max-w-text text-base leading-[26px]">{t.rich(`blocks.${senderoKey}.experience`, bold)}</p>
+            <div className={COPY}>{t.rich(`blocks.${senderoKey}.experience`, copyTags)}</div>
           </section>
 
           <div className="md:hidden">

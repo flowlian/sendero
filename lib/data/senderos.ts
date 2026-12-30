@@ -22,8 +22,8 @@ export interface SenderoImage {
   src: string;
   /** Key under `senderos.blocks.<key>.images` in messages; falls back to the name */
   altKey?: string;
-  /** Edge the 2:1 crop keeps; default: centre */
-  focus?: 'top' | 'bottom';
+  /** Part the 2:1 crop keeps: an edge or a height in %; default: centre */
+  focus?: 'top' | 'bottom' | `${number}%`;
 }
 
 export interface SenderoFigures {
@@ -48,7 +48,7 @@ export interface Sendero {
   /** Explicit values that win over the GPX */
   overrides?: SenderoFigures;
   difficulty: SenderoDifficulty;
-  /** Six carousel photos for the detail block, in order; never the card photo (Luminoso excepted) */
+  /** Carousel photos for the detail block, in order; never the card photo */
   images: SenderoImage[];
   /** Named together with the start ("Start · Casa Tacay"), or with both on a loop */
   startPlace?: string;
@@ -93,12 +93,14 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 24.9, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
-      photo('tigre', '04', 'top'),
-      photo('tigre', '06'),
-      photo('tigre', '07', 'bottom'),
-      photo('tigre', '10'),
-      photo('tigre', '01'),
-      photo('tigre', '16', 'bottom'),
+      photo('tigre', '17', '36%'),
+      photo('tigre', '18'),
+      photo('tigre', '19', 'bottom'),
+      photo('tigre', '20'),
+      photo('tigre', '21'),
+      photo('tigre', '22', '90%'),
+      photo('tigre', '23'),
+      photo('tigre', '24'),
     ],
     hasBlock: true,
   },
@@ -130,12 +132,11 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [
-      photo('agua', '13', 'bottom'),
-      photo('agua', '11'),
-      photo('agua', '14', 'bottom'),
-      photo('agua', '15'),
-      photo('agua', '16'),
-      photo('agua', '17', 'bottom'),
+      photo('agua', '18', 'top'),
+      photo('agua', '19', '70%'),
+      photo('agua', '20', '70%'),
+      photo('agua', '21', '45%'),
+      photo('agua', '22'),
     ],
     hasBlock: true,
   },
@@ -220,7 +221,9 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 13.3, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
-      photo('luminoso', '01', 'bottom'),
+      photo('luminoso', '02'),
+      photo('luminoso', '03', 'bottom'),
+      photo('luminoso', '06'),
     ],
     tone: 'dusk',
     startPlace: 'Casa Tacay',

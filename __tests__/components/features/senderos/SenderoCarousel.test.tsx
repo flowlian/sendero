@@ -66,6 +66,37 @@ describe('SenderoCarousel', () => {
     expect(screen.getByText('Foto 2 von 3', { selector: '[aria-live]' })).toBeInTheDocument();
   });
 
+  it('follows the pointer while dragging and snaps back after a short drag', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    const region = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    const row = screen.getByTestId('carousel-row');
+    fireEvent.pointerDown(region, { clientX: 300, clientY: 100 });
+    fireEvent.pointerMove(region, { clientX: 285, clientY: 100 });
+    expect(row.style.transform).toContain('-15px');
+    // Held for a second: too slow for a flick
+    const up = new MouseEvent('pointerup', { bubbles: true, clientX: 285, clientY: 100 });
+    Object.defineProperty(up, 'timeStamp', { value: Date.now() + 1000 });
+    fireEvent(region, up);
+    expect(row.style.transform).toContain('0px');
+    expect(screen.getByText('Foto 1 von 3', { selector: '[aria-live]' })).toBeInTheDocument();
+  });
+
+  it('leaves vertical drags to the page', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    const region = screen.getByRole('region', { name: 'Sendero del Tigre' });
+    fireEvent.pointerDown(region, { clientX: 300, clientY: 100 });
+    fireEvent.pointerMove(region, { clientX: 250, clientY: 200 });
+    fireEvent.pointerUp(region, { clientX: 250, clientY: 200 });
+    expect(screen.getByText('Foto 1 von 3', { selector: '[aria-live]' })).toBeInTheDocument();
+  });
+
+  it('shows the swipe hint until the photos are moved', () => {
+    render(<SenderoCarousel images={images} name="Sendero del Tigre" labels={labels} />);
+    expect(screen.getByTestId('swipe-hint')).toHaveClass('opacity-90');
+    fireEvent.click(screen.getByRole('button', { name: 'Nächstes Foto' }));
+    expect(screen.getByTestId('swipe-hint')).toHaveClass('opacity-0');
+  });
+
   it('only mounts the current and neighbouring photos', () => {
     const many = Array.from({ length: 6 }, (_, i) => ({ src: `/${i}.webp`, alt: `Foto ${i}` }));
     render(<SenderoCarousel images={many} name="Sendero del Agua" labels={labels} />);

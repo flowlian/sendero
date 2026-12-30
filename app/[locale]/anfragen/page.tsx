@@ -7,7 +7,7 @@ import { AnfragenHero } from '@/components/features/anfragen/AnfragenHero';
 import { AnfragenIntro } from '@/components/features/anfragen/AnfragenIntro';
 import { BookingSteps } from '@/components/features/anfragen/BookingSteps';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
-import { AnfragenGallery } from '@/components/features/anfragen/AnfragenGallery';
+import { TestimonialsSection } from '@/components/features/testimonials/TestimonialsSection';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
@@ -53,7 +53,7 @@ export default function AnfragenPage() {
         {/* The form comes first on phones and tablets, Julian's note stands to its left from lg */}
         <section className="py-20 md:py-28">
           <Container>
-            <div className="group grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
+            <div className="grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
               <div className="min-w-0 lg:order-last">
                 <AnfragenForm />
               </div>
@@ -66,10 +66,7 @@ export default function AnfragenPage() {
           </Container>
         </section>
 
-        <AnfragenGallery
-          heading={t('gallery.heading')}
-          items={t.raw('gallery.items') as { caption: string; alt: string }[]}
-        />
+        <TestimonialsSection />
       </main>
 
       <Footer />

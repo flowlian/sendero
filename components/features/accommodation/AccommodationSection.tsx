@@ -6,12 +6,14 @@ import { accommodations, type Accommodation } from '@/lib/data/accommodations';
 
 /**
  * One house, built like a sendero block: the photos edge to edge on top, the section
- * heading and two paragraphs below, then its activities as round photos with one sentence each.
+ * heading and the text below, then its activities as square photos with a title and one sentence each.
  */
 function House({ house }: { house: Accommodation }) {
   const tSection = useTranslations('accommodation');
   const t = useTranslations(`accommodation.houses.${house.key}`);
   const tCarousel = useTranslations('senderos.carousel');
+  const paragraphs = t.raw('paragraphs') as string[];
+  const half = Math.ceil(paragraphs.length / 2);
 
   return (
     <article id={house.anchor} aria-label={t('name')} className="scroll-mt-(--header-height)">
@@ -41,23 +43,29 @@ function House({ house }: { house: Accommodation }) {
           {tSection('heading')}
         </h2>
 
-        {/* Two paragraphs, in the same columns as Ride | Erlebnis */}
-        <div className="mt-6 grid gap-x-8 gap-y-6 md:mt-8 md:grid-cols-2">
-          <p className="max-w-text text-base leading-[26px]">{t('intro')}</p>
-          <p className="max-w-text text-base leading-[26px]">{t('unwind')}</p>
+        {/* The text in the same two columns as Ride | Erlebnis */}
+        <div className="mt-6 grid gap-x-8 gap-y-4 md:mt-8 md:grid-cols-2">
+          {[paragraphs.slice(0, half), paragraphs.slice(half)].map((column, i) => (
+            <div key={i} className="flex max-w-text flex-col gap-4 text-base leading-[26px]">
+              {column.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
+            </div>
+          ))}
         </div>
 
-        <ul
-          id={house.activitiesAnchor}
-          className="mt-12 grid scroll-mt-[calc(var(--header-height)+32px)] grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-4 md:gap-x-8"
-        >
+        <h3 id={house.activitiesAnchor} className="mt-12 scroll-mt-[calc(var(--header-height)+32px)] text-lg font-bold md:mt-14">
+          {t('activitiesHeading')}
+        </h3>
+
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
           {house.activities.map(({ key, photo, focus }) => (
             <li key={key} className="flex flex-col gap-4 text-center">
               {photo ? (
-                <div className="relative aspect-square w-full overflow-hidden rounded-full bg-gray-200">
+                <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
                   <Image
                     src={photo}
-                    alt={t(`activities.${key}.title`)}
+                    alt=""
                     fill
                     sizes="(min-width: 1280px) 264px, (min-width: 768px) 25vw, 50vw"
                     className="object-cover"
@@ -66,12 +74,14 @@ function House({ house }: { house: Accommodation }) {
                 </div>
               ) : (
                 <div
-                  role="img"
-                  aria-label={t(`activities.${key}.title`)}
-                  className="aspect-square w-full rounded-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
+                  aria-hidden="true"
+                  className="aspect-square w-full bg-[linear-gradient(160deg,#f6f0e7_0%,#cfb384_60%,#725d40_100%)]"
                 />
               )}
-              <p className="text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+              <div>
+                <h4 className="text-balance text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
+                <p className="mt-1 text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+              </div>
             </li>
           ))}
         </ul>

@@ -703,7 +703,7 @@
   },
   "senderos": {
     "sectionLabel": "The senderos",
-    "rideHeading": "The route",
+    "rideHeading": "The ride",
     "experienceHeading": "The experience",
     "difficulty": {
       "easy": "Easy",
@@ -733,30 +733,22 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "An easy first ride to find your rhythm. After a 35 minute drive, <b>flat roads</b> run through fruit plantations, <b>palm valleys</b> and lanes framed by <b>giant monstera</b>, with the green mountains slowly opening around you.",
-        "experience": "A stop at a breathtaking <b>viewpoint</b>, then <b>Finca Ganday</b>, the organic family farm of our guide Patricio. A walk through bananas and sugar cane, a slow-cooked caldo, then cacao nibs, coffee and a hammock.",
+        "ride": "<p>A first ride to settle in, find your rhythm and take it all in. After around 35 minutes by car, we get on our bikes. <b>Flat roads</b> lead through fruit plantations and wide <b>palm-filled valleys</b>, passing houses and paths where <b>giant Monstera plants</b> grow. With every kilometre, the landscape opens up a little more. The green mountains draw closer, and slowly that feeling sets in: you've arrived.</p>",
+        "experience": "<p>We stop at a <b>viewpoint</b> overlooking the valley, then continue to <b>Finca Ganday</b>, the organic farm run by the family of our guide, Patricio. Here, you get a glimpse of their everyday life. We walk between banana plants and sugarcane, taste whatever is growing at the time, and sit down together at the table. There's a slowly simmered caldo and freshly brewed coffee. And if time allows, a hammock is waiting in the shade.</p>",
         "images": {
-          "01": "Riders on a gravel lane framed by giant monstera and palms",
-          "02": "A rider passes a row of tall palms in a green valley, cows grazing nearby",
-          "03": "The group rides a shaded country road under big trees",
-          "04": "A rider rolls along a lush trail edge, the group close behind",
-          "05": "Riders on a dirt lane beside a pond, green hills behind",
-          "06": "A smiling rider in a white helmet, palms behind her",
-          "07": "The group gathers at a red gatehouse before setting off",
-          "08": "A guide pours a drink for a rider during a stop",
-          "09": "Freshly harvested guanábanas piled under a farm shelter",
-          "10": "A rider photographs a heap of guanábanas at the farm",
-          "11": "A woman stands at the door of the farmhouse",
-          "12": "A homemade lunch laid out on banana leaves under a bamboo roof",
-          "13": "Riders sit down to lunch under a bamboo roof",
-          "14": "Hands holding an open cacao pod with its white pulp",
-          "15": "Two people resting in hammocks after lunch",
-          "16": "A woman lifts the lid off a big pot over a wood fire, steam rising"
+          "17": "A laughing rider seen from below on a gravel track, two more riders behind",
+          "18": "Someone photographs a heap of guanábanas under a farm shelter",
+          "19": "Two riders on a gravel track between fruit trees, green hills behind",
+          "20": "Two riders side by side beneath tall palms, a third following further back",
+          "21": "Four riders behind a row of tall palms, cattle grazing nearby",
+          "22": "A woman lifts the lid off a big pot over a wood fire, steam rising",
+          "23": "Three people eating soup at a table, a bunch of bananas hanging above them",
+          "24": "Two people laughing in hammocks, a dog standing below"
         }
       },
       "cacao": {
-        "ride": "A <b>short, fun and powerful route</b>. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life. Start and finish depend on where you stay.",
-        "experience": "At <b>Finca El Turpial</b>, Pierre and Ana take you from cacao seed to <b>your own chocolate bar</b>. Lunch at a roadside place, then <b>stories around the fire</b> with music and empanadas.",
+        "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. The starting and finishing points depend on where you're staying.</p>",
+        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste the different stages of the process, and eventually make <b>your very own chocolate bar</b>.</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that will leave you with the taste of cacao long after it's over.</p>",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
           "02": "A rider comes over a rise between banana plants, with the sun behind them",
@@ -774,8 +766,8 @@
         }
       },
       "agua": {
-        "ride": "Cycling runs deep in the Colombian psyche, and Sundays belong to the mountain bike. After a 40 minute drive, we climb into the <b>cloud forests</b> around La Florida, following <b>rivers</b> and winding trails, crossing <b>streams and bridges</b> through dense vegetation and the occasional wildlife encounter.",
-        "experience": "Spontaneous stops for <b>freshly pressed juices</b> from fruits you can barely pronounce. Lunch is a <b>fiambre</b>, a traditional mountain meal, hidden among the trees of a nature reserve at the foot of Parque Nacional de los Nevados.",
+        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb along winding trails through lush vegetation, follow <b>rivers</b> and cross little <b>streams and bridges</b>. With a bit of luck, we'll spot birds and other inhabitants of the forest along the way.</p>",
+        "experience": "<p>Along the way, we stop whenever we come across an unusual fruit or someone offering <b>freshly squeezed juices</b>. Some of the names might be new to you, and so might the flavours.</p><p>For lunch, there's <b>fiambre</b>, a traditional mountain meal carefully wrapped in leaves. We enjoy it surrounded by greenery, in a nature reserve at the foot of Parque Nacional de los Nevados. Forest, water and the quiet life of the mountains all around us.</p>",
         "images": {
           "01": "Three riders on a mountain road beside a field of spring onions",
           "02": "A man with a hat and two sticks watches three riders on the gravel road",
@@ -787,18 +779,17 @@
           "08": "Pink begonia flowers up close",
           "09": "A rider heads towards a forest between grass taller than they are",
           "10": "Two riders on a forest road between tall, slender trees",
-          "11": "A smiling man stands barefoot in a mountain stream",
           "12": "A rider heads towards a forest between grass taller than they are",
-          "13": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
-          "14": "Two cyclists up close, behind them a red house with hanging flower baskets",
-          "15": "Pineapples and bananas hanging at a stall, the group taking a break behind",
-          "16": "Three riders roll downhill past a house with a blue balcony",
-          "17": "A hand opens a fiambre wrapped in leaves"
+          "18": "A chalkboard reading Café Bianchi with a drawing of a cat-shaped cup, the group taking a break behind",
+          "19": "Two reddish-brown howler monkeys sit on a branch in the green canopy",
+          "20": "An open fiambre on leaves with rice, meat and egg, a glass of juice beside it",
+          "21": "A forested mountain, in front of it a gravel road with a rider",
+          "22": "A rider passes through a village, a large cactus in the foreground"
         }
       },
       "volcan": {
-        "ride": "From Salento (1,800 m) we drive to <b>Alto de La Línea (3,330 m)</b> and ride through La Carbonera, a high-altitude valley of towering <b>wax palms</b>, some 60 metres tall, with volcanic views in every direction. A <b>long descent</b> brings you back toward Salento.",
-        "experience": "A homemade lunch at a cosy countryside pension, a short walk to a <b>waterfall</b>, and a <b>free afternoon in Salento</b> among its colourful streets and little shops.",
+        "ride": "<p>From Salento (1,800 m), we drive up to <b>Alto de La Línea</b> at 3,330 metres. That's where a special ride through La Carbonera begins: a wide high-altitude valley home to Colombia's iconic <b>wax palms</b>. Some of these slender giants grow up to 60 metres tall. They stand scattered across the landscape, with mountains and volcanoes rising all around us.</p><p>After the open highlands and sweeping views comes a <b>long descent</b> back towards Salento. A day filled with mountain air and plenty of room to wonder.</p>",
+        "experience": "<p>Around lunchtime, we stop at a cosy countryside guesthouse. There's homemade food and time to rest. Afterwards, we take a short walk to a <b>waterfall</b> before spending a <b>relaxed afternoon in Salento</b>. Perhaps over a coffee, browsing the little shops or simply watching the colourful life unfolding in the streets.</p>",
         "images": {
           "01": "Wax palms on a green ridge in front of a steep mountainside",
           "02": "A blue Willys jeep by the track, with riders passing alongside",
@@ -818,8 +809,8 @@
         }
       },
       "oro": {
-        "ride": "A loop through <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths cross a protected soil conservation district, in <b>Quimbaya territory</b>. Start and finish depend on where you stay.",
-        "experience": "Along the way you learn about the Quimbaya and their <b>goldwork</b>. For them gold was never wealth, but a way to read the natural world and give it shape.",
+        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt throughout this region.</p>",
+        "experience": "<p>Along the way, we discover the history of the Quimbaya and their remarkable <b>goldsmithing traditions</b>. For them, gold was much more than a valuable material. It held deep cultural and spiritual meaning and was closely connected to their relationship with nature.</p><p>A ride that gently shifts your perspective: on the landscape, on what people have created from it, and on the stories that continue to live on.</p>",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
@@ -834,8 +825,8 @@
         }
       },
       "guadua": {
-        "ride": "A gentle closing ride to <b>Balneario Sucre</b>, on quiet roads among thick guadua, the <b>giant bamboo</b> of the region. The start depends on where you stay.",
-        "experience": "A swim in a <b>cold, clear river</b>, time to rest, and a <b>farewell dinner</b> together.",
+        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush. One more chance to be out together, enjoy the landscape and let the journey slowly come to an end.</p>",
+        "experience": "<p>At Balneario Sucre, a <b>clear, cool river</b> awaits. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -849,10 +840,12 @@
         }
       },
       "luminoso": {
-        "ride": "A short ride <b>as the light fades</b>. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low. Start and finish depend on where you stay.",
-        "experience": "Dusk changes the valley. <b>Frogs</b> first, then <b>crickets</b>, then the whole forest. <b>Fireflies</b> blink between the trees. We switch off our lights and listen.",
+        "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer.</p>",
+        "experience": "<p>As dusk falls, the valley changes. First we hear the <b>frogs</b>, then the <b>crickets</b> join in. Little by little, the forest comes alive. Between the trees, the <b>luciérnagas</b> begin to glow – tiny fireflies setting their own points of light in the darkness.</p>",
         "images": {
-          "01": "A rider with a red tail light on a track through dense, dark forest"
+          "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
+          "03": "A tall palm against the evening sky, the sun setting behind the trees",
+          "06": "A green iguana with a striped tail basks on a gravel road"
         }
       }
     },
@@ -877,30 +870,37 @@
           "03": "Two people among coffee bushes, one T-shirt printed with the names of the senderos",
           "04": "A man in a white hat explains the plants to the group in the shade of the trees",
           "05": "Someone picks ripe coffee cherries into a bucket",
-          "06": "A man with a picking bucket over his shoulder stands among coffee bushes",
-          "07": "Three people walk among coffee bushes, a pile of wood in the foreground",
           "08": "Two people with picking buckets walk out of the coffee field",
-          "09": "Four people seen from behind in front of tall bamboo, one in a straw hat",
-          "10": "Someone in a cap, with a yellow bucket, picks coffee cherries among dense bushes"
+          "10": "Someone in a cap, with a yellow bucket, picks coffee cherries among dense bushes",
+          "11": "The entrance to Casa Tacay under its tiled roof, a stone path leading through the tropical garden",
+          "12": "A man stands smiling behind a long wooden table in the garden, laid out with brushes and paper",
+          "13": "Four people paint with coffee at a wooden table, colour swatches in shades of brown in front of them",
+          "14": "Someone opens the glass door of Casa Tacay, with pale brick walls and climbing plants around it",
+          "15": "A bedroom with two beds, red woven throws, tall wooden doors and two painted portraits on the white brick wall"
         },
-        "intro": "Your group stays at Casa Tacay for the whole trip: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to us. It is where you sleep between rides, and on the rest day it becomes a place to breathe. If the house isn't available on your dates, we'll find another place of the same standard that suits the trip.",
-        "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
+        "paragraphs": [
+          "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",
+          "The people who live here open their doors to us and invite us to share a little of their everyday life. After our rides, we come together again, sit by the fire, exchange stories or simply enjoy the quiet with a good book. On our rest day, there's time to explore the finca and get to know its special atmosphere.",
+          "You'll have your own bed and bathroom, quiet corners to retreat to and spacious communal areas whenever you're in the mood for company. There are flowers and art, fresh fruit every morning and mountain views from all kinds of unexpected corners. And at the gate, there's usually a four-legged welcome committee waiting to greet us.",
+          "Casa Tacay is more than just a place to stay. It's part of the journey."
+        ],
+        "activitiesHeading": "Little experiences at the finca",
         "activities": {
           "yoga": {
             "title": "Yoga & breathwork",
-            "text": "Yoga and breathwork in the morning, with birdsong in the background."
+            "text": "Ease into the morning with yoga and breathwork, accompanied by the songs of the birds."
           },
           "tasting": {
             "title": "Coffee tasting",
-            "text": "How coffee grows, how it is processed, how it tastes."
+            "text": "From the plant to your cup: discover how coffee grows, how it's processed and what gives it its distinctive flavour."
           },
           "painting": {
             "title": "Coffee painting workshop",
-            "text": "A painting workshop in the afternoon, with coffee as your paint."
+            "text": "A creative afternoon where coffee doesn't just go into your cup – it becomes the paint itself."
           },
           "birds": {
             "title": "Birdwatching",
-            "text": "Birdwatching on a quiet walk across the finca."
+            "text": "A peaceful walk around the finca, discovering Colombia's diverse birdlife."
           }
         }
       }
@@ -941,57 +941,59 @@
       "heading": "What’s included",
       "groups": [
         {
-          "title": "Bike & getting around",
+          "title": "Bikes & transport",
           "items": [
-            "Equipped mountain bike and bike gear",
-            "Guided rides and transfers",
-            "Airport transfers from and to Pereira",
-            "Technical bike support on the road",
-            "Bike helmet",
-            "Drinks and snacks"
+            "Fully equipped mountain bike and cycling gear",
+            "Multilingual tour guidance (DE, EN, ES)",
+            "Airport transfers to and from Pereira",
+            "Transfers and technical bike support along the way",
+            "Bike helmet and handlebar bag",
+            "Drinks and snacks during the rides"
           ]
         },
         {
-          "title": "Stay & meals",
+          "title": "Accommodation & meals",
           "items": [
             "Double room with private bathroom",
             "Daily breakfast",
-            "Selected meals (6 dinners, 5 lunches)",
-            "Vegan and gluten-free options available",
-            "Wi-Fi"
+            "Selected meals: 6 dinners and 5 lunches",
+            "Vegan and gluten-free meals available upon request",
+            "Wi-Fi",
+            "Laundry service"
           ]
         },
         {
           "title": "Experiences & culture",
           "items": [
-            "Regional tastings",
-            "Insights into local crafts and handed down knowledge, from coffee to cacao",
-            "Personal welcome pack"
+            "Local tastings along the way",
+            "Insights into local crafts and traditional knowledge, from coffee to cacao",
+            "Personal welcome package",
+            "sendero bike trails T-shirt"
           ]
         }
       ]
     },
     "excluded": {
-      "heading": "Not included",
+      "heading": "What’s not included",
       "items": [
         "Flights to and from Pereira",
-        "Travel health insurance (required)",
-        "Meals and drinks not listed (e.g. in cafés or restaurants)",
+        "International travel health insurance (mandatory)",
+        "Meals and drinks not listed as included",
         "Personal expenses",
-        "Individual travel planning before and after the trip",
-        "Alcoholic drinks"
+        "Individual travel planning before and after the journey",
+        "Alcoholic beverages"
       ]
     },
     "addons": {
-      "heading": "Add-ons, by arrangement",
+      "heading": "Optional extras",
       "items": [
-        "Yoga",
+        "Yoga & breathwork",
         "Coffee tasting",
-        "Painting workshop",
+        "Coffee painting workshop",
         "Birdwatching",
         "Single room"
       ],
-      "note": "Optional and at extra cost. Ask us and we'll gladly share the prices."
+      "note": "All extras are optional and available at an additional cost. We're happy to share prices upon request."
     }
   },
   "tripFaq": {
@@ -1003,42 +1005,42 @@
           {
             "question": "Is this trip for me?",
             "paragraphs": [
-              "If you ride with confidence and enjoy a few hours in the saddle, yes. Gravel, forest tracks and unpaved paths are part of it, but you don't need to be a pro. We ride at an easy pace, with time for the landscape and the people we meet."
+              "If you're a confident rider and enjoy spending a few hours in the saddle, yes. Gravel roads, forest tracks and unpaved paths are all part of it. You don't need to be a pro. We ride at a relaxed pace and take time for the landscape and the people we meet along the way."
             ]
           },
           {
             "question": "How many of us are there?",
             "paragraphs": [
-              "At least 5 and at most 8 travellers. Then there's our trip host, the guide, who is also mechanic and driver, and a second driver."
+              "We travel in small groups of at least 5 and at most 8 guests. Joining you are our German-speaking trip host, a local guide who is also our mechanic and driver, and a second driver."
             ]
           },
           {
             "question": "Can I book privately?",
             "paragraphs": [
-              "Yes, with friends, family, your club or your company. We plan the dates, length, routes and programme together."
+              "Yes, of course. Whether it's with friends, family, your club or your company, we'll plan the dates, length, routes and programme together, around what you'd all like to do."
             ]
           }
         ]
       },
       {
-        "title": "In good hands",
+        "title": "Safety & support",
         "items": [
           {
             "question": "What's it like to travel in the region?",
             "paragraphs": [
-              "Relaxed. The mountains around Pereira are among the most stable regions in Colombia, and we travel with families, partners and guides we know personally."
+              "The region around Pereira is a varied destination, and one we know well. We travel on carefully chosen routes and work with local families, partners and guides we've built personal relationships with. So you're never left to manage on your own."
             ]
           },
           {
             "question": "What if something doesn't go to plan?",
             "paragraphs": [
-              "We're prepared for that. We have a network of people on the ground who are quick to help. And if the weather doesn't play along, there's a plan B."
+              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather or other circumstances rule out a planned ride, we have an alternative ready."
             ]
           },
           {
             "question": "What if a ride is too much for me?",
             "paragraphs": [
-              "Then we adapt it. On the rides further out, a support vehicle comes along and you can hop in at any time. Close to your accommodation, the house is never far. Nobody gets left behind."
+              "Then we'll find a solution together. On rides beyond the immediate area, a support vehicle comes along and you can hop in at any time. Around our accommodation, distances are short. Nobody has to finish a ride at all costs."
             ]
           }
         ]
@@ -1049,26 +1051,26 @@
           {
             "question": "What's the weather like?",
             "paragraphs": [
-              "Mild, all year round. Usually 16 to 24 °C in the mountains and up to 28 °C in the valleys. Sun, mist and short showers often take turns. Above 1,800 m and in the evenings it gets noticeably cooler."
+              "The climate is pleasantly mild all year round. In the mountains, temperatures are usually between 16 and 24 °C; in the valleys they can reach 28 °C. Sun, mist and short showers often take turns. Above around 1,800 metres and in the evenings, it can get noticeably cooler."
             ]
           },
           {
             "question": "Which documents and vaccinations do I need?",
             "paragraphs": [
-              "A passport, ideally valid for another 6 months when you arrive.",
-              "We recommend a yellow fever vaccination. Talk to your GP or a travel clinic 6 to 8 weeks before the trip, and check your government's current travel advice."
+              "You need a valid passport. We recommend that it's valid for at least another six months when you arrive. Please check the current entry requirements before you travel.",
+              "We also recommend a yellow fever vaccination. It's best to talk to your GP or a travel clinic 6 to 8 weeks before the trip. You'll find current travel and health advice on your government's website."
             ]
           },
           {
             "question": "Which insurance do I need?",
             "paragraphs": [
-              "Travel health insurance is required. You take it out yourself and send us proof at least 14 days before the trip."
+              "Travel health insurance is required to take part. You take it out yourself and send us proof of cover at least 14 days before the trip starts."
             ]
           },
           {
             "question": "What do I pack?",
             "paragraphs": [
-              "Closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We provide the bike and helmet, and send you the full packing list once you've booked."
+              "The essentials are closed shoes with good grip, cycling gloves, padded shorts, a light rain jacket and something warm for the evening. We provide the bike and helmet. You'll receive the full packing list once you've booked."
             ]
           }
         ]
@@ -1086,7 +1088,8 @@
   },
   "impressum": {
     "title": "Legal Notice",
-    "metaTitle": "Legal Notice — Sendero",
+    "metaTitle": "Legal Notice – sendero bike trails",
+    "metaDescription": "Legal notice of sendero bike trails: provider, contact and responsibility for content.",
     "backAriaLabel": "Back to home",
     "legalInfo": "Information according to § 5 DDG",
     "contact": "Contact",
@@ -1100,6 +1103,8 @@
   },
   "datenschutz": {
     "title": "Privacy policy",
+    "metaTitle": "Privacy policy – sendero bike trails",
+    "metaDescription": "Which data sendero bike trails processes, what for, for how long, and what rights you have.",
     "controller": {
       "title": "Controller",
       "city": "10247 Berlin, Germany",
@@ -1134,7 +1139,8 @@
   },
   "agb": {
     "title": "General Terms and Conditions of Travel – sendero bike trails",
-    "metaTitle": "Terms & Conditions — sendero bike trails",
+    "metaTitle": "Terms & Conditions – sendero bike trails",
+    "metaDescription": "The travel terms and conditions of sendero bike trails: booking, payment, cancellation, insurance and liability.",
     "backAriaLabel": "Back to home",
     "scope": {
       "title": "Scope",
@@ -1586,7 +1592,7 @@
     }
   },
   "cookieBanner": {
-    "text": "With your consent, PostHog sets cookies. They show us how you use the site and what we can improve. You can change this at any time.",
+    "text": "With your consent, we use cookies for statistics. They show us how you use the site and what we can improve. You can change this at any time.",
     "accept": "Accept",
     "decline": "Decline",
     "learnMore": "Privacy Policy",
@@ -1602,7 +1608,7 @@
       "title": "These mountains are my home.",
       "paragraphs": [
         "Here, between coffee farms and cloud forests, I'll take you into my world on two wheels – along trails I've come to know and love myself.",
-        "I plan every trip personally – around your pace, your wishes and whatever sparks your curiosity. I'll get back to you with a proposal that fits you."
+        "Behind every ride are people who call these mountains home. Our guides, hosts and local partners share their trails, their stories and their favourite places with us. So you get to know Colombia not only from its most beautiful side, but also through the people who live here."
       ],
       "photoAlt": "Julian with his mountain bike"
     },
@@ -1710,23 +1716,6 @@
       "message": "I'm so glad you want to join. You'll get a confirmation by email in a moment – please also check your spam folder. Within the next 48 hours I'll reply to you personally and send you a calendar invite for a short video call.",
       "mailingList": "And I'll let you know as soon as new trips open for booking.",
       "closing": "See you on the trail."
-    },
-    "gallery": {
-      "heading": "What to expect",
-      "items": [
-        {
-          "caption": "Trails where horses have right of way",
-          "alt": "A cyclist rides past three horses on a gravel road, with green Andean slopes behind"
-        },
-        {
-          "caption": "Hospitality, one cup at a time",
-          "alt": "A guide pours a drink for a rider by the trail"
-        },
-        {
-          "caption": "At your pace – grinning all the way",
-          "alt": "A smiling rider on her mountain bike, another rider close behind"
-        }
-      ]
     }
   }
 }

@@ -1,9 +1,11 @@
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
 import { CookieSettingsButton } from '@/components/features/cookie-consent/CookieSettingsButton';
+import { legalMetadata } from '@/lib/seo/legalMetadata';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -12,6 +14,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       {children}
     </section>
   );
+}
+
+export function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  return legalMetadata('datenschutz', params);
 }
 
 export default function DatenschutzPage() {
