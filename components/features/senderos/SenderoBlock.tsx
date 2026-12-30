@@ -160,7 +160,7 @@ export function SenderoBlock({
 
   return (
     <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-(--header-height) pb-14 md:pb-20">
-      {/* Edge to edge: whole 3:2 photos on phones, 2:1 from tablets up */}
+      {/* Edge to edge: tall 4:5 photos on phones, 2:1 from tablets up */}
       <SenderoCarousel
         images={images}
         name={name}
@@ -173,7 +173,7 @@ export function SenderoBlock({
           next: t('carousel.next'),
           position: t('carousel.position', { n: '{n}', total: '{total}' }),
         }}
-        className="aspect-[3/2] w-full md:aspect-[2/1]"
+        className="aspect-[4/5] w-full md:aspect-[2/1]"
       />
 
       <Container>
@@ -253,14 +253,19 @@ export function SenderoBlock({
             </div>
           )}
 
-          {/* Route map: just the line with its start and finish */}
+          {/* Route map: just the line with its start and finish, on contour lines that fade into the page */}
           <div
             id={mapId}
             ref={mapRef}
             onPointerEnter={replayDraw}
-            className={`relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px] ${detailsVisibility}`}
-            style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
+            className={`relative min-h-[300px] overflow-hidden ${detailsVisibility}`}
           >
+            <div
+              aria-hidden="true"
+              data-testid="map-surface"
+              className="map-surface-fade absolute inset-0 bg-repeat bg-[length:245px_245px]"
+              style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
+            />
             <div className="absolute inset-x-4 inset-y-8 flex items-center justify-center md:inset-x-6">
               {routeMap ? (
                 <RouteMapLine

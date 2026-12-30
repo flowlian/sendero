@@ -135,9 +135,11 @@ describe('SenderoBlock', () => {
     expect(screen.getByTestId('trail-path')).toBeInTheDocument();
     expect(screen.getByText('leichte').tagName).toBe('STRONG');
     expect(screen.getByText('Und dann ein Ausblick.').tagName).toBe('P');
-    // Route on the surface pattern from Figma
-    const map = screen.getByTestId('trail-path').closest('[style]') as HTMLElement;
-    expect(map.style.backgroundImage).toContain('/svg/trails/surface.svg');
+    // Route on the surface pattern from Figma: only the pattern fades, not the route
+    const surface = screen.getByTestId('map-surface');
+    expect(surface.style.backgroundImage).toContain('/svg/trails/surface.svg');
+    expect(surface).toHaveClass('map-surface-fade');
+    expect(screen.getByTestId('trail-path').closest('.map-surface-fade')).toBeNull();
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
