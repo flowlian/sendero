@@ -1336,7 +1336,7 @@
           {
             "number": "8.1",
             "lead": "Mindestteilnehmerzahl",
-            "text": "sendero bike trails kann vom Vertrag zurücktreten, wenn die in der Reiseausschreibung und der Reisebestätigung genannte Mindestteilnehmerzahl nicht erreicht wird. Sofern dort nicht anders angegeben, beträgt sie 4 Reisende. Der Rücktritt ist spätestens 30 Tage vor Reisebeginn zu erklären. Ist früher absehbar, dass die Zahl nicht erreicht wird, informiert sendero bike trails unverzüglich. Geleistete Zahlungen werden innerhalb von 14 Tagen erstattet. sendero bike trails kann alternativ die Durchführung zu einem angepassten Preis oder eine Ersatzreise anbieten; der Reisende ist nicht verpflichtet, dies anzunehmen."
+            "text": "sendero bike trails kann vom Vertrag zurücktreten, wenn die in der Reiseausschreibung und der Reisebestätigung genannte Mindestteilnehmerzahl nicht erreicht wird. Sofern dort nicht anders angegeben, beträgt sie 5 Reisende. Der Rücktritt ist spätestens 30 Tage vor Reisebeginn zu erklären. Ist früher absehbar, dass die Zahl nicht erreicht wird, informiert sendero bike trails unverzüglich. Geleistete Zahlungen werden innerhalb von 14 Tagen erstattet. sendero bike trails kann alternativ die Durchführung zu einem angepassten Preis oder eine Ersatzreise anbieten; der Reisende ist nicht verpflichtet, dies anzunehmen."
           },
           {
             "number": "8.2",
@@ -1569,7 +1569,7 @@
         "Steuernummer: 14/468/08405"
       ]
     },
-    "lastUpdated": "Stand: 23.11.2026"
+    "lastUpdated": "Stand: 30.12.2026"
   },
   "whatsapp": {
     "button": {
@@ -1596,17 +1596,36 @@
     "title": "Reise anfragen",
     "description": "Erzähl mir von Dir und Deiner Wunschreise – ich plane Deine Mountainbike-Reise durch die Anden Kolumbiens persönlich mit Dir.",
     "hero": {
-      "title": "Kolumbien erwartet Dich.",
-      "subtitle": "Erzähl mir von Dir – den Rest planen wir gemeinsam."
+      "title": "Manche Reisen suchen sich ihre Menschen aus. Diese hier hat Dich bereits gefunden."
     },
     "intro": {
-      "eyebrow": "Persönlich geplant",
       "title": "Diese Berge sind meine Heimat.",
       "paragraphs": [
         "Hier, zwischen Kaffeefincas und Nebelwäldern, nehme ich Dich mit in meine Welt auf zwei Rädern – auf Wege, die ich selbst kennen- und lieben gelernt habe.",
         "Jede Reise plane ich persönlich – nach Deinem Tempo, Deinen Wünschen und dem, was Dich neugierig macht. Ich melde mich mit einem Vorschlag, der zu Dir passt."
       ],
       "photoAlt": "Julian mit seinem Mountainbike"
+    },
+    "steps": {
+      "heading": "So kommst Du mit",
+      "items": [
+        {
+          "title": "Erzähl uns von Deiner Reise",
+          "text": "Füll das Formular aus oder schreib uns auf WhatsApp: wann Du reisen möchtest, wie viele Ihr seid und was Dir wichtig ist. Ganz unverbindlich."
+        },
+        {
+          "title": "Wir lernen uns kennen",
+          "text": "Wir melden uns und verabreden einen kurzen Videocall. Dabei klären wir Termin, Gruppe und Erwartungen und schauen, ob die Reise zu Dir passt."
+        },
+        {
+          "title": "Du bekommst Dein Angebot",
+          "text": "Du erhältst Deinen Reiseverlauf mit allen Leistungen, einem klaren Preis und allem, was Du vor der Buchung wissen musst. Lies es in Ruhe durch."
+        },
+        {
+          "title": "Du sicherst Dir Deinen Platz",
+          "text": "Nach Deiner Zusage schicken wir Dir Bestätigung, Sicherungsschein und Bankdaten. 20 % zahlst Du in 7 Tagen an, den Rest 30 Tage vor der Reise."
+        }
+      ]
     },
     "form": {
       "heading": "Erzähle mir von Dir",
@@ -1616,6 +1635,7 @@
         "months": "Wann passt es Dir?",
         "travelers": "Wer kommt mit?",
         "level": "Welche Wege fährst Du am liebsten?",
+        "diet": "Besondere Wünsche beim Essen?",
         "message": "Ein paar Worte über Dich"
       },
       "placeholders": {
@@ -1625,12 +1645,15 @@
       },
       "errors": {
         "firstNameRequired": "Bitte gib Deinen Vornamen an.",
-        "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an."
+        "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse an.",
+        "monthsRequired": "Bitte wähle einen Termin oder „Ich bin flexibel“.",
+        "travelersRequired": "Bitte gib an, wie viele Ihr seid."
       },
       "hints": {
         "months": "Jede Reise dauert neun Tage, von Donnerstag bis Freitag.",
         "travelers": "Allein unterwegs? Sehr gern – Du wirst schnell Teil der Gruppe.",
-        "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus."
+        "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus.",
+        "diet": "Allergien und Unverträglichkeiten besprechen wir vor der Reise persönlich."
       },
       "months": {
         "flexible": "Ich bin flexibel"
@@ -1652,6 +1675,15 @@
           "text": "Steile Stücke, Steine, lange Anstiege. Je mehr Trail, desto besser."
         }
       },
+      "diets": {
+        "vegetarian": "Vegetarisch",
+        "vegan": "Vegan",
+        "other": "Etwas anderes"
+      },
+      "marks": {
+        "required": "Pflichtfeld",
+        "optional": "(optional)"
+      },
       "levelInfo": {
         "trigger": "Was bedeuten die Stufen?",
         "title": "Welche Wege passen zu Dir?",
@@ -1667,7 +1699,7 @@
       },
       "legal": {
         "response": "Ich melde mich innerhalb von 48 Stunden persönlich bei Dir.",
-        "text": "Deine Daten nutze ich nur, um Dir zu antworten.",
+        "text": "Deine Daten nutze ich nur, um Dir zu antworten und Deine Reise zu planen.",
         "privacy": "Datenschutz"
       },
       "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>."
@@ -1675,7 +1707,7 @@
     "success": {
       "eyebrow": "Anfrage erhalten",
       "title": "Danke, {name}!",
-      "message": "Ich freue mich, dass Du dabei sein möchtest. In den nächsten 48 Stunden melde ich mich persönlich bei Dir – schau auch kurz in Deinen Spam-Ordner, falls nichts ankommt.",
+      "message": "Ich freue mich, dass Du dabei sein möchtest. In den nächsten 48 Stunden melde ich mich persönlich bei Dir, um einen kurzen Videocall zu verabreden – schau auch kurz in Deinen Spam-Ordner, falls nichts ankommt.",
       "mailingList": "Und sobald neue Reisen buchbar sind, sage ich Dir Bescheid.",
       "closing": "Bis bald auf dem Trail."
     },
@@ -1683,12 +1715,8 @@
       "heading": "Was Dich erwartet",
       "items": [
         {
-          "caption": "Pfade, die in keinem Reiseführer stehen",
-          "alt": "Drei Mountainbiker auf einem Schotterweg zwischen Monstera und Palmen"
-        },
-        {
-          "caption": "Pausen, die nach Guanábana schmecken",
-          "alt": "Ein Radfahrer fotografiert einen Berg frischer Guanábanas an einem Hof"
+          "caption": "Wege, auf denen Pferde Vorfahrt haben",
+          "alt": "Ein Radfahrer fährt auf einem Schotterweg an drei Pferden vorbei, dahinter grüne Andenhänge"
         },
         {
           "caption": "Gastfreundschaft, Becher für Becher",

@@ -1,5 +1,11 @@
-import type { BookingFormData } from '@/lib/types/database';
+import type { BookingFormData, Diet } from '@/lib/types/database';
 import { addDays, formatTerminRange, TRIP_DAYS } from '@/lib/data/termine';
+
+const DIET_LABELS: Record<Diet, string> = {
+  vegetarian: 'vegetarisch',
+  vegan: 'vegan',
+  other: 'etwas anderes',
+};
 
 interface BookingEmailData extends BookingFormData {
   locale: string;
@@ -25,6 +31,7 @@ E-Mail: ${data.email.trim()}
 Termine: ${termine}
 Reisende: ${data.travelers ?? '–'}
 Level: ${data.level ?? '–'}
+Essen: ${data.diet?.map((d) => DIET_LABELS[d]).join(', ') || '–'}
 Mailingliste: ${data.mailingList ? 'ja' : 'nein'}
 Sprache: ${data.locale}
 Quelle: ${data.source ?? '–'}

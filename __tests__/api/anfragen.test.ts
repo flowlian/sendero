@@ -34,6 +34,7 @@ const validPayload = {
   months: ['2027-05-06', '2027-10-28'],
   travelers: '1',
   level: 'intermediate-light',
+  diet: ['vegetarian', 'other'],
   message: 'Schwarz, mit Panela.',
   mailingList: true,
   referral_note: '',
@@ -67,15 +68,35 @@ describe('POST /api/anfragen', () => {
     expect(email.text).toContain('Termine: 06.05. – 14.05.2027, 28.10. – 05.11.2027');
     expect(email.text).toContain('Reisende: 1');
     expect(email.text).toContain('Level: intermediate-light');
+    expect(email.text).toContain('Essen: vegetarisch, etwas anderes');
     expect(email.text).toContain('Mailingliste: ja');
     expect(email.text).toContain('Schwarz, mit Panela.');
   });
 
-  it('accepts a minimal request with only first name and email', async () => {
-    const response = await post({ firstName: 'Anna', email: 'anna@example.de' });
+  it('accepts a minimal request without the optional answers', async () => {
+    const response = await post({
+      firstName: 'Anna',
+      email: 'anna@example.de',
+      months: ['flexible'],
+      travelers: '2',
+    });
 
     expect(response.status).toBe(201);
     expect(mockEmailSend.mock.calls[0][0].text).toContain('Mailingliste: nein');
+    expect(mockEmailSend.mock.calls[0][0].text).toContain('Essen: –');
+  });
+
+  it('rejects a request without a date or number of people', async () => {
+    expect((await post({ ...validPayload, months: [] })).status).toBe(400);
+    expect((await post({ ...validPayload, travelers: null })).status).toBe(400);
+    expect(mockEmailSend).not.toHaveBeenCalled();
+  });
+
+  it('keeps food preferences out of the logs', async () => {
+    mockConsoleLog.mockClear();
+    await post(validPayload);
+
+    expect(JSON.stringify(mockConsoleLog.mock.calls)).not.toContain('vegetarian');
   });
 
   it('rejects a missing first name', async () => {

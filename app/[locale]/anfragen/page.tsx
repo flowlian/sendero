@@ -3,7 +3,9 @@ import { getTranslations } from 'next-intl/server';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Container } from '@/components/ui/Container';
+import { AnfragenHero } from '@/components/features/anfragen/AnfragenHero';
 import { AnfragenIntro } from '@/components/features/anfragen/AnfragenIntro';
+import { BookingSteps } from '@/components/features/anfragen/BookingSteps';
 import { AnfragenForm } from '@/components/features/anfragen/AnfragenForm';
 import { AnfragenGallery } from '@/components/features/anfragen/AnfragenGallery';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -44,16 +46,23 @@ export default function AnfragenPage() {
       <Header />
 
       <main id="main-content" className="flex-1 pt-(--header-height)">
-        <AnfragenIntro
-          eyebrow={t('intro.eyebrow')}
-          title={t('intro.title')}
-          paragraphs={t.raw('intro.paragraphs') as string[]}
-          photoAlt={t('intro.photoAlt')}
-        />
+        <AnfragenHero title={t('hero.title')} />
 
-        <section className="py-20">
+        <BookingSteps />
+
+        {/* The form comes first on phones and tablets, Julian's note stands to its left from lg */}
+        <section className="py-20 md:py-28">
           <Container>
-            <AnfragenForm />
+            <div className="group grid items-start gap-x-8 gap-y-20 lg:grid-cols-[1fr_2fr]">
+              <div className="min-w-0 lg:order-last">
+                <AnfragenForm />
+              </div>
+              <AnfragenIntro
+                title={t('intro.title')}
+                paragraphs={t.raw('intro.paragraphs') as string[]}
+                photoAlt={t('intro.photoAlt')}
+              />
+            </div>
           </Container>
         </section>
 

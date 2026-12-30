@@ -6,7 +6,7 @@ import { generateBookingEmail } from '@/lib/email/bookingEmail';
 import { addToMailingList } from '@/lib/mailingList';
 import { logEvent, emailDomain } from '@/lib/utils/log';
 import { isRateLimited } from '@/lib/utils/rateLimit';
-import type { BookingFormData, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
+import type { BookingFormData, Diet, ApiSuccessResponse, ApiErrorResponse } from '@/lib/types/database';
 
 // Initialize Resend only if API key is available
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -64,9 +64,10 @@ export async function POST(
     const formData: BookingFormData = {
       firstName: toSingleLine(body.firstName),
       email: body.email.trim().toLowerCase(),
-      months: body.months ?? [],
-      travelers: body.travelers ?? null,
+      months: body.months,
+      travelers: body.travelers,
       level: body.level ?? null,
+      diet: Array.from(new Set<Diet>(body.diet ?? [])),
       message: body.message?.trim() || undefined,
       mailingList: body.mailingList === true,
       source: typeof body.source === 'string' ? toSingleLine(body.source).slice(0, 50) : undefined,
