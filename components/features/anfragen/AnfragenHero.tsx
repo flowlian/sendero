@@ -5,7 +5,7 @@ interface AnfragenHeroProps {
   title: string;
 }
 
-// Placeholder until Julian picks the final photo. The riders are on the right, the title goes left.
+// The riders are on the right, the title goes left.
 const PHOTO_SRC = '/images/senderos/agua/01.webp';
 
 /** Wide photo banner with the page title. Taller on phones, so the title fits. */

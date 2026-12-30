@@ -17,17 +17,14 @@ export function BookingSteps() {
   const steps = t.raw('items') as Step[];
 
   return (
-    <section aria-labelledby="steps-title" className="bg-white py-20">
+    <section aria-labelledby="steps-title" className="bg-white py-20 md:py-28">
       <Container>
-        <div className="flex items-center gap-6">
-          <h2 id="steps-title" className="text-caption font-semibold uppercase tracking-[0.16em] text-primary-500">
-            {t('heading')}
-          </h2>
-          <span aria-hidden="true" className="h-px flex-1 bg-gray-300" />
-        </div>
+        <h2 id="steps-title" className="text-h2 font-bold leading-tight tracking-wide">
+          {t('heading')}
+        </h2>
 
         {/* Four columns only from xl, where every title fits on one line */}
-        <ol className="mt-12 grid list-none gap-x-10 gap-y-12 p-0 sm:grid-cols-2 xl:grid-cols-4">
+        <ol className="mt-10 grid list-none gap-x-10 gap-y-12 p-0 sm:grid-cols-2 xl:grid-cols-4">
           {steps.map((step, index) => (
             <li key={step.title} className="relative">
               {index > 0 && (

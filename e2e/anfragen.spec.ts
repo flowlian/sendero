@@ -22,7 +22,7 @@ test.describe('Anfragen page', () => {
       await expect(page.getByPlaceholder(copy.form.placeholders.firstName)).toBeVisible();
     });
 
-    test(`explains the steps before the form, Julian after it (${locale})`, async ({ page }) => {
+    test(`keeps the order steps, form, Julian, gallery (${locale})`, async ({ page }) => {
       await page.goto(`/${locale}/anfragen`);
 
       await expect(page.locator('main h2')).toHaveText([
