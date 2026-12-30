@@ -37,7 +37,7 @@ describe('TripFaqSection', () => {
   it('lists every question as an h4 button under the h3 of its group, closed by default', () => {
     render(<TripFaqSection />);
     const names = (level: number) => screen.getAllByRole('heading', { level }).map((h) => h.textContent);
-    expect(names(3)).toEqual(['Die Reise', 'Sicherheit', 'Vorbereitung']);
+    expect(names(3)).toEqual(['Die Reise', 'Gut begleitet', 'Vorbereitung']);
     expect(names(4)).toEqual(items.map((item) => item.question));
     screen.getAllByRole('button').forEach((button) => {
       expect(button).toHaveAttribute('aria-expanded', 'false');
@@ -56,11 +56,6 @@ describe('TripFaqSection', () => {
     const panel = screen.getByRole('region', { name: first.question });
     first.paragraphs.forEach((p) => expect(within(panel).getByText(p)).toBeVisible());
     expect(screen.getByRole('button', { name: second.question })).toHaveAttribute('aria-expanded', 'false');
-  });
-
-  it('ends with a link that opens an email to Julian', () => {
-    render(<TripFaqSection />);
-    expect(screen.getByRole('link', { name: faq.ctaLink })).toHaveAttribute('href', 'mailto:julian@senderobiketrails.com');
   });
 
   it('marks the questions with a + that turns into a −', async () => {

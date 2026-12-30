@@ -733,8 +733,8 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "Una primera rodada suave para encontrar tu ritmo. Tras 35 minutos en carro, caminos planos atraviesan cultivos de frutas, valles de palmas y senderos enmarcados por monsteras gigantes, mientras las montañas verdes se abren poco a poco a tu alrededor.",
-        "experience": "Una parada en un mirador que quita el aliento y luego la Finca Ganday, la finca orgánica de la familia de Patricio, nuestro guía. Caminas entre plátanos y caña, pruebas un caldo a fuego lento y terminas con nibs de cacao, café y una hamaca.",
+        "ride": "Una primera rodada suave para encontrar tu ritmo. Tras 35 minutos en carro, <b>caminos planos</b> atraviesan cultivos de frutas, <b>valles de palmas</b> y senderos enmarcados por <b>monsteras gigantes</b>, mientras las montañas verdes se abren poco a poco a tu alrededor.",
+        "experience": "Una parada en un <b>mirador</b> que quita el aliento y luego la <b>Finca Ganday</b>, la finca orgánica de la familia de Patricio, nuestro guía. Caminas entre plátanos y caña, pruebas un caldo a fuego lento y terminas con nibs de cacao, café y una hamaca.",
         "images": {
           "01": "Ciclistas en un camino destapado entre monsteras gigantes y palmas",
           "02": "Una persona pasa en bici junto a una hilera de palmas altas, con vacas pastando cerca",
@@ -750,12 +750,13 @@
           "12": "Un almuerzo casero servido sobre hojas de plátano bajo un techo de guadua",
           "13": "El grupo almuerza bajo un techo de guadua",
           "14": "Manos sosteniendo una mazorca de cacao abierta con su pulpa blanca",
-          "15": "Dos personas descansan en hamacas después del almuerzo"
+          "15": "Dos personas descansan en hamacas después del almuerzo",
+          "16": "Una señora levanta la tapa de una olla grande sobre el fogón de leña, entre el vapor"
         }
       },
       "cacao": {
-        "ride": "Una ruta corta, divertida y con fuerza. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día. La salida y la llegada dependen de tu alojamiento.",
-        "experience": "En la Finca El Turpial, Pierre y Ana te llevan de la semilla de cacao a tu propia barra de chocolate. Almuerzo en un sitio al borde de la carretera y, en la noche, historias alrededor del fuego con música y empanadas.",
+        "ride": "Una <b>ruta corta, divertida y con fuerza</b>. Caminos curvos y frondosos pasan junto a fincas y casas, con saludos en el camino y una probada de la vida tranquila del día a día. La salida y la llegada dependen de tu alojamiento.",
+        "experience": "En la <b>Finca El Turpial</b>, Pierre y Ana te llevan de la semilla de cacao a <b>tu propia barra de chocolate</b>. Almuerzo en un sitio al borde de la carretera y, en la noche, <b>historias alrededor del fuego</b> con música y empanadas.",
         "images": {
           "01": "Ciclistas en un camino entre setos, bajo una ladera verde con árboles grandes",
           "02": "Una ciclista llega a lo alto de una cuesta entre plataneras, a contraluz",
@@ -768,12 +769,13 @@
           "09": "El grupo alrededor de grandes cajones de madera donde se seca el cacao",
           "10": "Pasta oscura de cacao saliendo de un molino de mano",
           "11": "Chocolate hecho a mano con almendras sobre una hoja verde",
-          "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo"
+          "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo",
+          "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista"
         }
       },
       "agua": {
-        "ride": "El ciclismo corre por las venas de Colombia, y los domingos son de la bici de montaña. Tras 40 minutos en carro, subimos a los bosques de niebla de La Florida, siguiendo ríos y senderos sinuosos, cruzando quebradas y puentes entre vegetación espesa y, de vez en cuando, algún encuentro con la fauna.",
-        "experience": "Paradas espontáneas para jugos recién exprimidos de frutas cuyo nombre apenas puedes pronunciar. El almuerzo es un fiambre, comida tradicional de montaña, escondido entre los árboles de una reserva natural al pie del Parque Nacional de los Nevados.",
+        "ride": "El ciclismo corre por las venas de Colombia, y los domingos son de la bici de montaña. Tras 40 minutos en carro, subimos a los <b>bosques de niebla</b> de La Florida, siguiendo <b>ríos</b> y senderos sinuosos, cruzando <b>quebradas y puentes</b> entre vegetación espesa y, de vez en cuando, algún encuentro con la fauna.",
+        "experience": "Paradas espontáneas para <b>jugos recién exprimidos</b> de frutas cuyo nombre apenas puedes pronunciar. El almuerzo es un <b>fiambre</b>, comida tradicional de montaña, escondido entre los árboles de una reserva natural al pie del Parque Nacional de los Nevados.",
         "images": {
           "01": "Tres ciclistas en una carretera de montaña junto a un cultivo de cebolla larga",
           "02": "Un hombre con sombrero y dos palos mira a tres ciclistas en la carretera destapada",
@@ -784,12 +786,19 @@
           "07": "Tres ciclistas bajan junto a una casa de balcón azul",
           "08": "Flores rosadas de begonia de cerca",
           "09": "Una persona avanza hacia el bosque entre pastos más altos que ella",
-          "10": "Dos ciclistas en un camino de bosque entre árboles altos y delgados"
+          "10": "Dos ciclistas en un camino de bosque entre árboles altos y delgados",
+          "11": "Un hombre sonriente, descalzo en una quebrada de montaña",
+          "12": "Una persona avanza hacia el bosque entre pastos más altos que ella",
+          "13": "Una persona de camiseta blanca avanza hacia el bosque por un camino destapado entre pastos altos",
+          "14": "Dos ciclistas de cerca, detrás una casa roja con materas colgantes",
+          "15": "Piñas y bananos colgados en un puesto, detrás el grupo hace una pausa",
+          "16": "Tres ciclistas bajan junto a una casa de balcón azul",
+          "17": "Una mano abre un fiambre envuelto en hojas"
         }
       },
       "volcan": {
-        "ride": "Desde Salento (1.800 m) subimos en carro hasta el Alto de La Línea (3.330 m) y rodamos por La Carbonera, un valle de alta montaña con palmas de cera imponentes, algunas de 60 metros, y vista a los volcanes en todas las direcciones. Un largo descenso te trae de vuelta hacia Salento.",
-        "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una cascada y una tarde libre en Salento, entre sus calles de colores y sus tienditas.",
+        "ride": "Desde Salento (1.800 m) subimos en carro hasta el <b>Alto de La Línea (3.330 m)</b> y rodamos por La Carbonera, un valle de alta montaña con <b>palmas de cera</b> imponentes, algunas de 60 metros, y vista a los volcanes en todas las direcciones. Un <b>largo descenso</b> te trae de vuelta hacia Salento.",
+        "experience": "Un almuerzo casero en una acogedora posada campestre, una caminata corta hasta una <b>cascada</b> y una <b>tarde libre en Salento</b>, entre sus calles de colores y sus tienditas.",
         "images": {
           "01": "Palmas de cera sobre una loma verde, detrás una ladera empinada",
           "02": "Un jeep Willys azul junto al camino, al lado pasan ciclistas",
@@ -801,12 +810,16 @@
           "08": "Un ciclista en lo alto de una cuesta, detrás una sola palma de cera entre nubes",
           "09": "Cuatro ciclistas en fila por un camino entre el bosque de montaña",
           "10": "Una ciclista con casco blanco mira las laderas y las palmas de cera",
-          "11": "Un hombre sonriente, descalzo en una quebrada de montaña"
+          "11": "Un hombre sonriente, descalzo en una quebrada de montaña",
+          "12": "Una ciclista cruza un charco grande en el camino de montaña",
+          "13": "Un jeep Willys azul junto al camino, al lado pasan ciclistas",
+          "14": "Dos terneros echados al borde de la carretera destapada, junto a una persona en bicicleta de montaña",
+          "15": "Una ciclista sonriente en un camino destapado, con laderas verdes y montañas detrás"
         }
       },
       "oro": {
-        "ride": "Un recorrido circular por Arabia, Betulia y Altagracia. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en territorio Quimbaya. La salida y la llegada dependen de tu alojamiento.",
-        "experience": "En el camino aprendes sobre los Quimbaya y su orfebrería. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo.",
+        "ride": "Un recorrido circular por <b>Arabia, Betulia y Altagracia</b>. Caminos tranquilos y viejos caminos que unen las veredas cruzan un distrito de conservación de suelos protegido, en <b>territorio Quimbaya</b>. La salida y la llegada dependen de tu alojamiento.",
+        "experience": "En el camino aprendes sobre los Quimbaya y su <b>orfebrería</b>. Para ellos, el oro nunca fue cuestión de riqueza. Era una forma de leer y esculpir el mundo natural, de darle forma a lo que veían en los ríos, los animales y el cielo.",
         "images": {
           "01": "Una ciclista frente a amplias colinas verdes bajo nubes oscuras",
           "02": "Una casa de guadua de dos pisos junto a la carretera, con ropa secándose en el balcón",
@@ -816,12 +829,13 @@
           "06": "Un perro dorado en el camino destapado, detrás dos ciclistas",
           "07": "Una ciclista pasa junto a un quiosco de guadua",
           "08": "Una ciclista en la calle empedrada del pueblo, con gente frente a una casa",
-          "09": "Una ciclista descansa en el pasto junto a su bicicleta"
+          "09": "Una ciclista descansa en el pasto junto a su bicicleta",
+          "10": "Un ciclista de casco blanco sube por la carretera detrás del pasto alto y seco"
         }
       },
       "guadua": {
-        "ride": "Una rodada suave de cierre hasta el Balneario Sucre, por caminos tranquilos entre guaduales espesos, el bambú gigante de la región. La salida depende de tu alojamiento.",
-        "experience": "Un baño en un río frío y cristalino, tiempo para descansar y una cena de despedida juntos.",
+        "ride": "Una rodada suave de cierre hasta el <b>Balneario Sucre</b>, por caminos tranquilos entre guaduales espesos, el <b>bambú gigante</b> de la región. La salida depende de tu alojamiento.",
+        "experience": "Un baño en un <b>río frío y cristalino</b>, tiempo para descansar y una <b>cena de despedida</b> juntos.",
         "images": {
           "01": "Una persona acaricia a un pastor alemán frente a una gran palma plateada, con dos bicicletas al lado",
           "02": "Dos ciclistas en un camino entre cultivos de plátano",
@@ -835,8 +849,8 @@
         }
       },
       "luminoso": {
-        "ride": "Una rodada corta cuando cae la luz. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja. La salida y la llegada dependen de tu alojamiento.",
-        "experience": "Al anochecer el valle se vuelve otro lugar. Primero las ranas, luego los grillos, después todo el bosque. Las luciérnagas titilan entre los árboles. Apagamos las luces y escuchamos.",
+        "ride": "Una rodada corta <b>cuando cae la luz</b>. Despacio, cerca de casa, por caminos y senderos que conocemos de memoria, con las luces encendidas y la voz baja. La salida y la llegada dependen de tu alojamiento.",
+        "experience": "Al anochecer el valle se vuelve otro lugar. Primero las <b>ranas</b>, luego los <b>grillos</b>, después todo el bosque. Las <b>luciérnagas</b> titilan entre los árboles. Apagamos las luces y escuchamos.",
         "images": {
           "01": "Una persona avanza con luz trasera roja por un bosque denso y oscuro"
         }
@@ -849,8 +863,7 @@
     "map": {
       "start": "Inicio",
       "finish": "Final",
-      "loop": "Inicio y final",
-      "places": "Lugares en la ruta"
+      "loop": "Inicio y final"
     }
   },
   "accommodation": {
@@ -867,11 +880,11 @@
           "06": "Un hombre con un balde de recolección al hombro entre cafetales",
           "07": "Tres personas caminan entre cafetales, en primer plano una pila de leña",
           "08": "Dos personas con baldes de recolección salen del cafetal",
-          "09": "Cuatro personas de espaldas frente a guaduas altas, una con sombrero de paja"
+          "09": "Cuatro personas de espaldas frente a guaduas altas, una con sombrero de paja",
+          "10": "Una persona con gorra y balde amarillo recoge café entre cafetos tupidos"
         },
         "intro": "Tu grupo se queda todo el viaje en la Casa Tacay, una casa familiar rodeada de naturaleza, con una larga tradición cafetera. Las personas que viven allí nos la abren. Es donde duermes entre rodadas, y el día de descanso se convierte en un lugar para respirar. Si la casa no está disponible en tus fechas, buscamos otro alojamiento del mismo nivel que encaje con el viaje.",
         "unwind": "Tu cama, tu propio baño, tu silencio, y amplios espacios comunes cuando quieras compañía. Una chimenea para las noches frescas, flores y arte que inspiran, fruta fresca cada mañana y vista a la montaña desde cada rincón. En la puerta ya te espera el comité de bienvenida de cuatro patas.",
-        "activitiesNote": "Elige lo que más te provoque: estas actividades son opcionales y tienen un costo adicional. Los precios están más abajo, en Extras.",
         "activities": {
           "yoga": {
             "title": "Yoga y respiración",
@@ -944,6 +957,7 @@
             "Habitación doble con baño privado",
             "Desayuno diario",
             "Comidas seleccionadas (6 cenas, 5 almuerzos)",
+            "Opciones veganas y sin gluten",
             "Wifi"
           ]
         },
@@ -971,13 +985,13 @@
     "addons": {
       "heading": "Extras, a convenir",
       "items": [
-        "Yoga (+20 € por persona)",
-        "Cata de café (+30 € por persona)",
-        "Taller de pintura (+30 € por persona)",
-        "Avistamiento de aves (+20 € por persona)",
-        "Habitación individual (+300 €)"
+        "Yoga",
+        "Cata de café",
+        "Taller de pintura",
+        "Avistamiento de aves",
+        "Habitación individual"
       ],
-      "note": "Los precios de las actividades aplican a partir de 4 participantes. Entre más personas se sumen, menos paga cada una."
+      "note": "Opcionales y con costo adicional. Con gusto te damos los precios si nos preguntas."
     }
   },
   "tripFaq": {
@@ -1007,18 +1021,18 @@
         ]
       },
       {
-        "title": "Seguridad",
+        "title": "En buena compañía",
         "items": [
           {
-            "question": "¿Qué tan segura es la región?",
+            "question": "¿Cómo es viajar por la región?",
             "paragraphs": [
-              "Las montañas alrededor de Pereira son de las regiones más estables de Colombia. Viajamos con socios, familias y guías que conocemos personalmente."
+              "Tranquilo. Las montañas alrededor de Pereira son de las regiones más estables de Colombia, y viajamos con familias, socios y guías que conocemos personalmente."
             ]
           },
           {
-            "question": "¿Qué pasa en una emergencia?",
+            "question": "¿Y si algo no sale según el plan?",
             "paragraphs": [
-              "Cada día hay una charla de seguridad. Nuestros guías están formados en primeros auxilios, seguimos un protocolo de emergencia y llevamos comunicación satelital en zonas apartadas."
+              "Estamos preparados. Tenemos una red de contactos en la zona que ayuda rápido. Y si el clima no acompaña, hay un plan B."
             ]
           },
           {
@@ -1059,9 +1073,7 @@
           }
         ]
       }
-    ],
-    "ctaQuestion": "¿Tu pregunta no está aquí?",
-    "ctaLink": "Escríbenos."
+    ]
   },
   "trailsMap": {
     "heading": "Nuestra Red de Rutas",

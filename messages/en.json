@@ -733,8 +733,8 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "An easy first ride to find your rhythm. After a 35 minute drive, flat roads run through fruit plantations, palm valleys and lanes framed by giant monstera, with the green mountains slowly opening around you.",
-        "experience": "A stop at a breathtaking viewpoint, then Finca Ganday, the organic family farm of our guide Patricio. A walk through bananas and sugar cane, a slow-cooked caldo, then cacao nibs, coffee and a hammock.",
+        "ride": "An easy first ride to find your rhythm. After a 35 minute drive, <b>flat roads</b> run through fruit plantations, <b>palm valleys</b> and lanes framed by <b>giant monstera</b>, with the green mountains slowly opening around you.",
+        "experience": "A stop at a breathtaking <b>viewpoint</b>, then <b>Finca Ganday</b>, the organic family farm of our guide Patricio. A walk through bananas and sugar cane, a slow-cooked caldo, then cacao nibs, coffee and a hammock.",
         "images": {
           "01": "Riders on a gravel lane framed by giant monstera and palms",
           "02": "A rider passes a row of tall palms in a green valley, cows grazing nearby",
@@ -750,12 +750,13 @@
           "12": "A homemade lunch laid out on banana leaves under a bamboo roof",
           "13": "Riders sit down to lunch under a bamboo roof",
           "14": "Hands holding an open cacao pod with its white pulp",
-          "15": "Two people resting in hammocks after lunch"
+          "15": "Two people resting in hammocks after lunch",
+          "16": "A woman lifts the lid off a big pot over a wood fire, steam rising"
         }
       },
       "cacao": {
-        "ride": "A short, fun and powerful route. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life. Start and finish depend on where you stay.",
-        "experience": "At Finca El Turpial, Pierre and Ana take you from cacao seed to your own chocolate bar. Lunch at a roadside place, then stories around the fire with music and empanadas.",
+        "ride": "A <b>short, fun and powerful route</b>. Curvy, lush roads pass farms and houses, with greetings along the way and a taste of quiet daily life. Start and finish depend on where you stay.",
+        "experience": "At <b>Finca El Turpial</b>, Pierre and Ana take you from cacao seed to <b>your own chocolate bar</b>. Lunch at a roadside place, then <b>stories around the fire</b> with music and empanadas.",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
           "02": "A rider comes over a rise between banana plants, with the sun behind them",
@@ -768,12 +769,13 @@
           "09": "The group stands around large wooden trays of drying cacao beans",
           "10": "Dark cacao paste coming out of a hand mill",
           "11": "Handmade chocolate with almonds on a green leaf",
-          "12": "The group tasting at a table on an open terrace, the green valley behind them"
+          "12": "The group tasting at a table on an open terrace, the green valley behind them",
+          "13": "Hands holding an opened yellow cacao pod with its white pulp"
         }
       },
       "agua": {
-        "ride": "Cycling runs deep in the Colombian psyche, and Sundays belong to the mountain bike. After a 40 minute drive, we climb into the cloud forests around La Florida, following rivers and winding trails, crossing streams and bridges through dense vegetation and the occasional wildlife encounter.",
-        "experience": "Spontaneous stops for freshly pressed juices from fruits you can barely pronounce. Lunch is a fiambre, a traditional mountain meal, hidden among the trees of a nature reserve at the foot of Parque Nacional de los Nevados.",
+        "ride": "Cycling runs deep in the Colombian psyche, and Sundays belong to the mountain bike. After a 40 minute drive, we climb into the <b>cloud forests</b> around La Florida, following <b>rivers</b> and winding trails, crossing <b>streams and bridges</b> through dense vegetation and the occasional wildlife encounter.",
+        "experience": "Spontaneous stops for <b>freshly pressed juices</b> from fruits you can barely pronounce. Lunch is a <b>fiambre</b>, a traditional mountain meal, hidden among the trees of a nature reserve at the foot of Parque Nacional de los Nevados.",
         "images": {
           "01": "Three riders on a mountain road beside a field of spring onions",
           "02": "A man with a hat and two sticks watches three riders on the gravel road",
@@ -784,12 +786,19 @@
           "07": "Three riders roll downhill past a house with a blue balcony",
           "08": "Pink begonia flowers up close",
           "09": "A rider heads towards a forest between grass taller than they are",
-          "10": "Two riders on a forest road between tall, slender trees"
+          "10": "Two riders on a forest road between tall, slender trees",
+          "11": "A smiling man stands barefoot in a mountain stream",
+          "12": "A rider heads towards a forest between grass taller than they are",
+          "13": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
+          "14": "Two cyclists up close, behind them a red house with hanging flower baskets",
+          "15": "Pineapples and bananas hanging at a stall, the group taking a break behind",
+          "16": "Three riders roll downhill past a house with a blue balcony",
+          "17": "A hand opens a fiambre wrapped in leaves"
         }
       },
       "volcan": {
-        "ride": "From Salento (1,800 m) we drive to Alto de La Línea (3,330 m) and ride through La Carbonera, a high-altitude valley of towering wax palms, some 60 metres tall, with volcanic views in every direction. A long descent brings you back toward Salento.",
-        "experience": "A homemade lunch at a cosy countryside pension, a short walk to a waterfall, and a free afternoon in Salento among its colourful streets and little shops.",
+        "ride": "From Salento (1,800 m) we drive to <b>Alto de La Línea (3,330 m)</b> and ride through La Carbonera, a high-altitude valley of towering <b>wax palms</b>, some 60 metres tall, with volcanic views in every direction. A <b>long descent</b> brings you back toward Salento.",
+        "experience": "A homemade lunch at a cosy countryside pension, a short walk to a <b>waterfall</b>, and a <b>free afternoon in Salento</b> among its colourful streets and little shops.",
         "images": {
           "01": "Wax palms on a green ridge in front of a steep mountainside",
           "02": "A blue Willys jeep by the track, with riders passing alongside",
@@ -801,12 +810,16 @@
           "08": "A rider on a rise, behind them a single wax palm against the clouds",
           "09": "Four riders in a line on a track through dense mountain forest",
           "10": "A rider in a white helmet looks out at mountain slopes and wax palms",
-          "11": "A smiling man stands barefoot in a mountain stream"
+          "11": "A smiling man stands barefoot in a mountain stream",
+          "12": "A cyclist rides through a big puddle on the mountain road",
+          "13": "A blue Willys jeep by the track, with riders passing alongside",
+          "14": "Two calves lie beside the gravel road as a mountain biker rides past",
+          "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her"
         }
       },
       "oro": {
-        "ride": "A loop through Arabia, Betulia and Altagracia. Quiet roads and old connecting paths cross a protected soil conservation district, in Quimbaya territory. Start and finish depend on where you stay.",
-        "experience": "Along the way you learn about the Quimbaya and their goldwork. For them gold was never wealth, but a way to read the natural world and give it shape.",
+        "ride": "A loop through <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths cross a protected soil conservation district, in <b>Quimbaya territory</b>. Start and finish depend on where you stay.",
+        "experience": "Along the way you learn about the Quimbaya and their <b>goldwork</b>. For them gold was never wealth, but a way to read the natural world and give it shape.",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
@@ -816,12 +829,13 @@
           "06": "A golden-brown dog stands on the gravel road, two riders behind",
           "07": "A rider passes a kiosk built from bamboo",
           "08": "A rider on the paved village street, people standing outside a house",
-          "09": "A rider rests on the grass beside their bike"
+          "09": "A rider rests on the grass beside their bike",
+          "10": "A cyclist in a white helmet rides up the road behind tall, dry grass"
         }
       },
       "guadua": {
-        "ride": "A gentle closing ride to Balneario Sucre, on quiet roads among thick guadua, the giant bamboo of the region. The start depends on where you stay.",
-        "experience": "A swim in a cold, clear river, time to rest, and a farewell dinner together.",
+        "ride": "A gentle closing ride to <b>Balneario Sucre</b>, on quiet roads among thick guadua, the <b>giant bamboo</b> of the region. The start depends on where you stay.",
+        "experience": "A swim in a <b>cold, clear river</b>, time to rest, and a <b>farewell dinner</b> together.",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -835,8 +849,8 @@
         }
       },
       "luminoso": {
-        "ride": "A short ride as the light fades. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low. Start and finish depend on where you stay.",
-        "experience": "Dusk changes the valley. Frogs first, then crickets, then the whole forest. Fireflies blink between the trees. We switch off our lights and listen.",
+        "ride": "A short ride <b>as the light fades</b>. Slow, close to home, on quiet roads and paths we know by heart, with lights on and voices low. Start and finish depend on where you stay.",
+        "experience": "Dusk changes the valley. <b>Frogs</b> first, then <b>crickets</b>, then the whole forest. <b>Fireflies</b> blink between the trees. We switch off our lights and listen.",
         "images": {
           "01": "A rider with a red tail light on a track through dense, dark forest"
         }
@@ -849,8 +863,7 @@
     "map": {
       "start": "Start",
       "finish": "Finish",
-      "loop": "Start & finish",
-      "places": "Places along the route"
+      "loop": "Start & finish"
     }
   },
   "accommodation": {
@@ -867,11 +880,11 @@
           "06": "A man with a picking bucket over his shoulder stands among coffee bushes",
           "07": "Three people walk among coffee bushes, a pile of wood in the foreground",
           "08": "Two people with picking buckets walk out of the coffee field",
-          "09": "Four people seen from behind in front of tall bamboo, one in a straw hat"
+          "09": "Four people seen from behind in front of tall bamboo, one in a straw hat",
+          "10": "Someone in a cap, with a yellow bucket, picks coffee cherries among dense bushes"
         },
         "intro": "Your group stays at Casa Tacay for the whole trip: a family house surrounded by nature, with a long coffee tradition. The people who live there open it to us. It is where you sleep between rides, and on the rest day it becomes a place to breathe. If the house isn't available on your dates, we'll find another place of the same standard that suits the trip.",
         "unwind": "Your own bed, your own bath, your own quiet, and large shared spaces when you want company. A fireplace for cool evenings, flowers and art that inspire, fresh fruit every morning and a mountain view from every corner. At the gate, the four-legged welcome committee is already waiting.",
-        "activitiesNote": "Pick whatever you feel like: these activities are optional and cost extra. You’ll find the prices further down, under Add-ons.",
         "activities": {
           "yoga": {
             "title": "Yoga & breathwork",
@@ -944,6 +957,7 @@
             "Double room with private bathroom",
             "Daily breakfast",
             "Selected meals (6 dinners, 5 lunches)",
+            "Vegan and gluten-free options available",
             "Wi-Fi"
           ]
         },
@@ -971,13 +985,13 @@
     "addons": {
       "heading": "Add-ons, by arrangement",
       "items": [
-        "Yoga (+€20 per person)",
-        "Coffee tasting (+€30 per person)",
-        "Painting workshop (+€30 per person)",
-        "Birdwatching (+€20 per person)",
-        "Single room (+€300)"
+        "Yoga",
+        "Coffee tasting",
+        "Painting workshop",
+        "Birdwatching",
+        "Single room"
       ],
-      "note": "Prices for activities apply from 4 participants. The more of you join in, the less each person pays."
+      "note": "Optional and at extra cost. Ask us and we'll gladly share the prices."
     }
   },
   "tripFaq": {
@@ -1007,18 +1021,18 @@
         ]
       },
       {
-        "title": "Safety",
+        "title": "In good hands",
         "items": [
           {
-            "question": "How safe is the region?",
+            "question": "What's it like to travel in the region?",
             "paragraphs": [
-              "The mountains around Pereira are among the most stable regions in Colombia. We travel with partners, families and guides we know personally."
+              "Relaxed. The mountains around Pereira are among the most stable regions in Colombia, and we travel with families, partners and guides we know personally."
             ]
           },
           {
-            "question": "What happens in an emergency?",
+            "question": "What if something doesn't go to plan?",
             "paragraphs": [
-              "There's a safety briefing every day. Our guides are trained in first aid, we follow an emergency protocol and carry satellite communication in remote areas."
+              "We're prepared for that. We have a network of people on the ground who are quick to help. And if the weather doesn't play along, there's a plan B."
             ]
           },
           {
@@ -1059,9 +1073,7 @@
           }
         ]
       }
-    ],
-    "ctaQuestion": "Your question isn't here?",
-    "ctaLink": "Write to us."
+    ]
   },
   "trailsMap": {
     "heading": "Our Trail Network",

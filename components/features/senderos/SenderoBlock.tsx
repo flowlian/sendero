@@ -1,16 +1,16 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { ChevronDown, Pointer } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import type { SenderoDifficulty, SenderoFigures, SenderoPlace } from '@/lib/data/senderos';
+import type { SenderoFigures } from '@/lib/data/senderos';
 import { kmsAtElevation, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
 import { formatKm, formatNumber } from '@/lib/senderos/format';
 import { SenderoCarousel, type CarouselImage } from './SenderoCarousel';
-import { DifficultyBadge, SenderoStats, type SenderoStat } from './SenderoStats';
+import { SenderoStats, type SenderoStat } from './SenderoStats';
 import { TrailPath } from './TrailPath';
-import { AXIS_MARGINS, ElevationProfile } from './ElevationProfile';
+import { ElevationProfile } from './ElevationProfile';
 import { RouteMapLine } from './RouteMapLine';
 import { useProfileSweep } from './useProfileSweep';
 
@@ -24,14 +24,11 @@ export interface SenderoBlockProps {
   images: CarouselImage[];
   pathSrc: string;
   figures: SenderoFigures;
-  difficulty: SenderoDifficulty;
   profile: RouteProfile | null;
   /** Route line from the GPX; without it the drawn export (pathSrc) is shown */
   routeMap?: RouteMap | null;
-  /** Municipality and department, bottom left of the map */
-  region?: string;
-  places?: SenderoPlace[];
-  finishPlace?: string;
+  /** Named beside the start on the map */
+  startPlace?: string;
   finishKm?: number;
   tone?: 'day' | 'dusk';
 }
@@ -46,6 +43,9 @@ function NameParts({ name }: { name: string }) {
     </>
   );
 }
+
+/** Keywords in the copy: `<b>` in the messages */
+const bold = { b: (chunks: ReactNode) => <strong className="font-bold">{chunks}</strong> };
 
 /** komoot rounds highest and lowest point to 10 m; so do we */
 const round10 = (m: number) => Math.round(m / 10) * 10;
@@ -62,12 +62,9 @@ export function SenderoBlock({
   images,
   pathSrc,
   figures,
-  difficulty,
   profile,
   routeMap = null,
-  region,
-  places = [],
-  finishPlace,
+  startPlace,
   finishKm,
   tone = 'day',
 }: SenderoBlockProps) {
@@ -157,10 +154,6 @@ export function SenderoBlock({
         figures.descentM !== undefined && { key: 'descent', label: t('stats.descent'), value: m(figures.descentM) },
       ].filter((s): s is SenderoStat => Boolean(s));
 
-  // The map is hidden from screen readers, so they get its places as a list, in riding order
-  const placeNames = [...places].sort((a, b) => a.km - b.km).map((p) => p.name);
-  if (finishPlace) placeNames.push(finishPlace);
-
   return (
     <article id={anchor} aria-labelledby={`${anchor}-title`} className="scroll-mt-(--header-height) pb-14 md:pb-20">
       {/* Edge to edge: whole 3:2 photos on phones, 2:1 from tablets up */}
@@ -188,11 +181,11 @@ export function SenderoBlock({
         <div className="mt-6 grid gap-x-8 gap-y-10 md:mt-8 md:grid-cols-2 md:gap-y-14">
           <section>
             <h3 className="mb-3 text-lg font-bold">{t('rideHeading')}</h3>
-            <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.ride`)}</p>
+            <p className="max-w-text text-base leading-[26px]">{t.rich(`blocks.${senderoKey}.ride`, bold)}</p>
           </section>
           <section>
             <h3 className="mb-3 text-lg font-bold">{t('experienceHeading')}</h3>
-            <p className="max-w-text text-base leading-[26px]">{t(`blocks.${senderoKey}.experience`)}</p>
+            <p className="max-w-text text-base leading-[26px]">{t.rich(`blocks.${senderoKey}.experience`, bold)}</p>
           </section>
 
           <div className="md:hidden">
@@ -246,18 +239,17 @@ export function SenderoBlock({
                   })}
                 />
               </div>
-              {/* The pill lines up with the x axis */}
-              <div className="mt-4" style={AXIS_MARGINS}>
+              <div className="mt-6">
                 <SenderoStats items={stats} />
               </div>
             </div>
           ) : (
-            <div id={profileId} className={`flex flex-wrap content-start items-center gap-2 ${detailsVisibility}`}>
+            <div id={profileId} className={`@container ${detailsVisibility}`}>
               <SenderoStats items={stats} />
             </div>
           )}
 
-          {/* Route map: difficulty top left, region bottom left */}
+          {/* Route map: just the line with its start and finish */}
           <div
             id={mapId}
             ref={mapRef}
@@ -265,8 +257,7 @@ export function SenderoBlock({
             className={`relative min-h-[300px] overflow-hidden bg-white bg-repeat bg-[length:245px_245px] ${detailsVisibility}`}
             style={{ backgroundImage: `url('${SURFACE_PATTERN}')` }}
           >
-            {/* Starts below the badge, so it never covers the line */}
-            <div className="absolute inset-x-4 bottom-10 top-14 flex md:inset-x-6 items-center justify-center">
+            <div className="absolute inset-x-4 inset-y-8 flex items-center justify-center md:inset-x-6">
               {routeMap ? (
                 <RouteMapLine
                   map={routeMap}
@@ -274,12 +265,11 @@ export function SenderoBlock({
                   animKey={drawKey}
                   cursorKm={cursorKm}
                   crossingKms={crossingKms}
-                  places={places}
                   finishKm={finishKm}
                   labels={{
-                    start: { text: t('map.start') },
-                    finish: { text: t('map.finish'), place: finishPlace },
-                    loop: { text: t('map.loop'), place: finishPlace },
+                    start: { text: t('map.start'), place: startPlace },
+                    finish: { text: t('map.finish') },
+                    loop: { text: t('map.loop'), place: startPlace },
                   }}
                   className="h-full max-h-full w-full"
                 />
@@ -287,23 +277,6 @@ export function SenderoBlock({
                 <TrailPath src={pathSrc} animate={drawn} animKey={drawKey} className="h-full w-auto max-w-full" />
               )}
             </div>
-            <p className="absolute left-3 top-3">
-              <span className="sr-only">{t('facts.difficulty')}: </span>
-              <DifficultyBadge level={difficulty} label={t(`difficulty.${difficulty}`)} className="block" />
-            </p>
-            {region && (
-              <p className="absolute bottom-3 left-3 rounded-sm bg-white/80 px-1 text-xs text-gray-700">{region}</p>
-            )}
-            {routeMap && placeNames.length > 0 && (
-              <div className="sr-only">
-                <p>{t('map.places')}</p>
-                <ul>
-                  {placeNames.map((place) => (
-                    <li key={place}>{place}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </div>
         </div>
       </Container>

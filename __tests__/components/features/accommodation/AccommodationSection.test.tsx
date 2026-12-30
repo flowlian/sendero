@@ -49,18 +49,15 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('says below the activities that they are optional and cost extra', () => {
-    render(<AccommodationSection />);
-    const note = screen.getByText(`${casa}.activitiesNote`);
-    expect(screen.getByRole('list').compareDocumentPosition(note)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-  });
-
-  it('follows the house with the Café photos, each with its own alt text', () => {
+  it('opens with the coffee picking, then the house and the Café photos, each with its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });
     const photos = within(within(house).getByTestId('carousel')).getAllByRole('img');
     expect(photos).toHaveLength(9);
-    expect(photos[1]).toHaveAttribute('alt', `${casa}.photoAlts.02`);
+    expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/10.webp');
+    expect(photos[0]).toHaveAttribute('alt', `${casa}.photoAlts.10`);
+    expect(photos[1]).toHaveAttribute('alt', `${casa}.photoAlt`);
+    expect(photos[2]).toHaveAttribute('alt', `${casa}.photoAlts.02`);
   });
 
   it('shows the Casa Tacay photo and keeps the anchor the Café card leads to', () => {
@@ -69,7 +66,13 @@ describe('AccommodationSection', () => {
     const row = container.querySelector('#casa-tacay-ruhetag') as HTMLElement;
     expect(within(row).getByRole('img', { name: `${casa}.activities.yoga.title` })).toHaveAttribute(
       'src',
-      '/images/casa-tacay/yoga.webp'
+      '/images/casa-tacay/yoga-three.webp'
+    );
+    const yoga = within(row).getByRole('img', { name: `${casa}.activities.yoga.title` });
+    expect(yoga.parentElement).toHaveClass('rounded-full');
+    expect(within(row).getByRole('img', { name: `${casa}.activities.tasting.title` })).toHaveAttribute(
+      'src',
+      '/images/casa-tacay/tasting-bag.webp'
     );
     expect(within(row).getByText(`${casa}.activities.birds.text`)).toBeInTheDocument();
   });

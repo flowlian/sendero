@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import type { SenderoPlace } from '@/lib/data/senderos';
 import { isLoop, pointAtKm, type RouteMap } from '@/lib/senderos/gpx';
 import { LINE_PX as LABEL_LINE_PX, placeLabels } from '@/lib/senderos/labels';
 
@@ -11,13 +10,13 @@ const ROUTE_COLOUR = '#1E6A62';
 const PAD = 8;
 /** Line width on screen, the same for every route however far it is scaled */
 const LINE_PX = 3.5;
-/** Below this width the map names only the first two places and breaks long end labels */
+/** Below this width the place beside an end label gets its own line */
 const NARROW_PX = 360;
 
 interface EndLabel {
   /** "Ziel" */
   text: string;
-  /** "Salento" */
+  /** "Casa Tacay" */
   place?: string;
 }
 
@@ -31,8 +30,6 @@ interface RouteMapLineProps {
   cursorKm: number | null;
   /** Spots at the height picked on the profile axis */
   crossingKms?: number[];
-  /** Places along the route, most important first */
-  places?: SenderoPlace[];
   /** GPX km of the finish when the ride ends before the track does (the way back is in the GPX) */
   finishKm?: number;
   /** Names of start and finish; `loop` when both are the same spot */
@@ -41,8 +38,8 @@ interface RouteMapLineProps {
 }
 
 /**
- * The route from its GPX, north up, drawn like the route exports, with start,
- * finish and the places it passes. A ring marks the spot the elevation profile
+ * The route from its GPX, north up, drawn like the route exports, with start
+ * and finish. A ring marks the spot the elevation profile
  * cursor points at, like komoot.
  */
 export function RouteMapLine({
@@ -51,7 +48,6 @@ export function RouteMapLine({
   animKey = 0,
   cursorKm,
   crossingKms = [],
-  places = [],
   finishKm,
   labels,
   className = '',
@@ -83,10 +79,6 @@ export function RouteMapLine({
   const [finishX, finishY] = at(finishKm ?? map.points[map.points.length - 1].km);
   const finish = { x: finishX, y: finishY };
   const narrow = cell.w < NARROW_PX;
-  const candidates = (narrow ? places.slice(0, 2) : places).map((p) => {
-    const [x, y] = at(p.km);
-    return { text: p.name, x, y };
-  });
   const endText = ({ text, place }: EndLabel) => (place ? `${text}${narrow ? '\n' : ' · '}${place}` : text);
   const ends = loop
     ? [{ text: endText(labels.loop), x: start.x, y: start.y }]
@@ -103,16 +95,7 @@ export function RouteMapLine({
   });
   const line = map.points.map(toPx);
   const bounds = { x0: -cell.w / 2, y0: -cell.h / 2, x1: cell.w / 2, y1: cell.h / 2 };
-  const place = (list: typeof candidates) => placeLabels([...ends, ...list].map(toPx), line, bounds);
-  // A place that finds no clear spot (small maps) stays out, least important first
-  let shownPlaces = candidates;
-  let placed = place(shownPlaces);
-  while (shownPlaces.length > 0 && placed.some((l) => !l.clear)) {
-    const crowded = placed.map((l) => l.clear).lastIndexOf(false);
-    const drop = crowded >= ends.length ? crowded - ends.length : shownPlaces.length - 1;
-    shownPlaces = shownPlaces.filter((_, i) => i !== drop);
-    placed = place(shownPlaces);
-  }
+  const placed = placeLabels(ends.map(toPx), line, bounds);
 
   return (
     <svg
@@ -133,16 +116,6 @@ export function RouteMapLine({
           strokeLinejoin="round"
         />
       </g>
-      {shownPlaces.map((p) => (
-        <circle
-          key={p.text}
-          cx={p.x}
-          cy={p.y}
-          r={4 / scale}
-          className="fill-foreground stroke-white"
-          strokeWidth={1.5 / scale}
-        />
-      ))}
       {!loop && (
         <circle
           data-testid="route-finish"
@@ -163,13 +136,13 @@ export function RouteMapLine({
         stroke="white"
         strokeWidth={2 / scale}
       />
-      {placed.map((l, i) => (
+      {placed.map((l) => (
         <text
           key={l.text}
           y={l.middle / scale + map.height / 2}
           textAnchor={l.align}
           dominantBaseline="central"
-          className={`fill-foreground stroke-white ${i < ends.length ? 'font-bold' : 'font-medium'}`}
+          className="fill-foreground stroke-white font-bold"
           style={{ fontSize: 12 / scale, strokeWidth: 4 / scale, paintOrder: 'stroke', strokeLinejoin: 'round' }}
         >
           {l.text.split('\n').map((row, n, rows) => (

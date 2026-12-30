@@ -140,16 +140,17 @@ describe('PreiseSection', () => {
       'Unterkunft & Verpflegung',
       'Erlebnisse & Kultur',
     ]);
-    groups.forEach((g) => expect(g).toHaveClass('text-primary-500'));
+    groups.forEach((g) => expect(g).toHaveClass('text-lava'));
+    expect(screen.getByText('Vegan und glutenfrei möglich')).toBeInTheDocument();
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
     expect(screen.getByText('Auslandsreisekrankenversicherung (verpflichtend)').closest('ul')).toHaveClass('list-disc');
     const addons = screen.getByRole('heading', { name: 'Extras nach Absprache' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Yoga (+20 € p. P.)')).toBeInTheDocument();
-    expect(addons.textContent).not.toContain('XX');
-    expect(screen.getByText(/gelten ab 4 Teilnehmenden/)).toBeInTheDocument();
+    expect(within(addons).getByText('Yoga')).toBeInTheDocument();
+    expect(addons.textContent).not.toMatch(/€|XX/);
+    expect(screen.getByText(/Optional und gegen Aufpreis/)).toBeInTheDocument();
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Einzelzimmer (+300 €)')).toBeInTheDocument();
+    expect(within(addons).getByText('Einzelzimmer')).toBeInTheDocument();
   });
 });

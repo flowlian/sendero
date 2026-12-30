@@ -36,13 +36,10 @@ export function SenderosSection() {
               senderoKey={s.key}
               anchor={s.anchor}
               pathSrc={trailPathSrc(s.key)}
-              difficulty={s.difficulty}
               figures={resolveFigures(s.figures, profile, s.overrides)}
               profile={profile}
               routeMap={map}
-              region={s.region}
-              places={s.places}
-              finishPlace={s.finishPlace}
+              startPlace={s.startPlace}
               finishKm={s.finishKm}
               tone={s.tone}
               images={s.images.map((img) => ({

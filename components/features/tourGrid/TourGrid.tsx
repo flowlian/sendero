@@ -39,8 +39,11 @@ function CardTitle({ title }: { title: string }) {
   );
 }
 
+/** Share of the card on screen that starts the reveal: early enough for a fast scroll */
+const REVEAL_RATIO = 0.45;
+
 /**
- * Plays the card reveal once on touch screens, when the card is fully in view.
+ * Plays the card reveal once on touch screens, as soon as almost half of the card is in view.
  * With a mouse the reveal is pure CSS (:hover / :focus-visible), see .tour-card in globals.css.
  */
 function useTouchReveal() {
@@ -52,12 +55,12 @@ function useTouchReveal() {
     if (!el || typeof window.matchMedia !== 'function' || !window.matchMedia('(hover: none)').matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.9) {
+        if (entry.intersectionRatio >= REVEAL_RATIO) {
           setRevealed(true);
           observer.disconnect();
         }
       },
-      { threshold: [0.9] },
+      { threshold: [REVEAL_RATIO] },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -67,7 +70,7 @@ function useTouchReveal() {
 }
 
 /**
- * Photo card with the sendero name. On hover (or, on touch, once fully in view)
+ * Photo card with the sendero name. On hover (or, on touch, once almost half in view)
  * the card darkens, its glyph draws itself in and the one-liner appears word by
  * word. The details (story, route, figures) live in the block the card links to.
  */
