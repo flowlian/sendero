@@ -69,5 +69,11 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^4.1.17",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
