@@ -86,11 +86,11 @@ export function Header({ overlay = false }: HeaderProps) {
         }`}
       >
         <Container>
-          <div className="flex py-6 md:py-[34px] gap-3 md:gap-6 items-center justify-between">
+          <div className="flex py-6 md:py-[34px] gap-3 max-[374px]:gap-2 md:gap-6 items-center justify-between">
             {/* Logo */}
             <Link
               href="/"
-              className="group flex items-center gap-3 focus-visible:outline-none"
+              className="group flex flex-none items-center gap-3 max-[374px]:gap-2 focus-visible:outline-none"
               aria-label={t('ariaLabel')}
             >
               <LogoMark
@@ -98,19 +98,20 @@ export function Header({ overlay = false }: HeaderProps) {
                 className="h-12 w-12 flex-none rounded-full text-foreground transition-colors group-hover:text-white group-active:text-white group-focus-visible:text-white group-focus-visible:ring-2 group-focus-visible:ring-primary-500 group-focus-visible:ring-offset-2"
                 circleClassName="fill-transparent group-hover:fill-primary-500 group-hover:stroke-primary-500 group-active:fill-primary-500 group-active:stroke-primary-500 group-focus-visible:fill-primary-500 group-focus-visible:stroke-primary-500"
               />
-              <span className="text-caption font-medium leading-tight tracking-[0.06em] uppercase text-foreground">
+              {/* Smaller, then hidden, on the narrowest phones so the bar never overflows */}
+              <span className="whitespace-nowrap text-caption font-medium leading-tight tracking-[0.06em] uppercase text-foreground max-[374px]:text-[12px] max-[359px]:hidden">
                 Sendero<br />Bike Trails
               </span>
             </Link>
 
-            <div className="flex items-center gap-3 md:gap-8">
+            <div className="flex flex-none items-center gap-3 max-[374px]:gap-2 md:gap-5 lg:gap-8">
               {/* Nav */}
-              <nav className="hidden md:flex items-center gap-6" aria-label={t('ariaLabel')}>
+              <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label={t('ariaLabel')}>
                 {navItems.filter((item) => item.id !== 'anfragen').map((item) => (
                   <Link
                     key={item.id}
                     href={item.href}
-                    className="text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
+                    className="whitespace-nowrap text-caption font-medium tracking-[0.06em] uppercase text-foreground transition-colors hover:text-primary-500"
                   >
                     {t(item.labelKey)}
                   </Link>
