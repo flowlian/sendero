@@ -1596,11 +1596,9 @@
     "title": "Solicita tu viaje",
     "description": "Cuéntame de ti y del viaje que tienes en mente – planeo contigo, de forma personal, tu viaje en bicicleta de montaña por los Andes colombianos.",
     "hero": {
-      "title": "Colombia te espera.",
-      "subtitle": "Cuéntame de ti – el resto lo planeamos juntos."
+      "title": "Algunos viajes encuentran a su gente. Este ya te encontró a ti."
     },
     "intro": {
-      "eyebrow": "Planeado personalmente",
       "title": "Estas montañas son mi hogar.",
       "paragraphs": [
         "Aquí, entre fincas cafeteras y bosques de niebla, te llevo a mi mundo sobre dos ruedas – por caminos que yo mismo aprendí a conocer y a querer.",
@@ -1613,44 +1611,21 @@
       "items": [
         {
           "title": "Cuéntanos de tu viaje",
-          "text": "Llena el formulario o escríbenos por WhatsApp: cuándo quieres viajar, cuántas personas son y qué es importante para ti. Tu solicitud no te compromete a nada."
+          "text": "Llena el formulario o escríbenos por WhatsApp: cuándo quieres viajar, cuántas personas son y qué es importante para ti. Sin ningún compromiso."
         },
         {
           "title": "Nos conocemos",
-          "text": "Te escribimos para acordar una videollamada corta. Hablamos de fechas, tamaño del grupo y expectativas, y vemos si el viaje es para ti."
+          "text": "Te escribimos para acordar una videollamada corta. Hablamos de fechas, tamaño del grupo y expectativas, y vemos juntos si el viaje es para ti."
         },
         {
           "title": "Recibes tu propuesta",
-          "text": "El itinerario, lo que incluye y un precio claro, con toda la información que necesitas antes de reservar. Léela con calma."
+          "text": "Te enviamos el itinerario con todo lo que incluye, un precio claro y la información que necesitas antes de reservar. Léelo con toda la calma."
         },
         {
           "title": "Aseguras tu lugar",
-          "text": "Nos dices que sí y te enviamos la confirmación del viaje, el certificado de protección frente a la insolvencia y nuestros datos bancarios. Luego transfieres el 20 % en un plazo de 7 días y el resto a más tardar 30 días antes del viaje."
+          "text": "Cuando nos digas que sí, te enviamos confirmación, certificado de insolvencia y datos bancarios. Pagas 20 % en 7 días y el resto 30 días antes."
         }
-      ],
-      "links": {
-        "form": "Ir al formulario",
-        "whatsapp": "Escribir por WhatsApp",
-        "terms": "Todas las condiciones"
-      },
-      "whatsappMessage": "¡Hola! Me gustaría recorrer con ustedes los Andes colombianos en bici.\n\nCuándo: \nCuántos somos: \nQué es importante para mí: ",
-      "goodToKnow": {
-        "heading": "Para tener en cuenta",
-        "items": [
-          {
-            "title": "Vuelo",
-            "text": "Lo mejor es comprarlo cuando te hayamos confirmado que el viaje se realiza."
-          },
-          {
-            "title": "Seguro",
-            "text": "Es obligatorio un seguro médico de viaje que cubra ciclismo de montaña. También te recomendamos mucho un seguro de cancelación."
-          },
-          {
-            "title": "Si surge algo",
-            "text": "Puedes cancelar en cualquier momento antes del viaje. Hasta 31 días antes, el costo es por lo general del 20 % del precio; después aumenta por etapas."
-          }
-        ]
-      }
+      ]
     },
     "form": {
       "heading": "Cuéntame de ti",
@@ -1740,12 +1715,8 @@
       "heading": "Lo que te espera",
       "items": [
         {
-          "caption": "Senderos que no salen en ninguna guía",
-          "alt": "Tres ciclistas en un camino destapado entre monsteras y palmas"
-        },
-        {
-          "caption": "Paradas que saben a guanábana",
-          "alt": "Un ciclista fotografía una montaña de guanábanas en una finca"
+          "caption": "Caminos donde los caballos tienen la vía",
+          "alt": "Un ciclista pasa junto a tres caballos por un camino destapado, con laderas verdes de los Andes al fondo"
         },
         {
           "caption": "Hospitalidad, vaso a vaso",

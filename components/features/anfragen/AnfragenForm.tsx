@@ -164,10 +164,10 @@ export function AnfragenForm() {
     <div
       id="anfrage"
       data-whatsapp-clear
-      className="mx-auto max-w-[720px] scroll-mt-(--header-height) rounded-[10px] bg-white px-6 py-14 sm:px-[clamp(24px,6vw,64px)]"
+      className="scroll-mt-[calc(var(--header-height)+32px)]"
     >
       {submitted ? (
-        <div ref={successRef} tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
+        <div ref={successRef} data-request-sent tabIndex={-1} className="ph-no-capture success-reveal flex flex-col gap-[22px] outline-none" aria-live="polite">
           <p className="text-caption font-semibold uppercase tracking-[0.16em] text-primary-500">
             {tSuccess('eyebrow')}
           </p>
@@ -183,10 +183,10 @@ export function AnfragenForm() {
         </div>
       ) : (
         <>
-          <h2 className="text-h2 mb-3 font-normal leading-[1.4] text-foreground">
+          <h2 className="mb-3 text-2xl font-bold leading-tight tracking-wide text-foreground">
             {t('heading')}
           </h2>
-          <p className="mb-10 text-caption text-gray-700">* {t('marks.required')}</p>
+          <p className="mb-8 text-caption text-gray-700">* {t('marks.required')}</p>
 
           <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-9">
             <div className="grid gap-6 sm:grid-cols-2">
