@@ -743,7 +743,9 @@
           "21": "Cuatro ciclistas detrás de una hilera de palmas altas, con ganado pastando al lado",
           "22": "Una señora levanta la tapa de una olla grande sobre el fogón de leña, entre el vapor",
           "23": "Tres personas toman sopa en una mesa, sobre ellas cuelga un racimo de plátanos",
-          "24": "Dos personas sonríen en hamacas, debajo hay un perro"
+          "24": "Dos personas sonríen en hamacas, debajo hay un perro",
+          "25": "Una señora con delantal sonríe a la cámara, detrás un fogón de ladrillo con ollas",
+          "26": "Una mujer ríe entre hojas gigantes junto a una flor de plátano mientras un hombre le toma una foto"
         }
       },
       "cacao": {
@@ -762,7 +764,8 @@
           "10": "Pasta oscura de cacao saliendo de un molino de mano",
           "11": "Chocolate hecho a mano con almendras sobre una hoja verde",
           "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo",
-          "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista"
+          "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista",
+          "14": "Un hombre con gorra sonríe mientras prueba un trozo de cacao"
         }
       },
       "agua": {
@@ -786,7 +789,8 @@
           "21": "Una montaña cubierta de bosque y delante un camino destapado con una persona en bicicleta",
           "22": "Una persona pasa en bicicleta por un pueblo, en primer plano un cactus grande",
           "23": "Una persona de camiseta blanca avanza hacia el bosque por un camino destapado entre pastos altos",
-          "24": "Tres ciclistas hacen una parada frente a una casa amarilla con toldo azul, uno señala el camino"
+          "24": "Tres ciclistas hacen una parada frente a una casa amarilla con toldo azul, uno señala el camino",
+          "25": "Unas manos sostienen fiambres envueltos en hojas sobre una bandeja blanca"
         }
       },
       "volcan": {
@@ -878,7 +882,12 @@
           "12": "Un hombre sonríe detrás de una mesa larga de madera en el jardín, lista con pinceles y papel",
           "13": "Cuatro personas pintan con café en una mesa de madera, con muestras de tonos marrones",
           "14": "Una persona abre la puerta de vidrio de Casa Tacay, entre muros de ladrillo claro y enredaderas",
-          "15": "Una habitación con dos camas, tejidos rojos, puertas altas de madera y dos retratos pintados en la pared de ladrillo blanco"
+          "15": "Una habitación con dos camas, tejidos rojos, puertas altas de madera y dos retratos pintados en la pared de ladrillo blanco",
+          "16": "Una mujer sonriente sentada en una terraza de madera junto a un perro grande blanco y negro",
+          "17": "Un hombre con botas de caucho camina por la entrada, en primer plano varias bicicletas en la parte trasera de un carro",
+          "18": "Una terraza cubierta con mecedoras, una mesa larga de madera y un plato con frutas naranjas, al lado el jardín",
+          "19": "Una sala con sofá magenta, sillones grises y un piano de cola, rodeada de ventanales al jardín",
+          "20": "Un hombre de sombrero blanco y camiseta coral mira el valle entre los cafetos, a su lado una persona con el celular"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida. Una casa familiar en plena naturaleza, rodeada de montañas verdes y con una tradición cafetera que viene desde 1932.",

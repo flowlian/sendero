@@ -52,31 +52,28 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('opens at the front door, ends with the workshop, and gives each photo its own alt text', () => {
+  it('opens at the entrance, ends with the dog, and gives each photo its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });
     const photos = within(within(house).getByTestId('carousel')).getAllByRole('img');
     expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/11.webp');
-    expect(photos.map((p) => p.getAttribute('alt'))).toEqual([
-      ...['11', '14', '15', '10'].map((n) => `${casa}.photoAlts.${n}`),
-      `${casa}.photoAlt`,
-      ...['02', '04', '05', '08', '12', '13'].map((n) => `${casa}.photoAlts.${n}`),
-    ]);
+    expect(photos.map((p) => p.getAttribute('alt'))).toEqual(
+      ['11', '14', '15', '17', '18', '08', '19', '20', '16'].map((n) => `${casa}.photoAlts.${n}`)
+    );
   });
 
-  it('shows the Casa Tacay photo and keeps the anchor the Café card leads to', () => {
+  it('shows the activity photos and keeps the anchor the Café card leads to', () => {
     const { container } = render(<AccommodationSection />);
-    expect(screen.getByRole('img', { name: `${casa}.photoAlt` })).toHaveAttribute('src', '/images/casa-tacay/01.webp');
     const heading = container.querySelector('#casa-tacay-ruhetag') as HTMLElement;
     const row = heading.nextElementSibling as HTMLElement;
     const tile = (key: string) =>
       within(row).getByRole('heading', { name: `${casa}.activities.${key}.title` }).closest('li') as HTMLElement;
     const yoga = tile('yoga').querySelector('img') as HTMLElement;
-    expect(yoga).toHaveAttribute('src', '/images/casa-tacay/yoga-three.webp');
+    expect(yoga).toHaveAttribute('src', '/images/casa-tacay/yoga-stretch.webp');
     expect(yoga.parentElement).toHaveClass('aspect-square');
     expect(yoga.parentElement).not.toHaveClass('rounded-full');
-    expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-bag.webp');
-    expect(tile('painting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/painting.webp');
+    expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-cherries.webp');
+    expect(tile('painting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/painting-easel.webp');
     expect(within(row).getByText(`${casa}.activities.birds.text`)).toBeInTheDocument();
   });
 });
