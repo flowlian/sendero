@@ -103,7 +103,7 @@ test.describe('Header scroll behavior', () => {
     const header = page.locator('header');
     await expect(header).not.toHaveClass(/bg-white/);
 
-    await page.mouse.wheel(0, 400);
+    await page.evaluate(() => window.scrollTo(0, 400));
     await expect(header).toHaveClass(/bg-white/);
   });
 });
