@@ -2,8 +2,8 @@
   "header": {
     "skipToContent": "Zum Inhalt springen",
     "logoAlt": "Sendero Logo",
-    "brandName": "Sendero Bike Trails",
-    "ariaLabel": "Sendero Bike Trails Startseite",
+    "brandName": "sendero bike trails",
+    "ariaLabel": "sendero bike trails Startseite",
     "nav": {
       "about": "Über uns",
       "howItWorks": "Wie es funktioniert",
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "Du bist auf der Liste!",
-    "message": "Danke, dass Du Dich zur Sendero Bike Trails Warteliste angemeldet hast. Wir melden uns, wenn die Reisen starten, mit exklusivem Frühzugang für Wartelistenmitglieder.",
+    "message": "Danke, dass Du Dich zur Warteliste von sendero bike trails angemeldet hast. Wir melden uns, wenn die Reisen starten, mit exklusivem Frühzugang für Wartelistenmitglieder.",
     "whatHappensNext": {
       "heading": "Was passiert als Nächstes?",
       "steps": {
@@ -265,7 +265,7 @@
         "twitter": "Twitter",
         "facebook": "Facebook"
       },
-      "shareText": "Schau Dir Sendero Bike Trails an - kuratierte Fahrradurlaub in den kolumbianischen Andenwäldern. Tauche tief in die Berge ein."
+      "shareText": "Schau Dir sendero bike trails an – mit dem Fahrrad durch die kolumbianischen Anden, in kleiner Gruppe und in Deinem Tempo."
     },
     "backToHome": "Zurück zur Startseite"
   },
@@ -338,7 +338,7 @@
       "tryDifferent": "Versuchen Sie es mit anderen Suchbegriffen"
     },
     "metadata": {
-      "title": "FAQ - Sendero Bike Trails",
+      "title": "FAQ - sendero bike trails",
       "description": "Antworten auf häufige Fragen zu unseren einsteigerfreundlichen Radtouren in Kolumbiens Kaffeeregion. Sicherheit, Wetter, Fitnesslevel und mehr."
     },
     "sections": {
@@ -481,7 +481,7 @@
     "sectionsCount": "{{count}} Abschnitte mit {{questionCount}} Fragen"
   },
   "aboutPage": {
-    "title": "Über Sendero Bike Trails",
+    "title": "Über sendero bike trails",
     "description": "Erfahre mehr über unsere Mission, nachhaltige und anfängerfreundliche Fahrradtouren in Kolumbiens Kaffeeregion anzubieten.",
     "heading": "[PLACEHOLDER] Über Uns",
     "subtitle": "[TODO: Inhalt hinzufügen] Entdecke die Geschichte hinter Sendero und unser Engagement für nachhaltigen Tourismus in Kolumbiens wunderschöner Kaffeeregion.",
@@ -912,7 +912,7 @@
     "sectionLabel": "Termine & Preise",
     "heading": "Termine & Preise",
     "card": {
-      "meta": "9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag",
+      "meta": "9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag",
       "price": "ab 3.890 € p. P.",
       "sevenDay": "Auch 7 Tage möglich.",
       "privateTitle": "Private Reisen",
@@ -940,7 +940,7 @@
       }
     },
     "included": {
-      "heading": "Das ist inklusive",
+      "heading": "Das ist dabei",
       "groups": [
         {
           "title": "Fahrrad & Mobilität",
@@ -1656,7 +1656,6 @@
         "travelersRequired": "Bitte gib an, wie viele Ihr seid."
       },
       "hints": {
-        "months": "Jede Reise dauert neun Tage, von Donnerstag bis Freitag.",
         "travelers": "Allein unterwegs? Sehr gern – Du wirst schnell Teil der Gruppe.",
         "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus.",
         "diet": "Allergien und Unverträglichkeiten besprechen wir vor der Reise persönlich."

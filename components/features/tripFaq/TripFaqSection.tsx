@@ -41,7 +41,7 @@ export function TripFaqSection() {
         <div data-whatsapp-clear className="mt-10 flex flex-col gap-10 md:gap-14">
           {groups.map((group) => (
             <div key={group.title} className="grid gap-x-8 gap-y-4 lg:grid-cols-[1fr_2fr]">
-              <h3 className="text-lg font-bold text-primary-500 lg:pt-3">{group.title}</h3>
+              <h3 className="text-lg font-bold text-lava lg:pt-3">{group.title}</h3>
               <Accordion type="multiple">
                 {group.items.map((item) => (
                   <AccordionItem key={item.question} value={item.question}>

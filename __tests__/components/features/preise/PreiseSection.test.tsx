@@ -59,7 +59,7 @@ describe('PreiseSection', () => {
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('img')).not.toBeInTheDocument();
     expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
-    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Rides · 1 Ruhetag')).toBeInTheDocument();
+    expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag')).toBeInTheDocument();
     expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
     expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
     expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
@@ -124,7 +124,7 @@ describe('PreiseSection', () => {
   it('shows included, not included and the add-ons as bullet lists, then the video instead of a photo grid', () => {
     const { container } = render(<PreiseSection />);
     const video = screen.getByTestId('preise-video');
-    const included = screen.getByRole('heading', { name: 'Das ist inklusive' });
+    const included = screen.getByRole('heading', { name: 'Das ist dabei' });
     expect(included.compareDocumentPosition(video) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('Flüge nach und von Pereira').closest('ul')).not.toHaveClass('text-gray-700');
     expect(container.querySelectorAll('li.aspect-square')).toHaveLength(0);

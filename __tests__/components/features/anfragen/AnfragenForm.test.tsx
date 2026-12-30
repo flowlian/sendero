@@ -167,7 +167,7 @@ describe('AnfragenForm', () => {
 
     expect(screen.getByRole('button', { name: D1 })).toHaveFocus();
     expect(screen.getByRole('group', { name: requiredGroup(form.labels.months) })).toHaveAccessibleDescription(
-      `${form.errors.monthsRequired} ${form.hints.months}`
+      form.errors.monthsRequired
     );
 
     await user.click(screen.getByRole('button', { name: form.months.flexible }));

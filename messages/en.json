@@ -2,8 +2,8 @@
   "header": {
     "skipToContent": "Skip to content",
     "logoAlt": "Sendero logo",
-    "brandName": "Sendero Bike Trails",
-    "ariaLabel": "Sendero Bike Trails home",
+    "brandName": "sendero bike trails",
+    "ariaLabel": "sendero bike trails home",
     "nav": {
       "about": "About",
       "howItWorks": "How It Works",
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "You're on the List!",
-    "message": "Thank you for joining the Sendero Bike Trails waitlist. We'll be in touch when tours open up with exclusive early access for waitlist members.",
+    "message": "Thank you for joining the sendero bike trails waitlist. We'll be in touch when tours open up with exclusive early access for waitlist members.",
     "whatHappensNext": {
       "heading": "What happens next?",
       "steps": {
@@ -265,7 +265,7 @@
         "twitter": "Twitter",
         "facebook": "Facebook"
       },
-      "shareText": "Check out Sendero Bike Trails - curated cycling holidays in the Colombian Andes. Dive deep into the mountains."
+      "shareText": "Check out sendero bike trails - curated cycling holidays in the Colombian Andes. Dive deep into the mountains."
     },
     "backToHome": "Back to Home"
   },
@@ -338,7 +338,7 @@
       "tryDifferent": "Try searching with different keywords"
     },
     "metadata": {
-      "title": "FAQ - Sendero Bike Trails",
+      "title": "FAQ - sendero bike trails",
       "description": "Answers to common questions about our beginner-friendly bike tours in Colombia's Coffee Region. Safety, weather, fitness levels, and more."
     },
     "sections": {
@@ -481,7 +481,7 @@
     "sectionsCount": "{{count}} sections with {{questionCount}} questions"
   },
   "aboutPage": {
-    "title": "About Sendero Bike Trails",
+    "title": "About sendero bike trails",
     "description": "Learn about our mission to provide sustainable, beginner-friendly bike tours in Colombia's Coffee Region.",
     "heading": "[PLACEHOLDER] About Us",
     "subtitle": "[TODO: Add content] Discover the story behind Sendero and our commitment to sustainable tourism in Colombia's beautiful Coffee Region.",
@@ -1656,7 +1656,6 @@
         "travelersRequired": "Please tell us how many of you there are."
       },
       "hints": {
-        "months": "Every trip runs nine days, Thursday to Friday.",
         "travelers": "Travelling solo? Great – you'll quickly become part of the group.",
         "level": "Not sure? Just leave it open – we'll figure it out together.",
         "diet": "We'll talk about allergies and intolerances in person before the trip."

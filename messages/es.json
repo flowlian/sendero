@@ -2,8 +2,8 @@
   "header": {
     "skipToContent": "Saltar al contenido",
     "logoAlt": "Logo de Sendero",
-    "brandName": "Sendero Bike Trails",
-    "ariaLabel": "Inicio de Sendero Bike Trails",
+    "brandName": "sendero bike trails",
+    "ariaLabel": "Inicio de sendero bike trails",
     "nav": {
       "about": "Acerca de",
       "howItWorks": "Cómo Funciona",
@@ -237,7 +237,7 @@
   },
   "thankYou": {
     "heading": "¡Estás en la Lista!",
-    "message": "Gracias por unirte a la lista de espera de Sendero Bike Trails. Te contactaremos cuando los tours abran con acceso anticipado exclusivo para miembros de la lista de espera.",
+    "message": "Gracias por unirte a la lista de espera de sendero bike trails. Te contactaremos cuando los tours abran con acceso anticipado exclusivo para miembros de la lista de espera.",
     "whatHappensNext": {
       "heading": "¿Qué sigue?",
       "steps": {
@@ -265,7 +265,7 @@
         "twitter": "Twitter",
         "facebook": "Facebook"
       },
-      "shareText": "¡Mira Sendero Bike Trails - vacaciones ciclistas curadas en los Andes colombianos. Sumérgete en las montañas!"
+      "shareText": "¡Mira sendero bike trails - vacaciones ciclistas curadas en los Andes colombianos. Sumérgete en las montañas!"
     },
     "backToHome": "Volver al Inicio"
   },
@@ -338,7 +338,7 @@
       "tryDifferent": "Intente buscar con otras palabras clave"
     },
     "metadata": {
-      "title": "FAQ - Sendero Bike Trails",
+      "title": "FAQ - sendero bike trails",
       "description": "Respuestas a preguntas comunes sobre nuestros tours de ciclismo para principiantes en la Región Cafetera de Colombia. Seguridad, clima, nivel físico y más."
     },
     "sections": {
@@ -481,7 +481,7 @@
     "sectionsCount": "{{count}} secciones con {{questionCount}} preguntas"
   },
   "aboutPage": {
-    "title": "Acerca de Sendero Bike Trails",
+    "title": "Acerca de sendero bike trails",
     "description": "Conoce nuestra misión de ofrecer tours de bicicleta sostenibles y para principiantes en la Región Cafetera de Colombia.",
     "heading": "[PLACEHOLDER] Sobre Nosotros",
     "subtitle": "[TODO: Agregar contenido] Descubre la historia detrás de Sendero y nuestro compromiso con el turismo sostenible en la hermosa Región Cafetera de Colombia.",
@@ -1656,7 +1656,6 @@
         "travelersRequired": "Por favor dinos cuántas personas son."
       },
       "hints": {
-        "months": "Cada viaje dura nueve días, de jueves a viernes.",
         "travelers": "¿Viajas solo? Con mucho gusto – pronto serás parte del grupo.",
         "level": "¿No estás seguro? Déjalo abierto – lo descubrimos juntos.",
         "diet": "Las alergias e intolerancias las hablamos contigo antes del viaje."
