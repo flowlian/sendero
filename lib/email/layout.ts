@@ -60,6 +60,18 @@ export function button(label: string, href: string): string {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 24px;"><tr><td bgcolor="${COLOR.green}" style="border-radius:6px;background-color:${COLOR.green};mso-padding-alt:16px 28px;"><a href="${escapeHtml(href)}" style="display:inline-block;padding:16px 28px;font-family:${FONT};font-size:16px;line-height:20px;font-weight:700;color:#ffffff;text-decoration:none;">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
+/** Row of square photos from `public/images/email/`, all linking to the same page. Stays in one row on phones. */
+export function photoRow(photos: { file: string; alt: string }[], href: string): string {
+  const cells = photos
+    .map(
+      ({ file, alt }) =>
+        `<td style="vertical-align:top;font-family:${FONT};font-size:12px;line-height:16px;"><a href="${escapeHtml(href)}" style="color:${COLOR.muted};text-decoration:none;"><img src="${getSiteUrl()}/images/email/${file}" width="168" alt="${escapeHtml(alt)}" style="display:block;width:100%;height:auto;border:0;border-radius:6px;"></a></td>`
+    )
+    // Gaps are cells of their own, so the fixed layout gives every photo the same width
+    .join('<td width="8" style="width:8px;font-size:0;">&nbsp;</td>');
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;table-layout:fixed;"><tr>${cells}</tr></table>`;
+}
+
 /** Grey box around already rendered HTML. */
 export function panel(html: string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 32px;"><tr><td bgcolor="${COLOR.page}" style="padding:24px 24px 4px;border-radius:8px;background-color:${COLOR.page};">${html}</td></tr></table>`;

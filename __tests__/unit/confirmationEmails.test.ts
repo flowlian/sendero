@@ -1,3 +1,4 @@
+import fs from 'fs';
 import { generateBookingConfirmationEmail, greetingName } from '@/lib/email/bookingConfirmationEmail';
 import { generateWaitlistEmail } from '@/lib/email/waitlistEmail';
 import { locales } from '@/lib/i18n/config';
@@ -62,6 +63,20 @@ describe('generateBookingConfirmationEmail', () => {
     expect(generateBookingConfirmationEmail(flexible, 'de').text).toContain('Termin: Du bist flexibel');
     expect(generateBookingConfirmationEmail(flexible, 'en').text).toContain("Dates: You're flexible");
     expect(generateBookingConfirmationEmail(flexible, 'es').text).toContain('Fecha: Fechas flexibles');
+  });
+
+  it('links three Instagram photos', () => {
+    const { html } = generateBookingConfirmationEmail(request, 'de');
+
+    expect(html.match(/instagram-\w+\.jpg/g)).toHaveLength(3);
+    expect(html.match(/href="https:\/\/www\.instagram\.com\/sendero\.bike\.trails\/"/g)).toHaveLength(4);
+  });
+
+  it('only uses images that exist', () => {
+    const files = allEmails.flatMap(({ html }) => html.match(/\/images\/email\/[\w-]+\.\w+/g) ?? []);
+
+    expect(files.length).toBeGreaterThan(0);
+    for (const file of new Set(files)) expect(fs.existsSync(`public${file}`)).toBe(true);
   });
 
   it('leaves out the message, level and food', () => {

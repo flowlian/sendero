@@ -8,6 +8,7 @@ import {
   numberedList,
   panel,
   paragraph,
+  photoRow,
   renderLayout,
   resolveEmailLocale,
   textFooter,
@@ -16,6 +17,8 @@ import {
 
 const INSTAGRAM_HANDLE = '@sendero.bike.trails';
 const INSTAGRAM_URL = 'https://www.instagram.com/sendero.bike.trails/';
+/** Photos from the Instagram profile. They don't update by themselves: replace the files to change them. */
+const INSTAGRAM_PHOTOS = ['trail', 'fruit', 'bird'] as const;
 
 interface Copy {
   subject: string;
@@ -25,6 +28,7 @@ interface Copy {
   summary: { heading: string; date: string; dates: string; flexible: string; travelers: string; correction: string };
   steps: { heading: string; items: string[] };
   instagram: string;
+  instagramAlt: Record<(typeof INSTAGRAM_PHOTOS)[number], string>;
   signOff: string;
 }
 
@@ -53,6 +57,11 @@ const content: Record<Locale, Copy> = {
       ],
     },
     instagram: 'Folge uns auf Instagram und bleib auf dem Laufenden.',
+    instagramAlt: {
+      trail: 'Radfahrer auf einem Weg am grünen Berghang',
+      fruit: 'Zwei Radfahrer teilen eine frische Frucht',
+      bird: 'Bunter Vogel auf einem Ast',
+    },
     signOff: 'Bis bald',
   },
   en: {
@@ -79,6 +88,11 @@ const content: Record<Locale, Copy> = {
       ],
     },
     instagram: 'Follow us on Instagram to stay in the loop.',
+    instagramAlt: {
+      trail: 'Riders on a path along a green mountainside',
+      fruit: 'Two riders share a fresh fruit',
+      bird: 'Colourful bird on a branch',
+    },
     signOff: 'See you soon',
   },
   es: {
@@ -105,6 +119,11 @@ const content: Record<Locale, Copy> = {
       ],
     },
     instagram: 'Síguenos en Instagram para estar al tanto.',
+    instagramAlt: {
+      trail: 'Ciclistas en un camino por la montaña verde',
+      fruit: 'Dos ciclistas comparten una fruta fresca',
+      bird: 'Pájaro de colores en una rama',
+    },
     signOff: 'Nos vemos pronto,',
   },
 };
@@ -151,6 +170,10 @@ export function generateBookingConfirmationEmail(data: ConfirmationData, request
       heading(copy.steps.heading),
       numberedList(copy.steps.items),
       paragraph(escapeHtml(copy.instagram)),
+      photoRow(
+        INSTAGRAM_PHOTOS.map((name) => ({ file: `instagram-${name}.jpg`, alt: copy.instagramAlt[name] })),
+        INSTAGRAM_URL
+      ),
       button(INSTAGRAM_HANDLE, INSTAGRAM_URL),
     ].join('\n'),
   });
