@@ -1184,7 +1184,7 @@
           },
           {
             "number": "2.2",
-            "text": "Nach Vertragsschluss und Erhalt des Sicherungsscheins wird eine Anzahlung von 20 % des Reisepreises innerhalb von 7 Tagen fällig."
+            "text": "Nach Vertragsschluss und Erhalt des Sicherungsscheins wird eine Anzahlung von 30 % des Reisepreises innerhalb von 7 Tagen fällig."
           },
           {
             "number": "2.3",
@@ -1623,7 +1623,7 @@
         },
         {
           "title": "Du sicherst Dir Deinen Platz",
-          "text": "Nach Deiner Zusage bekommst Du Bestätigung, Sicherungsschein und unsere Bankdaten. 20 % zahlst Du in 7 Tagen an, den Rest 30 Tage vor der Reise."
+          "text": "Nach Deiner Zusage bekommst Du Bestätigung, Sicherungsschein und Bankdaten. Zahl 30 % in 7 Tagen, den Rest 30 Tage vorher oder alles auf einmal."
         }
       ]
     },

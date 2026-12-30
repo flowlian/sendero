@@ -1184,7 +1184,7 @@
           },
           {
             "number": "2.2",
-            "text": "Once the contract is concluded and the insolvency protection certificate has been received, a deposit of 20% of the trip price is due within 7 days."
+            "text": "Once the contract is concluded and the insolvency protection certificate has been received, a deposit of 30% of the trip price is due within 7 days."
           },
           {
             "number": "2.3",
@@ -1623,7 +1623,7 @@
         },
         {
           "title": "You reserve your place",
-          "text": "Once you say yes, you get your confirmation, insolvency protection certificate and bank details. Pay 20% within 7 days, the rest 30 days before."
+          "text": "Say yes and get your confirmation, insolvency protection certificate and bank details. Pay 30% in 7 days, the rest 30 days before, or all at once."
         }
       ]
     },
