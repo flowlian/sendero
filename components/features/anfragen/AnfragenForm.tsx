@@ -22,6 +22,7 @@ import {
   type Travelers,
 } from '@/lib/types/database';
 import { CloudSun } from 'lucide-react';
+import { TERMIN_ANCHOR } from '@/components/RequestTripCta';
 import { TerminSelectCards } from '@/components/features/termine/TerminCards';
 import { TrailTip } from '@/components/ui/TrailTip';
 import { SelectChips, type ChipOption } from './SelectChips';
@@ -231,7 +232,9 @@ export function AnfragenForm() {
 
             <fieldset
               ref={monthsRef}
-              className="flex flex-col gap-3.5"
+              id={TERMIN_ANCHOR}
+              tabIndex={-1}
+              className="flex scroll-mt-[calc(var(--header-height)+32px)] flex-col gap-3.5 outline-none"
               aria-describedby={errors.months ? 'months-error' : undefined}
             >
               <legend className="label mb-3.5 text-label">{t('labels.months')}{requiredGroupMark}</legend>

@@ -36,6 +36,7 @@ jest.mock('next/image', () => ({
 }));
 
 jest.mock('@/lib/i18n/routing', () => ({
+  useRouter: () => ({ push: jest.fn() }),
   Link: ({ href, children, ...props }: { href: string | { pathname: string; query?: Record<string, string> }; children: React.ReactNode }) => {
     const url = typeof href === 'string' ? href : `${href.pathname}?${new globalThis.URLSearchParams(href.query).toString()}`;
     return (
@@ -61,7 +62,7 @@ describe('PreiseSection', () => {
     expect(card.firstElementChild).toHaveTextContent(/^3\.890 € p\. P\./);
     expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag')).toBeInTheDocument();
     expect(within(card).getByText('3.890 € p. P.')).toBeInTheDocument();
-    expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
+    expect(within(card).getByText('Auch in 7 Tagen möglich, dann günstiger.')).toBeInTheDocument();
     expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
     expect(within(card).getByText(/Freunde, Familien, Vereine und Unternehmen.*Ab 5 Personen/)).toBeInTheDocument();
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
@@ -77,7 +78,7 @@ describe('PreiseSection', () => {
     expect(within(first).getByText('22.04. – 30.04.2027')).toBeInTheDocument();
     expect(first).not.toHaveTextContent(/vom|bis/);
     const link = within(first).getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' });
-    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22');
+    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22#termin');
   });
 
   it('shows a status only when places are few or sold out, and no link when sold out', () => {
@@ -101,14 +102,14 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('button', { name: '22.04. – 30.04.2027' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' })).toHaveAttribute(
       'href',
-      '/anfragen?termin=2027-04-22',
+      '/anfragen?termin=2027-04-22#termin',
     );
     await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
     expect(screen.getByText('Mai 2027')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '06.05. – 14.05.2027' }));
     expect(screen.getByRole('link', { name: 'Termin 06.05. – 14.05.2027 anfragen' })).toHaveAttribute(
       'href',
-      '/anfragen?termin=2027-05-06',
+      '/anfragen?termin=2027-05-06#termin',
     );
     expect(screen.getByRole('button', { name: /20\.05\. – 28\.05\.2027, Ausgebucht/ })).toBeDisabled();
 

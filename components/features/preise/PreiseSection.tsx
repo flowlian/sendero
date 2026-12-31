@@ -47,7 +47,7 @@ export function PreiseSection() {
         <div className="mt-10 grid items-start gap-x-8 gap-y-14 lg:grid-cols-2">
           {/* Price first, then the trip facts. Stays in view beside the dates on desktop (header 116px + 32px). */}
           <article className="flex flex-col lg:sticky lg:top-[148px]">
-            <p className="text-h1 font-bold leading-tight">{t('card.price')}</p>
+            <p className="text-h2 font-bold leading-tight">{t('card.price')}</p>
             <p className="mt-4 text-lg font-bold">{t('card.meta')}</p>
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.sevenDay')}</p>
             <p className="mt-6 text-lg font-bold">{t('card.privateTitle')}</p>
