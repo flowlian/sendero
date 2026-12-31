@@ -18,11 +18,7 @@ interface IncludedGroup {
 /** One photo per included group, in the order of the messages; `crop` keeps the subject in the frame */
 const GROUP_PHOTOS = [
   { src: '/images/preise/fahrrad.webp', crop: 'object-[50%_42%]' },
-  // The phone thumbnail zooms in on the guest
-  {
-    src: '/images/preise/zuhause.webp',
-    crop: 'object-[85%_100%] max-md:object-[90%_50%] max-md:origin-[48%_89%] max-md:scale-[1.39]',
-  },
+  { src: '/images/preise/zuhause.webp', crop: 'object-[85%_100%]' },
   { src: '/images/preise/kultur.webp', crop: 'object-[62%_40%]' },
 ];
 
@@ -89,27 +85,23 @@ export function PreiseSection() {
           </div>
         </div>
 
-        {/* What's included: photo cards side by side; on phones a small photo beside each title */}
+        {/* What's included: a photo above each group, side by side from tablets up */}
         <div className="mt-20 md:mt-28">
           <h3 className="text-h2 font-bold leading-tight tracking-wide">{t('included.heading')}</h3>
-          <div className="mt-6 grid gap-x-8 gap-y-8 md:grid-cols-3">
+          <div className="mt-6 grid gap-x-8 gap-y-10 md:grid-cols-3">
             {groups.map((group, i) => (
-              <div
-                key={group.title}
-                className="grid grid-cols-[112px_1fr] content-start items-center gap-4 md:grid-cols-1 md:gap-y-0"
-              >
-                <div className="relative aspect-square overflow-hidden bg-gray-200 md:aspect-[4/3]">
+              <div key={group.title}>
+                <div className="relative aspect-[3/2] overflow-hidden bg-gray-200 md:aspect-[4/3]">
                   <Image
                     src={GROUP_PHOTOS[i].src}
                     alt={group.imageAlt}
                     fill
-                    sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 240px"
+                    sizes="(min-width: 1280px) 440px, (min-width: 768px) 36vw, 100vw"
                     className={`object-cover ${GROUP_PHOTOS[i].crop}`}
                   />
                 </div>
-                {/* w-min breaks the title into two lines beside the thumbnail */}
-                <h4 className="text-xl font-bold text-lava max-md:w-min md:mt-5">{group.title}</h4>
-                <MarkedList items={group.items} mark="check" className="max-md:col-span-full md:mt-3" />
+                <h4 className="mt-5 text-xl font-bold text-lava">{group.title}</h4>
+                <MarkedList items={group.items} mark="check" className="mt-3" />
               </div>
             ))}
           </div>

@@ -138,8 +138,7 @@ describe('PreiseSection', () => {
     expect(screen.getByText('Waschservice und WLAN')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
-    // The no-break space keeps the title to two lines on phones
-    expect(groups.map((g) => g.textContent)).toEqual(['Fahrrad\u00a0& Begleitung', 'Dein Zuhause', 'Menschen\u00a0& Kultur']);
+    expect(groups.map((g) => g.textContent)).toEqual(['Fahrrad & Begleitung', 'Dein Zuhause', 'Menschen & Kultur']);
     const photos = within(included.parentElement as HTMLElement).getAllByRole('img');
     expect(photos.map((p) => p.getAttribute('src'))).toEqual([
       '/images/preise/fahrrad.webp',
