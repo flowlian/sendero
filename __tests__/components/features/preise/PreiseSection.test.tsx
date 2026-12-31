@@ -58,9 +58,9 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('region', { name: 'Termine & Preise' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('img')).not.toBeInTheDocument();
-    expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
+    expect(card.firstElementChild).toHaveTextContent(/^3\.890 € p\. P\./);
     expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag')).toBeInTheDocument();
-    expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
+    expect(within(card).getByText('3.890 € p. P.')).toBeInTheDocument();
     expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
     expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
     expect(within(card).getByText(/Freunde, Familien, Vereine und Unternehmen.*Ab 5 Personen/)).toBeInTheDocument();
