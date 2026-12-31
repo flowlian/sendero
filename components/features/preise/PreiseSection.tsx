@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Check } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { upcomingTermine } from '@/lib/data/termine';
 import { PreiseVideo } from './PreiseVideo';
@@ -26,12 +26,23 @@ const GROUP_PHOTOS = [
   { src: '/images/preise/kultur.webp', crop: 'object-[62%_40%]' },
 ];
 
-/** Bullet list in the site's text size */
-function Bullets({ items, className = '' }: { items: string[]; className?: string }) {
+/** Check = included, cross = not included, plus = can be added */
+const MARKS = {
+  check: { Icon: Check, color: 'text-primary-500' },
+  cross: { Icon: X, color: 'text-gray-400' },
+  plus: { Icon: Plus, color: 'text-primary-500' },
+};
+
+/** List in the site's text size with a mark in front of every item; the heading says what the mark means */
+function MarkedList({ items, mark, className = '' }: { items: string[]; mark: keyof typeof MARKS; className?: string }) {
+  const { Icon, color } = MARKS[mark];
   return (
-    <ul className={`flex list-disc flex-col gap-1.5 pl-5 text-base leading-[24px] marker:text-gray-400 ${className}`}>
+    <ul className={`flex flex-col gap-2.5 text-base leading-[24px] ${className}`}>
       {items.map((item) => (
-        <li key={item}>{item}</li>
+        <li key={item} className="flex gap-3">
+          <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${color}`} data-mark={mark} aria-hidden="true" />
+          <span>{item}</span>
+        </li>
       ))}
     </ul>
   );
@@ -66,14 +77,7 @@ export function PreiseSection() {
             <p className="text-h2 font-bold leading-tight">{t('card.price')}</p>
             <p className="mt-4 text-lg font-bold">{t('card.meta')}</p>
             <p className="mt-1 text-base leading-[26px] text-gray-700">{t('card.group')}</p>
-            <ul className="mt-5 flex flex-col gap-2.5 text-base leading-[24px]">
-              {highlights.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary-500" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <MarkedList items={highlights} mark="check" className="mt-5" />
           </article>
 
           {/* Dates 2027: a list by season, or a calendar */}
@@ -94,7 +98,7 @@ export function PreiseSection() {
                 key={group.title}
                 className="grid grid-cols-[112px_1fr] content-start items-center gap-4 md:grid-cols-1 md:gap-y-0"
               >
-                <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-200 md:aspect-[4/3]">
+                <div className="relative aspect-square overflow-hidden bg-gray-200 md:aspect-[4/3]">
                   <Image
                     src={GROUP_PHOTOS[i].src}
                     alt={group.imageAlt}
@@ -105,7 +109,7 @@ export function PreiseSection() {
                 </div>
                 {/* w-min breaks the title into two lines beside the thumbnail */}
                 <h4 className="text-xl font-bold text-lava max-md:w-min md:mt-5">{group.title}</h4>
-                <Bullets items={group.items} className="max-md:col-span-full md:mt-2" />
+                <MarkedList items={group.items} mark="check" className="max-md:col-span-full md:mt-3" />
               </div>
             ))}
           </div>
@@ -114,11 +118,11 @@ export function PreiseSection() {
         <div className="mt-16 grid items-start gap-x-8 gap-y-14 md:mt-24 md:grid-cols-2">
           <div>
             <h3 className="text-h2 font-bold leading-tight tracking-wide">{t('addons.heading')}</h3>
-            <Bullets items={addons} className="mt-6" />
+            <MarkedList items={addons} mark="plus" className="mt-6" />
           </div>
           <div>
             <h3 className="text-h2 font-bold leading-tight tracking-wide">{t('excluded.heading')}</h3>
-            <Bullets items={excluded} className="mt-6" />
+            <MarkedList items={excluded} mark="cross" className="mt-6" />
           </div>
         </div>
       </Container>

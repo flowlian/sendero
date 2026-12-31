@@ -124,7 +124,7 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('button', { name: 'Vorheriger Monat' })).toBeEnabled();
   });
 
-  it('shows included, not included and the add-ons as bullet lists, then the video instead of a photo grid', () => {
+  it('shows included, not included and the add-ons with their marks, then the video instead of a photo grid', () => {
     const { container } = render(<PreiseSection />);
     const video = screen.getByTestId('preise-video');
     const included = screen.getByRole('heading', { name: 'Das ist dabei' });
@@ -133,7 +133,8 @@ describe('PreiseSection', () => {
     expect(container.querySelectorAll('li.aspect-square')).toHaveLength(0);
     // Only the poster until the band is near: the video must not load with the page
     expect(container.querySelector('video')).toBeNull();
-    expect(screen.getByText('8 Nächte im Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
+    const marks = (list: HTMLElement | null) => new Set([...(list?.querySelectorAll('[data-mark]') ?? [])].map((m) => m.getAttribute('data-mark')));
+    expect(marks(screen.getByText('8 Nächte im Doppelzimmer mit eigenem Bad').closest('ul'))).toEqual(new Set(['check']));
     expect(screen.getByText('Waschservice und WLAN')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
@@ -149,12 +150,13 @@ describe('PreiseSection', () => {
     groups.forEach((g) => expect(g).toHaveClass('text-lava'));
     expect(screen.getByText('Auf Wunsch vegan oder glutenfrei')).toBeInTheDocument();
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
-    expect(screen.getByText('Auslandsreisekrankenversicherung (brauchst Du für die Reise)').closest('ul')).toHaveClass('list-disc');
+    expect(marks(screen.getByText('Auslandsreisekrankenversicherung (brauchst Du für die Reise)').closest('ul'))).toEqual(new Set(['cross']));
     const addons = screen.getByRole('heading', { name: 'Extras auf Wunsch' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
     expect(within(addons).getByText('Yoga & Atemarbeit (+25 € p. P.)')).toBeInTheDocument();
-    // Same plain bullets as "Nicht dabei"
+    expect(marks(addons)).toEqual(new Set(['plus']));
+    // Same look as "Nicht dabei", only the mark differs
     const excluded = screen.getByRole('heading', { name: 'Nicht dabei' }).nextElementSibling as HTMLElement;
     expect(addons.className).toBe(excluded.className);
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
