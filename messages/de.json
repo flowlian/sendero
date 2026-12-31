@@ -827,7 +827,8 @@
           "07": "Eine Radfahrerin fährt an einem Kiosk aus Bambus vorbei",
           "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
           "09": "Eine Radfahrerin ruht sich neben ihrem Fahrrad im Gras aus",
-          "10": "Ein Radfahrer mit weißem Helm kommt hinter hohem, trockenem Gras die Straße herauf"
+          "10": "Ein Radfahrer mit weißem Helm kommt hinter hohem, trockenem Gras die Straße herauf",
+          "11": "Eine Person steht in einem dunklen Backsteinraum vor einer beleuchteten historischen Karte der Region"
         }
       },
       "guadua": {
@@ -923,9 +924,13 @@
     "card": {
       "meta": "9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag",
       "price": "3.890 € p. P.",
-      "sevenDay": "Auch in 7 Tagen möglich, dann günstiger.",
-      "privateTitle": "Private Reisen",
-      "privateText": "Für Freunde, Familien, Vereine und Unternehmen organisieren wir eigene Reisen, das ganze Jahr über. Ab 5 Personen wird es für Deine Gruppe günstiger."
+      "group": "Kleine Gruppe, 5 bis 8 Gäste",
+      "highlights": [
+        "Fahrrad, Guides und Begleitfahrzeug",
+        "Doppelzimmer mit eigenem Bad",
+        "Frühstück und 11 weitere Mahlzeiten",
+        "Alle Fahrten vor Ort, auch vom Flughafen"
+      ]
     },
     "dates": {
       "heading": "Termine 2027",
@@ -946,40 +951,41 @@
         "previous": "Vorheriger Monat",
         "next": "Nächster Monat",
         "hint": "Wähle einen Termin im Kalender."
-      }
+      },
+      "noteTitle": "Deine Anfrage ist unverbindlich.",
+      "noteText": "Wir melden uns innerhalb von 48 Stunden persönlich bei Dir."
     },
     "included": {
       "heading": "Das ist dabei",
       "groups": [
         {
-          "title": "Fahrrad & Mobilität",
+          "title": "Fahrrad & Begleitung",
+          "imageAlt": "Ein Mountainbike lehnt vor einem Berg grüner Guanábana-Früchte",
           "items": [
-            "Ausgestattetes Mountainbike und Bike-Ausrüstung",
-            "Begleitung auf Deutsch, Englisch und Spanisch",
-            "Flughafentransfers ab und bis Pereira",
-            "Alle Fahrten vor Ort und technische Hilfe am Fahrrad",
-            "Fahrradhelm und Lenkertasche",
-            "Getränke und Snacks während der Fahrten"
+            "Mountainbike mit Helm und Lenkertasche",
+            "Begleitung auf Deutsch, Englisch und Spanisch, dazu ein lokaler Guide",
+            "Begleitfahrzeug auf den weiteren Strecken und Hilfe bei Pannen",
+            "Flughafentransfers und alle Fahrten vor Ort",
+            "Getränke und Snacks unterwegs"
           ]
         },
         {
-          "title": "Unterkunft & Verpflegung",
+          "title": "Dein Zuhause",
+          "imageAlt": "Ein Gast mit Helm in der Hand kommt lächelnd über den Steinweg vor der begrünten Casa Tacay",
           "items": [
-            "Doppelzimmer mit eigenem Bad",
-            "Tägliches Frühstück",
-            "6 Abendessen und 5 Mittagessen",
+            "8 Nächte im Doppelzimmer mit eigenem Bad",
+            "Tägliches Frühstück, 5 Mittagessen und 6 Abendessen",
             "Auf Wunsch vegan oder glutenfrei",
-            "WLAN",
-            "Waschservice"
+            "Waschservice und WLAN"
           ]
         },
         {
-          "title": "Erlebnisse & Kultur",
+          "title": "Menschen & Kultur",
+          "imageAlt": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch",
           "items": [
+            "Einblicke in Handwerk und Wissen, von Kakao bis Kaffee",
             "Regionale Verkostungen unterwegs",
-            "Einblicke in lokales Handwerk und Wissen, von Kaffee bis Kakao",
-            "Persönliches Willkommenspaket",
-            "T-Shirt"
+            "Willkommenspaket und T-Shirt"
           ]
         }
       ]
@@ -995,12 +1001,12 @@
       ]
     },
     "addons": {
-      "heading": "Extras, die Du dazubuchen kannst",
+      "heading": "Extras auf Wunsch",
       "items": [
-        "Yoga & Atemarbeit",
-        "Kaffeeverkostung",
-        "Kaffee-Malworkshop",
-        "Vogelbeobachtung",
+        "Yoga & Atemarbeit (+25 € p. P.)",
+        "Vogelbeobachtung (+25 € p. P.)",
+        "Kaffeeverkostung (+30 € p. P.)",
+        "Kaffee-Malworkshop (+30 € p. P.)",
         "Einzelzimmer (+280 €, je nach Verfügbarkeit)"
       ]
     }
@@ -1026,7 +1032,7 @@
           {
             "question": "Kann ich privat buchen?",
             "paragraphs": [
-              "Ja, gerne. Ob mit Freunden, Familie, Deinem Verein oder Deiner Firma – Termin, Dauer, Strecken und Programm stimmen wir gemeinsam auf Eure Wünsche ab."
+              "Ja, gerne, das ganze Jahr über. Ob mit Freunden, Familie, Deinem Verein oder Deiner Firma – Termin, Dauer, Strecken und Programm stimmen wir gemeinsam auf Eure Wünsche ab. Ab 5 Personen wird es für Deine Gruppe günstiger."
             ]
           }
         ]
@@ -1061,6 +1067,12 @@
             "question": "Wie wird das Wetter?",
             "paragraphs": [
               "Das Klima ist das ganze Jahr über angenehm mild. In den Bergen liegen die Temperaturen meist zwischen 16 und 24 °C, in den Tälern können sie bis auf 28 °C steigen. Sonne, Nebel und kurze Regenschauer wechseln sich häufig ab. Ab etwa 1.800 Metern und am Abend kann es deutlich kühler werden."
+            ]
+          },
+          {
+            "question": "Was kostet der Flug?",
+            "paragraphs": [
+              "Für Hin- und Rückflug von Deutschland nach Pereira kannst Du mit rund 800 bis 900 € rechnen, je nach Reisezeit und Abflugort. Der Flug ist nicht im Reisepreis enthalten. Vom Flughafen in Pereira holen wir Dich ab."
             ]
           },
           {

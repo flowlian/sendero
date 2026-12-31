@@ -827,7 +827,8 @@
           "07": "A rider passes a kiosk built from bamboo",
           "08": "A rider on the paved village street, people standing outside a house",
           "09": "A rider rests on the grass beside their bike",
-          "10": "A cyclist in a white helmet rides up the road behind tall, dry grass"
+          "10": "A cyclist in a white helmet rides up the road behind tall, dry grass",
+          "11": "A person stands in a dark brick room in front of a lit historical map of the region"
         }
       },
       "guadua": {
@@ -923,9 +924,13 @@
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides · 1 rest day",
       "price": "€3,890 per person",
-      "sevenDay": "Also possible in 7 days, at a lower price.",
-      "privateTitle": "Private trips",
-      "privateText": "We organise special trips for friends, families, clubs and companies, all year round. From 5 people, your group pays less."
+      "group": "Small group, 5 to 8 guests",
+      "highlights": [
+        "Bike, guides and support vehicle",
+        "Double room with private bathroom",
+        "Breakfast and 11 more meals",
+        "All local transfers, airport included"
+      ]
     },
     "dates": {
       "heading": "Dates 2027",
@@ -946,40 +951,41 @@
         "previous": "Previous month",
         "next": "Next month",
         "hint": "Pick a date in the calendar."
-      }
+      },
+      "noteTitle": "Your request is non-binding.",
+      "noteText": "We’ll get back to you personally within 48 hours."
     },
     "included": {
       "heading": "What’s included",
       "groups": [
         {
-          "title": "Bikes & transport",
+          "title": "Bike & support",
+          "imageAlt": "A mountain bike leaning in front of a heap of green soursop fruit",
           "items": [
-            "Fully equipped mountain bike and cycling gear",
-            "Guiding in German, English and Spanish",
-            "Airport transfers to and from Pereira",
-            "Local transfers and technical help with your bike",
-            "Bike helmet and handlebar bag",
-            "Drinks and snacks during the rides"
+            "Mountain bike with helmet and handlebar bag",
+            "Guiding in German, English and Spanish, plus a local guide",
+            "Support vehicle on rides further afield, and help with breakdowns",
+            "Airport and all local transfers",
+            "Drinks and snacks along the way"
           ]
         },
         {
-          "title": "Accommodation & meals",
+          "title": "Your home",
+          "imageAlt": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
           "items": [
-            "Double room with private bathroom",
-            "Daily breakfast",
-            "6 dinners and 5 lunches",
+            "8 nights in a double room with private bathroom",
+            "Daily breakfast, 5 lunches and 6 dinners",
             "Vegan or gluten-free on request",
-            "Wi-Fi",
-            "Laundry service"
+            "Laundry service and Wi-Fi"
           ]
         },
         {
-          "title": "Experiences & culture",
+          "title": "People & culture",
+          "imageAlt": "Two riders open a fruit with bright orange flesh together",
           "items": [
+            "Insights into local crafts and knowledge, from cacao to coffee",
             "Local tastings along the way",
-            "Insights into local crafts and traditional knowledge, from coffee to cacao",
-            "Personal welcome package",
-            "sendero bike trails T-shirt"
+            "Welcome package and T-shirt"
           ]
         }
       ]
@@ -995,12 +1001,12 @@
       ]
     },
     "addons": {
-      "heading": "Extras you can add to your trip",
+      "heading": "Add-ons, by arrangement",
       "items": [
-        "Yoga & breathwork",
-        "Coffee tasting",
-        "Coffee painting workshop",
-        "Birdwatching",
+        "Yoga & breathwork (+€25 per person)",
+        "Birdwatching (+€25 per person)",
+        "Coffee tasting (+€30 per person)",
+        "Coffee painting workshop (+€30 per person)",
         "Single room (+€280, subject to availability)"
       ]
     }
@@ -1026,7 +1032,7 @@
           {
             "question": "Can I book privately?",
             "paragraphs": [
-              "Yes, of course. Whether it's with friends, family, your club or your company, we'll plan the dates, length, routes and programme together, around what you'd all like to do."
+              "Yes, of course, all year round. Whether it's with friends, family, your club or your company, we'll plan the dates, length, routes and programme together, around what you'd all like to do. From 5 people, your group pays less."
             ]
           }
         ]
@@ -1061,6 +1067,12 @@
             "question": "What's the weather like?",
             "paragraphs": [
               "The climate is pleasantly mild all year round. In the mountains, temperatures are usually between 16 and 24 °C; in the valleys they can reach 28 °C. Sun, mist and short showers often take turns. Above around 1,800 metres and in the evenings, it can get noticeably cooler."
+            ]
+          },
+          {
+            "question": "How much is the flight?",
+            "paragraphs": [
+              "For a return flight from Germany to Pereira, you can expect to pay around €800 to €900, depending on the season and where you fly from. The flight isn't included in the trip price. We'll pick you up from the airport in Pereira."
             ]
           },
           {
