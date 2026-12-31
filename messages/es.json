@@ -827,7 +827,8 @@
           "07": "Una ciclista pasa junto a un quiosco de guadua",
           "08": "Una ciclista en la calle empedrada del pueblo, con gente frente a una casa",
           "09": "Una ciclista descansa en el pasto junto a su bicicleta",
-          "10": "Un ciclista de casco blanco sube por la carretera detrás del pasto alto y seco"
+          "10": "Un ciclista de casco blanco sube por la carretera detrás del pasto alto y seco",
+          "11": "Una persona frente a un mapa histórico iluminado de la región, en una sala oscura de ladrillo"
         }
       },
       "guadua": {
@@ -922,10 +923,14 @@
     "heading": "Fechas y precios",
     "card": {
       "meta": "9 días · 8 noches · 6 a 7 rodadas · 1 día de descanso",
-      "price": "desde 3.890 € por persona",
-      "sevenDay": "También es posible en 7 días.",
-      "privateTitle": "Viajes privados",
-      "privateText": "Organizamos viajes especiales para amigos, familias, clubes y empresas, durante todo el año. Desde 5 personas, a tu grupo le sale mejor el precio."
+      "price": "3.890 € por persona",
+      "group": "Grupo pequeño, de 5 a 8 personas",
+      "highlights": [
+        "Bici, guías y vehículo de apoyo",
+        "Habitación doble con baño privado",
+        "Desayuno y 11 comidas más",
+        "Todos los traslados, también desde el aeropuerto"
+      ]
     },
     "dates": {
       "heading": "Fechas 2027",
@@ -946,40 +951,41 @@
         "previous": "Mes anterior",
         "next": "Mes siguiente",
         "hint": "Elige una fecha en el calendario."
-      }
+      },
+      "noteTitle": "Escribirnos no te compromete a nada.",
+      "noteText": "Te respondemos personalmente en menos de 48 horas."
     },
     "included": {
       "heading": "Qué incluye",
       "groups": [
         {
-          "title": "Bici y movilidad",
+          "title": "Bici y guías",
+          "imageAlt": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
           "items": [
-            "Bicicleta de montaña equipada y equipo de bici",
-            "Te acompañamos en alemán, inglés y español",
-            "Traslados al aeropuerto desde y hasta Pereira",
-            "Traslados en la zona y ayuda técnica con la bici",
-            "Casco y bolso de manubrio",
-            "Bebidas y snacks durante las rodadas"
+            "Bicicleta de montaña con casco y bolso de manubrio",
+            "Te acompañamos en alemán, inglés y español, junto a un guía local",
+            "Vehículo de apoyo en las rutas más lejanas y ayuda si la bici falla",
+            "Traslados al aeropuerto y en la zona",
+            "Bebidas y snacks en el camino"
           ]
         },
         {
-          "title": "Alojamiento y comidas",
+          "title": "Tu casa",
+          "imageAlt": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
           "items": [
-            "Habitación doble con baño privado",
-            "Desayuno diario",
-            "6 cenas y 5 almuerzos",
+            "8 noches en habitación doble con baño privado",
+            "Desayuno diario, 5 almuerzos y 6 cenas",
             "Opción vegana o sin gluten, si nos avisas antes",
-            "Wifi",
-            "Servicio de lavandería"
+            "Lavandería y wifi"
           ]
         },
         {
-          "title": "Experiencias y cultura",
+          "title": "Gente y cultura",
+          "imageAlt": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa",
           "items": [
+            "Acercamiento a oficios y saberes locales, del cacao al café",
             "Degustaciones regionales en el camino",
-            "Acercamiento a oficios y saberes locales, del café al cacao",
-            "Paquete de bienvenida personal",
-            "Camiseta"
+            "Paquete de bienvenida y camiseta"
           ]
         }
       ]
@@ -995,12 +1001,12 @@
       ]
     },
     "addons": {
-      "heading": "Extras que puedes sumar a tu viaje",
+      "heading": "Extras, a convenir",
       "items": [
-        "Yoga y respiración",
-        "Cata de café",
-        "Taller de pintura con café",
-        "Avistamiento de aves",
+        "Yoga y respiración (+25 € por persona)",
+        "Avistamiento de aves (+25 € por persona)",
+        "Cata de café (+30 € por persona)",
+        "Taller de pintura con café (+30 € por persona)",
         "Habitación individual (+280 €, según disponibilidad)"
       ]
     }
@@ -1026,7 +1032,7 @@
           {
             "question": "¿Puedo reservar en privado?",
             "paragraphs": [
-              "Sí, con gusto. Con amigos, familia, tu club o tu empresa: las fechas, la duración, las rutas y el programa los definimos juntos, según lo que quiera tu grupo."
+              "Sí, con gusto, durante todo el año. Con amigos, familia, tu club o tu empresa: las fechas, la duración, las rutas y el programa los definimos juntos, según lo que quiera tu grupo. Desde 5 personas, a tu grupo le sale mejor el precio."
             ]
           }
         ]
@@ -1061,6 +1067,12 @@
             "question": "¿Cómo es el clima?",
             "paragraphs": [
               "El clima es templado y agradable todo el año. En la montaña la temperatura suele estar entre 16 y 24 °C, y en los valles puede llegar a 28 °C. Sol, neblina y aguaceros cortos se turnan a menudo. A partir de unos 1.800 metros y en las noches puede hacer bastante más frío."
+            ]
+          },
+          {
+            "question": "¿Cuánto cuesta el vuelo?",
+            "paragraphs": [
+              "Para un vuelo de ida y vuelta desde Alemania hasta Pereira puedes calcular entre 800 y 900 €, según la temporada y la ciudad de salida. El vuelo no está incluido en el precio del viaje. En el aeropuerto de Pereira te recogemos nosotros."
             ]
           },
           {
