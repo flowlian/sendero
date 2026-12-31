@@ -86,7 +86,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const messages = await getMessages({ locale: validatedLocale });
 
   return (
-    <html lang={validatedLocale} className={aboreto.variable}>
+    <html lang={validatedLocale} className={aboreto.variable} data-scroll-behavior="smooth">
       <body className="font-sans antialiased">
         <ScrollRestorer />
         <JsonLd

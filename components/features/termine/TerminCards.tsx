@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, LoaderCircle } from 'lucide-react';
 import { RequestTripCta } from '@/components/RequestTripCta';
 import { toggleSelection, type ChipOption } from '@/components/features/anfragen/SelectChips';
 import { formatTerminRange, type Termin } from '@/lib/data/termine';
@@ -47,7 +47,7 @@ export function TerminLinkCards({ termine, source }: { termine: Termin[]; source
           <li key={termin.start} className="flex">
             <RequestTripCta
               size="card"
-              className={`group ${CARD} ${FOCUS} min-h-16 border-gray-300 bg-white transition-colors hover:border-primary-500`}
+              className={`group ${CARD} ${FOCUS} min-h-16 border-gray-300 bg-white transition-colors hover:border-primary-500 data-pending:border-primary-500 data-pending:bg-primary-50 data-pending:ring-1 data-pending:ring-inset data-pending:ring-primary-500`}
               ariaLabel={`${t('requestLabel', { range })}${few ? `, ${t('status.few')}` : ''}`}
               source={source}
               termin={termin.start}
@@ -61,7 +61,12 @@ export function TerminLinkCards({ termine, source }: { termine: Termin[]; source
                   <ArrowRight
                     aria-hidden="true"
                     strokeWidth={1.5}
-                    className="size-5 flex-none text-primary-500 transition-transform motion-safe:group-hover:translate-x-0.5"
+                    className="size-5 flex-none text-primary-500 transition-transform group-data-pending:hidden motion-safe:group-hover:translate-x-0.5"
+                  />
+                  <LoaderCircle
+                    aria-hidden="true"
+                    strokeWidth={2}
+                    className="hidden size-5 flex-none animate-spin text-primary-500 group-data-pending:block"
                   />
                 </>
               }

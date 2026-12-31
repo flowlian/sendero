@@ -95,4 +95,27 @@ test.describe('Anfragen page', () => {
     await expect(signatures).toHaveCount(1);
     expect(payload).toMatchObject({ firstName: 'Anna', email: 'anna@example.de', months: [termin.start], travelers: '2', diet: ['vegan'], locale: 'de' });
   });
+
+  test('a date picked on the home page shows as picked, then opens the form at that date', async ({ page }) => {
+    const termin = requestableTermine()[0];
+    test.skip(!termin, 'No requestable tour dates left in lib/data/termine.ts');
+    const range = formatTerminRange(termin, 'de');
+
+    await page.goto('/de');
+    const card = page.locator('#preise').getByRole('link', { name: new RegExp(range.replace(/\./g, '\\.')) });
+    await card.click();
+    await expect(card).toHaveAttribute('data-pending', 'true');
+
+    await expect(page).toHaveURL(new RegExp(`/de/anfragen\\?termin=${termin.start}#termin$`), { timeout: 20_000 });
+    const picked = page.getByRole('button', { name: range, exact: true });
+    await expect(picked).toHaveAttribute('aria-pressed', 'true');
+    await expect(picked).toBeInViewport({ ratio: 1 });
+
+    // The question sits right below the fixed header, not behind it
+    const headerBottom = await page.locator('header').first().evaluate((el) => el.getBoundingClientRect().bottom);
+    await expect
+      .poll(() => page.locator('#termin').evaluate((el) => el.getBoundingClientRect().top))
+      .toBeLessThan(headerBottom + 80);
+    expect(await page.locator('#termin').evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(headerBottom);
+  });
 });

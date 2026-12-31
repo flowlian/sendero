@@ -38,12 +38,17 @@ describe('tripFaq translations', () => {
     expect(answers(esMessages.tripFaq)).not.toMatch(/(^|\s)(yo|mi|mis|conmigo)(\s|[.,])/i);
   });
 
-  it('prices only the single room in the add-ons', () => {
+  it('prices every add-on the same in each language: 25, 25, 30, 30 and the single room 280', () => {
     [enMessages, deMessages, esMessages].forEach((m) => {
-      const { items } = m.preise.addons;
-      const priced = items.filter((item) => /\d|€/.test(item));
-      expect(priced).toEqual([items[items.length - 1]]);
-      expect(priced[0]).toMatch(/\+(€280|280 €)/);
+      const prices = m.preise.addons.items.map((item) => item.match(/\+(?:€(\d+)|(\d+) €)/)?.slice(1).find(Boolean));
+      expect(prices).toEqual(['25', '25', '30', '30', '280']);
+    });
+  });
+
+  it('gives the flight price in the FAQ only', () => {
+    [enMessages, deMessages, esMessages].forEach((m) => {
+      expect(JSON.stringify(m.tripFaq)).toMatch(/800.*900/);
+      expect(JSON.stringify(m.preise)).not.toMatch(/800|900/);
     });
   });
 });

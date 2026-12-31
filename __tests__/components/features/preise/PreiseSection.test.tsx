@@ -36,6 +36,7 @@ jest.mock('next/image', () => ({
 }));
 
 jest.mock('@/lib/i18n/routing', () => ({
+  useRouter: () => ({ push: jest.fn() }),
   Link: ({ href, children, ...props }: { href: string | { pathname: string; query?: Record<string, string> }; children: React.ReactNode }) => {
     const url = typeof href === 'string' ? href : `${href.pathname}?${new globalThis.URLSearchParams(href.query).toString()}`;
     return (
@@ -53,17 +54,19 @@ jest.mock('@/components/ui/Container', () => ({
 }));
 
 describe('PreiseSection', () => {
-  it('is the #preise section with the price first, the meta line and the 7 day line, without a photo', () => {
+  it('is the #preise section with the price first, the trip facts and what it covers, without a photo', () => {
     render(<PreiseSection />);
     expect(screen.getByRole('region', { name: 'Termine & Preise' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
     expect(within(card).queryByRole('img')).not.toBeInTheDocument();
-    expect(card.firstElementChild).toHaveTextContent('ab 3.890 € p. P.');
+    expect(card.firstElementChild).toHaveTextContent(/^3\.890 € p\. P\./);
     expect(within(card).getByText('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag')).toBeInTheDocument();
-    expect(within(card).getByText('ab 3.890 € p. P.')).toBeInTheDocument();
-    expect(within(card).getByText('Auch 7 Tage möglich.')).toBeInTheDocument();
-    expect(within(card).getByText('Private Reisen')).toBeInTheDocument();
-    expect(within(card).getByText(/Freunde, Familien, Vereine und Unternehmen.*Ab 5 Personen/)).toBeInTheDocument();
+    expect(within(card).getByText('3.890 € p. P.')).toBeInTheDocument();
+    expect(within(card).getByText('Kleine Gruppe, 5 bis 8 Gäste')).toBeInTheDocument();
+    expect(within(card).getAllByRole('listitem')).toHaveLength(4);
+    // The shorter trip is gone and private trips live in the FAQ
+    expect(card).not.toHaveTextContent(/7 Tage|Privat/);
+    expect(screen.getByText('Deine Anfrage ist unverbindlich.').parentElement).toHaveTextContent(/48 Stunden persönlich bei Dir/);
     expect(within(card).queryByRole('link')).not.toBeInTheDocument();
   });
 
@@ -77,7 +80,7 @@ describe('PreiseSection', () => {
     expect(within(first).getByText('22.04. – 30.04.2027')).toBeInTheDocument();
     expect(first).not.toHaveTextContent(/vom|bis/);
     const link = within(first).getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' });
-    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22');
+    expect(link).toHaveAttribute('href', '/anfragen?termin=2027-04-22#termin');
   });
 
   it('shows a status only when places are few or sold out, and no link when sold out', () => {
@@ -101,14 +104,14 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('button', { name: '22.04. – 30.04.2027' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('link', { name: 'Termin 22.04. – 30.04.2027 anfragen' })).toHaveAttribute(
       'href',
-      '/anfragen?termin=2027-04-22',
+      '/anfragen?termin=2027-04-22#termin',
     );
     await user.click(screen.getByRole('button', { name: 'Nächster Monat' }));
     expect(screen.getByText('Mai 2027')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '06.05. – 14.05.2027' }));
     expect(screen.getByRole('link', { name: 'Termin 06.05. – 14.05.2027 anfragen' })).toHaveAttribute(
       'href',
-      '/anfragen?termin=2027-05-06',
+      '/anfragen?termin=2027-05-06#termin',
     );
     expect(screen.getByRole('button', { name: /20\.05\. – 28\.05\.2027, Ausgebucht/ })).toBeDisabled();
 
@@ -121,7 +124,7 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('button', { name: 'Vorheriger Monat' })).toBeEnabled();
   });
 
-  it('shows included, not included and the add-ons as bullet lists, then the video instead of a photo grid', () => {
+  it('shows included, not included and the add-ons with their marks, then the video instead of a photo grid', () => {
     const { container } = render(<PreiseSection />);
     const video = screen.getByTestId('preise-video');
     const included = screen.getByRole('heading', { name: 'Das ist dabei' });
@@ -130,26 +133,31 @@ describe('PreiseSection', () => {
     expect(container.querySelectorAll('li.aspect-square')).toHaveLength(0);
     // Only the poster until the band is near: the video must not load with the page
     expect(container.querySelector('video')).toBeNull();
-    expect(screen.getByText('Doppelzimmer mit eigenem Bad').closest('ul')).toHaveClass('list-disc');
-    expect(screen.getByText('6 Abendessen und 5 Mittagessen')).toBeInTheDocument();
+    const marks = (list: HTMLElement | null) => new Set([...(list?.querySelectorAll('[data-mark]') ?? [])].map((m) => m.getAttribute('data-mark')));
+    expect(marks(screen.getByText('8 Nächte im Doppelzimmer mit eigenem Bad').closest('ul'))).toEqual(new Set(['check']));
+    expect(screen.getByText('Waschservice und WLAN')).toBeInTheDocument();
     expect(screen.queryByText('Waschmaschine')).not.toBeInTheDocument();
     const groups = within(included.parentElement as HTMLElement).getAllByRole('heading', { level: 4 });
-    expect(groups.map((g) => g.textContent)).toEqual([
-      'Fahrrad & Mobilität',
-      'Unterkunft & Verpflegung',
-      'Erlebnisse & Kultur',
+    expect(groups.map((g) => g.textContent)).toEqual(['Fahrrad & Begleitung', 'Dein Zuhause', 'Menschen & Kultur']);
+    const photos = within(included.parentElement as HTMLElement).getAllByRole('img');
+    expect(photos.map((p) => p.getAttribute('src'))).toEqual([
+      '/images/preise/fahrrad.webp',
+      '/images/preise/zuhause.webp',
+      '/images/preise/kultur.webp',
     ]);
+    photos.forEach((p) => expect(p).toHaveAccessibleName());
     groups.forEach((g) => expect(g).toHaveClass('text-lava'));
     expect(screen.getByText('Auf Wunsch vegan oder glutenfrei')).toBeInTheDocument();
     expect(screen.queryByText(/Einzel- oder Doppelzimmer/)).not.toBeInTheDocument();
-    expect(screen.getByText('Auslandsreisekrankenversicherung (brauchst Du für die Reise)').closest('ul')).toHaveClass('list-disc');
-    const addons = screen.getByRole('heading', { name: 'Extras, die Du dazubuchen kannst' }).nextElementSibling as HTMLElement;
+    expect(marks(screen.getByText('Auslandsreisekrankenversicherung (brauchst Du für die Reise)').closest('ul'))).toEqual(new Set(['cross']));
+    const addons = screen.getByRole('heading', { name: 'Extras auf Wunsch' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Yoga & Atemarbeit')).toBeInTheDocument();
-    // Only the single room has a public price; the prices of the other extras follow
-    const priced = within(addons).getAllByRole('listitem').filter((li) => /€|XX|\d/.test(li.textContent ?? ''));
-    expect(priced.map((li) => li.textContent)).toEqual(['Einzelzimmer (+280 €, je nach Verfügbarkeit)']);
+    expect(within(addons).getByText('Yoga & Atemarbeit (+25 € p. P.)')).toBeInTheDocument();
+    expect(marks(addons)).toEqual(new Set(['plus']));
+    // Same look as "Nicht dabei", only the mark differs
+    const excluded = screen.getByRole('heading', { name: 'Nicht dabei' }).nextElementSibling as HTMLElement;
+    expect(addons.className).toBe(excluded.className);
     expect(within(addons).queryByText(/Termales/)).not.toBeInTheDocument();
   });
 });
