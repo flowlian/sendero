@@ -1,8 +1,14 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
 import { accommodations, type Accommodation } from '@/lib/data/accommodations';
+
+/** Keywords in the copy: `<b>` in the messages */
+const copyTags = {
+  b: (chunks: ReactNode) => <strong className="font-bold">{chunks}</strong>,
+};
 
 /**
  * One house, built like a sendero block: the photos edge to edge on top, the section
@@ -12,7 +18,8 @@ function House({ house }: { house: Accommodation }) {
   const tSection = useTranslations('accommodation');
   const t = useTranslations(`accommodation.houses.${house.key}`);
   const tCarousel = useTranslations('senderos.carousel');
-  const paragraphs = t.raw('paragraphs') as string[];
+  // Numbers, not the texts: t.rich needs the key of each paragraph
+  const paragraphs = (t.raw('paragraphs') as string[]).map((_, i) => i);
   const half = Math.ceil(paragraphs.length / 2);
 
   return (
@@ -48,8 +55,8 @@ function House({ house }: { house: Accommodation }) {
         <div className="mt-6 grid gap-x-8 gap-y-4 md:mt-8 md:grid-cols-2">
           {[paragraphs.slice(0, half), paragraphs.slice(half)].map((column, i) => (
             <div key={i} className="flex max-w-text flex-col gap-4 text-base leading-[26px]">
-              {column.map((text) => (
-                <p key={text}>{text}</p>
+              {column.map((n) => (
+                <p key={n}>{t.rich(`paragraphs.${n}`, copyTags)}</p>
               ))}
             </div>
           ))}
@@ -61,7 +68,7 @@ function House({ house }: { house: Accommodation }) {
 
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
           {house.activities.map(({ key, photo, focus }) => (
-            <li key={key} className="flex flex-col gap-4 text-center">
+            <li key={key} className="flex flex-col gap-4">
               {photo ? (
                 <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
                   <Image
@@ -80,8 +87,8 @@ function House({ house }: { house: Accommodation }) {
                 />
               )}
               <div>
-                <h4 className="text-balance text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
-                <p className="mt-1 text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+                <h4 className="text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
+                <p className="mt-1 text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
               </div>
             </li>
           ))}

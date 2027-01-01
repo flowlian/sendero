@@ -19,6 +19,7 @@ jest.mock('next-intl', () => ({
     const translations: Record<string, string> = {
       'nav.buchen': 'Anfragen',
       'nav.senderos': 'Die Strecken',
+      'nav.unterkunft': 'Unterkunft',
       'nav.preise': 'Termine & Preise',
       'mobileMenu.toggle': 'Navigationsmenü umschalten',
       'mobileMenu.ariaLabel': 'Mobile Navigation',
@@ -67,6 +68,7 @@ describe('Header request button', () => {
     const desktopNav = within(header.getByRole('navigation'));
     expect(desktopNav.queryByRole('link', { name: 'Anfragen' })).not.toBeInTheDocument();
     expect(desktopNav.getByRole('link', { name: 'Die Strecken' })).toHaveAttribute('href', '/#senderos');
+    expect(desktopNav.getByRole('link', { name: 'Unterkunft' })).toHaveAttribute('href', '/#unterkunft');
     expect(desktopNav.getByRole('link', { name: 'Termine & Preise' })).toHaveAttribute('href', '/#preise');
   });
 });
@@ -99,6 +101,7 @@ describe('Header mobile menu', () => {
     const nav = within(menu()!);
     expect(nav.getByRole('link', { name: 'Anfragen' })).toHaveAttribute('href', '/anfragen');
     expect(nav.getByRole('link', { name: 'Die Strecken' })).toHaveAttribute('href', '/#senderos');
+    expect(nav.getByRole('link', { name: 'Unterkunft' })).toHaveAttribute('href', '/#unterkunft');
     expect(nav.getByRole('link', { name: 'Termine & Preise' })).toHaveAttribute('href', '/#preise');
     expect(document.body.style.overflow).toBe('hidden');
   });

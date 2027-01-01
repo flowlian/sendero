@@ -10,6 +10,7 @@
       "trails": "Trails",
       "buchen": "Request",
       "senderos": "The trails",
+      "unterkunft": "Your stay",
       "preise": "Dates & prices"
     },
     "mobileMenu": {
@@ -733,8 +734,8 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "<p>A first ride to settle in, find your rhythm and take it all in. After around 35 minutes by car, we get on our bikes. <b>Flat roads</b> lead through fruit plantations and wide <b>palm-filled valleys</b>, passing houses and paths where <b>giant Monstera plants</b> grow. With every kilometre, the landscape opens up a little more. The green mountains draw closer, and slowly that feeling sets in: you've arrived.</p>",
-        "experience": "<p>We stop at a <b>viewpoint</b> overlooking the valley, then continue to <b>Finca Ganday</b>, the organic farm run by the family of our guide, Patricio. Here, you get a glimpse of their everyday life. We walk between banana plants and sugarcane, taste whatever is growing at the time, and sit down together at the table. There's a slowly simmered caldo and freshly brewed coffee. And if time allows, a hammock is waiting in the shade.</p>",
+        "ride": "<p>A first ride to settle in and find your rhythm. After around 35 minutes by car, we get on our bikes. <b>Flat roads</b> lead through fruit plantations and wide <b>palm-filled valleys</b>, past houses and <b>giant Monstera plants</b>. We stop at a <b>viewpoint</b> with the valley spread out below us, then continue to <b>Finca Ganday</b>, the organic farm run by the family of our guide, Patricio. The wood fire is already burning.</p>",
+        "experience": "<p>All around the kitchen grows an <b>edible forest</b> of banana plants, sugarcane and fruit trees, with hens roaming free in between. The family lives on what the finca provides, and nothing goes to waste.</p><p>Lunch is <b>sancocho de gallina</b>, the soup that brings whole families together in Colombia: chicken from the finca (vegan option available), plantain, yuca, potatoes and corn, slowly cooked. Then freshly brewed coffee and a hammock in the shade.</p>",
         "images": {
           "17": "A laughing rider seen from below on a gravel track, two more riders behind",
           "18": "Someone photographs a heap of guanábanas under a farm shelter",
@@ -749,7 +750,7 @@
         }
       },
       "cacao": {
-        "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. The starting and finishing points depend on where you're staying.</p>",
+        "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. Then we turn off towards a finca where everything begins with a fruit.</p>",
         "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste the different stages of the process, and eventually make <b>your very own chocolate bar</b>.</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that will leave you with the taste of cacao long after it's over.</p>",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
@@ -769,7 +770,7 @@
         }
       },
       "agua": {
-        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb along winding trails through lush vegetation, follow <b>rivers</b> and cross little <b>streams and bridges</b>. With a bit of luck, we'll spot birds and other inhabitants of the forest along the way.</p>",
+        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb along winding trails through lush greenery, follow <b>rivers</b> and cross little <b>streams and bridges</b>. With a bit of luck, we'll spot birds among the trees. And by the wayside grow things you've never tasted before.</p>",
         "experience": "<p>Along the way, we stop whenever we come across an unusual fruit or someone offering <b>freshly squeezed juices</b>. Some of the names might be new to you, and so might the flavours.</p><p>For lunch, there's <b>fiambre</b>, a traditional mountain meal carefully wrapped in leaves. We enjoy it surrounded by greenery, in a nature reserve at the foot of Parque Nacional de los Nevados. Forest, water and the quiet life of the mountains all around us.</p>",
         "images": {
           "01": "Three riders on a mountain road beside a field of spring onions",
@@ -794,8 +795,8 @@
         }
       },
       "volcan": {
-        "ride": "<p>From Salento (1,800 m), we drive up to <b>Alto de La Línea</b> at 3,330 metres. That's where a special ride through La Carbonera begins: a wide high-altitude valley home to Colombia's iconic <b>wax palms</b>. Some of these slender giants grow up to 60 metres tall. They stand scattered across the landscape, with mountains and volcanoes rising all around us.</p><p>After the open highlands and sweeping views comes a <b>long descent</b> back towards Salento. A day filled with mountain air and plenty of room to wonder.</p>",
-        "experience": "<p>Around lunchtime, we stop at a cosy countryside guesthouse. There's homemade food and time to rest. Afterwards, we take a short walk to a <b>waterfall</b> before spending a <b>relaxed afternoon in Salento</b>. Perhaps over a coffee, browsing the little shops or simply watching the colourful life unfolding in the streets.</p>",
+        "ride": "<p>From Salento (1,800 m), we drive up to <b>Alto de La Línea</b> at 3,330 metres. That's where the ride through La Carbonera begins, a wide high-altitude valley home to Colombia's <b>wax palms</b>. Some of these slender giants grow up to 60 metres tall.</p><p>After the sweeping views comes a <b>long descent</b> back towards Salento. Mountain air makes you hungry, and further down a table is already laid.</p>",
+        "experience": "<p>At a cosy countryside guesthouse, there's homemade food and time to rest. Afterwards, we take a short walk to a <b>waterfall</b> before spending a <b>relaxed afternoon in Salento</b>. Perhaps over a coffee, browsing the little shops or simply watching the colourful life unfolding in the streets. A day that starts at the very top and ends right in the middle of things.</p>",
         "images": {
           "01": "Wax palms on a green ridge in front of a steep mountainside",
           "02": "A blue Willys jeep by the track, with riders passing alongside",
@@ -815,8 +816,8 @@
         }
       },
       "oro": {
-        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt throughout this region.</p>",
-        "experience": "<p>Along the way, we discover the history of the Quimbaya and their remarkable <b>goldsmithing traditions</b>. For them, gold was much more than a valuable material. It held deep cultural and spiritual meaning and was closely connected to their relationship with nature.</p><p>A ride that gently shifts your perspective: on the landscape, on what people have created from it, and on the stories that continue to live on.</p>",
+        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one material tells it better than any other.</p>",
+        "experience": "<p>That material is gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than something valuable. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
@@ -832,8 +833,8 @@
         }
       },
       "guadua": {
-        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush. One more chance to be out together, enjoy the landscape and let the journey slowly come to an end.</p>",
-        "experience": "<p>At Balneario Sucre, a <b>clear, cool river</b> awaits. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
+        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
+        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -847,7 +848,7 @@
         }
       },
       "luminoso": {
-        "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer.</p>",
+        "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer. Because now is the time to listen.</p>",
         "experience": "<p>As dusk falls, the valley changes. First we hear the <b>frogs</b>, then the <b>crickets</b> join in. Little by little, the forest comes alive. Between the trees, the <b>luciérnagas</b> begin to glow – tiny fireflies setting their own points of light in the darkness.</p>",
         "images": {
           "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
@@ -891,28 +892,28 @@
           "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him"
         },
         "paragraphs": [
-          "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",
-          "The people who live here open their doors to us and invite us to share a little of their everyday life. After our rides, we come together again, sit by the fire, exchange stories or simply enjoy the quiet with a good book. On our rest day, there's time to explore the finca and get to know its special atmosphere.",
-          "You'll have your own bed and bathroom, quiet corners to retreat to and spacious communal areas whenever you're in the mood for company. There are flowers and art, fresh fruit every morning and mountain views from all kinds of unexpected corners. And at the gate, there's usually a four-legged welcome committee waiting to greet us.",
-          "Casa Tacay is more than just a place to stay. It's part of the journey."
+          "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",
+          "The <b>family</b> who live here open their doors to us and let us share in their everyday life. After our rides we come together again, sit by the fire, swap stories or settle down quietly with a book.",
+          "You'll have your <b>own bed and bathroom</b>, quiet corners to <b>rest</b> and spacious communal areas for when you're in the mood for company. There are flowers and art, fresh fruit in the morning and views of the mountains. And at the gate, a four-legged welcome committee is usually waiting.",
+          "On our <b>rest day</b> you get to know the finca with all your senses. If you like, Alex takes you <b>birdwatching</b> at first light, and Ana María leads <b>yoga & breathwork</b> in the morning. After lunch she invites you to a <b>coffee tasting</b>, and in the afternoon you join Alex to paint <b>with coffee instead of paint</b>."
         ],
         "activitiesHeading": "Little experiences at the finca",
         "activities": {
           "yoga": {
             "title": "Yoga & breathwork",
-            "text": "Ease into the morning with yoga and breathwork, accompanied by the songs of the birds."
+            "text": "The first birds are singing and the air is still cool. Ana María guides you through slow movements and mindful breathing until you've fully arrived."
           },
           "tasting": {
             "title": "Coffee tasting",
-            "text": "From the plant to your cup: discover how coffee grows, how it's processed and what gives it its distinctive flavour."
+            "text": "After lunch, the scent of freshly ground coffee fills the air. With Ana María you smell, slurp and compare until you find the flavour that's yours."
           },
           "painting": {
             "title": "Coffee painting workshop",
-            "text": "A creative afternoon where coffee doesn't just go into your cup – it becomes the paint itself."
+            "text": "In the afternoon, coffee turns into paint. Alex shows you how a picture grows out of light and dark tones, with the aroma around you all the while."
           },
           "birds": {
             "title": "Birdwatching",
-            "text": "A peaceful walk around the finca, discovering Colombia's diverse birdlife."
+            "text": "Before the sun comes up, you walk quietly across the finca with Alex. First you hear the birds, then you see their colours."
           }
         }
       }
@@ -1024,6 +1025,13 @@
             ]
           },
           {
+            "question": "How do I adjust to the altitude, the climate and the jet lag?",
+            "paragraphs": [
+              "We give you time to arrive. Between Europe and Colombia, the time difference is usually 6 to 7 hours, and the altitude and climate are new for your body too. That's why the trip begins with a flat, easy ride. We only go above 3,000 metres once you've had a few days in the mountains.",
+              "Every body reacts differently. That's a fixed part of how we plan and how we work along the way: we look out for each other, adjust the pace and take breaks whenever you need them."
+            ]
+          },
+          {
             "question": "How many of us are there?",
             "paragraphs": [
               "We travel in small groups of at least 5 and at most 8 guests. Joining you are our German-speaking trip host, a local guide who is also our mechanic and driver, and a second driver."
@@ -1043,7 +1051,7 @@
           {
             "question": "What's it like to travel in the region?",
             "paragraphs": [
-              "The region around Pereira is a varied destination, and one we know well. We travel on carefully chosen routes and work with local families, partners and guides we've built personal relationships with. So you're never left to manage on your own."
+              "The region around Pereira is a varied destination, and it's our home. We know our way around like the back of our hand. We travel on carefully chosen routes and work with local families, partners and guides we've built personal relationships with. So you're never left to manage on your own."
             ]
           },
           {
@@ -1072,7 +1080,7 @@
           {
             "question": "How much is the flight?",
             "paragraphs": [
-              "For a return flight from Germany to Pereira, you can expect to pay around €800 to €900, depending on the season and where you fly from. The flight isn't included in the trip price. We'll pick you up from the airport in Pereira."
+              "For a return flight from Europe to Pereira, you can usually expect to pay around €800 to €1,100, depending on the season and where you fly from. The flight isn't included in the trip price. We'll pick you up from the airport in Pereira."
             ]
           },
           {

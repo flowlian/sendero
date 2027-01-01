@@ -47,8 +47,8 @@ describe('tripFaq translations', () => {
 
   it('gives the flight price in the FAQ only', () => {
     [enMessages, deMessages, esMessages].forEach((m) => {
-      expect(JSON.stringify(m.tripFaq)).toMatch(/800.*900/);
-      expect(JSON.stringify(m.preise)).not.toMatch(/800|900/);
+      expect(JSON.stringify(m.tripFaq)).toMatch(/800.*1[.,]100/);
+      expect(JSON.stringify(m.preise)).not.toMatch(/800|1[.,]100/);
     });
   });
 });

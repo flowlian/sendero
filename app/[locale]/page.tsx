@@ -17,7 +17,7 @@ import { SenderosSection } from '@/components/features/senderos/SenderosSection'
 import { AccommodationSection } from '@/components/features/accommodation/AccommodationSection';
 import { PreiseSection } from '@/components/features/preise/PreiseSection';
 import { TripFaqSection } from '@/components/features/tripFaq/TripFaqSection';
-import { senderos, cardHref } from '@/lib/data/senderos';
+import { cardSenderos, cardHref } from '@/lib/data/senderos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
@@ -65,7 +65,7 @@ export default function HomePage() {
     { name: tHeader('brandName'), path: '' },
   ]);
   // ItemList of all surfaced tours so AI/SEO crawlers can discover trail names.
-  const tourCardKeys = senderos.map((s) => s.key);
+  const tourCardKeys = cardSenderos.map((s) => s.key);
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -128,7 +128,7 @@ export default function HomePage() {
           <section className="bg-gray-100 py-16 md:py-24">
             <Container>
               <TourGrid
-                cards={senderos.map((s) => ({
+                cards={cardSenderos.map((s) => ({
                   id: s.key,
                   title: tTourGrid(`cards.${s.key}.name`),
                   subtitle: oneLiner(tTourGrid(`cards.${s.key}.description`)),

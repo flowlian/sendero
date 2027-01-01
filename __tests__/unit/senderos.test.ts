@@ -4,6 +4,7 @@ import es from '@/messages/es.json';
 import { accommodations } from '@/lib/data/accommodations';
 import {
   senderos,
+  cardSenderos,
   cardHref,
   trailPathSrc,
   CASA_TACAY_REST_DAY_ANCHOR,
@@ -28,6 +29,10 @@ describe('sendero data', () => {
     expect(senderos.map((s) => s.key)).toEqual([
       'tigre', 'cacao', 'agua', 'cafe', 'volcan', 'oro', 'guadua', 'luminoso',
     ]);
+  });
+
+  it('leaves the Café card out of the grid', () => {
+    expect(cardSenderos.map((s) => s.key)).toEqual(['tigre', 'cacao', 'agua', 'volcan', 'oro', 'guadua', 'luminoso']);
   });
 
   it('never repeats a card photo in the carousel below it', () => {
@@ -117,6 +122,13 @@ describe('sendero data', () => {
     }
   });
 
+  it.each(Object.entries(locales))('keeps Ride and Erlebnis about the same length in %s', (_, messages) => {
+    for (const block of Object.values((messages as typeof en).senderos.blocks)) {
+      const [ride, experience] = [block.ride, block.experience].map((text) => text.replace(/<[^>]+>/g, '').length);
+      expect(Math.min(ride, experience) / Math.max(ride, experience)).toBeGreaterThan(0.8);
+    }
+  });
+
   it.each(Object.entries(locales))('names no house in the ride copy in %s: groups stay in one of two', (_, messages) => {
     expect(JSON.stringify((messages as typeof en).senderos.blocks)).not.toMatch(/Casa Tacay|Hacienda Caporal/);
   });
@@ -182,18 +194,19 @@ describe('Hacienda Caporal', () => {
 });
 
 describe('Casa Tacay copy', () => {
-  it.each(Object.entries(locales))('is complete in %s and names no hosts', (_, messages) => {
+  it.each(Object.entries(locales))('is complete in %s and names who leads the activities', (_, messages) => {
     const c = (messages as typeof en).accommodation.houses.casaTacay;
     for (const key of ['yoga', 'tasting', 'painting', 'birds'] as const) {
       expect(c.activities[key].title).toBeTruthy();
-      // One sentence each
-      expect(c.activities[key].text).toMatch(/^[^.!?]+[.!?]$/);
+      // Two sentences each, with the person who leads it
+      expect(c.activities[key].text).toMatch(/^([^.!?]+[.!?]\s?){2}$/);
+      expect(c.activities[key].text).toMatch(key === 'yoga' || key === 'tasting' ? /Ana María/ : /Alex/);
     }
     expect(c.paragraphs).toHaveLength(4);
     expect(c.activitiesHeading).toBeTruthy();
     expect(c.photoAlt).toBeTruthy();
     const text = JSON.stringify(c);
-    expect(text).not.toMatch(/Pierre|Ana\b|Patricio/);
+    expect(text).not.toMatch(/Pierre|Patricio/);
     expect(text).not.toMatch(/—| - /);
   });
 });

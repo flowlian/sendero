@@ -69,6 +69,8 @@ export interface Sendero {
   cardTarget?: string;
   /** false = card only, no detail block (Café) */
   hasBlock: boolean;
+  /** Kept here but not shown in the grid or to search engines (Café) */
+  hidden?: boolean;
 }
 
 /** Hash of the Casa Tacay rest day block (Sendero del Café) */
@@ -166,6 +168,7 @@ export const senderos: Sendero[] = [
     images: [],
     cardTarget: CASA_TACAY_REST_DAY_ANCHOR,
     hasBlock: false,
+    hidden: true,
   },
   {
     key: 'volcan',
@@ -259,6 +262,9 @@ export const senderos: Sendero[] = [
     hasBlock: true,
   },
 ];
+
+/** The cards of the home page grid */
+export const cardSenderos = senderos.filter((s) => !s.hidden);
 
 /** Hash a grid card links to */
 export function cardHref(sendero: Sendero): string {

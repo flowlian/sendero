@@ -40,7 +40,7 @@ export const accommodations: Accommodation[] = [
   {
     key: 'casaTacay',
     anchor: 'casa-tacay',
-    // The Café card in the grid leads here
+    // Old links and the hidden Café card lead here
     activitiesAnchor: CASA_TACAY_REST_DAY_ANCHOR,
     // Julian's order; the dog, the welcoming committee of the copy, comes last
     photos: [
