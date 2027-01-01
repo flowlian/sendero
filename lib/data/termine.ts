@@ -1,6 +1,6 @@
 /**
- * Tour dates: the one source for the Termine & Preise section on the home page
- * and the date chips in the /anfragen form.
+ * Tour dates: the one source for the date picker on the home page and in the
+ * /anfragen form.
  *
  * Every tour runs 9 days, Thursday to Friday, with five nights' pause between two
  * tours. Only the start date and the status are kept here; the end date, the
@@ -64,7 +64,29 @@ export function upcomingTermine(today: string | Date = new Date()): Termin[] {
   return termine.filter((t) => t.start >= todayIso);
 }
 
-/** Upcoming dates that can still be requested (the /anfragen chips). */
+/**
+ * Public holidays and celebrations around the tours, marked with a dot in the calendar.
+ * What they are is in the messages (`termine.hints`), per tour. Checked for 2027: Colombian
+ * holidays on festivos.com.co; Ascension 6 May, Whit Monday 17 May, first Advent 28 Nov.
+ */
+export const SPECIAL_DAYS: ReadonlySet<string> = new Set([
+  '2027-05-01',
+  '2027-05-06',
+  '2027-05-09',
+  '2027-05-10',
+  '2027-05-17',
+  '2027-05-31',
+  '2027-06-07',
+  '2027-10-18',
+  '2027-10-31',
+  '2027-11-01',
+  '2027-11-15',
+  '2027-11-28',
+  '2027-12-07',
+  '2027-12-08',
+]);
+
+/** Upcoming dates that can still be requested (the /anfragen form). */
 export function requestableTermine(today?: string | Date): Termin[] {
   return upcomingTermine(today).filter((t) => t.status !== 'soldOut');
 }

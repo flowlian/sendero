@@ -69,6 +69,10 @@ jest.mock('@/components/features/accommodation/AccommodationSection', () => ({
   AccommodationSection: () => <div data-testid="accommodation-section" />,
 }));
 
+jest.mock('@/components/features/termine/TermineSection', () => ({
+  TermineSection: () => <div data-testid="termine-section" />,
+}));
+jest.mock('@/components/features/preise/PreiseVideo', () => ({ PreiseVideo: () => null }));
 jest.mock('@/components/features/preise/PreiseSection', () => ({
   PreiseSection: () => <div data-testid="preise-section" />,
 }));
@@ -124,7 +128,7 @@ describe('HomePage section flow', () => {
     expect(within(waitlist).getByTestId('bottom-email')).toBeInTheDocument();
   });
 
-  it('places the sendero blocks, the accommodation, Termine & Preise and the trip FAQ between the tour grid and the waitlist section', () => {
+  it('places the sendero blocks, the accommodation, the price, the dates and the trip FAQ between the tour grid and the waitlist section', () => {
     const { container } = render(<HomePage />);
     const grid = screen.getByTestId('tour-grid');
     const senderos = screen.getByTestId('senderos-section');
@@ -137,7 +141,9 @@ describe('HomePage section flow', () => {
     expect(grid.compareDocumentPosition(senderos) & FOLLOWING).toBeTruthy();
     expect(senderos.compareDocumentPosition(accommodation) & FOLLOWING).toBeTruthy();
     expect(accommodation.compareDocumentPosition(preise) & FOLLOWING).toBeTruthy();
-    expect(preise.compareDocumentPosition(faq) & FOLLOWING).toBeTruthy();
+    const termine = screen.getByTestId('termine-section');
+    expect(preise.compareDocumentPosition(termine) & FOLLOWING).toBeTruthy();
+    expect(termine.compareDocumentPosition(faq) & FOLLOWING).toBeTruthy();
     expect(faq.compareDocumentPosition(waitlist) & FOLLOWING).toBeTruthy();
   });
 });

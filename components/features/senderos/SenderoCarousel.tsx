@@ -36,6 +36,8 @@ interface SenderoCarouselProps {
   tone?: 'day' | 'dusk';
   /** Slow autoplay interval in ms; 0 = off. Pauses on hover/focus, off with reduced motion. */
   autoplayMs?: number;
+  /** Small slideshow: no arrows and no swipe hint; dots, swiping and arrow keys still work */
+  compact?: boolean;
   /** `sizes` for next/image */
   sizes?: string;
   className?: string;
@@ -90,6 +92,7 @@ export function SenderoCarousel({
   labels,
   tone = 'day',
   autoplayMs = 0,
+  compact = false,
   sizes = DEFAULT_SIZES,
   className = '',
 }: SenderoCarouselProps) {
@@ -328,22 +331,26 @@ export function SenderoCarousel({
             {position}
           </p>
 
-          <button
-            type="button"
-            onClick={() => userGo(index - 1)}
-            aria-label={labels.previous}
-            className={`${ARROW} ${ARROW_LEFT}`}
-          >
-            <ChevronLeft className="h-12 w-12" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => userGo(index + 1)}
-            aria-label={labels.next}
-            className={`${ARROW} ${ARROW_RIGHT}`}
-          >
-            <ChevronRight className="h-12 w-12" aria-hidden="true" />
-          </button>
+          {!compact && (
+            <>
+              <button
+                type="button"
+                onClick={() => userGo(index - 1)}
+                aria-label={labels.previous}
+                className={`${ARROW} ${ARROW_LEFT}`}
+              >
+                <ChevronLeft className="h-12 w-12" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => userGo(index + 1)}
+                aria-label={labels.next}
+                className={`${ARROW} ${ARROW_RIGHT}`}
+              >
+                <ChevronRight className="h-12 w-12" aria-hidden="true" />
+              </button>
+            </>
+          )}
 
           {/* Dots inside the bottom of the frame, as sketched */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
@@ -366,7 +373,7 @@ export function SenderoCarousel({
             ))}
           </div>
 
-          <SwipeHint hidden={stopped} />
+          {!compact && <SwipeHint hidden={stopped} />}
         </>
       )}
     </div>

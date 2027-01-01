@@ -11,7 +11,7 @@
       "buchen": "Anfragen",
       "senderos": "Die Strecken",
       "unterkunft": "Unterkunft",
-      "preise": "Termine & Preise"
+      "preise": "Preise & Termine"
     },
     "mobileMenu": {
       "toggle": "Navigationsmenü umschalten",
@@ -920,71 +920,48 @@
     }
   },
   "preise": {
-    "sectionLabel": "Termine & Preise",
-    "heading": "Termine & Preise",
+    "heading": "Preis",
     "card": {
       "meta": "9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag",
       "price": "3.890 € p. P.",
       "group": "Kleine Gruppe, 5 bis 8 Gäste",
       "highlights": [
         "Fahrrad, Guides und Begleitfahrzeug",
-        "Doppelzimmer mit eigenem Bad",
+        "Doppelzimmer mit eigenem Bad (Einzelzimmer +280 €)",
         "Frühstück und 11 weitere Mahlzeiten",
+        "Kaffee- und Kakaotour, Besuch auf einem Biohof mit Küche aus eigenem Anbau",
         "Alle Fahrten vor Ort, auch vom Flughafen"
       ]
     },
-    "dates": {
-      "heading": "Termine 2027",
-      "spring": "Frühling",
-      "autumn": "Herbst",
-      "status": {
-        "available": "freie Plätze",
-        "few": "Wenige Plätze",
-        "soldOut": "Ausgebucht"
-      },
-      "request": "Anfragen",
-      "requestLabel": "Termin {range} anfragen",
-      "view": {
-        "list": "Liste",
-        "calendar": "Kalender"
-      },
-      "calendar": {
-        "previous": "Vorheriger Monat",
-        "next": "Nächster Monat",
-        "hint": "Wähle einen Termin im Kalender."
-      },
-      "noteTitle": "Deine Anfrage ist unverbindlich.",
-      "noteText": "Wir melden uns innerhalb von 48 Stunden persönlich bei Dir."
-    },
     "included": {
-      "heading": "Das ist dabei",
+      "photoAlts": {
+        "bike": "Ein Mountainbike lehnt vor einem Berg grüner Guanábana-Früchte",
+        "home": "Ein Gast mit Helm in der Hand kommt lächelnd über den Steinweg vor der begrünten Casa Tacay",
+        "culture": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch"
+      },
       "groups": [
         {
-          "title": "Fahrrad & Begleitung",
-          "imageAlt": "Ein Mountainbike lehnt vor einem Berg grüner Guanábana-Früchte",
+          "title": "Fahrrad & Team",
           "items": [
             "Mountainbike mit Helm und Lenkertasche",
-            "Begleitung auf Deutsch, Englisch und Spanisch, dazu ein lokaler Guide",
-            "Begleitfahrzeug auf den weiteren Strecken und Hilfe bei Pannen",
-            "Flughafentransfers und alle Fahrten vor Ort",
+            "Wir sprechen Deutsch, Englisch und Spanisch",
+            "Begleitfahrzeug und technische Hilfe unterwegs",
             "Getränke und Snacks unterwegs"
           ]
         },
         {
           "title": "Dein Zuhause",
-          "imageAlt": "Ein Gast mit Helm in der Hand kommt lächelnd über den Steinweg vor der begrünten Casa Tacay",
           "items": [
-            "8 Nächte im Doppelzimmer mit eigenem Bad",
-            "Tägliches Frühstück, 5 Mittagessen und 6 Abendessen",
+            "8 Nächte auf der Casa Tacay",
+            "Tägliches Frühstück, 5 Mittagessen und 6 Abendessen",
             "Auf Wunsch vegan oder glutenfrei",
             "Waschservice und WLAN"
           ]
         },
         {
           "title": "Menschen & Kultur",
-          "imageAlt": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch",
           "items": [
-            "Einblicke in Handwerk und Wissen, von Kakao bis Kaffee",
+            "Einblicke in traditionelles Handwerk und überliefertes Wissen",
             "Regionale Verkostungen unterwegs",
             "Willkommenspaket und T-Shirt"
           ]
@@ -994,8 +971,8 @@
     "excluded": {
       "heading": "Nicht dabei",
       "items": [
-        "Flüge nach und von Pereira",
-        "Auslandsreisekrankenversicherung (brauchst Du für die Reise)",
+        "Flüge nach und von Pereira, aus Europa meist rund 800 bis 1.100 €",
+        "Auslandsreisekrankenversicherung (brauchst Du für die Reise), je nach Land und Alter ab etwa 10 bis 20 € im Jahr",
         "Alle weiteren Mahlzeiten und Getränke, auch alkoholische",
         "Persönliche Ausgaben",
         "Individuelle Reiseplanung vor und nach der Reise"
@@ -1004,12 +981,71 @@
     "addons": {
       "heading": "Extras auf Wunsch",
       "items": [
-        "Yoga & Breathwork (+25 € p. P.)",
-        "Vogelbeobachtung (+25 € p. P.)",
-        "Kaffeeverkostung (+30 € p. P.)",
-        "Kaffee-Malworkshop (+30 € p. P.)",
-        "Einzelzimmer (+280 €, je nach Verfügbarkeit)"
+        "Yoga & Breathwork +25 € p. P.",
+        "Vogelbeobachtung +25 € p. P.",
+        "Kaffeeverkostung +30 € p. P.",
+        "Kaffee-Malworkshop +30 € p. P."
       ]
+    }
+  },
+  "termine": {
+    "heading": "Termine 2027",
+    "view": {
+      "list": "Liste",
+      "calendar": "Kalender"
+    },
+    "calendar": {
+      "previous": "Vorheriger Monat",
+      "next": "Nächster Monat",
+      "special": "Feiertag oder Fest"
+    },
+    "status": {
+      "few": "Wenige Plätze",
+      "soldOut": "Ausgebucht"
+    },
+    "flexible": "Ich bin flexibel",
+    "continue": "Weiter zum Formular",
+    "climate": {
+      "title": "Hier ist das ganze Jahr Frühling",
+      "text": "In den Bergen sind es meist 16 bis 24 °C, egal in welchem Monat Du kommst."
+    },
+    "phases": {
+      "before": "Davor",
+      "during": "Während der Reise",
+      "after": "Danach"
+    },
+    "hints": {
+      "2027-04-22": {
+        "after": "Am 1. Mai ist Feiertag, in Kolumbien und in vielen Ländern Europas. Wenn Du länger bleibst, erlebst Du am 9. Mai den kolumbianischen Muttertag."
+      },
+      "2027-05-06": {
+        "before": "Am 1. Mai ist Feiertag, in Kolumbien und in vielen Ländern Europas.",
+        "during": "Christi Himmelfahrt (6.5.) ist in vielen Ländern Europas frei und spart Dir einen Urlaubstag. Am 9.5. feiert ganz Kolumbien Muttertag, am 10.5. ist dort Feiertag.",
+        "after": "Bleib übers Pfingstwochenende und flieg am Sonntag zurück. Der Pfingstmontag (17.5.) ist in vielen Ländern Europas frei."
+      },
+      "2027-05-20": {
+        "before": "Der Pfingstmontag (17.5.) ist in vielen Ländern Europas frei. Ein guter Tag, um schon anzureisen.",
+        "after": "Am 31.5. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du noch bleibst."
+      },
+      "2027-06-03": {
+        "before": "Am 31.5. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du früher kommst.",
+        "during": "Am 7.6. ist in Kolumbien Feiertag."
+      },
+      "2027-10-28": {
+        "before": "Am 18.10. ist in Kolumbien Feiertag.",
+        "during": "Am 31.10. ziehen die Kinder verkleidet durch die Straßen, am 1.11. ist Feiertag. Und an den Hängen ist die Zeit der großen Kaffeeernte.",
+        "after": "Am 15.11. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du noch bleibst."
+      },
+      "2027-11-11": {
+        "before": "Am 1.11. ist Feiertag, in Kolumbien und in vielen Ländern Europas.",
+        "during": "Am 15.11. ist in Kolumbien Feiertag. Und an den Hängen ist die Zeit der großen Kaffeeernte.",
+        "after": "Am 28.11. ist der erste Advent. Bis dahin bist Du wieder zu Hause, oder Du bleibst noch ein wenig."
+      },
+      "2027-11-25": {
+        "before": "Am 15.11. ist in Kolumbien Feiertag.",
+        "during": "Am 28.11. ist der erste Advent, dieses Mal in den Bergen.",
+        "after": "Am 7. und 8.12. feiert Kolumbien den Día de las Velitas, dann leuchten Kerzen und Laternen in den Straßen. Besonders bekannt dafür ist Quimbaya im Quindío."
+      }
     }
   },
   "tripFaq": {
@@ -1080,7 +1116,7 @@
           {
             "question": "Was kostet der Flug?",
             "paragraphs": [
-              "Für Hin- und Rückflug von Europa nach Pereira kannst Du meist mit rund 800 bis 1.100 € rechnen, je nach Reisezeit und Abflugort. Der Flug ist nicht im Reisepreis enthalten. Vom Flughafen in Pereira holen wir Dich ab."
+              "Für Hin- und Rückflug von Europa nach Pereira kannst Du meist mit rund 800 bis 1.100 € rechnen, je nach Reisezeit und Abflugort. Der Flug ist nicht im Reisepreis enthalten. Vom Flughafen in Pereira holen wir Dich ab."
             ]
           },
           {
@@ -1689,9 +1725,6 @@
         "level": "Unsicher? Lass es einfach offen – das finden wir zusammen heraus.",
         "diet": "Allergien und Unverträglichkeiten besprechen wir vor der Reise persönlich."
       },
-      "months": {
-        "flexible": "Ich bin flexibel"
-      },
       "travelers": {
         "1": "Ich reise allein"
       },
@@ -1732,15 +1765,11 @@
         "submitting": "Wird gesendet …"
       },
       "legal": {
-        "response": "Ich melde mich innerhalb von 48 Stunden persönlich bei Dir.",
+        "response": "Deine Anfrage ist unverbindlich. Ich melde mich innerhalb von 48 Stunden persönlich bei Dir.",
         "text": "Deine Daten nutze ich nur, um Dir zu antworten und Deine Reise zu planen.",
         "privacy": "Datenschutz"
       },
-      "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>.",
-      "climateTip": {
-        "title": "Hier ist das ganze Jahr Frühling",
-        "text": "In den Bergen sind es meist 16 bis 24 °C, egal in welchem Monat Du kommst."
-      }
+      "submitError": "Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib mir direkt an <mail>julian@senderobiketrails.com</mail>."
     },
     "success": {
       "eyebrow": "Anfrage erhalten",
