@@ -39,7 +39,7 @@ interface SenderoCarouselProps {
   tone?: 'day' | 'dusk';
   /** Slow autoplay interval in ms; 0 = off. Pauses on hover/focus; with reduced motion the first photo stays. */
   autoplayMs?: number;
-  /** Small slideshow: small arrows, a pause button instead of the swipe hint */
+  /** Small slideshow: only a faint pause button on the photo; dragging, swiping and arrow keys still work */
   compact?: boolean;
   /** `sizes` for next/image */
   sizes?: string;
@@ -48,11 +48,7 @@ interface SenderoCarouselProps {
 
 /** Bare chevrons close to the photo's edges, from tablets up (phones swipe), with a shadow so they show on light photos */
 const ARROW =
-  'absolute top-1/2 -translate-y-1/2 flex items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer max-md:hidden';
-const ARROW_SIZE = {
-  large: { left: 'left-3 h-16 w-16', right: 'right-3 h-16 w-16', icon: 'h-12 w-12' },
-  compact: { left: 'left-0 h-11 w-11', right: 'right-0 h-11 w-11', icon: 'h-7 w-7' },
-};
+  'absolute top-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer max-md:hidden';
 
 /**
  * The 4:5 phone frame draws a 3:2 photo about 190vw wide. 155vw stays just under that, so
@@ -275,7 +271,6 @@ export function SenderoCarousel({
       ? 'bg-[linear-gradient(160deg,#112f4c_0%,#154d44_55%,#081b31_100%)] text-white'
       : 'bg-[linear-gradient(160deg,#e8f3da_0%,#c4da99_45%,#86a050_100%)] text-river-forest';
 
-  const arrow = ARROW_SIZE[compact ? 'compact' : 'large'];
   const position = count ? fill(labels.position, { n: index + 1, total: count }) : '';
 
   return (
@@ -295,7 +290,9 @@ export function SenderoCarousel({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={`group relative overflow-hidden bg-gray-200 touch-pan-y select-none overscroll-x-contain focus-visible:outline-none ${
+      className={`group relative overflow-hidden bg-gray-200 touch-pan-y select-none overscroll-x-contain ${
+        compact ? 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500' : 'focus-visible:outline-none'
+      } ${
         count > 1 ? (drag === null ? 'cursor-grab' : 'cursor-grabbing') : ''
       } ${className}`}
     >
@@ -349,63 +346,67 @@ export function SenderoCarousel({
             {position}
           </p>
 
-          <button
-            type="button"
-            onClick={() => userGo(index - 1)}
-            aria-label={labels.previous}
-            className={`${ARROW} ${arrow.left}`}
-          >
-            <ChevronLeft className={arrow.icon} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => userGo(index + 1)}
-            aria-label={labels.next}
-            className={`${ARROW} ${arrow.right}`}
-          >
-            <ChevronRight className={arrow.icon} aria-hidden="true" />
-          </button>
+          {!compact && (
+            <>
+              <button
+                type="button"
+                onClick={() => userGo(index - 1)}
+                aria-label={labels.previous}
+                className={`${ARROW} left-3`}
+              >
+                <ChevronLeft className="h-12 w-12" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => userGo(index + 1)}
+                aria-label={labels.next}
+                className={`${ARROW} right-3`}
+              >
+                <ChevronRight className="h-12 w-12" aria-hidden="true" />
+              </button>
 
-          {/* Dots inside the bottom of the frame, as sketched. Keyboard focus on the carousel
-              shows as a line around them: a ring around the whole photo looked like a stray border. */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">
-            {/* min-w-0: on phones the dots move closer together instead of running off the photo */}
-            <div className="flex min-w-0 rounded-full group-focus-visible:ring-1 group-focus-visible:ring-white">
-              {images.map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => userGo(i)}
-                  aria-label={fill(labels.position, { n: i + 1, total: count })}
-                  aria-current={i === index ? 'true' : undefined}
-                  className="group/dot flex h-6 w-5 min-w-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  <span
-                    className={`block h-1.5 w-1.5 rounded-full transition-colors ${
-                      i === index ? 'bg-white' : 'bg-white/30 group-hover/dot:bg-white/60'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
+              {/* Dots inside the bottom of the frame, as sketched. Keyboard focus on the carousel
+                  shows as a line around them: a ring around the whole photo looked like a stray border. */}
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
+              <div className="absolute inset-x-0 bottom-3 flex justify-center px-3">
+                {/* min-w-0: on phones the dots move closer together instead of running off the photo */}
+                <div className="flex min-w-0 rounded-full group-focus-visible:ring-1 group-focus-visible:ring-white">
+                  {images.map((_, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => userGo(i)}
+                      aria-label={fill(labels.position, { n: i + 1, total: count })}
+                      aria-current={i === index ? 'true' : undefined}
+                      className="group/dot flex h-6 w-5 min-w-0 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <span
+                        className={`block h-1.5 w-1.5 rounded-full transition-colors ${
+                          i === index ? 'bg-white' : 'bg-white/30 group-hover/dot:bg-white/60'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <SwipeHint hidden={stopped} />
+            </>
+          )}
 
           {compact && autoplayMs > 0 && (
             <button
               type="button"
               onClick={() => setMode(playing ? 'off' : 'on')}
               aria-label={playing ? labels.pause : labels.play}
-              className="absolute bottom-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-white [filter:drop-shadow(0_1px_3px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+              className="absolute bottom-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-white opacity-60 transition-opacity [filter:drop-shadow(0_0_2px_rgb(0_0_0/0.5))] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
             >
               {playing ? (
-                <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+                <Pause className="h-3 w-3 fill-current" aria-hidden="true" />
               ) : (
-                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                <Play className="h-3 w-3 fill-current" aria-hidden="true" />
               )}
             </button>
           )}
-          {!compact && <SwipeHint hidden={stopped} />}
         </>
       )}
     </div>

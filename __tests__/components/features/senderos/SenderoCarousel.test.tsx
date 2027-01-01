@@ -162,7 +162,7 @@ describe('SenderoCarousel', () => {
 
     it('stays where the visitor moved it', () => {
       show();
-      fireEvent.click(screen.getByRole('button', { name: 'Nächstes Foto' }));
+      fireEvent.keyDown(screen.getByRole('region'), { key: 'ArrowRight' });
       wait(20000);
       expect(live()).toHaveTextContent('Foto 2 von 3');
       expect(screen.getByRole('button', { name: 'Abspielen' })).toBeInTheDocument();

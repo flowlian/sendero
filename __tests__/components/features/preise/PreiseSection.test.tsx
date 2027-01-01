@@ -44,7 +44,9 @@ describe('PreiseSection', () => {
       expect(screen.getByRole('heading', { level: 3, name })).toHaveClass('text-lava');
       const show = screen.getByRole('region', { name });
       expect(show).toHaveClass('aspect-square');
-      expect(within(show).getAllByRole('button', { name: /^Foto \d von 4$/ })).toHaveLength(4);
+      expect(within(show).getByText('Foto 1 von 4', { selector: '[aria-live]' })).toBeInTheDocument();
+      // No arrows or dots on the small squares, just pause
+      expect(within(show).getAllByRole('button')).toHaveLength(1);
       expect(within(show).getByRole('button', { name: 'Automatischen Wechsel anhalten' })).toBeInTheDocument();
       for (const img of show.querySelectorAll('img')) expect(img.getAttribute('alt')).toMatch(/ /);
     }
