@@ -260,11 +260,12 @@ export const senderos: Sendero[] = [
       photo('oro', '13', { focusX: '15%' }),
       photo('oro', '14', { focusX: '5%' }),
       photo('oro', '03', { focusX: '85%' }),
+      photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
       photo('oro', '15', { focus: '40%', focusX: '45%' }),
       photo('oro', '16', { focus: 'bottom', focusX: '85%' }),
       photo('oro', '17', { focus: '45%', focusX: '65%' }),
       // The gold of the copy: the museum closes the day
-      photo('oro', '11', { focus: '84%', focusX: '75%' }),
+      photo('oro', '18', { focus: '80%', focusX: '8%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
