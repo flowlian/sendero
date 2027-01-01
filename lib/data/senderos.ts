@@ -285,6 +285,8 @@ export const senderos: Sendero[] = [
       photo('guadua', '11', { focus: '22%', focusX: '47%' }),
       photo('guadua', '12', { focus: 'bottom', focusX: '90%' }),
       photo('guadua', '18', { focus: '65%', focusX: '25%' }),
+      // The rider with the red sleeves, from here on: bridge, sunscreen, his shoes on the stones, the way back
+      photo('guadua', '19', { focus: '38%', focusX: '28%' }),
       photo('guadua', '06'),
       photo('guadua', '15', { focus: '10%', focusX: '45%' }),
       photo('guadua', '08'),
