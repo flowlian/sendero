@@ -115,6 +115,8 @@ export const senderos: Sendero[] = [
       photo('tigre', '36', { focus: '45%', focusX: '30%' }),
       photo('tigre', '39', { focus: '85%', focusX: '47%' }),
       // The farm: kitchen, sancocho and hammock
+      photo('tigre', '40', { focus: '40%', focusX: '50%' }),
+      photo('tigre', '41', { focus: '20%', focusX: '100%' }),
       photo('tigre', '25', { focus: '60%' }),
       photo('tigre', '31', { focus: '80%', focusX: '70%' }),
       photo('tigre', '23', { focusX: '80%' }),
