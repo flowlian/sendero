@@ -106,7 +106,6 @@ export const senderos: Sendero[] = [
       photo('tigre', '27', { focus: '10%', focusX: '95%' }),
       photo('tigre', '28', { focus: '60%', focusX: '27%' }),
       photo('tigre', '17', { focus: '36%', focusX: '20%' }),
-      photo('tigre', '29', { focus: '10%', focusX: '55%' }),
       photo('tigre', '30', { focus: '80%', focusX: '32%' }),
       photo('tigre', '21'),
       photo('tigre', '18', { focusX: '65%' }),
@@ -145,6 +144,8 @@ export const senderos: Sendero[] = [
       photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
       photo('cacao', '11', { focusX: '48%' }),
+      // A round of rana, the frog-toss game
+      photo('cacao', '23', { focus: '60%', focusX: '58%' }),
       // The evening in the copy: stories around the fire
       photo('cacao', '15', { focus: '55%', focusX: '70%' }),
     ],

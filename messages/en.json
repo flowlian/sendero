@@ -749,7 +749,6 @@
           "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo",
           "27": "Large monstera leaves in the foreground, a rider in orange passing behind them",
           "28": "Five riders from behind on a gravel track between tall walls of monstera",
-          "29": "A bearded man in a yellow T-shirt rides smiling towards the camera, other riders beside and behind him",
           "30": "The group waits with their bikes at a yellow and black barrier beside a red and white booth",
           "31": "A table of yuca, patacones and guacamole on banana leaves, a bamboo wall behind",
           "32": "Legs stretched out in a hammock while a smiling woman in an apron walks through the open kitchen",
@@ -758,7 +757,7 @@
       },
       "cacao": {
         "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. Then we turn off towards a finca where everything begins with a fruit.</p>",
-        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste the different stages of the process, and eventually make <b>your very own chocolate bar</b>.</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that will leave you with the taste of cacao long after it's over.</p>",
+        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste every step, and make <b>your very own chocolate bar</b>. Then we play <b>rana</b>, a classic Colombian game: who can toss the metal ring into the frog's mouth?</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that tastes of cacao long after it's over.</p>",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
           "02": "A rider comes over a rise between banana plants, with the sun behind them",
@@ -778,7 +777,8 @@
           "16": "Two riders on a gravel track in front of a house with a tiled roof and green hedges",
           "18": "A rider passes a gate with big colourful letters, other riders further ahead",
           "20": "A woman crouches beneath a cacao tree, photographing the dark red pods on its trunk",
-          "22": "A bright orange ginger flower beside the path, people with bamboo sticks walking through the woods behind it"
+          "22": "A bright orange ginger flower beside the path, people with bamboo sticks walking through the woods behind it",
+          "23": "A man tosses a metal ring at a game table with a brass frog, two bird pictures on the wall above"
         }
       },
       "agua": {

@@ -749,7 +749,6 @@
           "26": "Eine Frau lacht zwischen riesigen Blättern neben einer Bananenblüte, ein Mann fotografiert sie",
           "27": "Große Monstera-Blätter im Vordergrund, dahinter fährt ein Radfahrer in Orange vorbei",
           "28": "Fünf Radfahrende von hinten auf einem Schotterweg zwischen hohen Wänden aus Monstera",
-          "29": "Ein Mann mit Bart und gelbem T-Shirt fährt lächelnd auf die Kamera zu, neben und hinter ihm weitere Radfahrende",
           "30": "Die Gruppe wartet mit ihren Fahrrädern an einer gelb-schwarzen Schranke neben einem rot-weißen Wachhäuschen",
           "31": "Ein Tisch mit Yuca, Patacones und Guacamole auf Bananenblättern, dahinter eine Wand aus Bambus",
           "32": "Ausgestreckte Beine in einer Hängematte, daneben geht eine lächelnde Frau mit Schürze durch die offene Küche",
@@ -758,7 +757,7 @@
       },
       "cacao": {
         "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land und davon, wie eng hier das Leben mit der Natur verbunden ist. Dann biegen wir ab zu einer Finca, auf der alles mit einer Frucht beginnt.</p>",
-        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
+        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst jeden Schritt und stellst Deine <b>eigene Schokoladentafel</b> her. Danach spielen wir <b>Rana</b>, ein typisch kolumbianisches Spiel: Wer trifft mit dem Metallring ins Maul des Froschs?</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
         "images": {
           "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
           "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
@@ -778,7 +777,8 @@
           "16": "Zwei Radfahrer auf einem Schotterweg vor einem Haus mit Ziegeldach und grünen Hecken",
           "18": "Eine Radfahrerin fährt an einem Tor mit großen bunten Buchstaben vorbei, weitere Radfahrende sind voraus",
           "20": "Eine Frau hockt unter einem Kakaobaum und fotografiert die dunkelroten Früchte am Stamm",
-          "22": "Eine leuchtend orange Ingwerblüte am Wegrand, dahinter gehen Menschen mit Bambusstöcken durch den Wald"
+          "22": "Eine leuchtend orange Ingwerblüte am Wegrand, dahinter gehen Menschen mit Bambusstöcken durch den Wald",
+          "23": "Ein Mann wirft einen Metallring auf einen Spieltisch mit einem Messingfrosch, darüber hängen zwei Vogelbilder"
         }
       },
       "agua": {

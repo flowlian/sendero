@@ -749,7 +749,6 @@
           "26": "Una mujer ríe entre hojas gigantes junto a una flor de plátano mientras un hombre le toma una foto",
           "27": "Hojas grandes de monstera en primer plano, detrás pasa un ciclista de naranja",
           "28": "Cinco ciclistas de espaldas en un camino destapado entre paredes altas de monstera",
-          "29": "Un hombre de barba y camiseta amarilla pedalea sonriente hacia la cámara, con más ciclistas al lado y detrás",
           "30": "El grupo espera con sus bicicletas frente a una barrera amarilla y negra, junto a una caseta roja y blanca",
           "31": "Una mesa con yuca, patacones y guacamole sobre hojas de plátano, detrás una pared de guadua",
           "32": "Unas piernas estiradas en una hamaca, al lado una señora con delantal camina sonriente por la cocina abierta",
@@ -758,7 +757,7 @@
       },
       "cacao": {
         "ride": "<p>Una <b>vuelta corta, juguetona y con fuerza</b> por las colinas verdes alrededor de Pereira. Caminos curvos pasan junto a pequeñas fincas y casas. La gente saluda y a veces alguien se detiene a conversar un rato. Te llevas una idea de la vida tranquila del campo y de lo unida que está aquí a la naturaleza. Después nos desviamos hacia una finca donde todo empieza con una fruta.</p>",
-        "experience": "<p>En la <b>Finca El Turpial</b>, Pierre y Ana te llevan al mundo del cacao. Descubres cómo una fruta discreta se convierte en chocolate, hueles y pruebas cada paso del proceso y al final haces <b>tu propia barra de chocolate</b>.</p><p>Al mediodía almorzamos en un lugar sencillo al borde de la carretera. En la noche nos volvemos a juntar: empanadas, música e <b>historias alrededor del fuego</b>. Un día que sabe a cacao mucho después de terminar.</p>",
+        "experience": "<p>En la <b>Finca El Turpial</b>, Pierre y Ana te llevan al mundo del cacao. Descubres cómo una fruta discreta se convierte en chocolate, hueles y pruebas cada paso y haces <b>tu propia barra de chocolate</b>. Después jugamos <b>rana</b>, un juego típico colombiano: ¿quién le mete la argolla a la rana?</p><p>Almorzamos en un lugar sencillo junto a la carretera. En la noche nos reunimos: empanadas, música e <b>historias alrededor del fuego</b>. Un día que sabe a cacao mucho después de terminar.</p>",
         "images": {
           "01": "Ciclistas en un camino entre setos, bajo una ladera verde con árboles grandes",
           "02": "Una ciclista llega a lo alto de una cuesta entre plataneras, a contraluz",
@@ -778,7 +777,8 @@
           "16": "Dos ciclistas en un camino destapado frente a una casa con techo de teja y setos verdes",
           "18": "Una ciclista pasa junto a un portón con letras grandes de colores, más adelante van otros ciclistas",
           "20": "Una mujer agachada bajo un árbol de cacao fotografía las mazorcas rojas del tronco",
-          "22": "Una flor naranja de jengibre junto al sendero, detrás caminan personas con bastones de guadua por el bosque"
+          "22": "Una flor naranja de jengibre junto al sendero, detrás caminan personas con bastones de guadua por el bosque",
+          "23": "Un hombre lanza una argolla a una mesa de juego con una rana de bronce, arriba cuelgan dos fotos de aves"
         }
       },
       "agua": {

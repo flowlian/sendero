@@ -277,7 +277,7 @@ export function SenderoCarousel({
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className={`group relative overflow-hidden bg-gray-200 touch-pan-y select-none overscroll-x-contain focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 ${
+      className={`group relative overflow-hidden bg-gray-200 touch-pan-y select-none overscroll-x-contain focus-visible:outline-none ${
         count > 1 ? (drag === null ? 'cursor-grab' : 'cursor-grabbing') : ''
       } ${className}`}
     >
@@ -352,25 +352,28 @@ export function SenderoCarousel({
             </>
           )}
 
-          {/* Dots inside the bottom of the frame, as sketched */}
+          {/* Dots inside the bottom of the frame, as sketched. Keyboard focus on the carousel
+              shows as a line around them: a ring around the whole photo looked like a stray border. */}
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
-            {images.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => userGo(i)}
-                aria-label={fill(labels.position, { n: i + 1, total: count })}
-                aria-current={i === index ? 'true' : undefined}
-                className="group/dot flex h-6 w-5 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <span
-                  className={`block h-1.5 w-1.5 rounded-full transition-colors ${
-                    i === index ? 'bg-white' : 'bg-white/30 group-hover/dot:bg-white/60'
-                  }`}
-                />
-              </button>
-            ))}
+            <div className="flex rounded-full group-focus-visible:ring-1 group-focus-visible:ring-white">
+              {images.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => userGo(i)}
+                  aria-label={fill(labels.position, { n: i + 1, total: count })}
+                  aria-current={i === index ? 'true' : undefined}
+                  className="group/dot flex h-6 w-5 items-center justify-center rounded-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <span
+                    className={`block h-1.5 w-1.5 rounded-full transition-colors ${
+                      i === index ? 'bg-white' : 'bg-white/30 group-hover/dot:bg-white/60'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {!compact && <SwipeHint hidden={stopped} />}
