@@ -102,14 +102,20 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 24.9, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
+      // The ride: monstera jungle, barrier and palms
+      photo('tigre', '27', { focus: '10%', focusX: '95%' }),
+      photo('tigre', '28', { focus: '60%', focusX: '27%' }),
       photo('tigre', '17', { focus: '36%', focusX: '20%' }),
-      photo('tigre', '19', { focus: 'bottom', focusX: '70%' }),
+      photo('tigre', '29', { focus: '10%', focusX: '55%' }),
+      photo('tigre', '30', { focus: '80%', focusX: '32%' }),
       photo('tigre', '21'),
       photo('tigre', '18', { focusX: '65%' }),
-      photo('tigre', '26', { focus: '60%', focusX: '30%' }),
+      // The farm: kitchen, sancocho and hammock
       photo('tigre', '25', { focus: '60%' }),
+      photo('tigre', '31', { focus: '80%', focusX: '70%' }),
+      photo('tigre', '22'),
       photo('tigre', '23', { focusX: '80%' }),
-      photo('tigre', '24', { focusX: '15%' }),
+      photo('tigre', '32', { focus: '64%' }),
     ],
     hasBlock: true,
   },
@@ -123,14 +129,22 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 11.7, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
     images: [
+      // The ride
+      photo('cacao', '02', { focus: '70%', focusX: '60%' }),
+      photo('cacao', '16', { focus: '70%', focusX: '47%' }),
+      photo('cacao', '17', { focus: '60%', focusX: '51%' }),
       photo('cacao', '01', { focus: 'bottom' }),
+      photo('cacao', '18', { focus: '45%', focusX: '47%' }),
+      photo('cacao', '19', { focus: '30%', focusX: '30%' }),
       photo('cacao', '03', { focus: '15%', focusX: '15%' }),
       photo('cacao', '07', { focus: 'top', focusX: '65%' }),
-      photo('cacao', '13', { focusX: '40%' }),
+      // From the tree to the chocolate
+      photo('cacao', '20', { focus: '55%', focusX: '26%' }),
       photo('cacao', '09', { focusX: '60%' }),
       photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
       photo('cacao', '11', { focusX: '48%' }),
+      photo('cacao', '21', { focus: '60%', focusX: '53%' }),
       // The evening in the copy: stories around the fire
       photo('cacao', '15', { focus: '55%', focusX: '70%' }),
     ],
