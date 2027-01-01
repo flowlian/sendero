@@ -147,7 +147,7 @@ describe('sendero data', () => {
   });
 
   it('shows eight photos per sendero, unless it has its own number', () => {
-    const own: Record<string, number> = { tigre: 13, cacao: 14, guadua: 7, luminoso: 3 };
+    const own: Record<string, number> = { tigre: 14, cacao: 14, guadua: 7, luminoso: 3 };
     for (const s of senderos.filter((x) => x.hasBlock)) {
       const count = own[s.key] ?? 8;
       expect(s.images).toHaveLength(count);
