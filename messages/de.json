@@ -917,9 +917,11 @@
         "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Wegen, die wir gut kennen. Die Fahrräder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser. Denn jetzt lohnt es sich, hinzuhören.</p>",
         "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
         "images": {
+          "01": "Eine Person fährt mit rotem Rücklicht durch einen dunklen Hohlweg, ihr Licht fällt auf den Weg",
           "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
           "03": "Eine hohe Palme vor dem Abendhimmel, hinter den Bäumen geht die Sonne unter",
-          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg"
+          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg",
+          "09": "Ein Mountainbike lehnt an einem Geländer aus Guadua, dahinter ein stiller, grün bewachsener Teich"
         }
       }
     },

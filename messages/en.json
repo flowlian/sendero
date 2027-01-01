@@ -917,9 +917,11 @@
         "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer. Because now is the time to listen.</p>",
         "experience": "<p>As dusk falls, the valley changes. First we hear the <b>frogs</b>, then the <b>crickets</b> join in. Little by little, the forest comes alive. Between the trees, the <b>luciérnagas</b> begin to glow – tiny fireflies setting their own points of light in the darkness.</p>",
         "images": {
+          "01": "A rider with a red rear light on a dark sunken lane, the front light falling on the track",
           "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
           "03": "A tall palm against the evening sky, the sun setting behind the trees",
-          "06": "A green iguana with a striped tail basks on a gravel road"
+          "06": "A green iguana with a striped tail basks on a gravel road",
+          "09": "A mountain bike leans against a guadua railing, a still, green-covered pond behind it"
         }
       }
     },

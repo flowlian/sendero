@@ -917,9 +917,11 @@
         "ride": "<p>Una rodada corta de bonus, <b>cuando la luz se va yendo</b>. Nos quedamos cerca de casa, por caminos tranquilos que conocemos bien. Las bicis llevan luz, el ritmo es relajado y las voces bajan. Porque ahora vale la pena escuchar.</p>",
         "experience": "<p>Con el anochecer el valle cambia. Primero oímos las <b>ranas</b>, luego entran los <b>grillos</b>. Poco a poco el bosque despierta. Entre los árboles empiezan a brillar las <b>luciérnagas</b>, pequeños puntos de luz propia en la oscuridad.</p>",
         "images": {
+          "01": "Una persona avanza con luz trasera roja por un camino hundido y oscuro, su luz cae sobre la tierra",
           "02": "Una persona avanza con luz por un camino verde y oscuro, con luciérnagas a los lados",
           "03": "Una palma alta contra el cielo del atardecer, el sol se esconde detrás de los árboles",
-          "06": "Una iguana verde de cola rayada toma el sol en un camino destapado"
+          "06": "Una iguana verde de cola rayada toma el sol en un camino destapado",
+          "09": "Una bicicleta de montaña apoyada en una baranda de guadua, detrás un estanque quieto cubierto de verde"
         }
       }
     },
