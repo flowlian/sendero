@@ -234,7 +234,7 @@ export const trailSummaries: TrailSummary[] = [
     difficulty: 'Easy',
     distance: 0,
     duration: '',
-    thumbnail: '/tours/sendero_guadua.webp',
+    thumbnail: '/tours/sendero_guadua_2.webp',
     comingSoon: true,
     priority: 8,
   },

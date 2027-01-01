@@ -20,7 +20,6 @@ jest.mock('@/lib/data/termine', () => {
 
 const D1 = '22.04. – 30.04.2027';
 const D2 = '06.05. – 14.05.2027';
-const D3 = '20.05. – 28.05.2027';
 
 jest.mock('next-intl', () => {
   const messages = require('@/messages/de.json');
@@ -62,6 +61,7 @@ jest.mock('@/lib/i18n/routing', () => ({
 jest.mock('posthog-js', () => ({ capture: jest.fn() }));
 
 const form = de.anfragenPage.form;
+const FLEXIBLE = de.termine.flexible;
 const success = de.anfragenPage.success;
 
 const required = (label: string) => `${label} *`;
@@ -71,7 +71,7 @@ const optional = (label: string) => `${label} ${form.marks.optional}`;
 const pressed = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
 
 const pickDateAndPeople = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: form.months.flexible }));
+  await user.click(screen.getByRole('radio', { name: FLEXIBLE }));
   await user.click(screen.getByRole('button', { name: '2' }));
 };
 
@@ -97,23 +97,18 @@ describe('AnfragenForm', () => {
     expect(screen.getByRole('link', { name: form.legal.privacy })).toHaveAttribute('href', '/datenschutz');
   });
 
-  it('makes "Ich bin flexibel" exclusive with the dates', async () => {
+  it('takes one date: another one, or "Ich bin flexibel", replaces it', async () => {
     const user = userEvent.setup();
     render(<AnfragenForm />);
 
-    await user.click(screen.getByRole('button', { name: D1 }));
-    await user.click(screen.getByRole('button', { name: D2 }));
-    expect(pressed(D1)).toBe('true');
-    expect(pressed(D2)).toBe('true');
+    await user.click(screen.getByRole('radio', { name: D1 }));
+    await user.click(screen.getByRole('radio', { name: D2 }));
+    expect(screen.getByRole('radio', { name: D1 })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: D2 })).toBeChecked();
 
-    await user.click(screen.getByRole('button', { name: form.months.flexible }));
-    expect(pressed(form.months.flexible)).toBe('true');
-    expect(pressed(D1)).toBe('false');
-    expect(pressed(D2)).toBe('false');
-
-    await user.click(screen.getByRole('button', { name: D3 }));
-    expect(pressed(form.months.flexible)).toBe('false');
-    expect(pressed(D3)).toBe('true');
+    await user.click(screen.getByRole('radio', { name: FLEXIBLE }));
+    expect(screen.getByRole('radio', { name: FLEXIBLE })).toBeChecked();
+    expect(screen.getByRole('radio', { name: D2 })).not.toBeChecked();
   });
 
   it('selects a single travelers value and toggles it off on re-click', async () => {
@@ -133,7 +128,7 @@ describe('AnfragenForm', () => {
     window.history.replaceState({}, '', '/de/anfragen?termin=2027-05-06');
     render(<AnfragenForm />);
 
-    await waitFor(() => expect(pressed(D2)).toBe('true'));
+    await waitFor(() => expect(screen.getByRole('radio', { name: D2 })).toBeChecked());
   });
 
   it('focuses the first invalid field and does not submit', async () => {
@@ -165,12 +160,12 @@ describe('AnfragenForm', () => {
     await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
 
-    expect(screen.getByRole('button', { name: D1 })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: D1 })).toHaveFocus();
     expect(screen.getByRole('group', { name: requiredGroup(form.labels.months) })).toHaveAccessibleDescription(
       form.errors.monthsRequired
     );
 
-    await user.click(screen.getByRole('button', { name: form.months.flexible }));
+    await user.click(screen.getByRole('radio', { name: FLEXIBLE }));
     expect(screen.queryByText(form.errors.monthsRequired)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: form.buttons.submit }));
@@ -185,7 +180,7 @@ describe('AnfragenForm', () => {
 
     await user.type(screen.getByLabelText(required(form.labels.firstName)), 'Anna Maria');
     await user.type(screen.getByLabelText(required(form.labels.email)), 'anna@example.de');
-    await user.click(screen.getByRole('button', { name: D2 }));
+    await user.click(screen.getByRole('radio', { name: D2 }));
     await user.click(screen.getByRole('button', { name: form.travelers['1'] }));
     await user.click(screen.getByRole('button', { name: form.levels.beginner.title }));
     await user.click(screen.getByRole('button', { name: form.diets.vegetarian }));

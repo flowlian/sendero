@@ -181,6 +181,8 @@ export function SenderoBlock({
           previous: t('carousel.previous'),
           next: t('carousel.next'),
           position: t('carousel.position', { n: '{n}', total: '{total}' }),
+          pause: t('carousel.pause'),
+          play: t('carousel.play'),
         }}
         className="aspect-[4/5] w-full md:aspect-[2/1]"
       />

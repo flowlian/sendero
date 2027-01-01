@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { Link } from '@/lib/i18n/routing';
 import { isValidEmail, MAX_EMAIL_LENGTH, MAX_MESSAGE_LENGTH, MAX_NAME_LENGTH } from '@/lib/utils/validation';
 import { parseRequestDates } from '@/lib/utils/bookingValidation';
-import { formatTerminRange, requestableTermine } from '@/lib/data/termine';
+import { requestableTermine } from '@/lib/data/termine';
 import {
   DIET_OPTIONS,
   RIDING_LEVELS,
@@ -21,10 +21,8 @@ import {
   type RidingLevel,
   type Travelers,
 } from '@/lib/types/database';
-import { CloudSun } from 'lucide-react';
 import { TERMIN_ANCHOR } from '@/components/RequestTripCta';
-import { TerminSelectCards } from '@/components/features/termine/TerminCards';
-import { TrailTip } from '@/components/ui/TrailTip';
+import { TerminPicker } from '@/components/features/termine/TerminPicker';
 import { SelectChips, type ChipOption } from './SelectChips';
 import { LevelInfo } from './LevelInfo';
 import { Signature } from './Signature';
@@ -38,6 +36,7 @@ export function AnfragenForm() {
 
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
+  /** One date; an array because the request, the email and the sheet have room for several */
   const [months, setMonths] = useState<RequestDate[]>([]);
   const [travelers, setTravelers] = useState<Travelers[]>([]);
   const [level, setLevel] = useState<RidingLevel[]>([]);
@@ -60,7 +59,7 @@ export function AnfragenForm() {
   // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-22
   useEffect(() => {
     const prefill = parseRequestDates(new window.URLSearchParams(window.location.search).get('termin'));
-    if (prefill.length > 0) setMonths(prefill);
+    if (prefill.length > 0) setMonths(prefill.slice(0, 1));
   }, []);
 
   useEffect(() => {
@@ -69,11 +68,8 @@ export function AnfragenForm() {
     successRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [submitted]);
 
-  // Upcoming dates that aren't sold out, as localized ranges
-  const monthOptions: ChipOption<RequestDate>[] = [
-    ...requestableTermine().map((termin) => ({ value: termin.start, label: formatTerminRange(termin, locale) })),
-    { value: 'flexible', label: t('months.flexible'), exclusive: true },
-  ];
+  // Upcoming dates that aren't sold out
+  const [termine] = useState(() => requestableTermine());
 
   const travelerOptions: ChipOption<Travelers>[] = TRAVELER_OPTIONS.map((value) => ({
     value,
@@ -118,7 +114,7 @@ export function AnfragenForm() {
 
     if (nextErrors.firstName) return firstNameRef.current?.focus();
     if (nextErrors.email) return emailRef.current?.focus();
-    if (nextErrors.months) return monthsRef.current?.querySelector('button')?.focus();
+    if (nextErrors.months) return monthsRef.current?.querySelector('input')?.focus();
     if (nextErrors.travelers) return travelersRef.current?.querySelector('button')?.focus();
 
     const payload: BookingFormData & { locale: string } = {
@@ -238,23 +234,22 @@ export function AnfragenForm() {
               aria-describedby={errors.months ? 'months-error' : undefined}
             >
               <legend className="label mb-3.5 text-label">{t('labels.months')}{requiredGroupMark}</legend>
-              <TerminSelectCards
-                options={monthOptions}
-                selected={months}
+              <TerminPicker
+                termine={termine}
+                value={months[0] ?? null}
                 onChange={(next) => {
-                  setMonths(next);
+                  setMonths([next]);
                   setErrors((current) => ({ ...current, months: undefined }));
                 }}
+                note={
+                  errors.months && (
+                    <p id="months-error" className="mt-3 text-label text-red-500">
+                      {errors.months}
+                    </p>
+                  )
+                }
                 disabled={isSubmitting}
               />
-              {errors.months && (
-                <p id="months-error" className="text-label text-red-500">
-                  {errors.months}
-                </p>
-              )}
-              <TrailTip icon={CloudSun} title={t('climateTip.title')}>
-                {t('climateTip.text')}
-              </TrailTip>
             </fieldset>
 
             <fieldset

@@ -16,13 +16,16 @@ import { TourGrid } from '@/components/features/tourGrid/TourGrid';
 import { SenderosSection } from '@/components/features/senderos/SenderosSection';
 import { AccommodationSection } from '@/components/features/accommodation/AccommodationSection';
 import { PreiseSection } from '@/components/features/preise/PreiseSection';
+import { PreiseVideo } from '@/components/features/preise/PreiseVideo';
+import { TermineSection } from '@/components/features/termine/TermineSection';
 import { TripFaqSection } from '@/components/features/tripFaq/TripFaqSection';
-import { senderos, cardHref } from '@/lib/data/senderos';
+import { upcomingTermine } from '@/lib/data/termine';
+import { cardSenderos, cardHref } from '@/lib/data/senderos';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbSchema } from '@/lib/seo/jsonLd';
 import { buildAlternates, ogImages } from '@/lib/seo/canonical';
 
-// Rebuild daily so tour dates that have started drop out of Termine & Preise
+// Rebuild daily so tour dates that have started drop out of the date picker
 export const revalidate = 86400;
 
 export async function generateMetadata({
@@ -65,7 +68,7 @@ export default function HomePage() {
     { name: tHeader('brandName'), path: '' },
   ]);
   // ItemList of all surfaced tours so AI/SEO crawlers can discover trail names.
-  const tourCardKeys = senderos.map((s) => s.key);
+  const tourCardKeys = cardSenderos.map((s) => s.key);
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -128,7 +131,7 @@ export default function HomePage() {
           <section className="bg-gray-100 py-16 md:py-24">
             <Container>
               <TourGrid
-                cards={senderos.map((s) => ({
+                cards={cardSenderos.map((s) => ({
                   id: s.key,
                   title: tTourGrid(`cards.${s.key}.name`),
                   subtitle: oneLiner(tTourGrid(`cards.${s.key}.description`)),
@@ -148,6 +151,8 @@ export default function HomePage() {
         <SenderosSection />
         <AccommodationSection />
         <PreiseSection />
+        <TermineSection termine={upcomingTermine()} />
+        <PreiseVideo />
         <TripFaqSection />
 
         {/* Next Trips + Waitlist Section - Bottom of Page */}

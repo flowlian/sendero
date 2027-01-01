@@ -8,10 +8,8 @@ import { CASA_TACAY_REST_DAY_ANCHOR } from '@/lib/data/senderos';
 export interface AccommodationActivity {
   /** Messages key: `activities.<key>.title` and `.text` */
   key: string;
-  /** Photo, cut to a square; without one a neutral placeholder shows */
-  photo?: string;
-  /** CSS object-position of the cut; default: centre */
-  focus?: string;
+  /** Square slideshow of four; without photos a neutral placeholder shows */
+  photos: AccommodationPhoto[];
 }
 
 export interface AccommodationPhoto {
@@ -36,29 +34,55 @@ export interface Accommodation {
   activities: AccommodationActivity[];
 }
 
+/** `/images/casa-tacay/<name>.webp`, with the alt text under the same name */
+function casaTacay(name: string, crop: Pick<AccommodationPhoto, 'focus' | 'focusX'> = {}): AccommodationPhoto {
+  return { src: `/images/casa-tacay/${name}.webp`, altKey: name, ...crop };
+}
+
 export const accommodations: Accommodation[] = [
   {
     key: 'casaTacay',
     anchor: 'casa-tacay',
-    // The Café card in the grid leads here
+    // Old links and the hidden Café card lead here
     activitiesAnchor: CASA_TACAY_REST_DAY_ANCHOR,
-    // Julian's order; the dog, the welcoming committee of the copy, comes last
+    // Julian's order, from the entrance to the sunset
     photos: [
       { src: '/images/casa-tacay/11.webp', altKey: '11', focusX: '75%' },
       { src: '/images/casa-tacay/14.webp', altKey: '14' },
       { src: '/images/casa-tacay/15.webp', altKey: '15', focusX: '75%' },
-      { src: '/images/casa-tacay/17.webp', altKey: '17', focus: '75%', focusX: '85%' },
+      casaTacay('21', { focusX: '35%' }),
       { src: '/images/casa-tacay/18.webp', altKey: '18', focus: '85%', focusX: '25%' },
       { src: '/images/casa-tacay/19.webp', altKey: '19', focus: '60%', focusX: '25%' },
       { src: '/images/casa-tacay/20.webp', altKey: '20', focus: '70%', focusX: '20%' },
-      // A portrait photo: keep both faces in the 2:1 crop
-      { src: '/images/casa-tacay/16.webp', altKey: '16', focus: '75%' },
+      casaTacay('25', { focus: '70%' }),
     ],
     activities: [
-      { key: 'yoga', photo: '/images/casa-tacay/yoga-stretch.webp' },
-      { key: 'tasting', photo: '/images/casa-tacay/tasting-cherries.webp' },
-      { key: 'painting', photo: '/images/casa-tacay/painting-easel.webp' },
-      { key: 'birds', photo: '/images/casa-tacay/birds-red.webp' },
+      {
+        key: 'yoga',
+        photos: [casaTacay('yoga-stretch'), casaTacay('yoga-three'), casaTacay('yoga-group'), casaTacay('yoga-trees')],
+      },
+      {
+        key: 'tasting',
+        photos: [
+          casaTacay('tasting-kitchen'),
+          casaTacay('tasting-cherries'),
+          casaTacay('tasting-pour'),
+          casaTacay('tasting-bag'),
+        ],
+      },
+      {
+        key: 'painting',
+        photos: [casaTacay('13'), casaTacay('painting-easel'), casaTacay('painting'), casaTacay('12', { focusX: '30%' })],
+      },
+      {
+        key: 'birds',
+        photos: [
+          casaTacay('birds-red'),
+          casaTacay('birds-rainbow'),
+          casaTacay('birds-hummingbird'),
+          casaTacay('birds-parakeets'),
+        ],
+      },
     ],
   },
 ];

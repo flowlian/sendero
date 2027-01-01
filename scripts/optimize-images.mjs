@@ -24,7 +24,7 @@ const images = [
   { input: 'sendero_cacao.jpg',   output: 'sendero_cacao.webp' },
   { input: 'sendero_volcan.jpeg', output: 'sendero_volcan.webp' },
   { input: 'sendero_paramo.jpg',  output: 'sendero_paramo.webp' },
-  { input: 'sendero_guadua.webp', output: 'sendero_guadua.webp' },
+  { input: 'sendero_guadua_2.webp', output: 'sendero_guadua_2.webp' },
   { input: 'sendero_oro.png',     output: 'sendero_oro.webp' },
   { input: 'sendero_luminoso.png',output: 'sendero_luminoso.webp' },
 ];

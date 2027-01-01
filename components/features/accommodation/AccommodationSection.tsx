@@ -1,38 +1,48 @@
-import Image from 'next/image';
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Container } from '@/components/ui/Container';
 import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
-import { accommodations, type Accommodation } from '@/lib/data/accommodations';
+import { accommodations, type Accommodation, type AccommodationPhoto } from '@/lib/data/accommodations';
+
+/** Keywords in the copy: `<b>` in the messages */
+const copyTags = {
+  b: (chunks: ReactNode) => <strong className="font-bold">{chunks}</strong>,
+};
 
 /**
  * One house, built like a sendero block: the photos edge to edge on top, the section
- * heading and the text below, then its activities as square photos with a title and one sentence each.
+ * heading and the text below, then its activities as square slideshows with a title and one sentence each.
  */
 function House({ house }: { house: Accommodation }) {
   const tSection = useTranslations('accommodation');
   const t = useTranslations(`accommodation.houses.${house.key}`);
   const tCarousel = useTranslations('senderos.carousel');
-  const paragraphs = t.raw('paragraphs') as string[];
+  // Numbers, not the texts: t.rich needs the key of each paragraph
+  const paragraphs = (t.raw('paragraphs') as string[]).map((_, i) => i);
   const half = Math.ceil(paragraphs.length / 2);
+  const toImage = ({ src, altKey, focus, focusX }: AccommodationPhoto) => ({
+    src,
+    focus,
+    focusX,
+    alt: altKey ? t(`photoAlts.${altKey}`) : t('photoAlt'),
+  });
+  const labels = {
+    carousel: tCarousel('carousel'),
+    slide: tCarousel('slide'),
+    previous: tCarousel('previous'),
+    next: tCarousel('next'),
+    position: tCarousel('position', { n: '{n}', total: '{total}' }),
+    pause: tCarousel('pause'),
+    play: tCarousel('play'),
+  };
 
   return (
     <article id={house.anchor} aria-label={t('name')} className="scroll-mt-(--header-height)">
       <SenderoCarousel
-        images={house.photos.map(({ src, altKey, focus, focusX }) => ({
-          src,
-          focus,
-          focusX,
-          alt: altKey ? t(`photoAlts.${altKey}`) : t('photoAlt'),
-        }))}
+        images={house.photos.map(toImage)}
         name={t('name')}
         autoplayMs={7000}
-        labels={{
-          carousel: tCarousel('carousel'),
-          slide: tCarousel('slide'),
-          previous: tCarousel('previous'),
-          next: tCarousel('next'),
-          position: tCarousel('position', { n: '{n}', total: '{total}' }),
-        }}
+        labels={labels}
         className="aspect-[4/5] w-full md:aspect-[2/1]"
       />
 
@@ -48,8 +58,8 @@ function House({ house }: { house: Accommodation }) {
         <div className="mt-6 grid gap-x-8 gap-y-4 md:mt-8 md:grid-cols-2">
           {[paragraphs.slice(0, half), paragraphs.slice(half)].map((column, i) => (
             <div key={i} className="flex max-w-text flex-col gap-4 text-base leading-[26px]">
-              {column.map((text) => (
-                <p key={text}>{text}</p>
+              {column.map((n) => (
+                <p key={n}>{t.rich(`paragraphs.${n}`, copyTags)}</p>
               ))}
             </div>
           ))}
@@ -60,19 +70,19 @@ function House({ house }: { house: Accommodation }) {
         </h3>
 
         <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-8">
-          {house.activities.map(({ key, photo, focus }) => (
-            <li key={key} className="flex flex-col gap-4 text-center">
-              {photo ? (
-                <div className="relative aspect-square w-full overflow-hidden bg-gray-200">
-                  <Image
-                    src={photo}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 264px, (min-width: 768px) 25vw, 50vw"
-                    className="object-cover"
-                    style={focus ? { objectPosition: focus } : undefined}
-                  />
-                </div>
+          {house.activities.map(({ key, photos }, i) => (
+            <li key={key} className="flex flex-col gap-4">
+              {photos.length > 0 ? (
+                <SenderoCarousel
+                  compact
+                  images={photos.map(toImage)}
+                  name={t(`activities.${key}.title`)}
+                  // Different for each, so the four never change at the same moment
+                  autoplayMs={4500 + i * 600}
+                  sizes="(min-width: 1280px) 400px, (min-width: 768px) 38vw, 75vw"
+                  labels={labels}
+                  className="aspect-square w-full"
+                />
               ) : (
                 <div
                   aria-hidden="true"
@@ -80,8 +90,8 @@ function House({ house }: { house: Accommodation }) {
                 />
               )}
               <div>
-                <h4 className="text-balance text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
-                <p className="mt-1 text-balance text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
+                <h4 className="text-base font-bold leading-[24px]">{t(`activities.${key}.title`)}</h4>
+                <p className="mt-1 text-base leading-[24px]">{t(`activities.${key}.text`)}</p>
               </div>
             </li>
           ))}

@@ -10,7 +10,8 @@
       "trails": "Trails",
       "buchen": "Request",
       "senderos": "The trails",
-      "preise": "Dates & prices"
+      "unterkunft": "Your stay",
+      "preise": "Prices & dates"
     },
     "mobileMenu": {
       "toggle": "Toggle navigation menu",
@@ -721,7 +722,9 @@
       "slide": "photo",
       "previous": "Previous photo",
       "next": "Next photo",
-      "position": "Photo {n} of {total}"
+      "position": "Photo {n} of {total}",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow"
     },
     "profile": "Elevation profile: {min} to {max} m over {km} km",
     "profileTitle": "Elevation profile",
@@ -733,8 +736,8 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "<p>A first ride to settle in, find your rhythm and take it all in. After around 35 minutes by car, we get on our bikes. <b>Flat roads</b> lead through fruit plantations and wide <b>palm-filled valleys</b>, passing houses and paths where <b>giant Monstera plants</b> grow. With every kilometre, the landscape opens up a little more. The green mountains draw closer, and slowly that feeling sets in: you've arrived.</p>",
-        "experience": "<p>We stop at a <b>viewpoint</b> overlooking the valley, then continue to <b>Finca Ganday</b>, the organic farm run by the family of our guide, Patricio. Here, you get a glimpse of their everyday life. We walk between banana plants and sugarcane, taste whatever is growing at the time, and sit down together at the table. There's a slowly simmered caldo and freshly brewed coffee. And if time allows, a hammock is waiting in the shade.</p>",
+        "ride": "<p>A first ride to settle in and find your rhythm. After around 35 minutes by car, we get on our bikes. <b>Flat roads</b> lead through fruit plantations and wide <b>palm-filled valleys</b>, past houses and <b>giant Monstera plants</b>. We stop at a <b>viewpoint</b> with the valley spread out below us, then continue to <b>Finca Ganday</b>, the organic farm run by the family of our guide, Patricio. The wood fire is already burning.</p>",
+        "experience": "<p>All around the kitchen grows an <b>edible forest</b> of banana plants, sugarcane and fruit trees, with hens roaming free in between. The family lives on what the finca provides, and nothing goes to waste.</p><p>Lunch is <b>sancocho de gallina</b>, the soup that brings whole families together in Colombia: chicken from the finca (vegan option available), plantain, yuca, potatoes and corn, slowly cooked. Then freshly brewed coffee and a hammock in the shade.</p>",
         "images": {
           "17": "A laughing rider seen from below on a gravel track, two more riders behind",
           "18": "Someone photographs a heap of guanábanas under a farm shelter",
@@ -745,12 +748,23 @@
           "23": "Three people eating soup at a table, a bunch of bananas hanging above them",
           "24": "Two people laughing in hammocks, a dog standing below",
           "25": "A woman in an apron smiles at the camera, behind her a brick stove with pots",
-          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo"
+          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo",
+          "27": "Large monstera leaves in the foreground, a rider in orange passing behind them",
+          "28": "Five riders from behind on a gravel track between tall walls of monstera",
+          "30": "The group waits with their bikes at a yellow and black barrier beside a red and white booth",
+          "31": "A table of yuca, patacones and guacamole on banana leaves, a bamboo wall behind",
+          "32": "Legs stretched out in a hammock while a smiling woman in an apron walks through the open kitchen",
+          "33": "A man in a hat pollinates a yellow soursop flower with a brush while a rider looks on up close",
+          "36": "A rider in orange passes beneath a long row of tall palms, cattle in the pasture beside them",
+          "38": "A flock of brown hens roaming freely among the banana plants on the farm",
+          "39": "Two riders from behind between fruit trees, colourful fruit crates stacked beside the track",
+          "40": "A man lies on the grass with his arms spread wide while someone squeezes water from a bottle into his mouth",
+          "41": "The group stands by a table laid with banana leaves, the buffet waiting behind it against a bamboo wall"
         }
       },
       "cacao": {
-        "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. The starting and finishing points depend on where you're staying.</p>",
-        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste the different stages of the process, and eventually make <b>your very own chocolate bar</b>.</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that will leave you with the taste of cacao long after it's over.</p>",
+        "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. Then we turn off towards a finca where everything begins with a fruit.</p>",
+        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste every step, and make <b>your very own chocolate bar</b>. Then we play <b>rana</b>, a classic Colombian game: who can toss the metal ring into the frog's mouth?</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that tastes of cacao long after it's over.</p>",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
           "02": "A rider comes over a rise between banana plants, with the sun behind them",
@@ -765,11 +779,20 @@
           "11": "Handmade chocolate with almonds on a green leaf",
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
           "13": "Hands holding an opened yellow cacao pod with its white pulp",
-          "14": "A man in a cap smiles as he tastes a piece of cacao"
+          "14": "A man in a cap smiles as he tastes a piece of cacao",
+          "15": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon",
+          "16": "Two riders on a gravel track in front of a house with a tiled roof and green hedges",
+          "18": "A rider passes a gate with big colourful letters, other riders further ahead",
+          "20": "A woman crouches beneath a cacao tree, photographing the dark red pods on its trunk",
+          "22": "A bright orange ginger flower beside the path, people with bamboo sticks walking through the woods behind it",
+          "23": "A man tosses a metal ring at a game table with a brass frog, two bird pictures on the wall above",
+          "24": "A rider passes a simple house with a washing line, a green hillside behind it",
+          "25": "Two riders in the village, seen from the covered terrace of a café",
+          "26": "Two people sit on a wooden bench outside a red-brick house, chatting with a woman standing in front of them"
         }
       },
       "agua": {
-        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb along winding trails through lush vegetation, follow <b>rivers</b> and cross little <b>streams and bridges</b>. With a bit of luck, we'll spot birds and other inhabitants of the forest along the way.</p>",
+        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb alongside <b>rivers</b> and cross little <b>streams and bridges</b>.</p><p>For people from Pereira, this is <b>the local ride</b>, and mountain biking is in the air. Groups and whole families are out riding, and you can feel how much Colombians love it. With a bit of luck, the howler monkeys will show themselves. And by the wayside grow things you've never tasted before.</p>",
         "experience": "<p>Along the way, we stop whenever we come across an unusual fruit or someone offering <b>freshly squeezed juices</b>. Some of the names might be new to you, and so might the flavours.</p><p>For lunch, there's <b>fiambre</b>, a traditional mountain meal carefully wrapped in leaves. We enjoy it surrounded by greenery, in a nature reserve at the foot of Parque Nacional de los Nevados. Forest, water and the quiet life of the mountains all around us.</p>",
         "images": {
           "01": "Three riders on a mountain road beside a field of spring onions",
@@ -790,12 +813,24 @@
           "22": "A rider passes through a village, a large cactus in the foreground",
           "23": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
           "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way",
-          "25": "Hands holding fiambres wrapped in leaves on a white tray"
+          "25": "Hands holding fiambres wrapped in leaves on a white tray",
+          "27": "Local cyclists take a break beside the forest road as the group rides past",
+          "28": "A wooden board with a painted bird at the edge of a protected area, two riders heading into the forest behind it",
+          "29": "A rider passes a field of spring onions",
+          "30": "A rider passes a red and white shop with a blue star, others stopping outside",
+          "31": "Four riders on a gravel road between yellow bicycle signs, green mountains ahead",
+          "32": "Two riders, tiny against a wide green hillside with banana plants",
+          "34": "A street stall full of red and orange chontaduro palm fruit, peeled ones in cups above",
+          "35": "Bikes parked on the grass outside a green and white house with a tiled roof, dense forest behind",
+          "36": "A man lies in a green hammock between the trees, giving a thumbs up",
+          "39": "Four riders stop with their bikes in front of a waterfall in dense greenery",
+          "40": "A smiling man holds a cup of orange juice towards the camera beneath a blue awning",
+          "41": "A rider in an orange jersey stands with his bike on a bridge, a river flowing through the forest behind him"
         }
       },
       "volcan": {
-        "ride": "<p>From Salento (1,800 m), we drive up to <b>Alto de La Línea</b> at 3,330 metres. That's where a special ride through La Carbonera begins: a wide high-altitude valley home to Colombia's iconic <b>wax palms</b>. Some of these slender giants grow up to 60 metres tall. They stand scattered across the landscape, with mountains and volcanoes rising all around us.</p><p>After the open highlands and sweeping views comes a <b>long descent</b> back towards Salento. A day filled with mountain air and plenty of room to wonder.</p>",
-        "experience": "<p>Around lunchtime, we stop at a cosy countryside guesthouse. There's homemade food and time to rest. Afterwards, we take a short walk to a <b>waterfall</b> before spending a <b>relaxed afternoon in Salento</b>. Perhaps over a coffee, browsing the little shops or simply watching the colourful life unfolding in the streets.</p>",
+        "ride": "<p>From Salento (1,800 m), we drive up to <b>Alto de La Línea</b> at 3,330 metres. That's where the ride through La Carbonera begins, a wide high-altitude valley home to Colombia's <b>wax palms</b>. Some of these slender giants grow up to 60 metres tall.</p><p>After the sweeping views comes a <b>long descent</b> back towards Salento. Mountain air makes you hungry, and further down a table is already laid.</p>",
+        "experience": "<p>At a cosy countryside guesthouse, there's homemade food and time to rest. Afterwards, we take a short walk to a <b>waterfall</b> before spending a <b>relaxed afternoon in Salento</b>. Perhaps over a coffee, browsing the little shops or simply watching the colourful life unfolding in the streets. A day that starts at the very top and ends right in the middle of things.</p>",
         "images": {
           "01": "Wax palms on a green ridge in front of a steep mountainside",
           "02": "A blue Willys jeep by the track, with riders passing alongside",
@@ -811,12 +846,25 @@
           "12": "A cyclist rides through a big puddle on the mountain road",
           "13": "A blue Willys jeep by the track, with riders passing alongside",
           "14": "Two calves lie beside the gravel road as a mountain biker rides past",
-          "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her"
+          "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her",
+          "18": "Two riders high-five people on a blue Willys jeep beside the Alto de La Línea sign",
+          "19": "A rider heads towards a sign with a deer's head welcoming people to Tolima",
+          "21": "Two horsemen drive a cow along the forest road with their dogs as a rider passes",
+          "25": "Three riders on a pale track between bright green slopes, seen from above",
+          "26": "A shimmering green hummingbird hovers between red flowers",
+          "29": "View from a small shop full of sweets to three riders outside a white and green house",
+          "33": "People looking up at a waterfall that drops between rocks and dense greenery",
+          "34": "A rider on a gravel road passes an old wooden gate, wax palms and cloudy mountains beyond",
+          "35": "The group eats at a table with a red cloth in a wooden house full of plants and colourful carvings",
+          "36": "A rider on a gravel road high above the valley, wooded green slopes opposite",
+          "37": "Three riders roll along a damp track through dense green forest",
+          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies",
+          "39": "The group stands with their bikes by the pasture fence, a town in the haze of the valley below"
         }
       },
       "oro": {
-        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt throughout this region.</p>",
-        "experience": "<p>Along the way, we discover the history of the Quimbaya and their remarkable <b>goldsmithing traditions</b>. For them, gold was much more than a valuable material. It held deep cultural and spiritual meaning and was closely connected to their relationship with nature.</p><p>A ride that gently shifts your perspective: on the landscape, on what people have created from it, and on the stories that continue to live on.</p>",
+        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a landscape shaped and inhabited by people for centuries.</p><p>In between are villages where life happens outdoors: washing on a guadua balcony, a mural on the corner, a dog in the middle of the lane.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one part of it shines brighter than the rest.</p>",
+        "experience": "<p>It's the gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than wealth. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>And if it rains or we change plans, we have a lovely alternative: the <b>Museo del Oro</b>, the gold museum. There you see gold and pottery from that time up close.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
@@ -828,12 +876,21 @@
           "08": "A rider on the paved village street, people standing outside a house",
           "09": "A rider rests on the grass beside their bike",
           "10": "A cyclist in a white helmet rides up the road behind tall, dry grass",
-          "11": "A person stands in a dark brick room in front of a lit historical map of the region"
+          "11": "A person stands in a dark brick room in front of a lit historical map of the region",
+          "12": "A rider on the paved village street, people standing outside a house",
+          "13": "A cyclist rolls through the village while neighbours look on from the roadside",
+          "14": "A cyclist crosses a bridge with yellow railings, houses and dense greenery behind it",
+          "15": "A yellow and black bird hangs upside down from an orange fruit",
+          "16": "A cyclist on the country road, green hills stretching to the horizon beyond the pasture fence",
+          "17": "Two hands open the papery husk of a golden physalis on the bush",
+          "18": "Lit display cases in the museum with clay vessels, figures and small ornaments",
+          "19": "A cyclist in a Colombia jersey rides past a tree full of colourful Christmas baubles",
+          "20": "A cyclist rides past a guadua kiosk with handwritten signs for coffee and yoghurt"
         }
       },
       "guadua": {
-        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush. One more chance to be out together, enjoy the landscape and let the journey slowly come to an end.</p>",
-        "experience": "<p>At Balneario Sucre, a <b>clear, cool river</b> awaits. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
+        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through.</p><p>The <b>guatín</b> lives among the stalks too, a nimble relative of the guinea pig. It buries seeds to eat later, and new forest grows from the ones left behind.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
+        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax. On the way back, we stop at the village shop for something cold to drink.</p><p>In the evening, we all gather for the <b>farewell dinner</b>. One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -843,16 +900,28 @@
           "06": "Riders cross a bridge between tall bamboo",
           "07": "Tall guadua, the giant bamboo, against a blue sky",
           "08": "A foaming river between rocks and dense greenery, seen from above",
-          "09": "A man floats in the river with his arms spread wide"
+          "09": "A man floats in the river with his arms spread wide",
+          "10": "Men load guadua poles onto a truck while a cyclist comes along the forest track",
+          "11": "Two cyclists come out of the shade of a grassy track",
+          "12": "The group rides across a yellow bridge beside dense, towering guadua",
+          "13": "Close-up of a cyclist in a helmet, looking into the distance",
+          "14": "Shoes, backpacks and jerseys lie on the stones by the river",
+          "15": "A man spreads sunscreen on his face with his eyes closed, the guadua glowing behind him",
+          "16": "A cyclist drinks from her bottle while the group takes a break in the village beneath a wide tree",
+          "17": "The whole group stands with their bikes outside a colourful village shop",
+          "18": "A guatín, a grey-brown rodent with pink ears, sits alert in the undergrowth",
+          "19": "A cyclist with red arm sleeves leads the group onto a yellow bridge"
         }
       },
       "luminoso": {
-        "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer.</p>",
+        "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer. Because now is the time to listen.</p>",
         "experience": "<p>As dusk falls, the valley changes. First we hear the <b>frogs</b>, then the <b>crickets</b> join in. Little by little, the forest comes alive. Between the trees, the <b>luciérnagas</b> begin to glow – tiny fireflies setting their own points of light in the darkness.</p>",
         "images": {
+          "01": "A rider with a red rear light on a dark sunken lane, the front light falling on the track",
           "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
           "03": "A tall palm against the evening sky, the sun setting behind the trees",
-          "06": "A green iguana with a striped tail basks on a gravel road"
+          "06": "A green iguana with a striped tail basks on a gravel road",
+          "09": "A mountain bike leans against a guadua railing, a still, green-covered pond behind it"
         }
       }
     },
@@ -888,102 +957,99 @@
           "17": "A man in rubber boots walks across the drive, several bikes on the back of a car in the foreground",
           "18": "A covered terrace with rocking chairs, a long wooden table and a bowl of orange fruit, the garden beside it",
           "19": "A living room with a magenta sofa, grey armchairs and a grand piano, tall windows onto the garden all around",
-          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him"
+          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him",
+          "21": "A bright bedroom with a double bed under a high wooden ceiling, the door to the garden standing open",
+          "23": "The terrace in the evening, strings of lights above wooden rocking chairs",
+          "yoga-stretch": "A person sits and stretches to one side beside red flowers",
+          "yoga-three": "Three people sit on the grass in front of large banana leaves, breathing calmly",
+          "yoga-group": "A group sits in a circle on the lawn under tall trees",
+          "yoga-trees": "A small group on the lawn beneath wide treetops and blue sky",
+          "tasting-cherries": "Two hands full of ripe red coffee cherries",
+          "tasting-kitchen": "A woman pours water into a row of cups in the kitchen",
+          "tasting-pour": "A man pours coffee from a French press into a red patterned cup",
+          "tasting-bag": "A bag of Casa Tacay coffee beside roasted beans",
+          "painting-easel": "A house painted with coffee on an easel in the garden, a jar of coffee and brushes beside it",
+          "painting": "A hand paints a bird on paper with coffee",
+          "birds-red": "A bird with a bright red head among fern leaves",
+          "birds-rainbow": "A green and blue bird with a rust-red head on a curved twig",
+          "birds-hummingbird": "A green hummingbird drinks from long red blossoms",
+          "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit",
+          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front",
+          "birds-parakeets": "Four small green parakeets sit side by side on a curved branch"
         },
         "paragraphs": [
-          "Throughout the journey, Casa Tacay is our home away from home. A family-run house surrounded by green mountains and nature, with a coffee-growing tradition that goes back to 1932.",
-          "The people who live here open their doors to us and invite us to share a little of their everyday life. After our rides, we come together again, sit by the fire, exchange stories or simply enjoy the quiet with a good book. On our rest day, there's time to explore the finca and get to know its special atmosphere.",
-          "You'll have your own bed and bathroom, quiet corners to retreat to and spacious communal areas whenever you're in the mood for company. There are flowers and art, fresh fruit every morning and mountain views from all kinds of unexpected corners. And at the gate, there's usually a four-legged welcome committee waiting to greet us.",
-          "Casa Tacay is more than just a place to stay. It's part of the journey."
+          "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",
+          "The <b>family</b> who live here open their doors to us and let us share in their everyday life. After our rides we come together again, sit by the fire, swap stories or settle down quietly with a book.",
+          "You'll have your <b>own bed and bathroom</b>, quiet corners to <b>rest</b> and spacious communal areas for when you're in the mood for company. There are flowers and art, fresh fruit in the morning and views of the mountains. And at the gate, a four-legged welcome committee is usually waiting.",
+          "On our <b>rest day</b> you get to know the finca with all your senses. If you like, Alex takes you <b>birdwatching</b> at first light, and Ana María leads <b>yoga & breathwork</b> in the morning. After lunch she invites you to a <b>coffee tasting</b>, and in the afternoon you join Alex to paint <b>with coffee instead of paint</b>."
         ],
         "activitiesHeading": "Little experiences at the finca",
         "activities": {
           "yoga": {
             "title": "Yoga & breathwork",
-            "text": "Ease into the morning with yoga and breathwork, accompanied by the songs of the birds."
+            "text": "The first birds are singing and the air is still cool. Ana María guides you through slow movements and mindful breathing until you've fully arrived."
           },
           "tasting": {
             "title": "Coffee tasting",
-            "text": "From the plant to your cup: discover how coffee grows, how it's processed and what gives it its distinctive flavour."
+            "text": "After lunch, the scent of freshly ground coffee fills the air. With Ana María you smell, slurp and compare until you find the flavour that's yours."
           },
           "painting": {
             "title": "Coffee painting workshop",
-            "text": "A creative afternoon where coffee doesn't just go into your cup – it becomes the paint itself."
+            "text": "In the afternoon, coffee turns into paint. Alex shows you how a picture grows out of light and dark tones, with the aroma around you all the while."
           },
           "birds": {
             "title": "Birdwatching",
-            "text": "A peaceful walk around the finca, discovering Colombia's diverse birdlife."
+            "text": "Before the sun comes up, you walk quietly across the finca with Alex. First you hear the birds, then you see their colours."
           }
         }
       }
     }
   },
   "preise": {
-    "sectionLabel": "Dates & prices",
-    "heading": "Dates & prices",
+    "heading": "Price",
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides · 1 rest day",
       "price": "€3,890 per person",
       "group": "Small group, 5 to 8 guests",
       "highlights": [
         "Bike, guides and support vehicle",
-        "Double room with private bathroom",
+        "Double room with private bathroom (single room +€280)",
         "Breakfast and 11 more meals",
+        "Coffee and cacao tour, visit to an organic farm with home-grown cooking",
         "All local transfers, airport included"
       ]
     },
-    "dates": {
-      "heading": "Dates 2027",
-      "spring": "Spring",
-      "autumn": "Autumn",
-      "status": {
-        "available": "places available",
-        "few": "Few spots left",
-        "soldOut": "Sold out"
-      },
-      "request": "Request",
-      "requestLabel": "Request {range}",
-      "view": {
-        "list": "List",
-        "calendar": "Calendar"
-      },
-      "calendar": {
-        "previous": "Previous month",
-        "next": "Next month",
-        "hint": "Pick a date in the calendar."
-      },
-      "noteTitle": "Your request is non-binding.",
-      "noteText": "We’ll get back to you personally within 48 hours."
-    },
     "included": {
-      "heading": "What’s included",
+      "photoAlts": {
+        "bike": "A mountain bike leaning in front of a heap of green soursop fruit",
+        "home": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
+        "culture": "Two riders open a fruit with bright orange flesh together",
+        "vehicle": "A pickup loaded with mountain bikes on a forest track between tall trees, mountains behind",
+        "helmets": "Two bike helmets, a water bottle and a backpack lie ready on the grass"
+      },
       "groups": [
         {
-          "title": "Bike & support",
-          "imageAlt": "A mountain bike leaning in front of a heap of green soursop fruit",
+          "title": "Bike & team",
           "items": [
             "Mountain bike with helmet and handlebar bag",
-            "Guiding in German, English and Spanish, plus a local guide",
-            "Support vehicle on rides further afield, and help with breakdowns",
-            "Airport and all local transfers",
+            "We speak German, English and Spanish",
+            "Support vehicle and technical help along the way",
             "Drinks and snacks along the way"
           ]
         },
         {
           "title": "Your home",
-          "imageAlt": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
           "items": [
-            "8 nights in a double room with private bathroom",
-            "Daily breakfast, 5 lunches and 6 dinners",
+            "8 nights at Casa Tacay",
+            "Daily breakfast, 5 lunches and 6 dinners",
             "Vegan or gluten-free on request",
             "Laundry service and Wi-Fi"
           ]
         },
         {
           "title": "People & culture",
-          "imageAlt": "Two riders open a fruit with bright orange flesh together",
           "items": [
-            "Insights into local crafts and knowledge, from cacao to coffee",
+            "Insights into traditional crafts and knowledge passed down",
             "Local tastings along the way",
             "Welcome package and T-shirt"
           ]
@@ -993,8 +1059,8 @@
     "excluded": {
       "heading": "What’s not included",
       "items": [
-        "Flights to and from Pereira",
-        "Travel health insurance (you'll need it to join)",
+        "Flights to and from Pereira, usually around €800 to €1,100 from Europe",
+        "Travel health insurance (you'll need it to join), from around €10 to €20 a year depending on your country and age",
         "Any other meals and drinks, including alcoholic ones",
         "Personal expenses",
         "Individual travel planning before and after the journey"
@@ -1003,12 +1069,71 @@
     "addons": {
       "heading": "Add-ons, by arrangement",
       "items": [
-        "Yoga & breathwork (+€25 per person)",
-        "Birdwatching (+€25 per person)",
-        "Coffee tasting (+€30 per person)",
-        "Coffee painting workshop (+€30 per person)",
-        "Single room (+€280, subject to availability)"
+        "Yoga & breathwork +€25 per person",
+        "Birdwatching +€25 per person",
+        "Coffee tasting +€30 per person",
+        "Coffee painting workshop +€30 per person"
       ]
+    }
+  },
+  "termine": {
+    "heading": "Dates 2027",
+    "view": {
+      "list": "List",
+      "calendar": "Calendar"
+    },
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "special": "Holiday or celebration"
+    },
+    "status": {
+      "few": "Few spots left",
+      "soldOut": "Sold out"
+    },
+    "flexible": "I'm flexible",
+    "continue": "Continue to the form",
+    "climate": {
+      "title": "It's spring here all year round",
+      "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
+    },
+    "phases": {
+      "before": "Before",
+      "during": "During the trip",
+      "after": "After"
+    },
+    "hints": {
+      "2027-04-22": {
+        "after": "1 May is a public holiday in Colombia and in many European countries. If you stay longer, you'll be there for Colombian Mother's Day on 9 May."
+      },
+      "2027-05-06": {
+        "before": "1 May is a public holiday in Colombia and in many European countries.",
+        "during": "Ascension Day (6 May) is a holiday in many European countries and saves you a day of leave. On 9 May all of Colombia celebrates Mother's Day, and 10 May is a public holiday there.",
+        "after": "Stay for the Whitsun weekend and fly back on Sunday. Whit Monday (17 May) is a holiday in many European countries."
+      },
+      "2027-05-20": {
+        "before": "Whit Monday (17 May) is a holiday in many European countries. A good day to travel out early.",
+        "after": "31 May is a public holiday in Colombia: a long weekend, if you'd like to stay on."
+      },
+      "2027-06-03": {
+        "before": "31 May is a public holiday in Colombia: a long weekend, if you come early.",
+        "during": "7 June is a public holiday in Colombia."
+      },
+      "2027-10-28": {
+        "before": "18 October is a public holiday in Colombia.",
+        "during": "On 31 October, children go through the streets in costume, and 1 November is a public holiday. On the hillsides, it's time for the main coffee harvest.",
+        "after": "15 November is a public holiday in Colombia: a long weekend, if you'd like to stay on."
+      },
+      "2027-11-11": {
+        "before": "1 November is a public holiday in Colombia and in many European countries.",
+        "during": "15 November is a public holiday in Colombia. On the hillsides, it's time for the main coffee harvest.",
+        "after": "28 November is the first Sunday of Advent. You'll be home by then, or you stay a little longer."
+      },
+      "2027-11-25": {
+        "before": "15 November is a public holiday in Colombia.",
+        "during": "28 November is the first Sunday of Advent, this time in the mountains.",
+        "after": "On 7 and 8 December, Colombia celebrates Día de las Velitas, when candles and lanterns light up the streets. The town of Quimbaya in Quindío is especially known for it."
+      }
     }
   },
   "tripFaq": {
@@ -1021,6 +1146,13 @@
             "question": "Is this trip for me?",
             "paragraphs": [
               "If you're a confident rider and enjoy spending a few hours in the saddle, yes. Gravel roads, forest tracks and unpaved paths are all part of it. You don't need to be a pro. We ride at a relaxed pace and take time for the landscape and the people we meet along the way."
+            ]
+          },
+          {
+            "question": "How do I adjust to the altitude, the climate and the jet lag?",
+            "paragraphs": [
+              "We give you time to arrive. Between Europe and Colombia, the time difference is usually 6 to 7 hours, and the altitude and climate are new for your body too. That's why the trip begins with a flat, easy ride. We only go above 3,000 metres once you've had a few days in the mountains.",
+              "Every body reacts differently. That's a fixed part of how we plan and how we work along the way: we look out for each other, adjust the pace and take breaks whenever you need them."
             ]
           },
           {
@@ -1043,13 +1175,13 @@
           {
             "question": "What's it like to travel in the region?",
             "paragraphs": [
-              "The region around Pereira is a varied destination, and one we know well. We travel on carefully chosen routes and work with local families, partners and guides we've built personal relationships with. So you're never left to manage on your own."
+              "The region around Pereira is a varied destination, and it's our home. We know our way around like the back of our hand. We travel on carefully chosen routes and work with local families, partners and guides we've built personal relationships with. So you're never left to manage on your own."
             ]
           },
           {
             "question": "What if something doesn't go to plan?",
             "paragraphs": [
-              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if the weather turns or something comes up, we have other good ideas for the day."
+              "We're prepared for different situations. On the ground, we can call on a network of local partners who support us when needed. And if something comes up, we have other good ideas for the day."
             ]
           },
           {
@@ -1070,9 +1202,16 @@
             ]
           },
           {
+            "question": "What if it rains?",
+            "paragraphs": [
+              "A short shower is part of life in the mountains. We put on our rain jackets and ride on. If it rains harder, we change the day's plan together.",
+              "We have other routes ready for that. Or we leave the bikes behind and visit the Museo del Oro, the gold museum, with gold and pottery of the Quimbaya."
+            ]
+          },
+          {
             "question": "How much is the flight?",
             "paragraphs": [
-              "For a return flight from Germany to Pereira, you can expect to pay around €800 to €900, depending on the season and where you fly from. The flight isn't included in the trip price. We'll pick you up from the airport in Pereira."
+              "For a return flight from Europe to Pereira, you can usually expect to pay around €800 to €1,100, depending on the season and where you fly from. The flight isn't included in the trip price. We'll pick you up from the airport in Pereira."
             ]
           },
           {
@@ -1681,9 +1820,6 @@
         "level": "Not sure? Just leave it open – we'll figure it out together.",
         "diet": "We'll talk about allergies and intolerances in person before the trip."
       },
-      "months": {
-        "flexible": "I'm flexible"
-      },
       "travelers": {
         "1": "I'm travelling solo"
       },
@@ -1724,15 +1860,11 @@
         "submitting": "Sending …"
       },
       "legal": {
-        "response": "I'll get back to you personally within 48 hours.",
+        "response": "Your request is non-binding. I'll get back to you personally within 48 hours.",
         "text": "I only use your details to reply to you and plan your trip.",
         "privacy": "Privacy policy"
       },
-      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>.",
-      "climateTip": {
-        "title": "It's spring here all year round",
-        "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
-      }
+      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>."
     },
     "success": {
       "eyebrow": "Request received",

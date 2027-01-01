@@ -17,6 +17,7 @@ import { RequestTripCta } from '@/components/RequestTripCta';
 const navItems = [
   // Home page section; the object form keeps the locale prefix and adds the hash
   { id: 'senderos', href: { pathname: '/', hash: 'senderos' }, labelKey: 'nav.senderos' },
+  { id: 'unterkunft', href: { pathname: '/', hash: 'unterkunft' }, labelKey: 'nav.unterkunft' },
   { id: 'preise', href: { pathname: '/', hash: 'preise' }, labelKey: 'nav.preise' },
   { id: 'anfragen', href: '/anfragen', labelKey: 'nav.buchen' },
 ] as const;
@@ -41,7 +42,7 @@ export function Header({ overlay = false }: HeaderProps) {
   }, []);
 
   // While the mobile menu is open: lock page scroll, close on Escape or
-  // when the viewport grows past the mobile breakpoint.
+  // when the viewport grows past the burger menu (lg).
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -49,7 +50,7 @@ export function Header({ overlay = false }: HeaderProps) {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false);
     };
-    const desktop = window.matchMedia('(min-width: 768px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const handleResize = () => {
       if (desktop.matches) setMenuOpen(false);
     };
@@ -106,7 +107,7 @@ export function Header({ overlay = false }: HeaderProps) {
 
             <div className="flex flex-none items-center gap-3 max-[374px]:gap-2 md:gap-5 lg:gap-8">
               {/* Nav */}
-              <nav className="hidden md:flex items-center gap-4 lg:gap-6" aria-label={t('ariaLabel')}>
+              <nav className="hidden lg:flex items-center gap-6" aria-label={t('ariaLabel')}>
                 {navItems.filter((item) => item.id !== 'anfragen').map((item) => (
                   <Link
                     key={item.id}
@@ -122,7 +123,7 @@ export function Header({ overlay = false }: HeaderProps) {
               <RequestTripCta label={t('nav.buchen')} source="header" size="nav" />
 
               {/* Language Switcher */}
-              <div className="hidden md:block">
+              <div className="hidden lg:block">
                 <LanguageSwitcher />
               </div>
 
@@ -130,7 +131,7 @@ export function Header({ overlay = false }: HeaderProps) {
               <button
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="md:hidden flex items-center justify-center rounded-lg border border-foreground p-1.5 text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 cursor-pointer"
+                className="lg:hidden flex items-center justify-center rounded-lg border border-foreground p-1.5 text-foreground transition-colors hover:bg-foreground hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 cursor-pointer"
                 aria-label={t('mobileMenu.toggle')}
                 aria-expanded={menuOpen}
                 aria-controls="mobile-menu"
@@ -150,7 +151,7 @@ export function Header({ overlay = false }: HeaderProps) {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-(--header-height) pb-10 sm:px-10 md:hidden"
+          className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pt-(--header-height) pb-10 sm:px-10 lg:hidden"
         >
           <nav className="flex flex-col gap-6 pt-8" aria-label={t('mobileMenu.ariaLabel')}>
             {navItems.map((item) => (

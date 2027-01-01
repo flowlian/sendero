@@ -4,6 +4,8 @@ import es from '@/messages/es.json';
 import { accommodations } from '@/lib/data/accommodations';
 import {
   senderos,
+  blockSenderos,
+  cardSenderos,
   cardHref,
   trailPathSrc,
   CASA_TACAY_REST_DAY_ANCHOR,
@@ -30,6 +32,12 @@ describe('sendero data', () => {
     ]);
   });
 
+  it('leaves Café and Luminoso off the page, as card and as block', () => {
+    const shown = ['tigre', 'cacao', 'agua', 'volcan', 'oro', 'guadua'];
+    expect(cardSenderos.map((s) => s.key)).toEqual(shown);
+    expect(blockSenderos.map((s) => s.key)).toEqual(shown);
+  });
+
   it('never repeats a card photo in the carousel below it', () => {
     for (const s of senderos) {
       expect(s.images.map((i) => i.src)).not.toContain(s.cardImage);
@@ -37,9 +45,9 @@ describe('sendero data', () => {
   });
 
   it('uses the right card photos for Tigre, Oro and Luminoso', () => {
-    expect(senderos.find((s) => s.key === 'tigre')?.cardImage).toBe('/images/senderos/tigre/02.webp');
+    expect(senderos.find((s) => s.key === 'tigre')?.cardImage).toBe('/images/senderos/tigre/35.webp');
     expect(senderos.find((s) => s.key === 'oro')?.cardImage).toBe('/tours/sendero_luminoso.webp');
-    expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/01.webp');
+    expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/08.webp');
   });
 
   it('gives every sendero a colour of its own', () => {
@@ -117,6 +125,13 @@ describe('sendero data', () => {
     }
   });
 
+  it.each(Object.entries(locales))('keeps Ride and Erlebnis about the same length in %s', (_, messages) => {
+    for (const block of Object.values((messages as typeof en).senderos.blocks)) {
+      const [ride, experience] = [block.ride, block.experience].map((text) => text.replace(/<[^>]+>/g, '').length);
+      expect(Math.min(ride, experience) / Math.max(ride, experience)).toBeGreaterThan(0.8);
+    }
+  });
+
   it.each(Object.entries(locales))('names no house in the ride copy in %s: groups stay in one of two', (_, messages) => {
     expect(JSON.stringify((messages as typeof en).senderos.blocks)).not.toMatch(/Casa Tacay|Hacienda Caporal/);
   });
@@ -134,8 +149,8 @@ describe('sendero data', () => {
     }
   });
 
-  it('shows eight photos per sendero, seven for Guadua and three for Luminoso', () => {
-    const own: Record<string, number> = { guadua: 7, luminoso: 3 };
+  it('shows eight photos per sendero, unless it has its own number', () => {
+    const own: Record<string, number> = { tigre: 16, cacao: 17, agua: 18, volcan: 16, oro: 11, guadua: 12, luminoso: 4 };
     for (const s of senderos.filter((x) => x.hasBlock)) {
       const count = own[s.key] ?? 8;
       expect(s.images).toHaveLength(count);
@@ -156,12 +171,14 @@ describe('sendero data', () => {
 
   it('has every Casa Tacay photo on disk, with alt texts in every language', () => {
     const casa = accommodations.find((a) => a.key === 'casaTacay')!;
-    for (const src of [...casa.photos.map((p) => p.src), ...casa.activities.map((a) => a.photo!)]) {
+    for (const src of [...casa.photos.map((p) => p.src), ...casa.activities.flatMap((a) => a.photos.map((p) => p.src))]) {
       expect(fs.existsSync(path.join(process.cwd(), 'public', src))).toBe(true);
     }
     for (const messages of Object.values(locales)) {
       const alts = (messages as typeof en).accommodation.houses.casaTacay.photoAlts as Record<string, string>;
-      for (const { altKey } of casa.photos) if (altKey) expect(alts[altKey]).toBeTruthy();
+      for (const { altKey } of [...casa.photos, ...casa.activities.flatMap((a) => a.photos)]) {
+        if (altKey) expect(alts[altKey]).toBeTruthy();
+      }
     }
   });
 
@@ -182,18 +199,19 @@ describe('Hacienda Caporal', () => {
 });
 
 describe('Casa Tacay copy', () => {
-  it.each(Object.entries(locales))('is complete in %s and names no hosts', (_, messages) => {
+  it.each(Object.entries(locales))('is complete in %s and names who leads the activities', (_, messages) => {
     const c = (messages as typeof en).accommodation.houses.casaTacay;
     for (const key of ['yoga', 'tasting', 'painting', 'birds'] as const) {
       expect(c.activities[key].title).toBeTruthy();
-      // One sentence each
-      expect(c.activities[key].text).toMatch(/^[^.!?]+[.!?]$/);
+      // Two sentences each, with the person who leads it
+      expect(c.activities[key].text).toMatch(/^([^.!?]+[.!?]\s?){2}$/);
+      expect(c.activities[key].text).toMatch(key === 'yoga' || key === 'tasting' ? /Ana María/ : /Alex/);
     }
     expect(c.paragraphs).toHaveLength(4);
     expect(c.activitiesHeading).toBeTruthy();
     expect(c.photoAlt).toBeTruthy();
     const text = JSON.stringify(c);
-    expect(text).not.toMatch(/Pierre|Ana\b|Patricio/);
+    expect(text).not.toMatch(/Pierre|Patricio/);
     expect(text).not.toMatch(/—| - /);
   });
 });
