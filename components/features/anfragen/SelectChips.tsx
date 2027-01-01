@@ -74,7 +74,7 @@ export function SelectChips<T extends string>({
             onClick={() => handleClick(option)}
             className={`min-h-[46px] min-w-[56px] rounded-full border px-5 text-base transition-[color,background-color,border-color,scale] duration-fast ease-out-strong motion-safe:enabled:active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-60 ${focusRing} ${
               isOn
-                ? 'border-primary-500 bg-primary-500 text-white'
+                ? 'border-primary-500 bg-primary-500 text-accent-400'
                 : 'border-gray-400 bg-white text-foreground hover:border-foreground'
             }`}
           >

@@ -53,7 +53,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     // Variant classes using semantic color tokens
     const variantClasses = {
       primary:
-        'bg-primary-500 text-foreground hover:bg-primary-600 active:bg-primary-700 focus-visible:ring-primary-500 shadow-md',
+        'bg-primary-500 text-accent-400 hover:bg-lava active:bg-primary-700 focus-visible:ring-primary-500 shadow-md',
       secondary:
         'bg-accent-500 text-foreground hover:bg-accent-600 active:bg-accent-700 focus-visible:ring-accent-500',
       outline:
@@ -71,7 +71,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       'hero-cta':
         'bg-primary-500 text-accent-400 hover:bg-lava active:bg-primary-700 focus-visible:ring-primary-500 h-[42px] min-w-[140px] px-6 py-3 gap-2 uppercase font-medium text-caption leading-tight tracking-[0.06em] font-sans',
       'hero-cta-secondary':
-        'bg-background/30 text-white hover:bg-background/40 active:bg-background/50 focus-visible:ring-white h-[42px] min-w-[140px] px-6 py-3 gap-2 uppercase font-medium text-caption leading-tight tracking-[0.06em] font-sans',
+        'bg-background/30 text-accent-400 hover:bg-background/40 active:bg-background/50 focus-visible:ring-white h-[42px] min-w-[140px] px-6 py-3 gap-2 uppercase font-medium text-caption leading-tight tracking-[0.06em] font-sans',
     };
 
     // Size classes

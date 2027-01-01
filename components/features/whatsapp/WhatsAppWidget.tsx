@@ -156,7 +156,7 @@ export function WhatsAppWidget() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={startChat}
-          className={`${ctaBase} mt-5 bg-primary-500 text-accent-400 hover:bg-river-forest`}
+          className={`${ctaBase} mt-5 bg-primary-500 text-accent-400 hover:bg-lava`}
         >
           {t('card.cta')}
         </a>
@@ -169,7 +169,7 @@ export function WhatsAppWidget() {
         aria-expanded={open}
         aria-controls={cardId}
         aria-label={t('button.ariaLabel')}
-        className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-primary-500 text-accent-400 shadow-lg transition-[background-color,scale] duration-fast ease-out-strong hover:bg-river-forest motion-safe:active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+        className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-full bg-primary-500 text-accent-400 shadow-lg transition-[background-color,scale] duration-fast ease-out-strong hover:bg-lava motion-safe:active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
       >
         {open ? <X className="h-6 w-6" aria-hidden="true" /> : <FaWhatsapp className="h-6 w-6 md:h-7 md:w-7" aria-hidden="true" />}
       </button>

@@ -42,8 +42,8 @@ describe('Footer', () => {
 
     const logo = screen.getByRole('img', { name: 'sendero bike trails' });
     expect(logo.closest('a')).toHaveAttribute('href', '/');
-    expect(logo).toHaveClass('text-white', 'group-hover:text-foreground');
-    expect(logo.querySelector('circle')).toHaveClass('fill-river-forest', 'group-hover:fill-white', 'group-active:fill-white');
+    expect(logo).toHaveClass('text-accent-400', 'group-hover:text-river-forest');
+    expect(logo.querySelector('circle')).toHaveClass('fill-river-forest', 'group-hover:fill-accent-400', 'group-active:fill-accent-400');
   });
 
   it('renders as a responsive 3-column grid', () => {
