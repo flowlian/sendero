@@ -282,17 +282,17 @@ export const senderos: Sendero[] = [
     images: [
       // The card photo again, on purpose: the best opener until there is another (Julian)
       photo('guadua', '10', { focus: '60%', focusX: '67%' }),
-      photo('guadua', '03'),
+      photo('guadua', '11', { focus: '22%', focusX: '47%' }),
       photo('guadua', '12', { focus: 'bottom', focusX: '90%' }),
       photo('guadua', '18', { focus: '65%', focusX: '25%' }),
       photo('guadua', '06'),
+      photo('guadua', '15', { focus: '10%', focusX: '45%' }),
       photo('guadua', '08'),
       photo('guadua', '14', { focus: '80%', focusX: '60%' }),
       photo('guadua', '09', { focusX: '25%' }),
-      photo('guadua', '15', { focus: '10%', focusX: '45%' }),
+      photo('guadua', '02', { focus: 'bottom', focusX: '70%' }),
       photo('guadua', '05', { focusX: '85%' }),
       photo('guadua', '16', { focus: 'bottom', focusX: '20%' }),
-      photo('guadua', '11', { focus: '22%', focusX: '47%' }),
     ],
     // The GPX goes on to the north and back to the house
     finishKm: 7.1,
