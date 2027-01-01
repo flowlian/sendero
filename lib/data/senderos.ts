@@ -173,29 +173,24 @@ export const senderos: Sendero[] = [
       // The ride up, as Julian ordered it
       photo('agua', '23', { focus: 'bottom' }),
       photo('agua', '21', { focus: '45%', focusX: '70%' }),
-      // Cropped on purpose: keep the people on the balcony out of the picture
-      photo('agua', '24', { focusX: '35%' }),
-      // The card photo, uncropped
-      photo('agua', '38', { focus: '90%', focusX: '55%' }),
+      photo('agua', '30', { focus: '55%', focusX: '30%' }),
       photo('agua', '04', { focus: '30%', focusX: '60%' }),
       photo('agua', '19', { focus: '70%', focusX: '65%' }),
       photo('agua', '27', { focus: '75%', focusX: '25%' }),
       photo('agua', '26', { focus: '85%', focusX: '47%' }),
-      // Protected forest, fields and the village shop
+      // Waterfall, protected forest and fields
       photo('agua', '28', { focus: '45%', focusX: '14%' }),
       photo('agua', '29', { focus: 'top', focusX: '25%' }),
-      photo('agua', '30', { focus: '55%', focusX: '30%' }),
       photo('agua', '31', { focus: '75%', focusX: '5%' }),
       photo('agua', '32', { focus: '80%', focusX: '62%' }),
       // Fruit on the street
       photo('agua', '33', { focus: '28%', focusX: '50%' }),
       photo('agua', '34', { focus: '80%', focusX: '60%' }),
-      // Fiambre, a hammock and the way back
+      // Fiambre and a hammock
       photo('agua', '35', { focus: '70%', focusX: '30%' }),
       photo('agua', '25', { focus: '90%', focusX: '60%' }),
       photo('agua', '20', { focus: '70%', focusX: '30%' }),
       photo('agua', '36', { focus: '80%', focusX: '65%' }),
-      photo('agua', '37', { focus: '80%', focusX: '10%' }),
     ],
     hasBlock: true,
   },
