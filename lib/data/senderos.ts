@@ -280,6 +280,8 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
     difficulty: 'easy',
     images: [
+      // The card photo again, on purpose: the best opener until there is another (Julian)
+      photo('guadua', '10', { focus: '60%', focusX: '67%' }),
       photo('guadua', '03'),
       photo('guadua', '07', { focus: 'top' }),
       photo('guadua', '06'),
