@@ -889,7 +889,25 @@
           "17": "Un hombre con botas de caucho camina por la entrada, en primer plano varias bicicletas en la parte trasera de un carro",
           "18": "Una terraza cubierta con mecedoras, una mesa larga de madera y un plato con frutas naranjas, al lado el jardín",
           "19": "Una sala con sofá magenta, sillones grises y un piano de cola, rodeada de ventanales al jardín",
-          "20": "Un hombre de sombrero blanco y camiseta coral mira el valle entre los cafetos, a su lado una persona con el celular"
+          "20": "Un hombre de sombrero blanco y camiseta coral mira el valle entre los cafetos, a su lado una persona con el celular",
+          "21": "Una habitación luminosa con cama doble bajo un techo alto de madera y la puerta abierta al jardín",
+          "22": "Un camino de piedra lleva de noche a la casa iluminada, con la luna entre las nubes",
+          "23": "La terraza de noche, con guirnaldas de luces sobre mecedoras de madera",
+          "24": "El fuego arde en un gran cuenco en el jardín y detrás brilla la terraza bajo la luna",
+          "yoga-stretch": "Una persona sentada se estira hacia un lado junto a flores rojas",
+          "yoga-three": "Tres personas sentadas en el pasto respiran con calma frente a grandes hojas de plátano",
+          "yoga-group": "Un grupo sentado en círculo sobre el pasto bajo árboles altos",
+          "yoga-trees": "Un grupo pequeño en el pasto bajo copas anchas y cielo azul",
+          "tasting-cherries": "Dos manos llenas de cerezas de café rojas y maduras",
+          "tasting-kitchen": "Una mujer sirve agua en una fila de tazas en la cocina",
+          "tasting-pour": "Un hombre sirve café de una prensa francesa en una taza de dibujos rojos",
+          "tasting-bag": "Una bolsa de café de Casa Tacay junto a granos tostados",
+          "painting-easel": "Una casa pintada con café en un caballete en el jardín, junto a un frasco de café y pinceles",
+          "painting": "Una mano pinta un pájaro con café sobre papel",
+          "birds-red": "Un pájaro de cabeza roja intensa entre hojas de helecho",
+          "birds-rainbow": "Un pájaro verde y azul de cabeza rojiza en una rama curva",
+          "birds-hummingbird": "Un colibrí verde bebe de largas flores rojas",
+          "birds-yellow": "Un pájaro amarillo y negro cuelga cabeza abajo de una fruta naranja"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida: una <b>casa familiar</b> en plena naturaleza, rodeada de montañas verdes y cafetales. La <b>tradición cafetera</b> viene aquí desde 1932.",
@@ -937,7 +955,8 @@
       "photoAlts": {
         "bike": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
         "home": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
-        "culture": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa"
+        "culture": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa",
+        "vehicle": "Bajan bicicletas de montaña de una camioneta, con palmas al fondo"
       },
       "groups": [
         {

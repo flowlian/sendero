@@ -168,12 +168,14 @@ describe('sendero data', () => {
 
   it('has every Casa Tacay photo on disk, with alt texts in every language', () => {
     const casa = accommodations.find((a) => a.key === 'casaTacay')!;
-    for (const src of [...casa.photos.map((p) => p.src), ...casa.activities.map((a) => a.photo!)]) {
+    for (const src of [...casa.photos.map((p) => p.src), ...casa.activities.flatMap((a) => a.photos.map((p) => p.src))]) {
       expect(fs.existsSync(path.join(process.cwd(), 'public', src))).toBe(true);
     }
     for (const messages of Object.values(locales)) {
       const alts = (messages as typeof en).accommodation.houses.casaTacay.photoAlts as Record<string, string>;
-      for (const { altKey } of casa.photos) if (altKey) expect(alts[altKey]).toBeTruthy();
+      for (const { altKey } of [...casa.photos, ...casa.activities.flatMap((a) => a.photos)]) {
+        if (altKey) expect(alts[altKey]).toBeTruthy();
+      }
     }
   });
 

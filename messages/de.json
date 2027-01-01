@@ -889,7 +889,25 @@
           "17": "Ein Mann in Gummistiefeln geht über die Einfahrt, vorn hängen mehrere Fahrräder am Heck eines Autos",
           "18": "Eine überdachte Terrasse mit Schaukelstühlen, einem langen Holztisch und einer Schale mit orangen Früchten, daneben der Garten",
           "19": "Ein Wohnzimmer mit magentafarbenem Sofa, grauen Sesseln und einem Flügel, rundum hohe Fenster zum Garten",
-          "20": "Ein Mann mit weißem Hut und korallenrotem Shirt steht zwischen Kaffeesträuchern und schaut ins Tal, neben ihm eine Person mit Handy"
+          "20": "Ein Mann mit weißem Hut und korallenrotem Shirt steht zwischen Kaffeesträuchern und schaut ins Tal, neben ihm eine Person mit Handy",
+          "21": "Ein helles Schlafzimmer mit Doppelbett unter einer hohen Holzdecke, die Tür zum Garten steht offen",
+          "22": "Ein Steinweg führt nachts zum beleuchteten Haus, der Mond steht zwischen den Wolken",
+          "23": "Die Terrasse am Abend, Lichterketten über Schaukelstühlen aus Holz",
+          "24": "Ein Feuer brennt in einer großen Schale im Garten, dahinter leuchtet die Terrasse unter dem Mond",
+          "yoga-stretch": "Eine Person dehnt sich im Sitzen zur Seite, neben ihr rote Blüten",
+          "yoga-three": "Drei Menschen sitzen im Gras vor großen Bananenblättern und atmen ruhig",
+          "yoga-group": "Eine Gruppe sitzt im Kreis auf dem Rasen unter hohen Bäumen",
+          "yoga-trees": "Eine kleine Gruppe auf dem Rasen, über ihr breite Baumkronen und blauer Himmel",
+          "tasting-cherries": "Zwei Hände voll reifer roter Kaffeekirschen",
+          "tasting-kitchen": "Eine Frau gießt in der Küche Wasser in eine Reihe von Tassen",
+          "tasting-pour": "Ein Mann gießt Kaffee aus einer Stempelkanne in eine rot gemusterte Tasse",
+          "tasting-bag": "Eine Packung Kaffee der Casa Tacay neben gerösteten Bohnen",
+          "painting-easel": "Ein mit Kaffee gemaltes Haus auf einer Staffelei im Garten, daneben ein Glas Kaffee und Pinsel",
+          "painting": "Eine Hand malt mit Kaffee einen Vogel auf Papier",
+          "birds-red": "Ein Vogel mit leuchtend rotem Kopf zwischen Farnblättern",
+          "birds-rainbow": "Ein grün-blauer Vogel mit rostrotem Kopf auf einem gebogenen Zweig",
+          "birds-hummingbird": "Ein grüner Kolibri trinkt an langen roten Blüten",
+          "birds-yellow": "Ein gelb-schwarzer Vogel hängt kopfüber an einer orangen Frucht"
         },
         "paragraphs": [
           "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause: ein <b>Familienhaus</b> mitten in der Natur, umgeben von grünen Bergen und Kaffeesträuchern. Die <b>Kaffeetradition</b> reicht hier bis ins Jahr 1932 zurück.",
@@ -937,7 +955,8 @@
       "photoAlts": {
         "bike": "Ein Mountainbike lehnt vor einem Berg grüner Guanábana-Früchte",
         "home": "Ein Gast mit Helm in der Hand kommt lächelnd über den Steinweg vor der begrünten Casa Tacay",
-        "culture": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch"
+        "culture": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch",
+        "vehicle": "Mountainbikes werden von einem Pick-up geladen, Palmen im Hintergrund"
       },
       "groups": [
         {
