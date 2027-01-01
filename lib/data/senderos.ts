@@ -189,6 +189,8 @@ export const senderos: Sendero[] = [
       photo('agua', '20', { focus: '70%', focusX: '30%' }),
       photo('agua', '36', { focus: '80%', focusX: '65%' }),
       photo('agua', '35', { focus: '70%', focusX: '30%' }),
+      // Ends by the river
+      photo('agua', '41', { focus: '40%', focusX: '58%' }),
     ],
     hasBlock: true,
   },
