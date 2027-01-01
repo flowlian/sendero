@@ -35,7 +35,7 @@ const GROUP_PHOTOS: GroupPhoto[][] = [
   [
     { src: '/images/preise/fahrrad.webp', alt: 'preise.included.photoAlts.bike', focus: '42%' },
     { src: '/images/preise/helme.webp', alt: 'preise.included.photoAlts.helmets' },
-    { src: '/images/preise/begleitfahrzeug.webp', alt: 'preise.included.photoAlts.vehicle', focusX: '35%' },
+    { src: '/images/preise/begleitfahrzeug-wald.webp', alt: 'preise.included.photoAlts.vehicle', focusX: '95%' },
     sendero('agua', '07', '30%'),
   ],
   [

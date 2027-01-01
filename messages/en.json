@@ -845,21 +845,17 @@
           "13": "A blue Willys jeep by the track, with riders passing alongside",
           "14": "Two calves lie beside the gravel road as a mountain biker rides past",
           "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her",
-          "16": "The group in the morning outside a house with blue doors and windows, a glass case full of buñuelos in front",
-          "17": "A pickup loaded with bikes on a forest track between tall trees, mountains behind",
           "18": "Two riders high-five people on a blue Willys jeep beside the Alto de La Línea sign",
           "19": "A rider heads towards a sign with a deer's head welcoming people to Tolima",
           "20": "Someone sits on the grass beside two bikes, wide green mountain ranges behind",
           "21": "Two horsemen drive a cow along the forest road with their dogs as a rider passes",
-          "22": "A laughing rider at the roadside as a cow, a horse and a shepherd dog go by behind her",
-          "23": "A pale track winds across a green slope full of wax palms",
           "24": "A rider on a bend in the hillside, tall wax palms rising above",
           "25": "Three riders on a pale track between bright green slopes, seen from above",
           "26": "A shimmering green hummingbird hovers between red flowers",
-          "27": "A yellow and green bird with a blue head eats from a dish on a wooden fence",
-          "28": "A man stands laughing in the water beneath a tall waterfall",
           "29": "View from a small shop full of sweets to three riders outside a white and green house",
-          "30": "A colourful fruit stall with bananas and mangoes on a street corner in Salento"
+          "31": "A rider on a gravel road high above the valley, wooded green slopes opposite",
+          "32": "The group rests on a wooden bench outside a house full of flowers",
+          "33": "People looking up at a waterfall that drops between rocks and dense greenery"
         }
       },
       "oro": {
@@ -1002,7 +998,7 @@
         "bike": "A mountain bike leaning in front of a heap of green soursop fruit",
         "home": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
         "culture": "Two riders open a fruit with bright orange flesh together",
-        "vehicle": "Mountain bikes are unloaded from a pickup truck, palm trees behind",
+        "vehicle": "A pickup loaded with mountain bikes on a forest track between tall trees, mountains behind",
         "helmets": "Two bike helmets, a water bottle and a backpack lie ready on the grass"
       },
       "groups": [

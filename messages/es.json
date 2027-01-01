@@ -845,21 +845,17 @@
           "13": "Un jeep Willys azul junto al camino, al lado pasan ciclistas",
           "14": "Dos terneros echados al borde de la carretera destapada, junto a una persona en bicicleta de montaña",
           "15": "Una ciclista sonriente en un camino destapado, con laderas verdes y montañas detrás",
-          "16": "El grupo en la mañana frente a una casa de puertas y ventanas azules, adelante una vitrina llena de buñuelos",
-          "17": "Una camioneta cargada de bicicletas en un camino entre árboles altos, detrás las montañas",
           "18": "Dos ciclistas chocan la mano con gente en un jeep Willys azul junto al letrero del Alto de La Línea",
           "19": "Un ciclista avanza hacia un letrero con cabeza de venado que da la bienvenida al Tolima",
           "20": "Una persona sentada en el pasto junto a dos bicicletas, detrás amplias montañas verdes",
           "21": "Dos jinetes llevan una vaca por el camino del bosque con sus perros mientras pasa un ciclista",
-          "22": "Una ciclista ríe al borde del camino mientras detrás pasan una vaca, un caballo y un pastor alemán",
-          "23": "Un camino claro serpentea por una ladera verde llena de palmas de cera",
           "24": "Una persona en bicicleta en una curva de la ladera, arriba se alzan altas palmas de cera",
           "25": "Tres ciclistas en un camino claro entre laderas muy verdes, vistos desde arriba",
           "26": "Un colibrí verde brillante suspendido entre flores rojas",
-          "27": "Un ave verde y amarilla de cabeza azul come de un recipiente sobre una cerca de madera",
-          "28": "Un hombre ríe dentro del agua bajo una cascada alta",
           "29": "Vista desde una tiendita llena de dulces hacia tres ciclistas frente a una casa blanca y verde",
-          "30": "Un puesto de frutas colorido con bananos y mangos en una esquina de Salento"
+          "31": "Un ciclista en un camino destapado muy por encima del valle, al frente laderas verdes con bosque",
+          "32": "El grupo descansa en una banca de madera frente a una casa llena de flores",
+          "33": "Varias personas miran una cascada que cae entre rocas y vegetación espesa"
         }
       },
       "oro": {
@@ -1002,7 +998,7 @@
         "bike": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
         "home": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
         "culture": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa",
-        "vehicle": "Bajan bicicletas de montaña de una camioneta, con palmas al fondo",
+        "vehicle": "Una camioneta cargada de bicicletas de montaña en un camino entre árboles altos, detrás las montañas",
         "helmets": "Dos cascos, una botella de agua y un morral listos sobre el pasto"
       },
       "groups": [
