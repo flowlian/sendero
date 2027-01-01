@@ -856,7 +856,8 @@
           "35": "The group eats at a table with a red cloth in a wooden house full of plants and colourful carvings",
           "36": "A rider on a gravel road high above the valley, wooded green slopes opposite",
           "37": "Three riders roll along a damp track through dense green forest",
-          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies"
+          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies",
+          "39": "The group stands with their bikes by the pasture fence, a town in the haze of the valley below"
         }
       },
       "oro": {
@@ -957,7 +958,8 @@
           "birds-rainbow": "A green and blue bird with a rust-red head on a curved twig",
           "birds-hummingbird": "A green hummingbird drinks from long red blossoms",
           "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit",
-          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front"
+          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front",
+          "birds-parakeets": "Four small green parakeets sit side by side on a curved branch"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",

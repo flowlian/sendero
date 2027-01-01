@@ -80,7 +80,7 @@ export const accommodations: Accommodation[] = [
           casaTacay('birds-red'),
           casaTacay('birds-rainbow'),
           casaTacay('birds-hummingbird'),
-          casaTacay('birds-yellow'),
+          casaTacay('birds-parakeets'),
         ],
       },
     ],
