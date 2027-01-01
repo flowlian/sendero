@@ -224,10 +224,10 @@ export const senderos: Sendero[] = [
       photo('volcan', '19', { focus: '65%', focusX: '60%' }),
       photo('volcan', '21', { focus: '85%', focusX: '65%' }),
       photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '34', { focus: '85%', focusX: '30%' }),
       photo('volcan', '13', { focusX: '62%' }),
       // On phones the crop leaves out the motorbike
       photo('volcan', '04', { focus: '60%', focusX: '43%' }),
-      photo('volcan', '24', { focus: '75%' }),
       photo('volcan', '25', { focus: '60%', focusX: '60%' }),
       photo('volcan', '31', { focus: '85%', focusX: '57%' }),
       // A rest, the waterfall and Salento
