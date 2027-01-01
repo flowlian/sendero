@@ -4,6 +4,7 @@ import es from '@/messages/es.json';
 import { accommodations } from '@/lib/data/accommodations';
 import {
   senderos,
+  blockSenderos,
   cardSenderos,
   cardHref,
   trailPathSrc,
@@ -31,8 +32,10 @@ describe('sendero data', () => {
     ]);
   });
 
-  it('leaves the Café card out of the grid', () => {
-    expect(cardSenderos.map((s) => s.key)).toEqual(['tigre', 'cacao', 'agua', 'volcan', 'oro', 'guadua', 'luminoso']);
+  it('leaves Café and Luminoso off the page, as card and as block', () => {
+    const shown = ['tigre', 'cacao', 'agua', 'volcan', 'oro', 'guadua'];
+    expect(cardSenderos.map((s) => s.key)).toEqual(shown);
+    expect(blockSenderos.map((s) => s.key)).toEqual(shown);
   });
 
   it('never repeats a card photo in the carousel below it', () => {

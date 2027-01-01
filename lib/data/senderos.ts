@@ -69,7 +69,7 @@ export interface Sendero {
   cardTarget?: string;
   /** false = card only, no detail block (Café) */
   hasBlock: boolean;
-  /** Kept here but not shown in the grid or to search engines (Café) */
+  /** Kept here but not shown on the page or to search engines (Café, Luminoso) */
   hidden?: boolean;
 }
 
@@ -319,8 +319,13 @@ export const senderos: Sendero[] = [
     tone: 'dusk',
     startPlace: 'Casa Tacay',
     hasBlock: true,
+    // Not ridden with a group yet and short on photos (Julian, 2027-01-01). Remove to show it again.
+    hidden: true,
   },
 ];
+
+/** The detail blocks of the home page */
+export const blockSenderos = senderos.filter((s) => s.hasBlock && !s.hidden);
 
 /** The cards of the home page grid */
 export const cardSenderos = senderos.filter((s) => !s.hidden);
