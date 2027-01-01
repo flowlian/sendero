@@ -235,7 +235,9 @@ export const senderos: Sendero[] = [
       photo('volcan', '35', { focus: '80%', focusX: '80%' }),
       // On wide screens the people count more than the waterfall
       photo('volcan', '33', { focus: '66%' }),
-      photo('volcan', '31', { focus: '85%', focusX: '57%' }),
+      photo('volcan', '36', { focus: '85%', focusX: '65%' }),
+      photo('volcan', '37', { focus: '85%', focusX: '50%' }),
+      photo('volcan', '38', { focus: 'bottom', focusX: '45%' }),
       photo('volcan', '29', { focus: '60%', focusX: '55%' }),
     ],
     hasBlock: true,
