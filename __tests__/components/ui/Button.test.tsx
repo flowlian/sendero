@@ -34,7 +34,7 @@ describe('Button', () => {
     it('should render primary variant', () => {
       render(<Button variant="primary">Primary</Button>);
       const button = screen.getByRole('button');
-      expect(button).toHaveClass('bg-primary-500', 'text-foreground');
+      expect(button).toHaveClass('bg-primary-500', 'text-accent-400');
     });
 
     it('should render secondary variant', () => {

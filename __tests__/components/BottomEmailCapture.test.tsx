@@ -51,7 +51,7 @@ describe('BottomEmailCapture', () => {
     render(<BottomEmailCapture buttonVariant="hero-cta-secondary" buttonClassName="w-[260px]" />);
 
     const joinButton = screen.getByRole('button', { name: 'JOIN' });
-    expect(joinButton).toHaveClass('bg-background/30', 'text-white', 'w-[260px]');
+    expect(joinButton).toHaveClass('bg-background/30', 'text-accent-400', 'w-[260px]');
     expect(joinButton).not.toHaveClass('bg-primary-500');
   });
 

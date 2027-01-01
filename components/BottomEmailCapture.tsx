@@ -166,7 +166,7 @@ export default function BottomEmailCapture({
             data-testid="bottom-email-confirmation"
             role="status"
             aria-live="polite"
-            className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-success-500 h-[42px] min-w-[140px] px-6 text-accent-400 uppercase font-medium text-caption leading-tight tracking-[0.06em] font-sans shadow-xl"
+            className="inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary-500 h-[42px] min-w-[140px] px-6 text-accent-400 uppercase font-medium text-caption leading-tight tracking-[0.06em] font-sans shadow-xl"
           >
             {t('buttonSent')}
           </div>
@@ -195,7 +195,7 @@ export default function BottomEmailCapture({
         <div
           role="status"
           aria-live="polite"
-          className="mt-3 rounded-lg bg-green-500/95 px-6 py-3 text-caption text-white shadow-xl animate-fade-in"
+          className="mt-3 rounded-lg bg-primary-500 px-6 py-3 text-caption text-accent-400 shadow-xl animate-fade-in"
         >
           {t('successMessage')}
         </div>

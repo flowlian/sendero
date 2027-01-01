@@ -22,8 +22,8 @@ export function Footer() {
               <Link href="/" className="group rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-river-forest">
                 <LogoMark
                   label={t('brandName')}
-                  className="h-12 w-12 text-white transition-colors group-hover:text-foreground group-active:text-foreground group-focus-visible:text-foreground"
-                  circleClassName="fill-river-forest group-hover:fill-white group-active:fill-white group-focus-visible:fill-white"
+                  className="h-12 w-12 text-accent-400 transition-colors group-hover:text-river-forest group-active:text-river-forest group-focus-visible:text-river-forest"
+                  circleClassName="fill-river-forest group-hover:fill-accent-400 group-active:fill-accent-400 group-focus-visible:fill-accent-400"
                 />
               </Link>
             </div>

@@ -83,7 +83,7 @@ function Month({ termine, month, after, value, onChange, disabled }: MonthProps)
               style={{ gridRow: Math.floor(cell / 7) + 1, gridColumn: (cell % 7) + 1 }}
               className={`pointer-events-none relative z-10 flex items-center justify-center text-base tabular-nums ${
                 onSelected
-                  ? 'font-bold text-white'
+                  ? 'font-bold text-accent-400'
                   : tour?.status === 'soldOut'
                     ? 'text-gray-700'
                     : tour

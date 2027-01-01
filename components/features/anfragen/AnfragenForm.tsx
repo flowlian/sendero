@@ -338,7 +338,7 @@ export function AnfragenForm() {
                 />
                 <Check
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 m-auto hidden h-4 w-4 text-white peer-checked:block"
+                  className="pointer-events-none absolute inset-0 m-auto hidden h-4 w-4 text-accent-400 peer-checked:block"
                   strokeWidth={3}
                 />
               </span>
