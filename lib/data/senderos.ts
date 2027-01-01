@@ -131,6 +131,8 @@ export const senderos: Sendero[] = [
       photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
       photo('cacao', '11', { focusX: '48%' }),
+      // The evening in the copy: stories around the fire
+      photo('cacao', '15', { focus: '55%', focusX: '70%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,

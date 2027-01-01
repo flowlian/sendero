@@ -766,7 +766,8 @@
           "11": "Handmade chocolate with almonds on a green leaf",
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
           "13": "Hands holding an opened yellow cacao pod with its white pulp",
-          "14": "A man in a cap smiles as he tastes a piece of cacao"
+          "14": "A man in a cap smiles as he tastes a piece of cacao",
+          "15": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon"
         }
       },
       "agua": {
@@ -889,7 +890,24 @@
           "17": "A man in rubber boots walks across the drive, several bikes on the back of a car in the foreground",
           "18": "A covered terrace with rocking chairs, a long wooden table and a bowl of orange fruit, the garden beside it",
           "19": "A living room with a magenta sofa, grey armchairs and a grand piano, tall windows onto the garden all around",
-          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him"
+          "20": "A man in a white hat and coral shirt stands among coffee plants looking out over the valley, someone with a phone beside him",
+          "21": "A bright bedroom with a double bed under a high wooden ceiling, the door to the garden standing open",
+          "23": "The terrace in the evening, strings of lights above wooden rocking chairs",
+          "yoga-stretch": "A person sits and stretches to one side beside red flowers",
+          "yoga-three": "Three people sit on the grass in front of large banana leaves, breathing calmly",
+          "yoga-group": "A group sits in a circle on the lawn under tall trees",
+          "yoga-trees": "A small group on the lawn beneath wide treetops and blue sky",
+          "tasting-cherries": "Two hands full of ripe red coffee cherries",
+          "tasting-kitchen": "A woman pours water into a row of cups in the kitchen",
+          "tasting-pour": "A man pours coffee from a French press into a red patterned cup",
+          "tasting-bag": "A bag of Casa Tacay coffee beside roasted beans",
+          "painting-easel": "A house painted with coffee on an easel in the garden, a jar of coffee and brushes beside it",
+          "painting": "A hand paints a bird on paper with coffee",
+          "birds-red": "A bird with a bright red head among fern leaves",
+          "birds-rainbow": "A green and blue bird with a rust-red head on a curved twig",
+          "birds-hummingbird": "A green hummingbird drinks from long red blossoms",
+          "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit",
+          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",
@@ -937,7 +955,8 @@
       "photoAlts": {
         "bike": "A mountain bike leaning in front of a heap of green soursop fruit",
         "home": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
-        "culture": "Two riders open a fruit with bright orange flesh together"
+        "culture": "Two riders open a fruit with bright orange flesh together",
+        "vehicle": "Mountain bikes are unloaded from a pickup truck, palm trees behind"
       },
       "groups": [
         {

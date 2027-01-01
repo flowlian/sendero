@@ -25,24 +25,23 @@ const sendero = (key: string, photo: string, focusX?: `${number}%`): GroupPhoto 
   alt: `senderos.blocks.${key}.images.${photo}`,
   focusX,
 });
-const house = (photo: string, focusX?: `${number}%`): GroupPhoto => ({
+const house = (photo: string): GroupPhoto => ({
   src: `/images/casa-tacay/${photo}.webp`,
   alt: `accommodation.houses.casaTacay.photoAlts.${photo}`,
-  focusX,
 });
 
 /** Four square photos per included group, in the order of the messages */
 const GROUP_PHOTOS: GroupPhoto[][] = [
   [
     { src: '/images/preise/fahrrad.webp', alt: 'preise.included.photoAlts.bike', focus: '42%' },
+    { src: '/images/preise/begleitfahrzeug.webp', alt: 'preise.included.photoAlts.vehicle', focusX: '35%' },
     sendero('volcan', '12'),
     sendero('agua', '07', '30%'),
-    sendero('volcan', '06'),
   ],
   [
     { src: '/images/preise/zuhause.webp', alt: 'preise.included.photoAlts.home', focusX: '85%' },
-    house('15', '70%'),
-    house('18'),
+    house('21'),
+    house('23'),
     house('19'),
   ],
   [
