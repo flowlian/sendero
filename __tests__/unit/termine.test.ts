@@ -1,3 +1,6 @@
+import de from '@/messages/de.json';
+import en from '@/messages/en.json';
+import es from '@/messages/es.json';
 import {
   TERMIN_STARTS,
   addDays,
@@ -59,5 +62,13 @@ describe('termine', () => {
     expect(formatTerminRange(october, 'en')).toBe('28 Oct – 5 Nov 2027');
     expect(formatTerminRange(april, 'es')).toMatch(/^22 – 30 abr\.? 2027$/);
     expect(formatTerminRange(october, 'es')).toMatch(/^28 oct\.? – 5 nov\.? 2027$/);
+  });
+
+  it('has hints for every tour, with the same parts in each language', () => {
+    const shape = (m: typeof en) => Object.entries(m.termine.hints).map(([start, parts]) => [start, Object.keys(parts)]);
+    expect(shape(en).map(([start]) => start)).toEqual([...TERMIN_STARTS]);
+    expect(shape(de as unknown as typeof en)).toEqual(shape(en));
+    expect(shape(es as unknown as typeof en)).toEqual(shape(en));
+    expect(JSON.stringify([de.termine, en.termine, es.termine])).not.toMatch(/mitaca/i);
   });
 });

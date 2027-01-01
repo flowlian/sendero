@@ -84,7 +84,7 @@ test.describe('Anfragen page', () => {
     // The first date chip, taken from the same data as the form, so the test survives date changes
     const termin = requestableTermine()[0];
     test.skip(!termin, 'No requestable tour dates left in lib/data/termine.ts');
-    await page.getByRole('button', { name: formatTerminRange(termin, 'de'), exact: true }).click();
+    await page.getByText(formatTerminRange(termin, 'de'), { exact: true }).click();
     await page.getByRole('button', { name: form.buttons.submit }).click();
     await expect(page.getByText(form.errors.travelersRequired)).toBeVisible();
     await page.getByRole('button', { name: '2', exact: true }).click();
@@ -102,13 +102,16 @@ test.describe('Anfragen page', () => {
     const range = formatTerminRange(termin, 'de');
 
     await page.goto('/de');
-    const card = page.locator('#preise').getByRole('link', { name: new RegExp(range.replace(/\./g, '\\.')) });
-    await card.click();
-    await expect(card).toHaveAttribute('data-pending', 'true');
+    const section = page.locator('#termine');
+    await section.getByText(range, { exact: true }).click();
+    await expect(section.getByRole('radio', { name: range })).toBeChecked();
+    // Picking a date only shows its hints; the button leads to the form
+    await expect(page).toHaveURL(/\/de$/);
+    await section.getByRole('link', { name: de.termine.continue }).click();
 
     await expect(page).toHaveURL(new RegExp(`/de/anfragen\\?termin=${termin.start}#termin$`), { timeout: 20_000 });
-    const picked = page.getByRole('button', { name: range, exact: true });
-    await expect(picked).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('radio', { name: range })).toBeChecked();
+    const picked = page.locator('#termin').getByText(range, { exact: true });
     await expect(picked).toBeInViewport({ ratio: 1 });
 
     // The question sits right below the fixed header, not behind it

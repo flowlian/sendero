@@ -11,7 +11,7 @@
       "buchen": "Quiero ir",
       "senderos": "Las rutas",
       "unterkunft": "Alojamiento",
-      "preise": "Fechas y precios"
+      "preise": "Precios y fechas"
     },
     "mobileMenu": {
       "toggle": "Alternar menú de navegación",
@@ -920,71 +920,48 @@
     }
   },
   "preise": {
-    "sectionLabel": "Fechas y precios",
-    "heading": "Fechas y precios",
+    "heading": "Precio",
     "card": {
       "meta": "9 días · 8 noches · 6 a 7 rodadas · 1 día de descanso",
       "price": "3.890 € por persona",
       "group": "Grupo pequeño, de 5 a 8 personas",
       "highlights": [
         "Bici, guías y vehículo de apoyo",
-        "Habitación doble con baño privado",
+        "Habitación doble con baño privado (individual +280 €)",
         "Desayuno y 11 comidas más",
+        "Tour de café y de cacao, visita a una finca orgánica con cocina de su propia cosecha",
         "Todos los traslados, también desde el aeropuerto"
       ]
     },
-    "dates": {
-      "heading": "Fechas 2027",
-      "spring": "Primavera",
-      "autumn": "Otoño",
-      "status": {
-        "available": "cupos disponibles",
-        "few": "Pocos cupos",
-        "soldOut": "Agotado"
-      },
-      "request": "Quiero ir",
-      "requestLabel": "Quiero ir: {range}",
-      "view": {
-        "list": "Lista",
-        "calendar": "Calendario"
-      },
-      "calendar": {
-        "previous": "Mes anterior",
-        "next": "Mes siguiente",
-        "hint": "Elige una fecha en el calendario."
-      },
-      "noteTitle": "Escribirnos no te compromete a nada.",
-      "noteText": "Te respondemos personalmente en menos de 48 horas."
-    },
     "included": {
-      "heading": "Qué incluye",
+      "photoAlts": {
+        "bike": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
+        "home": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
+        "culture": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa"
+      },
       "groups": [
         {
-          "title": "Bici y guías",
-          "imageAlt": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
+          "title": "Bici y equipo",
           "items": [
             "Bicicleta de montaña con casco y bolso de manubrio",
-            "Te acompañamos en alemán, inglés y español, junto a un guía local",
-            "Vehículo de apoyo en las rutas más lejanas y ayuda si la bici falla",
-            "Traslados al aeropuerto y en la zona",
+            "Hablamos alemán, inglés y español",
+            "Vehículo de apoyo y ayuda técnica en el camino",
             "Bebidas y snacks en el camino"
           ]
         },
         {
           "title": "Tu casa",
-          "imageAlt": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
           "items": [
-            "8 noches en habitación doble con baño privado",
-            "Desayuno diario, 5 almuerzos y 6 cenas",
+            "8 noches en Casa Tacay",
+            "Desayuno diario, 5 almuerzos y 6 cenas",
             "Opción vegana o sin gluten, si nos avisas antes",
             "Lavandería y wifi"
           ]
         },
         {
           "title": "Gente y cultura",
-          "imageAlt": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa",
           "items": [
-            "Acercamiento a oficios y saberes locales, del cacao al café",
+            "Acercamiento a oficios tradicionales y saberes heredados",
             "Degustaciones regionales en el camino",
             "Paquete de bienvenida y camiseta"
           ]
@@ -994,8 +971,8 @@
     "excluded": {
       "heading": "Qué no incluye",
       "items": [
-        "Vuelos hacia y desde Pereira",
-        "Seguro médico de viaje (lo necesitas para venir)",
+        "Vuelos hacia y desde Pereira, desde Europa casi siempre entre 800 y 1.100 €",
+        "Seguro médico de viaje (lo necesitas para venir), desde unos 10 a 20 € al año según tu país y tu edad",
         "Las demás comidas y bebidas, también las alcohólicas",
         "Gastos personales",
         "Planeación individual del viaje antes y después"
@@ -1004,12 +981,71 @@
     "addons": {
       "heading": "Extras, a convenir",
       "items": [
-        "Yoga y breathwork (+25 € por persona)",
-        "Avistamiento de aves (+25 € por persona)",
-        "Cata de café (+30 € por persona)",
-        "Taller de pintura con café (+30 € por persona)",
-        "Habitación individual (+280 €, según disponibilidad)"
+        "Yoga y breathwork +25 € por persona",
+        "Avistamiento de aves +25 € por persona",
+        "Cata de café +30 € por persona",
+        "Taller de pintura con café +30 € por persona"
       ]
+    }
+  },
+  "termine": {
+    "heading": "Fechas 2027",
+    "view": {
+      "list": "Lista",
+      "calendar": "Calendario"
+    },
+    "calendar": {
+      "previous": "Mes anterior",
+      "next": "Mes siguiente",
+      "special": "Festivo o celebración"
+    },
+    "status": {
+      "few": "Pocos cupos",
+      "soldOut": "Agotado"
+    },
+    "flexible": "Soy flexible",
+    "continue": "Continuar al formulario",
+    "climate": {
+      "title": "Aquí es primavera todo el año",
+      "text": "En la montaña hace casi siempre entre 16 y 24 °C, vengas en el mes que vengas."
+    },
+    "phases": {
+      "before": "Antes",
+      "during": "Durante el viaje",
+      "after": "Después"
+    },
+    "hints": {
+      "2027-04-22": {
+        "after": "El 1 de mayo es festivo en Colombia y en muchos países de Europa. Si te quedas más días, el 9 de mayo vives el Día de la Madre en Colombia."
+      },
+      "2027-05-06": {
+        "before": "El 1 de mayo es festivo en Colombia y en muchos países de Europa.",
+        "during": "El día de la Ascensión (6 de mayo) es festivo en muchos países de Europa y te ahorra un día de vacaciones. El 9 de mayo toda Colombia celebra el Día de la Madre y el 10 es festivo.",
+        "after": "Quédate el fin de semana de Pentecostés y vuela el domingo. El lunes 17 de mayo es festivo en muchos países de Europa."
+      },
+      "2027-05-20": {
+        "before": "El lunes de Pentecostés (17 de mayo) es festivo en muchos países de Europa. Un buen día para viajar antes.",
+        "after": "El 31 de mayo es festivo en Colombia: un puente, por si te quedas más días."
+      },
+      "2027-06-03": {
+        "before": "El 31 de mayo es festivo en Colombia: un puente, por si llegas antes.",
+        "during": "El 7 de junio es festivo en Colombia."
+      },
+      "2027-10-28": {
+        "before": "El 18 de octubre es festivo en Colombia.",
+        "during": "El 31 de octubre los niños salen disfrazados a las calles y el 1 de noviembre es festivo. En las laderas es tiempo de la cosecha grande de café.",
+        "after": "El 15 de noviembre es festivo en Colombia: un puente, por si te quedas más días."
+      },
+      "2027-11-11": {
+        "before": "El 1 de noviembre es festivo en Colombia y en muchos países de Europa.",
+        "during": "El 15 de noviembre es festivo en Colombia. En las laderas es tiempo de la cosecha grande de café.",
+        "after": "El 28 de noviembre es el primer domingo de Adviento. Para entonces ya estás en casa, o te quedas un poco más."
+      },
+      "2027-11-25": {
+        "before": "El 15 de noviembre es festivo en Colombia.",
+        "during": "El 28 de noviembre es el primer domingo de Adviento, esta vez en la montaña.",
+        "after": "El 7 y 8 de diciembre Colombia celebra el Día de las Velitas, con velas y faroles en las calles. Quimbaya, en el Quindío, es especialmente conocida por eso."
+      }
     }
   },
   "tripFaq": {
@@ -1080,7 +1116,7 @@
           {
             "question": "¿Cuánto cuesta el vuelo?",
             "paragraphs": [
-              "Para un vuelo de ida y vuelta desde Europa hasta Pereira puedes calcular normalmente entre 800 y 1.100 €, según la temporada y la ciudad de salida. El vuelo no está incluido en el precio del viaje. En el aeropuerto de Pereira te recogemos nosotros."
+              "Para un vuelo de ida y vuelta desde Europa hasta Pereira puedes calcular normalmente entre 800 y 1.100 €, según la temporada y la ciudad de salida. El vuelo no está incluido en el precio del viaje. En el aeropuerto de Pereira te recogemos nosotros."
             ]
           },
           {
@@ -1689,9 +1725,6 @@
         "level": "¿No estás seguro? Déjalo abierto – lo descubrimos juntos.",
         "diet": "Las alergias e intolerancias las hablamos contigo antes del viaje."
       },
-      "months": {
-        "flexible": "Soy flexible"
-      },
       "travelers": {
         "1": "Viajo solo"
       },
@@ -1732,15 +1765,11 @@
         "submitting": "Enviando …"
       },
       "legal": {
-        "response": "Te respondo personalmente en menos de 48 horas.",
+        "response": "Escribirnos no te compromete a nada. Te respondo personalmente en menos de 48 horas.",
         "text": "Solo uso tus datos para responderte y planear tu viaje.",
         "privacy": "Privacidad"
       },
-      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>.",
-      "climateTip": {
-        "title": "Aquí es primavera todo el año",
-        "text": "En la montaña hace casi siempre entre 16 y 24 °C, vengas en el mes que vengas."
-      }
+      "submitError": "Algo salió mal. Inténtalo de nuevo o escríbeme directamente a <mail>julian@senderobiketrails.com</mail>."
     },
     "success": {
       "eyebrow": "Solicitud recibida",

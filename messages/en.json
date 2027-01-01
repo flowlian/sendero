@@ -11,7 +11,7 @@
       "buchen": "Request",
       "senderos": "The trails",
       "unterkunft": "Your stay",
-      "preise": "Dates & prices"
+      "preise": "Prices & dates"
     },
     "mobileMenu": {
       "toggle": "Toggle navigation menu",
@@ -920,71 +920,48 @@
     }
   },
   "preise": {
-    "sectionLabel": "Dates & prices",
-    "heading": "Dates & prices",
+    "heading": "Price",
     "card": {
       "meta": "9 days · 8 nights · 6 to 7 rides · 1 rest day",
       "price": "€3,890 per person",
       "group": "Small group, 5 to 8 guests",
       "highlights": [
         "Bike, guides and support vehicle",
-        "Double room with private bathroom",
+        "Double room with private bathroom (single room +€280)",
         "Breakfast and 11 more meals",
+        "Coffee and cacao tour, visit to an organic farm with home-grown cooking",
         "All local transfers, airport included"
       ]
     },
-    "dates": {
-      "heading": "Dates 2027",
-      "spring": "Spring",
-      "autumn": "Autumn",
-      "status": {
-        "available": "places available",
-        "few": "Few spots left",
-        "soldOut": "Sold out"
-      },
-      "request": "Request",
-      "requestLabel": "Request {range}",
-      "view": {
-        "list": "List",
-        "calendar": "Calendar"
-      },
-      "calendar": {
-        "previous": "Previous month",
-        "next": "Next month",
-        "hint": "Pick a date in the calendar."
-      },
-      "noteTitle": "Your request is non-binding.",
-      "noteText": "We’ll get back to you personally within 48 hours."
-    },
     "included": {
-      "heading": "What’s included",
+      "photoAlts": {
+        "bike": "A mountain bike leaning in front of a heap of green soursop fruit",
+        "home": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
+        "culture": "Two riders open a fruit with bright orange flesh together"
+      },
       "groups": [
         {
-          "title": "Bike & support",
-          "imageAlt": "A mountain bike leaning in front of a heap of green soursop fruit",
+          "title": "Bike & team",
           "items": [
             "Mountain bike with helmet and handlebar bag",
-            "Guiding in German, English and Spanish, plus a local guide",
-            "Support vehicle on rides further afield, and help with breakdowns",
-            "Airport and all local transfers",
+            "We speak German, English and Spanish",
+            "Support vehicle and technical help along the way",
             "Drinks and snacks along the way"
           ]
         },
         {
           "title": "Your home",
-          "imageAlt": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
           "items": [
-            "8 nights in a double room with private bathroom",
-            "Daily breakfast, 5 lunches and 6 dinners",
+            "8 nights at Casa Tacay",
+            "Daily breakfast, 5 lunches and 6 dinners",
             "Vegan or gluten-free on request",
             "Laundry service and Wi-Fi"
           ]
         },
         {
           "title": "People & culture",
-          "imageAlt": "Two riders open a fruit with bright orange flesh together",
           "items": [
-            "Insights into local crafts and knowledge, from cacao to coffee",
+            "Insights into traditional crafts and knowledge passed down",
             "Local tastings along the way",
             "Welcome package and T-shirt"
           ]
@@ -994,8 +971,8 @@
     "excluded": {
       "heading": "What’s not included",
       "items": [
-        "Flights to and from Pereira",
-        "Travel health insurance (you'll need it to join)",
+        "Flights to and from Pereira, usually around €800 to €1,100 from Europe",
+        "Travel health insurance (you'll need it to join), from around €10 to €20 a year depending on your country and age",
         "Any other meals and drinks, including alcoholic ones",
         "Personal expenses",
         "Individual travel planning before and after the journey"
@@ -1004,12 +981,71 @@
     "addons": {
       "heading": "Add-ons, by arrangement",
       "items": [
-        "Yoga & breathwork (+€25 per person)",
-        "Birdwatching (+€25 per person)",
-        "Coffee tasting (+€30 per person)",
-        "Coffee painting workshop (+€30 per person)",
-        "Single room (+€280, subject to availability)"
+        "Yoga & breathwork +€25 per person",
+        "Birdwatching +€25 per person",
+        "Coffee tasting +€30 per person",
+        "Coffee painting workshop +€30 per person"
       ]
+    }
+  },
+  "termine": {
+    "heading": "Dates 2027",
+    "view": {
+      "list": "List",
+      "calendar": "Calendar"
+    },
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "special": "Holiday or celebration"
+    },
+    "status": {
+      "few": "Few spots left",
+      "soldOut": "Sold out"
+    },
+    "flexible": "I'm flexible",
+    "continue": "Continue to the form",
+    "climate": {
+      "title": "It's spring here all year round",
+      "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
+    },
+    "phases": {
+      "before": "Before",
+      "during": "During the trip",
+      "after": "After"
+    },
+    "hints": {
+      "2027-04-22": {
+        "after": "1 May is a public holiday in Colombia and in many European countries. If you stay longer, you'll be there for Colombian Mother's Day on 9 May."
+      },
+      "2027-05-06": {
+        "before": "1 May is a public holiday in Colombia and in many European countries.",
+        "during": "Ascension Day (6 May) is a holiday in many European countries and saves you a day of leave. On 9 May all of Colombia celebrates Mother's Day, and 10 May is a public holiday there.",
+        "after": "Stay for the Whitsun weekend and fly back on Sunday. Whit Monday (17 May) is a holiday in many European countries."
+      },
+      "2027-05-20": {
+        "before": "Whit Monday (17 May) is a holiday in many European countries. A good day to travel out early.",
+        "after": "31 May is a public holiday in Colombia: a long weekend, if you'd like to stay on."
+      },
+      "2027-06-03": {
+        "before": "31 May is a public holiday in Colombia: a long weekend, if you come early.",
+        "during": "7 June is a public holiday in Colombia."
+      },
+      "2027-10-28": {
+        "before": "18 October is a public holiday in Colombia.",
+        "during": "On 31 October, children go through the streets in costume, and 1 November is a public holiday. On the hillsides, it's time for the main coffee harvest.",
+        "after": "15 November is a public holiday in Colombia: a long weekend, if you'd like to stay on."
+      },
+      "2027-11-11": {
+        "before": "1 November is a public holiday in Colombia and in many European countries.",
+        "during": "15 November is a public holiday in Colombia. On the hillsides, it's time for the main coffee harvest.",
+        "after": "28 November is the first Sunday of Advent. You'll be home by then, or you stay a little longer."
+      },
+      "2027-11-25": {
+        "before": "15 November is a public holiday in Colombia.",
+        "during": "28 November is the first Sunday of Advent, this time in the mountains.",
+        "after": "On 7 and 8 December, Colombia celebrates Día de las Velitas, when candles and lanterns light up the streets. The town of Quimbaya in Quindío is especially known for it."
+      }
     }
   },
   "tripFaq": {
@@ -1689,9 +1725,6 @@
         "level": "Not sure? Just leave it open – we'll figure it out together.",
         "diet": "We'll talk about allergies and intolerances in person before the trip."
       },
-      "months": {
-        "flexible": "I'm flexible"
-      },
       "travelers": {
         "1": "I'm travelling solo"
       },
@@ -1732,15 +1765,11 @@
         "submitting": "Sending …"
       },
       "legal": {
-        "response": "I'll get back to you personally within 48 hours.",
+        "response": "Your request is non-binding. I'll get back to you personally within 48 hours.",
         "text": "I only use your details to reply to you and plan your trip.",
         "privacy": "Privacy policy"
       },
-      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>.",
-      "climateTip": {
-        "title": "It's spring here all year round",
-        "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
-      }
+      "submitError": "Something went wrong. Please try again or write to me directly at <mail>julian@senderobiketrails.com</mail>."
     },
     "success": {
       "eyebrow": "Request received",
