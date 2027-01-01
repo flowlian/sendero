@@ -95,9 +95,9 @@ export const senderos: Sendero[] = [
     key: 'tigre',
     anchor: 'sendero-tigre',
     color: landscape.naranjo.lava,
-    // The palm avenue
-    cardImage: '/images/senderos/tigre/02.webp',
-    cardFocus: '30% center',
+    // The palm avenue, cropped so that the rider stays clear of the title
+    cardImage: '/images/senderos/tigre/35.webp',
+    cardFocus: '35% center',
     figures: { distanceKm: 24.9, ascentM: 160 },
     overrides: { distanceKm: 24.9, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
@@ -110,6 +110,8 @@ export const senderos: Sendero[] = [
       photo('tigre', '30', { focus: '80%', focusX: '32%' }),
       photo('tigre', '21'),
       photo('tigre', '18', { focusX: '65%' }),
+      // Pollinating the guanábana by hand
+      photo('tigre', '33', { focusX: '15%' }),
       // The farm: kitchen, sancocho and hammock
       photo('tigre', '25', { focus: '60%' }),
       photo('tigre', '31', { focus: '80%', focusX: '70%' }),
