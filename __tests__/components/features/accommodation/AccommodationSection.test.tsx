@@ -55,13 +55,13 @@ describe('AccommodationSection', () => {
     expect(within(house).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('opens at the entrance, ends with the dog, and gives each photo its own alt text', () => {
+  it('opens at the entrance, ends with the sunset, and gives each photo its own alt text', () => {
     render(<AccommodationSection />);
     const house = screen.getByRole('article', { name: `${casa}.name` });
     const photos = within(within(house).getAllByTestId('carousel')[0]).getAllByRole('img');
     expect(photos[0]).toHaveAttribute('src', '/images/casa-tacay/11.webp');
     expect(photos.map((p) => p.getAttribute('alt'))).toEqual(
-      ['11', '14', '15', '21', '17', '18', '19', '20', '25', '22', '23', '16'].map((n) => `${casa}.photoAlts.${n}`)
+      ['11', '14', '15', '21', '18', '19', '20', '25'].map((n) => `${casa}.photoAlts.${n}`)
     );
   });
 

@@ -45,21 +45,16 @@ export const accommodations: Accommodation[] = [
     anchor: 'casa-tacay',
     // Old links and the hidden Café card lead here
     activitiesAnchor: CASA_TACAY_REST_DAY_ANCHOR,
-    // Julian's order; from the day into the evening; the dog, the welcoming committee of the copy, comes last
+    // Julian's order, from the entrance to the sunset
     photos: [
       { src: '/images/casa-tacay/11.webp', altKey: '11', focusX: '75%' },
       { src: '/images/casa-tacay/14.webp', altKey: '14' },
       { src: '/images/casa-tacay/15.webp', altKey: '15', focusX: '75%' },
       casaTacay('21', { focusX: '35%' }),
-      { src: '/images/casa-tacay/17.webp', altKey: '17', focus: '75%', focusX: '85%' },
       { src: '/images/casa-tacay/18.webp', altKey: '18', focus: '85%', focusX: '25%' },
       { src: '/images/casa-tacay/19.webp', altKey: '19', focus: '60%', focusX: '25%' },
       { src: '/images/casa-tacay/20.webp', altKey: '20', focus: '70%', focusX: '20%' },
       casaTacay('25', { focus: '70%' }),
-      casaTacay('22', { focus: '55%' }),
-      casaTacay('23', { focus: '62%' }),
-      // A portrait photo: keep both faces in the 2:1 crop
-      { src: '/images/casa-tacay/16.webp', altKey: '16', focus: '75%' },
     ],
     activities: [
       {
