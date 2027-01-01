@@ -32,7 +32,7 @@ describe('PreiseSection', () => {
     expect(screen.getByRole('region', { name: 'Preis' })).toHaveAttribute('id', 'preise');
     const card = screen.getByRole('article');
     expect(card.firstElementChild).toHaveTextContent('3.890 € p. P.');
-    expect(card).toHaveTextContent('9 Tage · 8 Nächte · 6 Strecken · 1 Ruhetag');
+    expect(card).toHaveTextContent('9 Tage · 8 Nächte · 6 bis 7 Strecken · 1 Ruhetag');
     expect(within(card).getAllByRole('listitem')).toHaveLength(5);
     expect(card).toHaveTextContent('Einzelzimmer +280 €');
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
