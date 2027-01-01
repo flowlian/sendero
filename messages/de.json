@@ -889,8 +889,8 @@
         }
       },
       "guadua": {
-        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile, noch einmal alle zusammen. Und irgendwann hörst Du das Wasser, noch bevor Du es siehst.</p>",
-        "experience": "<p>Vor uns liegt ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
+        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt.</p><p>Zwischen den Halmen lebt auch der <b>Guatín</b>, ein flinker Verwandter des Meerschweinchens. Er vergräbt Samen als Vorrat, und aus denen, die liegen bleiben, wächst neuer Wald.</p><p>Es ist eine Fahrt ohne Eile, noch einmal alle zusammen. Und irgendwann hörst Du das Wasser, noch bevor Du es siehst.</p>",
+        "experience": "<p>Vor uns liegt ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen. Auf dem Rückweg halten wir noch an der Tienda im Dorf, für etwas Kaltes zu trinken.</p><p>Abends treffen wir uns alle zum <b>Abschiedsessen</b>. Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
         "images": {
           "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Fahrräder",
           "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
@@ -901,7 +901,15 @@
           "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
           "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
           "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben",
-          "10": "Männer laden Guadua-Stämme auf einen Lastwagen, daneben kommt ein Radfahrer den Waldweg entlang"
+          "10": "Männer laden Guadua-Stämme auf einen Lastwagen, daneben kommt ein Radfahrer den Waldweg entlang",
+          "11": "Zwei Radfahrende kommen aus dem Schatten eines Wiesenwegs",
+          "12": "Die Gruppe fährt über eine gelbe Brücke, daneben ragt dichte Guadua in den Himmel",
+          "13": "Das Gesicht eines Radfahrers mit Helm ganz nah, er schaut in die Ferne",
+          "14": "Schuhe, Rucksäcke und Trikots liegen auf den Steinen am Flussufer",
+          "15": "Ein Mann verteilt mit geschlossenen Augen Sonnencreme im Gesicht, hinter ihm leuchtet die Guadua",
+          "16": "Eine Radfahrerin trinkt aus ihrer Flasche, die Gruppe macht Pause im Dorf unter einem weiten Baum",
+          "17": "Die ganze Gruppe steht mit ihren Fahrrädern vor einer bunten Tienda im Dorf",
+          "18": "Ein Guatín, ein graubraunes Nagetier mit rosigen Ohren, sitzt wachsam im Unterholz"
         }
       },
       "luminoso": {

@@ -889,8 +889,8 @@
         }
       },
       "guadua": {
-        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
-        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
+        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through.</p><p>The <b>guatín</b> lives among the stalks too, a nimble relative of the guinea pig. It buries seeds to eat later, and new forest grows from the ones left behind.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
+        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax. On the way back, we stop at the village shop for something cold to drink.</p><p>In the evening, we all gather for the <b>farewell dinner</b>. One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -901,7 +901,15 @@
           "07": "Tall guadua, the giant bamboo, against a blue sky",
           "08": "A foaming river between rocks and dense greenery, seen from above",
           "09": "A man floats in the river with his arms spread wide",
-          "10": "Men load guadua poles onto a truck while a cyclist comes along the forest track"
+          "10": "Men load guadua poles onto a truck while a cyclist comes along the forest track",
+          "11": "Two cyclists come out of the shade of a grassy track",
+          "12": "The group rides across a yellow bridge beside dense, towering guadua",
+          "13": "Close-up of a cyclist in a helmet, looking into the distance",
+          "14": "Shoes, backpacks and jerseys lie on the stones by the river",
+          "15": "A man spreads sunscreen on his face with his eyes closed, the guadua glowing behind him",
+          "16": "A cyclist drinks from her bottle while the group takes a break in the village beneath a wide tree",
+          "17": "The whole group stands with their bikes outside a colourful village shop",
+          "18": "A guatín, a grey-brown rodent with pink ears, sits alert in the undergrowth"
         }
       },
       "luminoso": {

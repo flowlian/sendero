@@ -889,8 +889,8 @@
         }
       },
       "guadua": {
-        "ride": "<p>Una última rodada suave hasta el <b>Balneario Sucre</b>. Por caminos tranquilos rodamos entre guaduales espesos, el <b>bambú gigante</b> que crece por toda la región. Los tallos altos forman túneles verdes por donde se cuelan la luz y el viento.</p><p>Es una rodada sin afán, todos juntos una vez más. Y en algún momento oyes el agua, antes de verla.</p>",
-        "experience": "<p>Frente a nosotros corre un <b>río fresco y cristalino</b>. Si quieres, te lanzas. Si prefieres mirar, buscas un lugar en la orilla. Después hay tiempo para descansar antes de reunirnos en la <b>cena de despedida</b>.</p><p>Una última noche para compartir historias, reírnos de los mejores momentos y de pronto empezar a pensar en el próximo viaje.</p>",
+        "ride": "<p>Una última rodada suave hasta el <b>Balneario Sucre</b>. Por caminos tranquilos rodamos entre guaduales espesos, el <b>bambú gigante</b> que crece por toda la región. Los tallos altos forman túneles verdes por donde se cuelan la luz y el viento.</p><p>Entre los guaduales vive también el <b>guatín</b>, un pariente ágil del curí. Entierra semillas para comérselas después, y de las que se quedan ahí nace bosque nuevo.</p><p>Es una rodada sin afán, todos juntos una vez más. Y en algún momento oyes el agua, antes de verla.</p>",
+        "experience": "<p>Frente a nosotros corre un <b>río fresco y cristalino</b>. Si quieres, te lanzas. Si prefieres mirar, buscas un lugar en la orilla. Después hay tiempo para descansar. De regreso paramos en la tienda del pueblo a tomar algo frío.</p><p>En la noche nos reunimos todos en la <b>cena de despedida</b>. Una última noche para compartir historias, reírnos de los mejores momentos y de pronto empezar a pensar en el próximo viaje.</p>",
         "images": {
           "01": "Una persona acaricia a un pastor alemán frente a una gran palma plateada, con dos bicicletas al lado",
           "02": "Dos ciclistas en un camino entre cultivos de plátano",
@@ -901,7 +901,15 @@
           "07": "Guaduas altas contra el cielo azul",
           "08": "Un río espumoso entre piedras y vegetación, visto desde arriba",
           "09": "Un hombre flota en el río con los brazos abiertos",
-          "10": "Unos hombres cargan guaduas en un camión mientras un ciclista pasa por el camino del bosque"
+          "10": "Unos hombres cargan guaduas en un camión mientras un ciclista pasa por el camino del bosque",
+          "11": "Dos ciclistas salen de la sombra por un camino entre el pasto",
+          "12": "El grupo cruza un puente amarillo junto a un guadual alto y espeso",
+          "13": "El rostro de un ciclista con casco, muy de cerca, mirando a lo lejos",
+          "14": "Zapatos, morrales y camisetas sobre las piedras a la orilla del río",
+          "15": "Un hombre se pone bloqueador en la cara con los ojos cerrados y detrás brilla la guadua",
+          "16": "Una ciclista toma agua de su botella mientras el grupo descansa en el pueblo bajo un árbol ancho",
+          "17": "Todo el grupo con sus bicicletas frente a una tienda de colores en el pueblo",
+          "18": "Un guatín de pelaje pardo y orejas rosadas, atento entre la maleza"
         }
       },
       "luminoso": {
