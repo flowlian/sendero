@@ -218,17 +218,29 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
     images: [
-      // 02 without the blur
-      photo('volcan', '13'),
       photo('volcan', '01', { focusX: '60%' }),
+      // Morning in Salento and the drive up to Alto de La Línea
+      photo('volcan', '16', { focus: '25%', focusX: '22%' }),
+      photo('volcan', '17', { focus: 'bottom', focusX: '80%' }),
+      photo('volcan', '18', { focus: '30%', focusX: '65%' }),
+      // The ride through La Carbonera
+      photo('volcan', '19', { focus: '65%', focusX: '60%' }),
+      photo('volcan', '20', { focus: 'bottom', focusX: '65%' }),
+      photo('volcan', '21', { focus: '85%', focusX: '65%' }),
+      photo('volcan', '22', { focus: '80%', focusX: '50%' }),
+      photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '23', { focus: '55%' }),
       // On phones the crop leaves out the motorbike
       photo('volcan', '04', { focus: '60%', focusX: '43%' }),
-      photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '24', { focus: '75%' }),
       photo('volcan', '08', { focus: 'bottom', focusX: '65%' }),
-      photo('volcan', '09', { focusX: '88%' }),
-      // On phones the calves matter more than the rider
-      photo('volcan', '14', { focus: 'bottom', focusX: '5%' }),
-      photo('volcan', '11', { focusX: '25%' }),
+      photo('volcan', '25', { focus: '60%', focusX: '60%' }),
+      // Birds, the waterfall and the afternoon in Salento
+      photo('volcan', '26', { focusX: '60%' }),
+      photo('volcan', '27', { focus: '30%', focusX: '55%' }),
+      photo('volcan', '28', { focus: '55%', focusX: '60%' }),
+      photo('volcan', '29', { focus: '60%', focusX: '55%' }),
+      photo('volcan', '30', { focus: '80%', focusX: '45%' }),
     ],
     hasBlock: true,
   },
