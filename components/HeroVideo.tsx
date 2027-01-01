@@ -11,7 +11,10 @@ interface HeroVideoProps {
   phoneMp4Src?: string;
 }
 
-
+/**
+ * Decorative video on top of a still image. It only fades in once it really plays:
+ * where the device blocks that (iPhone in low power mode), the still stays visible.
+ */
 export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4', phoneWebmSrc, phoneMp4Src }: HeroVideoProps) {
   const [isVideoReady, setIsVideoReady] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -22,7 +25,8 @@ export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4'
 
     const onStateChange = () => {
       if (video.readyState >= 3) {
-        setIsVideoReady(true);
+        // Already running before this script did: its 'playing' event is gone
+        if (!video.paused) setIsVideoReady(true);
         video.play().catch(() => {});
       }
     };
@@ -55,7 +59,6 @@ export default function HeroVideo({ webmSrc = '/hero.webm', mp4Src = '/hero.mp4'
       playsInline
       preload="auto"
       onCanPlay={() => {
-        setIsVideoReady(true);
         videoRef.current?.play().catch(() => {});
       }}
       onPlaying={() => setIsVideoReady(true)}

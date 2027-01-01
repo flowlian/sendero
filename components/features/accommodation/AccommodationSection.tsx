@@ -32,6 +32,8 @@ function House({ house }: { house: Accommodation }) {
     previous: tCarousel('previous'),
     next: tCarousel('next'),
     position: tCarousel('position', { n: '{n}', total: '{total}' }),
+    pause: tCarousel('pause'),
+    play: tCarousel('play'),
   };
 
   return (

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { useTranslations } from 'next-intl';
-import { senderos, trailPathSrc, SENDEROS_ANCHOR } from '@/lib/data/senderos';
+import { blockSenderos, trailPathSrc, SENDEROS_ANCHOR } from '@/lib/data/senderos';
 import { buildRouteMap, buildRouteProfile, resolveFigures, type RouteMap, type RouteProfile } from '@/lib/senderos/gpx';
 import { SenderoBlock } from './SenderoBlock';
 
@@ -25,33 +25,31 @@ export function SenderosSection() {
 
   return (
     <section id={SENDEROS_ANCHOR} aria-label={t('sectionLabel')} className="scroll-mt-(--header-height) bg-white">
-      {senderos
-        .filter((s) => s.hasBlock)
-        .map((s) => {
-          const { profile, map } = loadRoute(s.key);
-          const name = tCards(`${s.key}.name`);
-          return (
-            <SenderoBlock
-              key={s.key}
-              senderoKey={s.key}
-              anchor={s.anchor}
-              color={s.color}
-              pathSrc={trailPathSrc(s.key)}
-              figures={resolveFigures(s.figures, profile, s.overrides)}
-              profile={profile}
-              routeMap={map}
-              startPlace={s.startPlace}
-              finishKm={s.finishKm}
-              tone={s.tone}
-              images={s.images.map((img) => ({
-                src: img.src,
-                focus: img.focus,
-                focusX: img.focusX,
-                alt: img.altKey ? t(`blocks.${s.key}.images.${img.altKey}`) : name,
-              }))}
-            />
-          );
-        })}
+      {blockSenderos.map((s) => {
+        const { profile, map } = loadRoute(s.key);
+        const name = tCards(`${s.key}.name`);
+        return (
+          <SenderoBlock
+            key={s.key}
+            senderoKey={s.key}
+            anchor={s.anchor}
+            color={s.color}
+            pathSrc={trailPathSrc(s.key)}
+            figures={resolveFigures(s.figures, profile, s.overrides)}
+            profile={profile}
+            routeMap={map}
+            startPlace={s.startPlace}
+            finishKm={s.finishKm}
+            tone={s.tone}
+            images={s.images.map((img) => ({
+              src: img.src,
+              focus: img.focus,
+              focusX: img.focusX,
+              alt: img.altKey ? t(`blocks.${s.key}.images.${img.altKey}`) : name,
+            }))}
+          />
+        );
+      })}
     </section>
   );
 }

@@ -722,7 +722,9 @@
       "slide": "Foto",
       "previous": "Vorheriges Foto",
       "next": "Nächstes Foto",
-      "position": "Foto {n} von {total}"
+      "position": "Foto {n} von {total}",
+      "pause": "Automatischen Wechsel anhalten",
+      "play": "Automatischen Wechsel starten"
     },
     "profile": "Höhenprofil: {min} bis {max} m auf {km} km",
     "profileTitle": "Höhenprofil",
@@ -856,12 +858,13 @@
           "35": "Die Gruppe isst an einem Tisch mit roter Decke in einem Holzhaus voller Pflanzen und bunter Schnitzereien",
           "36": "Eine Person fährt auf einem Schotterweg hoch über dem Tal, gegenüber bewaldete grüne Hänge",
           "37": "Drei Radfahrende rollen auf einem feuchten Weg durch dichten, grünen Wald",
-          "38": "Ein Radfahrer mit Schlammspritzern auf der Jacke rollt in ein Dorf mit Wandbild und blauen Balkonen"
+          "38": "Ein Radfahrer mit Schlammspritzern auf der Jacke rollt in ein Dorf mit Wandbild und blauen Balkonen",
+          "39": "Die Gruppe steht mit ihren Fahrrädern am Weidezaun, unten im Tal liegt ein Ort im Dunst"
         }
       },
       "oro": {
-        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist bis heute spürbar, und ein Material erzählt sie besonders gut.</p>",
-        "experience": "<p>Es ist das Gold. Unterwegs erfährst Du mehr über die außergewöhnliche <b>Goldschmiedekunst</b> der Quimbaya. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft und auf die Geschichten, die bis heute weiterleben.</p>",
+        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen fahren wir durch eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Dazwischen liegen Dörfer, in denen das Leben draußen stattfindet: Wäsche auf dem Guadua-Balkon, ein Wandbild an der Ecke, ein Hund mitten auf dem Weg.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist bis heute spürbar, und etwas darin glänzt besonders.</p>",
+        "experience": "<p>Es ist das Gold. Unterwegs erfährst Du mehr über die außergewöhnliche <b>Goldschmiedekunst</b> der Quimbaya. Für sie war Gold weit mehr als Reichtum. Es hatte eine tiefe spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Und falls es regnet oder wir umplanen, haben wir eine schöne Alternative: das <b>Museo del Oro</b>. Dort siehst Du Gold und Keramik aus dieser Zeit ganz aus der Nähe.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft und auf die Geschichten, die bis heute weiterleben.</p>",
         "images": {
           "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
           "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
@@ -873,12 +876,21 @@
           "08": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
           "09": "Eine Radfahrerin ruht sich neben ihrem Fahrrad im Gras aus",
           "10": "Ein Radfahrer mit weißem Helm kommt hinter hohem, trockenem Gras die Straße herauf",
-          "11": "Eine Person steht in einem dunklen Backsteinraum vor einer beleuchteten historischen Karte der Region"
+          "11": "Eine Person steht in einem dunklen Backsteinraum vor einer beleuchteten historischen Karte der Region",
+          "12": "Eine Radfahrerin auf der gepflasterten Dorfstraße, am Rand stehen Menschen vor einem Haus",
+          "13": "Ein Radfahrer rollt durch das Dorf, am Straßenrand schauen Nachbarinnen zu",
+          "14": "Ein Radfahrer überquert eine Brücke mit gelbem Geländer, dahinter Häuser und dichtes Grün",
+          "15": "Ein gelb-schwarzer Vogel hängt kopfüber an einer orangen Frucht",
+          "16": "Ein Radfahrer auf der Landstraße, hinter dem Weidezaun ziehen sich grüne Hügel bis zum Horizont",
+          "17": "Zwei Hände öffnen die papierne Hülle einer goldgelben Physalis am Strauch",
+          "18": "Beleuchtete Vitrinen im Museum mit Tongefäßen, Figuren und kleinen Schmuckstücken",
+          "19": "Ein Radfahrer im Kolumbien-Trikot fährt an einem Baum voller bunter Weihnachtskugeln vorbei",
+          "20": "Ein Radfahrer fährt an einem Kiosk aus Guadua vorbei, auf handgeschriebenen Schildern stehen Kaffee und Joghurt"
         }
       },
       "guadua": {
-        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile, noch einmal alle zusammen. Und irgendwann hörst Du das Wasser, noch bevor Du es siehst.</p>",
-        "experience": "<p>Vor uns liegt ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
+        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt.</p><p>Zwischen den Halmen lebt auch der <b>Guatín</b>, ein flinker Verwandter des Meerschweinchens. Er vergräbt Samen als Vorrat, und aus denen, die liegen bleiben, wächst neuer Wald.</p><p>Es ist eine Fahrt ohne Eile, noch einmal alle zusammen. Und irgendwann hörst Du das Wasser, noch bevor Du es siehst.</p>",
+        "experience": "<p>Vor uns liegt ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen. Auf dem Rückweg halten wir noch an der Tienda im Dorf, für etwas Kaltes zu trinken.</p><p>Abends treffen wir uns alle zum <b>Abschiedsessen</b>. Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
         "images": {
           "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Fahrräder",
           "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
@@ -888,16 +900,28 @@
           "06": "Radfahrende überqueren eine Brücke zwischen hoher Guadua",
           "07": "Hohe Guadua, der Riesenbambus, vor blauem Himmel",
           "08": "Ein schäumender Fluss zwischen Steinen und dichtem Grün, von oben gesehen",
-          "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben"
+          "09": "Ein Mann lässt sich mit ausgebreiteten Armen im Fluss treiben",
+          "10": "Männer laden Guadua-Stämme auf einen Lastwagen, daneben kommt ein Radfahrer den Waldweg entlang",
+          "11": "Zwei Radfahrende kommen aus dem Schatten eines Wiesenwegs",
+          "12": "Die Gruppe fährt über eine gelbe Brücke, daneben ragt dichte Guadua in den Himmel",
+          "13": "Das Gesicht eines Radfahrers mit Helm ganz nah, er schaut in die Ferne",
+          "14": "Schuhe, Rucksäcke und Trikots liegen auf den Steinen am Flussufer",
+          "15": "Ein Mann verteilt mit geschlossenen Augen Sonnencreme im Gesicht, hinter ihm leuchtet die Guadua",
+          "16": "Eine Radfahrerin trinkt aus ihrer Flasche, die Gruppe macht Pause im Dorf unter einem weiten Baum",
+          "17": "Die ganze Gruppe steht mit ihren Fahrrädern vor einer bunten Tienda im Dorf",
+          "18": "Ein Guatín, ein graubraunes Nagetier mit rosigen Ohren, sitzt wachsam im Unterholz",
+          "19": "Ein Radfahrer mit roten Ärmlingen fährt der Gruppe voran auf eine gelbe Brücke"
         }
       },
       "luminoso": {
         "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Wegen, die wir gut kennen. Die Fahrräder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser. Denn jetzt lohnt es sich, hinzuhören.</p>",
         "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
         "images": {
+          "01": "Eine Person fährt mit rotem Rücklicht durch einen dunklen Hohlweg, ihr Licht fällt auf den Weg",
           "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
           "03": "Eine hohe Palme vor dem Abendhimmel, hinter den Bäumen geht die Sonne unter",
-          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg"
+          "06": "Ein grüner Leguan mit gestreiftem Schwanz sonnt sich auf einem Schotterweg",
+          "09": "Ein Mountainbike lehnt an einem Geländer aus Guadua, dahinter ein stiller, grün bewachsener Teich"
         }
       }
     },
@@ -950,7 +974,8 @@
           "birds-rainbow": "Ein grün-blauer Vogel mit rostrotem Kopf auf einem gebogenen Zweig",
           "birds-hummingbird": "Ein grüner Kolibri trinkt an langen roten Blüten",
           "birds-yellow": "Ein gelb-schwarzer Vogel hängt kopfüber an einer orangen Frucht",
-          "25": "Rosa Abendhimmel über den Bergen, davor dichtes Grün und weiße Blüten"
+          "25": "Rosa Abendhimmel über den Bergen, davor dichtes Grün und weiße Blüten",
+          "birds-parakeets": "Vier kleine grüne Papageien sitzen nebeneinander auf einem gebogenen Zweig"
         },
         "paragraphs": [
           "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause: ein <b>Familienhaus</b> mitten in der Natur, umgeben von grünen Bergen und Kaffeesträuchern. Die <b>Kaffeetradition</b> reicht hier bis ins Jahr 1932 zurück.",

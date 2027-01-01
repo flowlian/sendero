@@ -722,7 +722,9 @@
       "slide": "photo",
       "previous": "Previous photo",
       "next": "Next photo",
-      "position": "Photo {n} of {total}"
+      "position": "Photo {n} of {total}",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow"
     },
     "profile": "Elevation profile: {min} to {max} m over {km} km",
     "profileTitle": "Elevation profile",
@@ -856,12 +858,13 @@
           "35": "The group eats at a table with a red cloth in a wooden house full of plants and colourful carvings",
           "36": "A rider on a gravel road high above the valley, wooded green slopes opposite",
           "37": "Three riders roll along a damp track through dense green forest",
-          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies"
+          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies",
+          "39": "The group stands with their bikes by the pasture fence, a town in the haze of the valley below"
         }
       },
       "oro": {
-        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one material tells it better than any other.</p>",
-        "experience": "<p>That material is gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than something valuable. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
+        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a landscape shaped and inhabited by people for centuries.</p><p>In between are villages where life happens outdoors: washing on a guadua balcony, a mural on the corner, a dog in the middle of the lane.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one part of it shines brighter than the rest.</p>",
+        "experience": "<p>It's the gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than wealth. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>And if it rains or we change plans, we have a lovely alternative: the <b>Museo del Oro</b>, the gold museum. There you see gold and pottery from that time up close.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
@@ -873,12 +876,21 @@
           "08": "A rider on the paved village street, people standing outside a house",
           "09": "A rider rests on the grass beside their bike",
           "10": "A cyclist in a white helmet rides up the road behind tall, dry grass",
-          "11": "A person stands in a dark brick room in front of a lit historical map of the region"
+          "11": "A person stands in a dark brick room in front of a lit historical map of the region",
+          "12": "A rider on the paved village street, people standing outside a house",
+          "13": "A cyclist rolls through the village while neighbours look on from the roadside",
+          "14": "A cyclist crosses a bridge with yellow railings, houses and dense greenery behind it",
+          "15": "A yellow and black bird hangs upside down from an orange fruit",
+          "16": "A cyclist on the country road, green hills stretching to the horizon beyond the pasture fence",
+          "17": "Two hands open the papery husk of a golden physalis on the bush",
+          "18": "Lit display cases in the museum with clay vessels, figures and small ornaments",
+          "19": "A cyclist in a Colombia jersey rides past a tree full of colourful Christmas baubles",
+          "20": "A cyclist rides past a guadua kiosk with handwritten signs for coffee and yoghurt"
         }
       },
       "guadua": {
-        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through and the wind moving softly between them.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
-        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax before we gather for a shared <b>farewell dinner</b>.</p><p>One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
+        "ride": "<p>A gentle final ride to <b>Balneario Sucre</b>. We roll along quiet roads between dense stands of Guadua, the <b>giant bamboo</b> that grows throughout this region. The tall stalks form green tunnels, with sunlight filtering through.</p><p>The <b>guatín</b> lives among the stalks too, a nimble relative of the guinea pig. It buries seeds to eat later, and new forest grows from the ones left behind.</p><p>It's a ride without a rush, all of us together once more. And at some point you hear the water, before you can even see it.</p>",
+        "experience": "<p>Ahead of us lies a <b>clear, cool river</b>. If you feel like it, jump right in. If you'd rather watch, find a spot along the riverbank. Afterwards, there's time to relax. On the way back, we stop at the village shop for something cold to drink.</p><p>In the evening, we all gather for the <b>farewell dinner</b>. One last evening to exchange stories, laugh about our favourite moments and perhaps already start thinking about the next journey.</p>",
         "images": {
           "01": "Someone strokes a German shepherd in front of a large silver fan palm, two bikes beside them",
           "02": "Two riders on a track through a banana plantation",
@@ -888,16 +900,28 @@
           "06": "Riders cross a bridge between tall bamboo",
           "07": "Tall guadua, the giant bamboo, against a blue sky",
           "08": "A foaming river between rocks and dense greenery, seen from above",
-          "09": "A man floats in the river with his arms spread wide"
+          "09": "A man floats in the river with his arms spread wide",
+          "10": "Men load guadua poles onto a truck while a cyclist comes along the forest track",
+          "11": "Two cyclists come out of the shade of a grassy track",
+          "12": "The group rides across a yellow bridge beside dense, towering guadua",
+          "13": "Close-up of a cyclist in a helmet, looking into the distance",
+          "14": "Shoes, backpacks and jerseys lie on the stones by the river",
+          "15": "A man spreads sunscreen on his face with his eyes closed, the guadua glowing behind him",
+          "16": "A cyclist drinks from her bottle while the group takes a break in the village beneath a wide tree",
+          "17": "The whole group stands with their bikes outside a colourful village shop",
+          "18": "A guatín, a grey-brown rodent with pink ears, sits alert in the undergrowth",
+          "19": "A cyclist with red arm sleeves leads the group onto a yellow bridge"
         }
       },
       "luminoso": {
         "ride": "<p>A short bonus ride <b>as the light slowly fades</b>. We stay close to home, on quiet roads and paths we know well. The bikes are lit, the pace is relaxed and voices grow softer. Because now is the time to listen.</p>",
         "experience": "<p>As dusk falls, the valley changes. First we hear the <b>frogs</b>, then the <b>crickets</b> join in. Little by little, the forest comes alive. Between the trees, the <b>luciérnagas</b> begin to glow – tiny fireflies setting their own points of light in the darkness.</p>",
         "images": {
+          "01": "A rider with a red rear light on a dark sunken lane, the front light falling on the track",
           "02": "A rider with a light on a dark, green sunken lane, fireflies glowing at the edges",
           "03": "A tall palm against the evening sky, the sun setting behind the trees",
-          "06": "A green iguana with a striped tail basks on a gravel road"
+          "06": "A green iguana with a striped tail basks on a gravel road",
+          "09": "A mountain bike leans against a guadua railing, a still, green-covered pond behind it"
         }
       }
     },
@@ -950,7 +974,8 @@
           "birds-rainbow": "A green and blue bird with a rust-red head on a curved twig",
           "birds-hummingbird": "A green hummingbird drinks from long red blossoms",
           "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit",
-          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front"
+          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front",
+          "birds-parakeets": "Four small green parakeets sit side by side on a curved branch"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",

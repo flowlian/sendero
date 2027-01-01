@@ -722,7 +722,9 @@
       "slide": "foto",
       "previous": "Foto anterior",
       "next": "Foto siguiente",
-      "position": "Foto {n} de {total}"
+      "position": "Foto {n} de {total}",
+      "pause": "Pausar el cambio automático",
+      "play": "Iniciar el cambio automático"
     },
     "profile": "Perfil de elevación: de {min} a {max} m en {km} km",
     "profileTitle": "Perfil de altura",
@@ -856,12 +858,13 @@
           "35": "El grupo come en una mesa de mantel rojo en una casa de madera llena de plantas y tallas de colores",
           "36": "Una persona en bicicleta por un camino destapado muy por encima del valle, al frente laderas verdes con bosque",
           "37": "Tres ciclistas ruedan por un camino húmedo entre bosque verde y espeso",
-          "38": "Un ciclista con la chaqueta salpicada de barro entra a un pueblo con un mural y balcones azules"
+          "38": "Un ciclista con la chaqueta salpicada de barro entra a un pueblo con un mural y balcones azules",
+          "39": "El grupo posa con sus bicicletas junto a la cerca y abajo, en el valle, se ve un pueblo entre la bruma"
         }
       },
       "oro": {
-        "ride": "<p>Una vuelta por las colinas rurales de <b>Arabia, Betulia y Altagracia</b>. Por vías tranquilas y viejos caminos veredales cruzamos un distrito de conservación de suelos, un paisaje que la gente habita y moldea desde hace siglos.</p><p>Estamos en <b>territorio Quimbaya</b>. Su historia todavía se siente, y hay un material que la cuenta mejor que ninguno.</p>",
-        "experience": "<p>Es el oro. En el camino conoces más sobre la extraordinaria <b>orfebrería</b> de los Quimbaya. Para ellos el oro era mucho más que un material valioso. Tenía un profundo sentido espiritual, muy unido a su relación con la naturaleza.</p><p>Una rodada que cambia un poco la mirada: sobre el paisaje y sobre las historias que siguen vivas.</p>",
+        "ride": "<p>Una vuelta por las colinas rurales de <b>Arabia, Betulia y Altagracia</b>. Por vías tranquilas y viejos caminos veredales cruzamos un paisaje que la gente habita y moldea desde hace siglos.</p><p>En medio hay pueblos donde la vida pasa afuera: ropa secándose en un balcón de guadua, un mural en la esquina, un perro en la mitad del camino.</p><p>Estamos en <b>territorio Quimbaya</b>. Su historia todavía se siente, y hay algo en ella que brilla más que todo.</p>",
+        "experience": "<p>Es el oro. En el camino conoces más sobre la extraordinaria <b>orfebrería</b> de los Quimbaya. Para ellos el oro era mucho más que riqueza. Tenía un profundo sentido espiritual, muy unido a su relación con la naturaleza.</p><p>Y si llueve o toca cambiar de planes, tenemos una buena alternativa: el <b>Museo del Oro</b>. Ahí ves de cerca el oro y la cerámica de esa época.</p><p>Una rodada que cambia un poco la mirada: sobre el paisaje y sobre las historias que siguen vivas.</p>",
         "images": {
           "01": "Una ciclista frente a amplias colinas verdes bajo nubes oscuras",
           "02": "Una casa de guadua de dos pisos junto a la carretera, con ropa secándose en el balcón",
@@ -873,12 +876,21 @@
           "08": "Una ciclista en la calle empedrada del pueblo, con gente frente a una casa",
           "09": "Una ciclista descansa en el pasto junto a su bicicleta",
           "10": "Un ciclista de casco blanco sube por la carretera detrás del pasto alto y seco",
-          "11": "Una persona frente a un mapa histórico iluminado de la región, en una sala oscura de ladrillo"
+          "11": "Una persona frente a un mapa histórico iluminado de la región, en una sala oscura de ladrillo",
+          "12": "Una ciclista en la calle empedrada del pueblo, con gente frente a una casa",
+          "13": "Un ciclista rueda por el pueblo mientras unas vecinas miran desde la orilla",
+          "14": "Un ciclista cruza un puente de barandas amarillas, con casas y mucho verde al fondo",
+          "15": "Un pájaro amarillo y negro cuelga cabeza abajo de una fruta naranja",
+          "16": "Un ciclista en la carretera y, tras la cerca del potrero, colinas verdes hasta el horizonte",
+          "17": "Dos manos abren el capacho de una uchuva dorada en la mata",
+          "18": "Vitrinas iluminadas del museo con vasijas de barro, figuras y pequeños adornos",
+          "19": "Un ciclista con la camiseta de Colombia pasa junto a un árbol lleno de bolas de Navidad de colores",
+          "20": "Un ciclista pasa frente a un quiosco de guadua con letreros a mano que ofrecen tinto y yogur"
         }
       },
       "guadua": {
-        "ride": "<p>Una última rodada suave hasta el <b>Balneario Sucre</b>. Por caminos tranquilos rodamos entre guaduales espesos, el <b>bambú gigante</b> que crece por toda la región. Los tallos altos forman túneles verdes por donde se cuelan la luz y el viento.</p><p>Es una rodada sin afán, todos juntos una vez más. Y en algún momento oyes el agua, antes de verla.</p>",
-        "experience": "<p>Frente a nosotros corre un <b>río fresco y cristalino</b>. Si quieres, te lanzas. Si prefieres mirar, buscas un lugar en la orilla. Después hay tiempo para descansar antes de reunirnos en la <b>cena de despedida</b>.</p><p>Una última noche para compartir historias, reírnos de los mejores momentos y de pronto empezar a pensar en el próximo viaje.</p>",
+        "ride": "<p>Una última rodada suave hasta el <b>Balneario Sucre</b>. Por caminos tranquilos rodamos entre guaduales espesos, el <b>bambú gigante</b> que crece por toda la región. Los tallos altos forman túneles verdes por donde se cuelan la luz y el viento.</p><p>Entre los guaduales vive también el <b>guatín</b>, un pariente ágil del curí. Entierra semillas para comérselas después, y de las que se quedan ahí nace bosque nuevo.</p><p>Es una rodada sin afán, todos juntos una vez más. Y en algún momento oyes el agua, antes de verla.</p>",
+        "experience": "<p>Frente a nosotros corre un <b>río fresco y cristalino</b>. Si quieres, te lanzas. Si prefieres mirar, buscas un lugar en la orilla. Después hay tiempo para descansar. De regreso paramos en la tienda del pueblo a tomar algo frío.</p><p>En la noche nos reunimos todos en la <b>cena de despedida</b>. Una última noche para compartir historias, reírnos de los mejores momentos y de pronto empezar a pensar en el próximo viaje.</p>",
         "images": {
           "01": "Una persona acaricia a un pastor alemán frente a una gran palma plateada, con dos bicicletas al lado",
           "02": "Dos ciclistas en un camino entre cultivos de plátano",
@@ -888,16 +900,28 @@
           "06": "Ciclistas cruzan un puente entre guaduas altas",
           "07": "Guaduas altas contra el cielo azul",
           "08": "Un río espumoso entre piedras y vegetación, visto desde arriba",
-          "09": "Un hombre flota en el río con los brazos abiertos"
+          "09": "Un hombre flota en el río con los brazos abiertos",
+          "10": "Unos hombres cargan guaduas en un camión mientras un ciclista pasa por el camino del bosque",
+          "11": "Dos ciclistas salen de la sombra por un camino entre el pasto",
+          "12": "El grupo cruza un puente amarillo junto a un guadual alto y espeso",
+          "13": "El rostro de un ciclista con casco, muy de cerca, mirando a lo lejos",
+          "14": "Zapatos, morrales y camisetas sobre las piedras a la orilla del río",
+          "15": "Un hombre se pone bloqueador en la cara con los ojos cerrados y detrás brilla la guadua",
+          "16": "Una ciclista toma agua de su botella mientras el grupo descansa en el pueblo bajo un árbol ancho",
+          "17": "Todo el grupo con sus bicicletas frente a una tienda de colores en el pueblo",
+          "18": "Un guatín de pelaje pardo y orejas rosadas, atento entre la maleza",
+          "19": "Un ciclista de mangas rojas entra al puente amarillo delante del grupo"
         }
       },
       "luminoso": {
         "ride": "<p>Una rodada corta de bonus, <b>cuando la luz se va yendo</b>. Nos quedamos cerca de casa, por caminos tranquilos que conocemos bien. Las bicis llevan luz, el ritmo es relajado y las voces bajan. Porque ahora vale la pena escuchar.</p>",
         "experience": "<p>Con el anochecer el valle cambia. Primero oímos las <b>ranas</b>, luego entran los <b>grillos</b>. Poco a poco el bosque despierta. Entre los árboles empiezan a brillar las <b>luciérnagas</b>, pequeños puntos de luz propia en la oscuridad.</p>",
         "images": {
+          "01": "Una persona avanza con luz trasera roja por un camino hundido y oscuro, su luz cae sobre la tierra",
           "02": "Una persona avanza con luz por un camino verde y oscuro, con luciérnagas a los lados",
           "03": "Una palma alta contra el cielo del atardecer, el sol se esconde detrás de los árboles",
-          "06": "Una iguana verde de cola rayada toma el sol en un camino destapado"
+          "06": "Una iguana verde de cola rayada toma el sol en un camino destapado",
+          "09": "Una bicicleta de montaña apoyada en una baranda de guadua, detrás un estanque quieto cubierto de verde"
         }
       }
     },
@@ -950,7 +974,8 @@
           "birds-rainbow": "Un pájaro verde y azul de cabeza rojiza en una rama curva",
           "birds-hummingbird": "Un colibrí verde bebe de largas flores rojas",
           "birds-yellow": "Un pájaro amarillo y negro cuelga cabeza abajo de una fruta naranja",
-          "25": "Cielo rosado del atardecer sobre las montañas, con mucho verde y flores blancas delante"
+          "25": "Cielo rosado del atardecer sobre las montañas, con mucho verde y flores blancas delante",
+          "birds-parakeets": "Cuatro periquitos verdes posados uno junto al otro en una rama curva"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida: una <b>casa familiar</b> en plena naturaleza, rodeada de montañas verdes y cafetales. La <b>tradición cafetera</b> viene aquí desde 1932.",

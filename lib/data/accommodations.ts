@@ -64,15 +64,15 @@ export const accommodations: Accommodation[] = [
       {
         key: 'tasting',
         photos: [
-          casaTacay('tasting-cherries'),
           casaTacay('tasting-kitchen'),
+          casaTacay('tasting-cherries'),
           casaTacay('tasting-pour'),
           casaTacay('tasting-bag'),
         ],
       },
       {
         key: 'painting',
-        photos: [casaTacay('painting-easel'), casaTacay('13'), casaTacay('painting'), casaTacay('12', { focusX: '30%' })],
+        photos: [casaTacay('13'), casaTacay('painting-easel'), casaTacay('painting'), casaTacay('12', { focusX: '30%' })],
       },
       {
         key: 'birds',
@@ -80,7 +80,7 @@ export const accommodations: Accommodation[] = [
           casaTacay('birds-red'),
           casaTacay('birds-rainbow'),
           casaTacay('birds-hummingbird'),
-          casaTacay('birds-yellow'),
+          casaTacay('birds-parakeets'),
         ],
       },
     ],

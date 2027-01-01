@@ -69,7 +69,7 @@ export interface Sendero {
   cardTarget?: string;
   /** false = card only, no detail block (Café) */
   hasBlock: boolean;
-  /** Kept here but not shown in the grid or to search engines (Café) */
+  /** Kept here but not shown on the page or to search engines (Café, Luminoso) */
   hidden?: boolean;
 }
 
@@ -237,7 +237,7 @@ export const senderos: Sendero[] = [
       photo('volcan', '33', { focus: '66%' }),
       photo('volcan', '36', { focus: '85%', focusX: '65%' }),
       photo('volcan', '37', { focus: '85%', focusX: '50%' }),
-      photo('volcan', '38', { focus: 'bottom', focusX: '45%' }),
+      photo('volcan', '39', { focus: 'bottom', focusX: '37%' }),
       photo('volcan', '29', { focus: '60%', focusX: '55%' }),
     ],
     hasBlock: true,
@@ -254,14 +254,18 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 31.8, ascentM: 660, descentM: 660 },
     difficulty: 'moderate',
     images: [
-      photo('oro', '01', { focus: 'bottom', focusX: '20%' }),
       photo('oro', '10'),
-      photo('oro', '04', { focusX: '20%' }),
-      photo('oro', '02', { focusX: '75%' }),
+      photo('oro', '02', { focusX: '68%' }),
+      photo('oro', '12', { focusX: '30%' }),
+      photo('oro', '19', { focus: '92%', focusX: '70%' }),
+      photo('oro', '14', { focusX: '5%' }),
       photo('oro', '03', { focusX: '85%' }),
-      photo('oro', '11', { focus: '84%', focusX: '75%' }),
-      photo('oro', '08', { focusX: '30%' }),
       photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
+      photo('oro', '20', { focus: '65%', focusX: '30%' }),
+      photo('oro', '15', { focus: '40%', focusX: '45%' }),
+      photo('oro', '17', { focus: '45%', focusX: '65%' }),
+      // The gold of the copy: the museum closes the day
+      photo('oro', '18', { focus: '80%', focusX: '8%' }),
     ],
     startPlace: 'Casa Tacay',
     hasBlock: true,
@@ -276,13 +280,20 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
     difficulty: 'easy',
     images: [
-      photo('guadua', '03'),
-      photo('guadua', '07', { focus: 'top' }),
+      // The card photo again, on purpose: the best opener until there is another (Julian)
+      photo('guadua', '10', { focus: '60%', focusX: '67%' }),
+      photo('guadua', '11', { focus: '22%', focusX: '47%' }),
+      photo('guadua', '18', { focus: '65%', focusX: '25%' }),
+      // The rider with the red sleeves, from here on: bridge, sunscreen, his shoes on the stones, the way back
+      photo('guadua', '19', { focus: '38%', focusX: '28%' }),
       photo('guadua', '06'),
+      photo('guadua', '15', { focus: '10%', focusX: '45%' }),
+      photo('guadua', '08'),
+      photo('guadua', '14', { focus: '80%', focusX: '60%' }),
+      photo('guadua', '09', { focusX: '25%' }),
       photo('guadua', '02', { focus: 'bottom', focusX: '70%' }),
       photo('guadua', '05', { focusX: '85%' }),
-      photo('guadua', '08'),
-      photo('guadua', '09', { focusX: '25%' }),
+      photo('guadua', '16', { focus: 'bottom', focusX: '20%' }),
     ],
     // The GPX goes on to the north and back to the house
     finishKm: 7.1,
@@ -293,22 +304,28 @@ export const senderos: Sendero[] = [
     key: 'luminoso',
     anchor: 'sendero-luminoso',
     color: landscape.lila.flor,
-    cardImage: '/images/senderos/luminoso/01.webp',
-    cardFocus: '42% center',
+    cardImage: '/images/senderos/luminoso/08.webp',
+    cardFocus: '62% center',
     cardShade: 'light',
     figures: { distanceKm: 13.3, ascentM: 160 },
     overrides: { distanceKm: 13.3, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
-      photo('luminoso', '02', { focusX: '60%' }),
+      photo('luminoso', '01', { focus: 'bottom', focusX: '78%' }),
+      photo('luminoso', '09', { focus: 'bottom', focusX: '26%' }),
       photo('luminoso', '03', { focus: 'bottom', focusX: '35%' }),
       photo('luminoso', '06', { focusX: '80%' }),
     ],
     tone: 'dusk',
     startPlace: 'Casa Tacay',
     hasBlock: true,
+    // Not ridden with a group yet and short on photos (Julian, 2027-01-01). Remove to show it again.
+    hidden: true,
   },
 ];
+
+/** The detail blocks of the home page */
+export const blockSenderos = senderos.filter((s) => s.hasBlock && !s.hidden);
 
 /** The cards of the home page grid */
 export const cardSenderos = senderos.filter((s) => !s.hidden);

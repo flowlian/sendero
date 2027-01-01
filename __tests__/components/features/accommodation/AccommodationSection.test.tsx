@@ -75,8 +75,8 @@ describe('AccommodationSection', () => {
     expect(yoga).toHaveAttribute('src', '/images/casa-tacay/yoga-stretch.webp');
     expect(yoga.parentElement).toHaveClass('aspect-square');
     expect(yoga.parentElement).not.toHaveClass('rounded-full');
-    expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-cherries.webp');
-    expect(tile('painting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/painting-easel.webp');
+    expect(tile('tasting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/tasting-kitchen.webp');
+    expect(tile('painting').querySelector('img')).toHaveAttribute('src', '/images/casa-tacay/13.webp');
     for (const key of ['yoga', 'tasting', 'painting', 'birds']) {
       expect(within(tile(key)).getAllByRole('img')).toHaveLength(4);
     }
