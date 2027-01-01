@@ -4,7 +4,10 @@ import { AccommodationSection } from '@/components/features/accommodation/Accomm
 
 jest.mock('next-intl', () => ({
   useTranslations: (ns: string) =>
-    Object.assign((key: string) => `${ns}.${key}`, { raw: () => ['Text 1', 'Text 2', 'Text 3', 'Text 4'] }),
+    Object.assign((key: string) => `${ns}.${key}`, {
+      raw: () => ['Text 1', 'Text 2', 'Text 3', 'Text 4'],
+      rich: (key: string) => `Text ${Number(key.split('.')[1]) + 1}`,
+    }),
 }));
 
 jest.mock('@/components/features/senderos/SenderoCarousel', () => ({
@@ -62,7 +65,7 @@ describe('AccommodationSection', () => {
     );
   });
 
-  it('shows the activity photos and keeps the anchor the Café card leads to', () => {
+  it('shows the activity photos and keeps the anchor older links lead to', () => {
     const { container } = render(<AccommodationSection />);
     const heading = container.querySelector('#casa-tacay-ruhetag') as HTMLElement;
     const row = heading.nextElementSibling as HTMLElement;

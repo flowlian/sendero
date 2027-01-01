@@ -10,6 +10,7 @@
       "trails": "Senderos",
       "buchen": "Quiero ir",
       "senderos": "Las rutas",
+      "unterkunft": "Alojamiento",
       "preise": "Fechas y precios"
     },
     "mobileMenu": {
@@ -734,7 +735,7 @@
     "blocks": {
       "tigre": {
         "ride": "<p>Una primera rodada para llegar y encontrar tu propio ritmo. Tras unos 35 minutos en carro nos subimos a la bici. <b>Caminos planos</b> atraviesan cultivos de frutas y amplios <b>valles de palmas</b>, junto a casas y senderos donde crecen <b>monsteras gigantes</b>. Con cada kilómetro el paisaje se abre un poco más. Las montañas verdes se acercan y, poco a poco, aparece esa sensación: ya llegaste.</p>",
-        "experience": "<p>Paramos en un <b>mirador</b> con el valle extendido a nuestros pies. Luego seguimos a la <b>Finca Ganday</b>, la finca orgánica de la familia de Patricio, nuestro guía. Aquí conoces un pedazo de su día a día: caminamos entre plátanos y caña, probamos lo que esté en cosecha y nos sentamos juntos a la mesa. Hay caldo a fuego lento y café recién hecho. Y si el tiempo alcanza, te espera una hamaca a la sombra.</p>",
+        "experience": "<p>Paramos en un <b>mirador</b> con el valle extendido a nuestros pies. Luego seguimos a la <b>Finca Ganday</b>, la finca orgánica de la familia de Patricio, nuestro guía. Aquí crece un <b>bosque comestible</b> de plátano, caña y árboles frutales, y las gallinas andan libres entre las matas. La familia vive de lo que da la finca y nada se desperdicia.</p><p>Al mediodía hay <b>sancocho de gallina</b>, la sopa que en Colombia reúne a toda la familia: gallina de la finca (con opción vegana), plátano, yuca, papa y mazorca, a fuego lento en fogón de leña. Después, café recién hecho y, si el tiempo alcanza, una hamaca a la sombra.</p>",
         "images": {
           "17": "Un ciclista sonriente visto desde abajo en un camino destapado, detrás otros dos ciclistas",
           "18": "Una persona fotografía un montón de guanábanas bajo un techo de la finca",
@@ -749,7 +750,7 @@
         }
       },
       "cacao": {
-        "ride": "<p>Una <b>vuelta corta, juguetona y con fuerza</b> por las colinas verdes alrededor de Pereira. Caminos curvos pasan junto a pequeñas fincas y casas. La gente saluda y a veces alguien se detiene a conversar un rato. Te llevas una idea de la vida tranquila del campo y de lo unida que está aquí a la naturaleza. La salida y la llegada dependen de tu alojamiento.</p>",
+        "ride": "<p>Una <b>vuelta corta, juguetona y con fuerza</b> por las colinas verdes alrededor de Pereira. Caminos curvos pasan junto a pequeñas fincas y casas. La gente saluda y a veces alguien se detiene a conversar un rato. Te llevas una idea de la vida tranquila del campo y de lo unida que está aquí a la naturaleza.</p>",
         "experience": "<p>En la <b>Finca El Turpial</b>, Pierre y Ana te llevan al mundo del cacao. Descubres cómo una fruta discreta se convierte en chocolate, hueles y pruebas cada paso del proceso y al final haces <b>tu propia barra de chocolate</b>.</p><p>Al mediodía almorzamos en un lugar sencillo al borde de la carretera. En la noche nos volvemos a juntar: empanadas, música e <b>historias alrededor del fuego</b>. Un día que sabe a cacao mucho después de terminar.</p>",
         "images": {
           "01": "Ciclistas en un camino entre setos, bajo una ladera verde con árboles grandes",
@@ -891,28 +892,28 @@
           "20": "Un hombre de sombrero blanco y camiseta coral mira el valle entre los cafetos, a su lado una persona con el celular"
         },
         "paragraphs": [
-          "Durante el viaje, la Casa Tacay es nuestra casa compartida. Una casa familiar en plena naturaleza, rodeada de montañas verdes y con una tradición cafetera que viene desde 1932.",
-          "Las personas que viven aquí nos abren sus puertas y nos dejan compartir un poco de su día a día. Después de las rodadas nos volvemos a encontrar, nos sentamos junto al fuego, contamos historias o disfrutamos la calma con un buen libro. El día de descanso hay tiempo para conocer la finca y su ambiente especial.",
-          "Tienes tu propia cama y tu baño, rincones para las horas tranquilas y espacios comunes amplios cuando buscas compañía. Además, flores y arte, fruta fresca en la mañana y vista a las montañas desde muchos rincones. Y en la puerta casi siempre espera el comité de bienvenida de cuatro patas.",
-          "La Casa Tacay es más que un lugar para dormir. Es parte del viaje."
+          "Durante el viaje, la Casa Tacay es nuestra casa compartida: una <b>casa familiar</b> en plena naturaleza, rodeada de montañas verdes y cafetales. La <b>tradición cafetera</b> viene aquí desde 1932.",
+          "La <b>familia</b> que vive aquí nos abre sus puertas y nos deja compartir su día a día. Después de las rodadas nos volvemos a encontrar, nos sentamos junto al fuego, contamos historias o leemos un libro con calma.",
+          "Tienes tu <b>propia cama y tu baño</b>, rincones tranquilos para <b>descansar</b> y espacios comunes amplios cuando buscas compañía. Además, flores y arte, fruta fresca en la mañana y la vista a las montañas. Y en la puerta casi siempre espera el comité de bienvenida de cuatro patas.",
+          "En el <b>día de descanso</b> conoces la finca con todos los sentidos. Si quieres, Alex te lleva al <b>avistamiento de aves</b> en la madrugada, y Ana María guía <b>yoga y breathwork</b> en la mañana. Después del almuerzo te invita a la <b>cata de café</b>, y en la tarde pintas con Alex <b>con café en vez de pintura</b>."
         ],
         "activitiesHeading": "Pequeñas experiencias en la finca",
         "activities": {
           "yoga": {
-            "title": "Yoga y respiración",
-            "text": "Empezar la mañana despacio, con yoga, respiración y el canto de los pájaros de fondo."
+            "title": "Yoga y breathwork",
+            "text": "Cantan los primeros pájaros y el aire todavía está fresco. Ana María te guía con movimientos tranquilos y respiración consciente, hasta que estás del todo aquí."
           },
           "tasting": {
             "title": "Cata de café",
-            "text": "De la mata a la taza: descubre cómo crece el café, cómo se procesa y de dónde sale su sabor."
+            "text": "Después del almuerzo huele a café recién molido. Con Ana María hueles, sorbes y comparas hasta encontrar el sabor que más te gusta."
           },
           "painting": {
             "title": "Taller de pintura con café",
-            "text": "Una tarde creativa en la que el café no solo llega a la taza, también se vuelve color."
+            "text": "En la tarde, el café se vuelve color. Alex te muestra cómo nace una imagen de tonos claros y oscuros, siempre con el aroma en el aire."
           },
           "birds": {
             "title": "Avistamiento de aves",
-            "text": "Una caminata tranquila por la finca para descubrir la diversidad de aves de Colombia."
+            "text": "Antes de que salga el sol, caminas en silencio por la finca con Alex. Primero oyes las aves, después ves sus colores."
           }
         }
       }
@@ -1003,7 +1004,7 @@
     "addons": {
       "heading": "Extras, a convenir",
       "items": [
-        "Yoga y respiración (+25 € por persona)",
+        "Yoga y breathwork (+25 € por persona)",
         "Avistamiento de aves (+25 € por persona)",
         "Cata de café (+30 € por persona)",
         "Taller de pintura con café (+30 € por persona)",
@@ -1021,6 +1022,13 @@
             "question": "¿Es este viaje para mí?",
             "paragraphs": [
               "Si montas con seguridad y disfrutas pasar unas horas sobre la bici, sí. Las carreteras destapadas, los caminos de bosque y los senderos sin pavimentar son parte del viaje. No necesitas ser profesional. Vamos a un ritmo tranquilo y nos tomamos el tiempo para el paisaje y los encuentros del camino."
+            ]
+          },
+          {
+            "question": "¿Cómo me adapto a la altura, al clima y al cambio de horario?",
+            "paragraphs": [
+              "Te damos tiempo para llegar. Si vienes de Europa Central, la diferencia es de 6 a 7 horas, y la altura y el clima también son nuevos para el cuerpo. Por eso el viaje empieza con una rodada plana y tranquila. Solo subimos a más de 3.000 metros cuando ya llevas unos días en la montaña.",
+              "Cada cuerpo reacciona distinto. Eso es parte fija de nuestra planeación y de nuestros protocolos en el camino: nos cuidamos entre todos, ajustamos el ritmo y paramos cuando lo necesitas."
             ]
           },
           {
@@ -1043,7 +1051,7 @@
           {
             "question": "¿Cómo es viajar por la región?",
             "paragraphs": [
-              "La región alrededor de Pereira es un destino muy variado que conocemos bien. Nos movemos por rutas elegidas con cuidado y trabajamos con familias, socios y guías locales con quienes hemos construido una relación personal. Así, en el camino no estás por tu cuenta."
+              "La región alrededor de Pereira es un destino muy variado y es nuestra casa. Aquí nos movemos como pez en el agua. Vamos por rutas elegidas con cuidado y trabajamos con familias, socios y guías locales con quienes hemos construido una relación personal. Así, en el camino no estás por tu cuenta."
             ]
           },
           {

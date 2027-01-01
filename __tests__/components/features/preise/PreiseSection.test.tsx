@@ -153,7 +153,7 @@ describe('PreiseSection', () => {
     const addons = screen.getByRole('heading', { name: 'Extras auf Wunsch' }).nextElementSibling as HTMLElement;
     expect(within(addons).getAllByRole('listitem')).toHaveLength(5);
     expect(screen.queryByText(/Fotobegleitung/)).not.toBeInTheDocument();
-    expect(within(addons).getByText('Yoga & Atemarbeit (+25 € p. P.)')).toBeInTheDocument();
+    expect(within(addons).getByText('Yoga & Breathwork (+25 € p. P.)')).toBeInTheDocument();
     expect(marks(addons)).toEqual(new Set(['plus']));
     // Same look as "Nicht dabei", only the mark differs
     const excluded = screen.getByRole('heading', { name: 'Nicht dabei' }).nextElementSibling as HTMLElement;

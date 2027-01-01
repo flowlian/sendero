@@ -10,6 +10,7 @@
       "trails": "Trails",
       "buchen": "Anfragen",
       "senderos": "Die Strecken",
+      "unterkunft": "Unterkunft",
       "preise": "Termine & Preise"
     },
     "mobileMenu": {
@@ -734,7 +735,7 @@
     "blocks": {
       "tigre": {
         "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Fahrrad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
-        "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier lernst Du ein Stück ihres Alltags kennen: Wir gehen zwischen Bananenstauden und Zuckerrohr hindurch, probieren, was gerade wächst, und setzen uns zusammen an den Tisch. Es gibt langsam gegarten Caldo und frisch gebrühten Kaffee. Und wenn die Zeit es erlaubt, wartet schon eine Hängematte im Schatten.</p>",
+        "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier wächst ein <b>essbarer Wald</b> aus Bananenstauden, Zuckerrohr und Obstbäumen, dazwischen laufen die Hühner frei herum. Die Familie lebt von dem, was die Finca hergibt, und nichts wird verschwendet.</p><p>Mittags gibt es <b>Sancocho de Gallina</b>, die Suppe, für die in Kolumbien die ganze Familie zusammenkommt: Huhn von der Finca (vegan möglich), Kochbanane, Yuca, Kartoffeln und Mais, langsam über dem Holzfeuer gegart. Danach frisch gebrühter Kaffee und, wenn die Zeit es erlaubt, eine Hängematte im Schatten.</p>",
         "images": {
           "17": "Ein lachender Radfahrer von unten gesehen auf einem Schotterweg, hinter ihm zwei weitere Radfahrende",
           "18": "Eine Person fotografiert einen Berg Guanábanas unter einem Unterstand der Finca",
@@ -749,7 +750,7 @@
         }
       },
       "cacao": {
-        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land – und davon, wie eng hier das Leben mit der Natur verbunden ist. Start und Ziel richten sich nach Deiner Unterkunft.</p>",
+        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land – und davon, wie eng hier das Leben mit der Natur verbunden ist.</p>",
         "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
         "images": {
           "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
@@ -891,28 +892,28 @@
           "20": "Ein Mann mit weißem Hut und korallenrotem Shirt steht zwischen Kaffeesträuchern und schaut ins Tal, neben ihm eine Person mit Handy"
         },
         "paragraphs": [
-          "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause. Ein Familienhaus mitten in der Natur, umgeben von den grünen Bergen und mit einer Kaffeetradition, die bis ins Jahr 1932 zurückreicht.",
-          "Die Menschen, die hier leben, öffnen ihre Türen für uns und lassen uns ein Stück an ihrem Alltag teilhaben. Hier kommen wir nach den Fahrten wieder zusammen, sitzen am Feuer, tauschen Geschichten aus oder genießen einfach die Ruhe beim Lesen eines Buches. Am Ruhetag bleibt Zeit, die Finca und ihre besondere Atmosphäre kennenzulernen.",
-          "Du hast Dein eigenes Bett und Bad, Rückzugsorte für ruhige Stunden und großzügige Gemeinschaftsräume, wenn Du Gesellschaft suchst. Dazu Blumen und Kunst, frische Früchte am Morgen und aus vielen Ecken einen Blick auf die Berge. Und am Tor wartet meistens schon das Empfangskomitee auf vier Pfoten.",
-          "Die Casa Tacay ist mehr als ein Ort zum Übernachten. Sie ist ein Teil der Reise."
+          "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause: ein <b>Familienhaus</b> mitten in der Natur, umgeben von grünen Bergen und Kaffeesträuchern. Die <b>Kaffeetradition</b> reicht hier bis ins Jahr 1932 zurück.",
+          "Die <b>Familie</b>, die hier lebt, öffnet ihre Türen für uns und lässt uns an ihrem Alltag teilhaben. Nach den Fahrten kommen wir wieder zusammen, sitzen am Feuer, tauschen Geschichten aus oder lesen in Ruhe ein Buch.",
+          "Du hast Dein <b>eigenes Bett und Bad</b>, ruhige Ecken zum <b>Ausruhen</b> und große Gemeinschaftsräume, wenn Du Gesellschaft suchst. Dazu Blumen und Kunst, frische Früchte am Morgen und der Blick auf die Berge. Und am Tor wartet meistens schon das Empfangskomitee auf vier Pfoten.",
+          "Am <b>Ruhetag</b> lernst Du die Finca mit allen Sinnen kennen. Auf Wunsch nimmt Dich Alex in der Morgendämmerung mit zur <b>Vogelbeobachtung</b>, und Ana María leitet am Morgen <b>Yoga & Breathwork</b>. Nach dem Mittagessen lädt sie zur <b>Kaffeeverkostung</b> ein, und am Nachmittag malst Du mit Alex <b>mit Kaffee statt mit Farbe</b>."
         ],
         "activitiesHeading": "Kleine Erlebnisse auf der Finca",
         "activities": {
           "yoga": {
-            "title": "Yoga & Atemarbeit",
-            "text": "Den Morgen langsam beginnen, mit Yoga und Atemarbeit und dem Vogelgesang im Hintergrund."
+            "title": "Yoga & Breathwork",
+            "text": "Die ersten Vögel singen, die Luft ist noch kühl. Ana María führt Dich durch ruhige Bewegungen und bewusstes Atmen, bis Du ganz da bist."
           },
           "tasting": {
             "title": "Kaffeeverkostung",
-            "text": "Vom Strauch in die Tasse: Entdecke, wie Kaffee wächst, verarbeitet wird und seinen ganz eigenen Geschmack entwickelt."
+            "text": "Nach dem Mittagessen duftet es nach frisch gemahlenem Kaffee. Mit Ana María riechst, schlürfst und vergleichst Du, bis Du Deinen Geschmack gefunden hast."
           },
           "painting": {
             "title": "Kaffee-Malworkshop",
-            "text": "Ein kreativer Nachmittag, an dem Kaffee nicht nur in die Tasse kommt, sondern auch zur Farbe wird."
+            "text": "Am Nachmittag wird Kaffee zur Farbe. Alex zeigt Dir, wie aus hellen und dunklen Tönen ein Bild entsteht, den Duft immer in der Nase."
           },
           "birds": {
             "title": "Vogelbeobachtung",
-            "text": "Ein ruhiger Spaziergang über die Finca, bei dem Du die vielfältige Vogelwelt Kolumbiens entdecken kannst."
+            "text": "Noch bevor die Sonne aufgeht, gehst Du mit Alex leise über die Finca. Erst hörst Du die Vögel, dann siehst Du ihre Farben."
           }
         }
       }
@@ -1003,7 +1004,7 @@
     "addons": {
       "heading": "Extras auf Wunsch",
       "items": [
-        "Yoga & Atemarbeit (+25 € p. P.)",
+        "Yoga & Breathwork (+25 € p. P.)",
         "Vogelbeobachtung (+25 € p. P.)",
         "Kaffeeverkostung (+30 € p. P.)",
         "Kaffee-Malworkshop (+30 € p. P.)",
@@ -1021,6 +1022,13 @@
             "question": "Ist das etwas für mich?",
             "paragraphs": [
               "Wenn Du sicher Fahrrad fährst und gerne ein paar Stunden im Sattel sitzt, ja. Schotterstraßen, Waldwege und unbefestigte Pfade gehören dazu. Ein Profi musst Du nicht sein. Wir fahren in entspanntem Tempo und nehmen uns Zeit für die Landschaft und die Begegnungen unterwegs."
+            ]
+          },
+          {
+            "question": "Wie gewöhne ich mich an Höhe, Klima und Zeitumstellung?",
+            "paragraphs": [
+              "Wir geben Dir Zeit zum Ankommen. Der Zeitunterschied beträgt 6 bis 7 Stunden, und auch Höhe und Klima sind für den Körper neu. Deshalb beginnt die Reise mit einer flachen, ruhigen Fahrt. Auf über 3.000 Meter geht es erst, wenn Du schon ein paar Tage in den Bergen bist.",
+              "Jeder Körper reagiert anders. Das ist fester Teil unserer Planung und unserer Abläufe unterwegs: Wir achten aufeinander, passen das Tempo an und machen Pausen, wenn Du sie brauchst."
             ]
           },
           {
@@ -1043,7 +1051,7 @@
           {
             "question": "Wie ist es, in der Region unterwegs zu sein?",
             "paragraphs": [
-              "Die Region rund um Pereira ist ein vielseitiges Reiseziel, das wir gut kennen. Wir bewegen uns auf sorgfältig ausgewählten Routen und arbeiten mit lokalen Familien, Partnern und Guides zusammen, zu denen wir persönliche Beziehungen aufgebaut haben. So bist Du unterwegs nicht auf Dich allein gestellt."
+              "Die Region rund um Pereira ist ein vielseitiges Reiseziel und unser Zuhause. Hier bewegen wir uns wie Fische im Wasser. Wir fahren auf sorgfältig ausgewählten Routen und arbeiten mit lokalen Familien, Partnern und Guides zusammen, zu denen wir persönliche Beziehungen aufgebaut haben. So bist Du unterwegs nicht auf Dich allein gestellt."
             ]
           },
           {
