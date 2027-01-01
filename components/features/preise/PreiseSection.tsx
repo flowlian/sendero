@@ -30,7 +30,7 @@ const house = (photo: string): GroupPhoto => ({
   alt: `accommodation.houses.casaTacay.photoAlts.${photo}`,
 });
 
-/** Four square photos per included group, in the order of the messages */
+/** Four square photos per included group, in the order of the messages; the first says it best, as it stays where nothing moves */
 const GROUP_PHOTOS: GroupPhoto[][] = [
   [
     { src: '/images/preise/fahrrad.webp', alt: 'preise.included.photoAlts.bike', focus: '42%' },
@@ -39,8 +39,8 @@ const GROUP_PHOTOS: GroupPhoto[][] = [
     sendero('agua', '07', '30%'),
   ],
   [
-    { src: '/images/preise/zuhause.webp', alt: 'preise.included.photoAlts.home', focusX: '85%' },
     house('21'),
+    { src: '/images/preise/zuhause.webp', alt: 'preise.included.photoAlts.home', focusX: '85%' },
     house('23'),
     house('19'),
   ],
@@ -122,6 +122,8 @@ export function PreiseSection() {
                     previous: tCarousel('previous'),
                     next: tCarousel('next'),
                     position: tCarousel('position', { n: '{n}', total: '{total}' }),
+                    pause: tCarousel('pause'),
+                    play: tCarousel('play'),
                   }}
                   className="aspect-square w-full"
                 />

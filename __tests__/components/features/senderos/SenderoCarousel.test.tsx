@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { SenderoCarousel } from '@/components/features/senderos/SenderoCarousel';
 
 jest.mock('next/image', () => ({
@@ -13,6 +13,8 @@ const labels = {
   previous: 'Vorheriges Foto',
   next: 'Nächstes Foto',
   position: 'Foto {n} von {total}',
+  pause: 'Anhalten',
+  play: 'Abspielen',
 };
 
 const images = [
@@ -114,6 +116,67 @@ describe('SenderoCarousel', () => {
     const many = Array.from({ length: 6 }, (_, i) => ({ src: `/${i}.webp`, alt: `Foto ${i}` }));
     render(<SenderoCarousel images={many} name="Sendero del Agua" labels={labels} />);
     expect(document.querySelectorAll('img')).toHaveLength(3); // 0, 1 and the last
+  });
+
+  describe('autoplay of a small slideshow', () => {
+    const original = window.IntersectionObserver;
+    const live = () => screen.getByText(/^Foto \d von 3$/, { selector: '[aria-live]' });
+    const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
+    let seen: (() => void)[] = [];
+    const show = () => {
+      render(<SenderoCarousel compact autoplayMs={4000} images={images} name="Yoga" labels={labels} />);
+      act(() => seen.forEach((scrolledTo) => scrolledTo()));
+    };
+
+    beforeEach(() => {
+      jest.useFakeTimers();
+      seen = [];
+      window.IntersectionObserver = class {
+        constructor(cb: (entries: { isIntersecting: boolean }[]) => void) {
+          seen.push(() => cb([{ isIntersecting: true }]));
+        }
+        observe() {}
+        disconnect() {}
+      } as unknown as typeof IntersectionObserver;
+    });
+    afterEach(() => {
+      jest.useRealTimers();
+      window.IntersectionObserver = original;
+      window.matchMedia = jest.fn().mockReturnValue({ matches: false });
+    });
+
+    it('stops with the pause button and goes on with play, also under the pointer', () => {
+      show();
+      wait(4000);
+      expect(live()).toHaveTextContent('Foto 2 von 3');
+      fireEvent.mouseEnter(screen.getByRole('region'));
+      fireEvent.click(screen.getByRole('button', { name: 'Anhalten' }));
+      fireEvent.mouseLeave(screen.getByRole('region'));
+      wait(20000);
+      expect(live()).toHaveTextContent('Foto 2 von 3');
+      fireEvent.mouseEnter(screen.getByRole('region'));
+      fireEvent.click(screen.getByRole('button', { name: 'Abspielen' }));
+      wait(4000);
+      expect(live()).toHaveTextContent('Foto 3 von 3');
+    });
+
+    it('stays where the visitor moved it', () => {
+      show();
+      fireEvent.click(screen.getByRole('button', { name: 'Nächstes Foto' }));
+      wait(20000);
+      expect(live()).toHaveTextContent('Foto 2 von 3');
+      expect(screen.getByRole('button', { name: 'Abspielen' })).toBeInTheDocument();
+    });
+
+    it('keeps the first photo with reduced motion until play is pressed', () => {
+      window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+      show();
+      wait(20000);
+      expect(live()).toHaveTextContent('Foto 1 von 3');
+      fireEvent.click(screen.getByRole('button', { name: 'Abspielen' }));
+      wait(4000);
+      expect(live()).toHaveTextContent('Foto 2 von 3');
+    });
   });
 
   it('shows the sendero name as a placeholder and no controls without photos', () => {

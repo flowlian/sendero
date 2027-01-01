@@ -722,7 +722,9 @@
       "slide": "Foto",
       "previous": "Vorheriges Foto",
       "next": "Nächstes Foto",
-      "position": "Foto {n} von {total}"
+      "position": "Foto {n} von {total}",
+      "pause": "Automatischen Wechsel anhalten",
+      "play": "Automatischen Wechsel starten"
     },
     "profile": "Höhenprofil: {min} bis {max} m auf {km} km",
     "profileTitle": "Höhenprofil",
@@ -861,8 +863,8 @@
         }
       },
       "oro": {
-        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Dazwischen liegen Dörfer, in denen das Leben draußen stattfindet: Wäsche auf dem Guadua-Balkon, ein Wandbild an der Ecke, ein Hund mitten auf dem Weg.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist bis heute spürbar, und ein Material erzählt sie besonders gut.</p>",
-        "experience": "<p>Es ist das Gold. Unterwegs erfährst Du mehr über die außergewöhnliche <b>Goldschmiedekunst</b> der Quimbaya. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Und falls es regnet oder wir umplanen, haben wir eine schöne Alternative: das <b>Museo del Oro</b>. Dort siehst Du Gold und Keramik aus dieser Zeit ganz aus der Nähe.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft und auf die Geschichten, die bis heute weiterleben.</p>",
+        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen fahren wir durch eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Dazwischen liegen Dörfer, in denen das Leben draußen stattfindet: Wäsche auf dem Guadua-Balkon, ein Wandbild an der Ecke, ein Hund mitten auf dem Weg.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist bis heute spürbar, und etwas darin glänzt besonders.</p>",
+        "experience": "<p>Es ist das Gold. Unterwegs erfährst Du mehr über die außergewöhnliche <b>Goldschmiedekunst</b> der Quimbaya. Für sie war Gold weit mehr als Reichtum. Es hatte eine tiefe spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Und falls es regnet oder wir umplanen, haben wir eine schöne Alternative: das <b>Museo del Oro</b>. Dort siehst Du Gold und Keramik aus dieser Zeit ganz aus der Nähe.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft und auf die Geschichten, die bis heute weiterleben.</p>",
         "images": {
           "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
           "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",

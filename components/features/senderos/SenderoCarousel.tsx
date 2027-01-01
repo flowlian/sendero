@@ -1,8 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { SwipeHint } from './SwipeHint';
 
 export type PhotoFocus = 'top' | 'bottom' | `${number}%`;
@@ -25,6 +25,9 @@ export interface SenderoCarouselLabels {
   next: string;
   /** "Bild {n} von {total}" */
   position: string;
+  /** Button that stops or starts the autoplay of small slideshows */
+  pause: string;
+  play: string;
 }
 
 interface SenderoCarouselProps {
@@ -34,9 +37,9 @@ interface SenderoCarouselProps {
   labels: SenderoCarouselLabels;
   /** Darker placeholder gradient (night rides) */
   tone?: 'day' | 'dusk';
-  /** Slow autoplay interval in ms; 0 = off. Pauses on hover/focus, off with reduced motion. */
+  /** Slow autoplay interval in ms; 0 = off. Pauses on hover/focus; with reduced motion the first photo stays. */
   autoplayMs?: number;
-  /** Small slideshow: no arrows and no swipe hint; dots, swiping and arrow keys still work */
+  /** Small slideshow: small arrows, a pause button instead of the swipe hint */
   compact?: boolean;
   /** `sizes` for next/image */
   sizes?: string;
@@ -45,9 +48,11 @@ interface SenderoCarouselProps {
 
 /** Bare chevrons close to the photo's edges, from tablets up (phones swipe), with a shadow so they show on light photos */
 const ARROW =
-  'absolute top-1/2 -translate-y-1/2 flex h-16 w-16 items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer max-md:hidden';
-const ARROW_LEFT = 'left-3';
-const ARROW_RIGHT = 'right-3';
+  'absolute top-1/2 -translate-y-1/2 flex items-center justify-center rounded-lg text-white [filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_1px_4px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer max-md:hidden';
+const ARROW_SIZE = {
+  large: { left: 'left-3 h-16 w-16', right: 'right-3 h-16 w-16', icon: 'h-12 w-12' },
+  compact: { left: 'left-0 h-11 w-11', right: 'right-0 h-11 w-11', icon: 'h-7 w-7' },
+};
 
 /**
  * The 4:5 phone frame draws a 3:2 photo about 190vw wide. 155vw stays just under that, so
@@ -64,6 +69,14 @@ const FLICK_PX = 16;
 /** Movement before a press becomes a drag */
 const DRAG_START_PX = 8;
 const WHEEL_LOCK_MS = 700;
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+function watchReducedMotion(onChange: () => void) {
+  const query = window.matchMedia?.(REDUCED_MOTION);
+  query?.addEventListener?.('change', onChange);
+  return () => query?.removeEventListener?.('change', onChange);
+}
+const prefersReducedMotion = () => window.matchMedia?.(REDUCED_MOTION)?.matches ?? false;
 
 function fill(template: string, values: Record<string, string | number>): string {
   return template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''));
@@ -103,7 +116,11 @@ export function SenderoCarousel({
   /** The frame is close to the screen: load the neighbours too, which sit clipped beside it */
   const [warm, setWarm] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [stopped, setStopped] = useState(false);
+  /** 'auto' until the visitor decides: 'on' = pressed play, 'off' = pressed pause or moved the photos */
+  const [mode, setMode] = useState<'auto' | 'on' | 'off'>('auto');
+  const stopped = mode === 'off';
+  const reducedMotion = useSyncExternalStore(watchReducedMotion, prefersReducedMotion, () => false);
+  const playing = mode === 'on' || (mode === 'auto' && !reducedMotion);
   const [inView, setInView] = useState(false);
   const frameRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number; time: number } | null>(null);
@@ -133,7 +150,7 @@ export function SenderoCarousel({
   /** Manual navigation stops autoplay for good (WCAG 2.2.2). */
   const userGo = useCallback(
     (next: number) => {
-      setStopped(true);
+      setMode('off');
       goTo(next);
     },
     [goTo]
@@ -187,11 +204,11 @@ export function SenderoCarousel({
   }, [autoplayMs, count]);
 
   useEffect(() => {
-    if (!autoplayMs || count < 2 || paused || stopped || !inView) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Once play was pressed it goes on under the pointer, which still rests on the button
+    if (!autoplayMs || count < 2 || !playing || (paused && mode === 'auto') || !inView) return;
     const id = window.setTimeout(() => goTo(index + 1), autoplayMs);
     return () => window.clearTimeout(id);
-  }, [autoplayMs, count, paused, stopped, inView, index, goTo]);
+  }, [autoplayMs, count, paused, playing, mode, inView, index, goTo]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowRight') {
@@ -216,7 +233,7 @@ export function SenderoCarousel({
       if (Math.abs(dx) < DRAG_START_PX || Math.abs(dx) <= Math.abs(e.clientY - start.y)) return;
       dragged.current = true;
       frameRef.current?.setPointerCapture?.(e.pointerId);
-      setStopped(true);
+      setMode('off');
       clearTrail();
     }
     setDrag(dx);
@@ -258,6 +275,7 @@ export function SenderoCarousel({
       ? 'bg-[linear-gradient(160deg,#112f4c_0%,#154d44_55%,#081b31_100%)] text-white'
       : 'bg-[linear-gradient(160deg,#e8f3da_0%,#c4da99_45%,#86a050_100%)] text-river-forest';
 
+  const arrow = ARROW_SIZE[compact ? 'compact' : 'large'];
   const position = count ? fill(labels.position, { n: index + 1, total: count }) : '';
 
   return (
@@ -331,26 +349,22 @@ export function SenderoCarousel({
             {position}
           </p>
 
-          {!compact && (
-            <>
-              <button
-                type="button"
-                onClick={() => userGo(index - 1)}
-                aria-label={labels.previous}
-                className={`${ARROW} ${ARROW_LEFT}`}
-              >
-                <ChevronLeft className="h-12 w-12" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => userGo(index + 1)}
-                aria-label={labels.next}
-                className={`${ARROW} ${ARROW_RIGHT}`}
-              >
-                <ChevronRight className="h-12 w-12" aria-hidden="true" />
-              </button>
-            </>
-          )}
+          <button
+            type="button"
+            onClick={() => userGo(index - 1)}
+            aria-label={labels.previous}
+            className={`${ARROW} ${arrow.left}`}
+          >
+            <ChevronLeft className={arrow.icon} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => userGo(index + 1)}
+            aria-label={labels.next}
+            className={`${ARROW} ${arrow.right}`}
+          >
+            <ChevronRight className={arrow.icon} aria-hidden="true" />
+          </button>
 
           {/* Dots inside the bottom of the frame, as sketched. Keyboard focus on the carousel
               shows as a line around them: a ring around the whole photo looked like a stray border. */}
@@ -377,6 +391,20 @@ export function SenderoCarousel({
             </div>
           </div>
 
+          {compact && autoplayMs > 0 && (
+            <button
+              type="button"
+              onClick={() => setMode(playing ? 'off' : 'on')}
+              aria-label={playing ? labels.pause : labels.play}
+              className="absolute bottom-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-white [filter:drop-shadow(0_1px_3px_rgb(0_0_0/0.6))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+            >
+              {playing ? (
+                <Pause className="h-4 w-4 fill-current" aria-hidden="true" />
+              ) : (
+                <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+              )}
+            </button>
+          )}
           {!compact && <SwipeHint hidden={stopped} />}
         </>
       )}

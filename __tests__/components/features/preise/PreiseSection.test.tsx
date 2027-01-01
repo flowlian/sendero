@@ -45,7 +45,7 @@ describe('PreiseSection', () => {
       const show = screen.getByRole('region', { name });
       expect(show).toHaveClass('aspect-square');
       expect(within(show).getAllByRole('button', { name: /^Foto \d von 4$/ })).toHaveLength(4);
-      expect(within(show).queryByRole('button', { name: 'Nächstes Foto' })).not.toBeInTheDocument();
+      expect(within(show).getByRole('button', { name: 'Automatischen Wechsel anhalten' })).toBeInTheDocument();
       for (const img of show.querySelectorAll('img')) expect(img.getAttribute('alt')).toMatch(/ /);
     }
   });

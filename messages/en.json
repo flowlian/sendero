@@ -722,7 +722,9 @@
       "slide": "photo",
       "previous": "Previous photo",
       "next": "Next photo",
-      "position": "Photo {n} of {total}"
+      "position": "Photo {n} of {total}",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow"
     },
     "profile": "Elevation profile: {min} to {max} m over {km} km",
     "profileTitle": "Elevation profile",
@@ -861,8 +863,8 @@
         }
       },
       "oro": {
-        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a protected soil conservation area – a landscape shaped and inhabited by people for centuries.</p><p>In between are villages where life happens outdoors: washing on a guadua balcony, a mural on the corner, a dog in the middle of the lane.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one material tells it better than any other.</p>",
-        "experience": "<p>That material is gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than something valuable. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>And if it rains or we change plans, we have a lovely alternative: the <b>Museo del Oro</b>, the gold museum. There you see gold and pottery from that time up close.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
+        "ride": "<p>A loop through the rural hills around <b>Arabia, Betulia and Altagracia</b>. Quiet roads and old connecting paths take us through a landscape shaped and inhabited by people for centuries.</p><p>In between are villages where life happens outdoors: washing on a guadua balcony, a mural on the corner, a dog in the middle of the lane.</p><p>We're in the <b>ancestral territory of the Quimbaya</b>. Their history can still be felt today, and one part of it shines brighter than the rest.</p>",
+        "experience": "<p>It's the gold. Along the way, you'll learn more about the remarkable <b>goldsmithing traditions</b> of the Quimbaya. For them, gold was much more than wealth. It held deep spiritual meaning and was closely tied to their relationship with nature.</p><p>And if it rains or we change plans, we have a lovely alternative: the <b>Museo del Oro</b>, the gold museum. There you see gold and pottery from that time up close.</p><p>A ride that gently shifts your perspective: on the landscape, and on the stories that live on to this day.</p>",
         "images": {
           "01": "A rider in front of wide green hills under dark clouds",
           "02": "A two-storey bamboo house by the road, washing drying on its balcony",
