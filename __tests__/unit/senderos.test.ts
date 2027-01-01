@@ -122,6 +122,13 @@ describe('sendero data', () => {
     }
   });
 
+  it.each(Object.entries(locales))('keeps Ride and Erlebnis about the same length in %s', (_, messages) => {
+    for (const block of Object.values((messages as typeof en).senderos.blocks)) {
+      const [ride, experience] = [block.ride, block.experience].map((text) => text.replace(/<[^>]+>/g, '').length);
+      expect(Math.min(ride, experience) / Math.max(ride, experience)).toBeGreaterThan(0.8);
+    }
+  });
+
   it.each(Object.entries(locales))('names no house in the ride copy in %s: groups stay in one of two', (_, messages) => {
     expect(JSON.stringify((messages as typeof en).senderos.blocks)).not.toMatch(/Casa Tacay|Hacienda Caporal/);
   });

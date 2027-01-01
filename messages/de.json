@@ -734,8 +734,8 @@
     },
     "blocks": {
       "tigre": {
-        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen eigenen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Fahrrad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und Wegen, an denen <b>riesige Monstera</b> wachsen. Mit jedem Kilometer öffnet sich die Landschaft ein wenig mehr. Die grünen Berge rücken näher, und langsam stellt sich dieses Gefühl ein: Du bist angekommen.</p>",
-        "experience": "<p>Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Hier wächst ein <b>essbarer Wald</b> aus Bananenstauden, Zuckerrohr und Obstbäumen, dazwischen laufen die Hühner frei herum. Die Familie lebt von dem, was die Finca hergibt, und nichts wird verschwendet.</p><p>Mittags gibt es <b>Sancocho de Gallina</b>, die Suppe, für die in Kolumbien die ganze Familie zusammenkommt: Huhn von der Finca (vegan möglich), Kochbanane, Yuca, Kartoffeln und Mais, langsam über dem Holzfeuer gegart. Danach frisch gebrühter Kaffee und, wenn die Zeit es erlaubt, eine Hängematte im Schatten.</p>",
+        "ride": "<p>Eine erste Fahrt, um anzukommen und Deinen Rhythmus zu finden. Nach etwa 35 Minuten im Auto steigen wir aufs Fahrrad. <b>Flache Straßen</b> führen durch Obstplantagen und weite <b>Palmentäler</b>, vorbei an Häusern und <b>riesigen Monstera</b>. Wir halten an einem <b>Aussichtspunkt</b>, von dem sich das Tal vor uns ausbreitet. Danach geht es weiter zur <b>Finca Ganday</b>, dem Biohof der Familie unseres Guides Patricio. Dort brennt schon das Holzfeuer.</p>",
+        "experience": "<p>Rund um die Küche wächst ein <b>essbarer Wald</b> aus Bananenstauden, Zuckerrohr und Obstbäumen, dazwischen laufen die Hühner frei herum. Die Familie lebt von dem, was die Finca hergibt, und nichts wird verschwendet.</p><p>Mittags gibt es <b>Sancocho de Gallina</b>, die Suppe, für die in Kolumbien die ganze Familie zusammenkommt: Huhn von der Finca (vegan möglich), Kochbanane, Yuca, Kartoffeln und Mais, langsam gegart. Danach frisch gebrühter Kaffee und eine Hängematte im Schatten.</p>",
         "images": {
           "17": "Ein lachender Radfahrer von unten gesehen auf einem Schotterweg, hinter ihm zwei weitere Radfahrende",
           "18": "Eine Person fotografiert einen Berg Guanábanas unter einem Unterstand der Finca",
@@ -750,7 +750,7 @@
         }
       },
       "cacao": {
-        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land – und davon, wie eng hier das Leben mit der Natur verbunden ist.</p>",
+        "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land und davon, wie eng hier das Leben mit der Natur verbunden ist. Dann biegen wir ab zu einer Finca, auf der alles mit einer Frucht beginnt.</p>",
         "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
         "images": {
           "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
@@ -770,7 +770,7 @@
         }
       },
       "agua": {
-        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir steigen auf gewundenen Trails durch üppige Vegetation, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>. Zwischen den Bäumen zeigen sich mit etwas Glück Vögel und andere Bewohner des Waldes.</p>",
+        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir steigen auf gewundenen Trails durch üppige Vegetation, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>. Zwischen den Bäumen zeigen sich mit etwas Glück Vögel. Und am Wegrand wächst so manches, das Du noch nie probiert hast.</p>",
         "experience": "<p>Unterwegs machen wir Halt, wenn uns eine besondere Frucht begegnet oder jemand <b>frisch gepresste Säfte</b> anbietet. Manche Namen wirst Du vielleicht zum ersten Mal hören, manche Geschmäcker ebenso.</p><p>Zum Mittag gibt es <b>Fiambre</b>, ein traditionelles Essen aus den Bergen, liebevoll in Blätter eingewickelt. Wir genießen es mitten im Grünen, in einem Naturschutzgebiet am Fuß des Parque Nacional de los Nevados. Um uns herum Wald, Wasser und das leise Leben der Berge.</p>",
         "images": {
           "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
@@ -795,8 +795,8 @@
         }
       },
       "volcan": {
-        "ride": "<p>Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum <b>Alto de La Línea</b> auf 3.330 Metern. Dort beginnt eine besondere Fahrt durch La Carbonera: ein weites Hochtal, in dem die kolumbianische <b>Wachspalme</b> zu Hause ist. Manche dieser schlanken Riesen werden bis zu 60 Meter hoch. Sie stehen verstreut in der Landschaft, während sich ringsum die Berge und Vulkane zeigen.</p><p>Nach den offenen Höhen und weiten Ausblicken folgt eine <b>lange Abfahrt</b> zurück Richtung Salento. Ein Tag mit ordentlich Höhenluft und viel Raum zum Staunen.</p>",
-        "experience": "<p>Zur Mittagszeit kehren wir in einer gemütlichen Pension auf dem Land ein. Es gibt hausgemachtes Essen und einen Moment zum Ausruhen. Anschließend machen wir einen kurzen Spaziergang zu einem <b>Wasserfall</b>, bevor wir den <b>Nachmittag ganz entspannt in Salento</b> verbringen. Vielleicht bei einem Kaffee, beim Stöbern in kleinen Läden oder einfach beim Beobachten des bunten Treibens auf den Straßen.</p>",
+        "ride": "<p>Von Salento (1.800 m) fahren wir mit dem Auto hinauf zum <b>Alto de La Línea</b> auf 3.330 Metern. Dort beginnt die Fahrt durch La Carbonera, ein weites Hochtal, in dem die kolumbianische <b>Wachspalme</b> zu Hause ist. Manche dieser schlanken Riesen werden bis zu 60 Meter hoch.</p><p>Nach den weiten Ausblicken folgt eine <b>lange Abfahrt</b> zurück Richtung Salento. Die Höhenluft macht hungrig, und weiter unten wartet schon ein gedeckter Tisch.</p>",
+        "experience": "<p>In einer gemütlichen Pension auf dem Land gibt es hausgemachtes Essen und einen Moment zum Ausruhen. Anschließend machen wir einen kurzen Spaziergang zu einem <b>Wasserfall</b>, bevor wir den <b>Nachmittag ganz entspannt in Salento</b> verbringen. Vielleicht bei einem Kaffee, beim Stöbern in kleinen Läden oder einfach beim Beobachten des bunten Treibens auf den Straßen. Ein Tag, der ganz oben beginnt und mitten im Leben endet.</p>",
         "images": {
           "01": "Wachspalmen auf einem grünen Bergrücken, dahinter eine steile Bergflanke",
           "02": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
@@ -816,8 +816,8 @@
         }
       },
       "oro": {
-        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist in dieser Region bis heute spürbar.</p>",
-        "experience": "<p>Unterwegs begegnen wir der Geschichte der Quimbaya und ihrer außergewöhnlichen <b>Goldschmiedekunst</b>. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe kulturelle und spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft, auf das, was Menschen aus ihr geschaffen haben, und auf die Geschichten, die bis heute weiterleben.</p>",
+        "ride": "<p>Eine Runde durch die ländlichen Hügel rund um <b>Arabia, Betulia und Altagracia</b>. Auf ruhigen Straßen und alten Verbindungswegen durchqueren wir ein geschütztes Bodenschutzgebiet – eine Landschaft, die seit Jahrhunderten von Menschen geprägt und genutzt wird.</p><p>Wir sind hier im <b>Land der Quimbaya</b>. Ihre Geschichte ist bis heute spürbar, und ein Material erzählt sie besonders gut.</p>",
+        "experience": "<p>Es ist das Gold. Unterwegs erfährst Du mehr über die außergewöhnliche <b>Goldschmiedekunst</b> der Quimbaya. Für sie war Gold weit mehr als ein wertvolles Material. Es hatte eine tiefe spirituelle Bedeutung und war eng mit ihrer Beziehung zur Natur verbunden.</p><p>Eine Fahrt, die den Blick ein wenig verändert: auf die Landschaft und auf die Geschichten, die bis heute weiterleben.</p>",
         "images": {
           "01": "Eine Radfahrerin vor weiten grünen Hügeln unter dunklen Wolken",
           "02": "Ein zweistöckiges Haus aus Guadua an der Straße, auf dem Balkon trocknet Wäsche",
@@ -833,8 +833,8 @@
         }
       },
       "guadua": {
-        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile. Noch einmal gemeinsam unterwegs sein, die Landschaft genießen und die Reise langsam ausklingen lassen.</p>",
-        "experience": "<p>Am Balneario Sucre wartet ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
+        "ride": "<p>Eine sanfte letzte Fahrt zum <b>Balneario Sucre</b>. Auf ruhigen Straßen rollen wir zwischen dichten Guadua-Beständen hindurch – dem <b>riesigen Bambus</b>, der in dieser Region überall zu Hause ist. Die hohen Halme bilden grüne Tunnel, durch die das Licht fällt und der Wind streicht.</p><p>Es ist eine Fahrt ohne Eile, noch einmal alle zusammen. Und irgendwann hörst Du das Wasser, noch bevor Du es siehst.</p>",
+        "experience": "<p>Vor uns liegt ein <b>klarer, kühler Fluss</b>. Wer möchte, springt hinein. Wer lieber zuschaut, sucht sich einen Platz am Ufer. Danach bleibt Zeit zum Ausruhen, bevor wir uns zum gemeinsamen <b>Abschiedsessen</b> treffen.</p><p>Ein letzter Abend, um Geschichten auszutauschen, über die schönsten Momente zu lachen und vielleicht schon ein wenig an die nächste Reise zu denken.</p>",
         "images": {
           "01": "Eine Person streichelt einen Schäferhund vor einer großen silbernen Fächerpalme, daneben liegen zwei Fahrräder",
           "02": "Zwei Radfahrende auf einem Weg durch eine Bananenplantage",
@@ -848,7 +848,7 @@
         }
       },
       "luminoso": {
-        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Straßen und Wegen, die wir gut kennen. Die Fahrräder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser.</p>",
+        "ride": "<p>Eine kurze Bonus-Fahrt, <b>wenn das Licht langsam schwindet</b>. Wir bleiben in der Nähe unseres Zuhauses und fahren auf ruhigen Wegen, die wir gut kennen. Die Fahrräder sind beleuchtet, das Tempo ist entspannt und die Stimmen werden leiser. Denn jetzt lohnt es sich, hinzuhören.</p>",
         "experience": "<p>Mit der Dämmerung verändert sich das Tal. Erst hören wir die <b>Frösche</b>, dann setzen die <b>Grillen</b> ein. Nach und nach wird der Urwald lebendig. Zwischen den Bäumen beginnen die <b>Luciérnagas</b> zu leuchten – kleine Glühwürmchen, die ihre eigenen Lichtpunkte in die Dunkelheit setzen.</p>",
         "images": {
           "02": "Eine Person fährt mit Licht durch einen dunklen, grünen Hohlweg, am Rand leuchten Glühwürmchen",
@@ -1027,7 +1027,7 @@
           {
             "question": "Wie gewöhne ich mich an Höhe, Klima und Zeitumstellung?",
             "paragraphs": [
-              "Wir geben Dir Zeit zum Ankommen. Der Zeitunterschied beträgt 6 bis 7 Stunden, und auch Höhe und Klima sind für den Körper neu. Deshalb beginnt die Reise mit einer flachen, ruhigen Fahrt. Auf über 3.000 Meter geht es erst, wenn Du schon ein paar Tage in den Bergen bist.",
+              "Wir geben Dir Zeit zum Ankommen. Zwischen Europa und Kolumbien liegen meist 6 bis 7 Stunden Zeitunterschied, und auch Höhe und Klima sind für den Körper neu. Deshalb beginnt die Reise mit einer flachen, ruhigen Fahrt. Auf über 3.000 Meter geht es erst, wenn Du schon ein paar Tage in den Bergen bist.",
               "Jeder Körper reagiert anders. Das ist fester Teil unserer Planung und unserer Abläufe unterwegs: Wir achten aufeinander, passen das Tempo an und machen Pausen, wenn Du sie brauchst."
             ]
           },
@@ -1080,14 +1080,14 @@
           {
             "question": "Was kostet der Flug?",
             "paragraphs": [
-              "Für Hin- und Rückflug von Deutschland nach Pereira kannst Du mit rund 800 bis 900 € rechnen, je nach Reisezeit und Abflugort. Der Flug ist nicht im Reisepreis enthalten. Vom Flughafen in Pereira holen wir Dich ab."
+              "Für Hin- und Rückflug von Europa nach Pereira kannst Du meist mit rund 800 bis 1.100 € rechnen, je nach Reisezeit und Abflugort. Der Flug ist nicht im Reisepreis enthalten. Vom Flughafen in Pereira holen wir Dich ab."
             ]
           },
           {
             "question": "Welche Papiere und Impfungen brauche ich?",
             "paragraphs": [
               "Du benötigst einen gültigen Reisepass. Wir empfehlen, dass er bei der Einreise noch mindestens sechs Monate gültig ist. Bitte informiere Dich vor der Abreise über die aktuellen Einreisebestimmungen.",
-              "Eine Gelbfieberimpfung empfehlen wir ebenfalls. Lass Dich dazu am besten 6 bis 8 Wochen vor der Reise in Deiner Hausarztpraxis oder einer tropenmedizinischen Beratungsstelle beraten. Aktuelle Reise- und Gesundheitshinweise findest Du beim Auswärtigen Amt."
+              "Eine Gelbfieberimpfung empfehlen wir ebenfalls. Lass Dich dazu am besten 6 bis 8 Wochen vor der Reise in Deiner Hausarztpraxis oder einer tropenmedizinischen Beratungsstelle beraten. Aktuelle Reise- und Gesundheitshinweise findest Du beim Außenministerium Deines Landes."
             ]
           },
           {
