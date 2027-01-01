@@ -138,11 +138,14 @@ export const senderos: Sendero[] = [
       // The ride
       photo('cacao', '01', { focus: 'bottom' }),
       photo('cacao', '02', { focus: '70%', focusX: '60%' }),
+      photo('cacao', '24', { focus: 'top', focusX: '100%' }),
       photo('cacao', '16', { focus: '70%', focusX: '47%' }),
+      photo('cacao', '25', { focus: '65%', focusX: '50%' }),
       photo('cacao', '18', { focus: '45%', focusX: '47%' }),
       photo('cacao', '03', { focus: '15%', focusX: '15%' }),
+      // Arriving at Finca El Turpial, from the tree to the chocolate
+      photo('cacao', '26', { focus: '60%', focusX: '55%' }),
       photo('cacao', '07', { focus: 'top', focusX: '65%' }),
-      // From the tree to the chocolate
       photo('cacao', '22', { focusX: '5%' }),
       photo('cacao', '20', { focus: '55%', focusX: '26%' }),
       photo('cacao', '09', { focusX: '60%' }),
@@ -245,7 +248,7 @@ export const senderos: Sendero[] = [
     key: 'guadua',
     anchor: 'sendero-guadua',
     color: landscape.verde.musgo,
-    cardImage: '/tours/sendero_guadua.webp',
+    cardImage: '/tours/sendero_guadua_2.webp',
     cardFocus: '82% center',
     figures: { distanceKm: 20.6, ascentM: 220 },
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },
