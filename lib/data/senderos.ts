@@ -170,27 +170,25 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [
-      // The ride up, as Julian ordered it
+      // The ride, in Julian's order
       photo('agua', '23', { focus: 'bottom' }),
       photo('agua', '21', { focus: '45%', focusX: '70%' }),
       photo('agua', '30', { focus: '55%', focusX: '30%' }),
       photo('agua', '04', { focus: '30%', focusX: '60%' }),
-      photo('agua', '19', { focus: '70%', focusX: '65%' }),
-      photo('agua', '27', { focus: '75%', focusX: '25%' }),
-      photo('agua', '26', { focus: '85%', focusX: '47%' }),
-      // Waterfall, protected forest and fields
       photo('agua', '28', { focus: '45%', focusX: '14%' }),
-      photo('agua', '29', { focus: 'top', focusX: '25%' }),
+      photo('agua', '27', { focus: '75%', focusX: '25%' }),
+      photo('agua', '19', { focus: '70%', focusX: '65%' }),
       photo('agua', '31', { focus: '75%', focusX: '5%' }),
+      photo('agua', '29', { focus: 'top', focusX: '25%' }),
+      photo('agua', '39', { focus: '60%', focusX: '37%' }),
       photo('agua', '32', { focus: '80%', focusX: '62%' }),
-      // Fruit on the street
-      photo('agua', '33', { focus: '28%', focusX: '50%' }),
+      // Fruit and juice, fiambre, a hammock and the house
       photo('agua', '34', { focus: '80%', focusX: '60%' }),
-      // Fiambre and a hammock
-      photo('agua', '35', { focus: '70%', focusX: '30%' }),
+      photo('agua', '40', { focus: '45%', focusX: '57%' }),
       photo('agua', '25', { focus: '90%', focusX: '60%' }),
       photo('agua', '20', { focus: '70%', focusX: '30%' }),
       photo('agua', '36', { focus: '80%', focusX: '65%' }),
+      photo('agua', '35', { focus: '70%', focusX: '30%' }),
     ],
     hasBlock: true,
   },
