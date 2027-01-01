@@ -257,6 +257,7 @@ export const senderos: Sendero[] = [
       photo('oro', '10'),
       photo('oro', '02', { focusX: '68%' }),
       photo('oro', '12', { focusX: '30%' }),
+      photo('oro', '19', { focus: '92%', focusX: '70%' }),
       photo('oro', '14', { focusX: '5%' }),
       photo('oro', '03', { focusX: '85%' }),
       photo('oro', '06', { focus: 'bottom', focusX: '40%' }),
