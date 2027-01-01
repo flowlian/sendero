@@ -746,12 +746,23 @@
           "23": "Tres personas toman sopa en una mesa, sobre ellas cuelga un racimo de plátanos",
           "24": "Dos personas sonríen en hamacas, debajo hay un perro",
           "25": "Una señora con delantal sonríe a la cámara, detrás un fogón de ladrillo con ollas",
-          "26": "Una mujer ríe entre hojas gigantes junto a una flor de plátano mientras un hombre le toma una foto"
+          "26": "Una mujer ríe entre hojas gigantes junto a una flor de plátano mientras un hombre le toma una foto",
+          "27": "Hojas grandes de monstera en primer plano, detrás pasa un ciclista de naranja",
+          "28": "Cinco ciclistas de espaldas en un camino destapado entre paredes altas de monstera",
+          "30": "El grupo espera con sus bicicletas frente a una barrera amarilla y negra, junto a una caseta roja y blanca",
+          "31": "Una mesa con yuca, patacones y guacamole sobre hojas de plátano, detrás una pared de guadua",
+          "32": "Unas piernas estiradas en una hamaca, al lado una señora con delantal camina sonriente por la cocina abierta",
+          "33": "Un señor con sombrero poliniza con un pincel una flor amarilla de guanábana y un ciclista lo mira de cerca",
+          "36": "Un ciclista de naranja pasa bajo una larga hilera de palmas altas, al lado hay ganado en el potrero",
+          "38": "Muchas gallinas coloradas andan sueltas entre las matas de plátano de la finca",
+          "39": "Dos ciclistas de espaldas entre árboles frutales, al lado del camino hay canastillas de colores apiladas",
+          "40": "Un hombre acostado en el pasto con los brazos abiertos recibe agua de una botella en la boca",
+          "41": "El grupo junto a la mesa puesta con hojas de plátano y, al fondo, la comida servida frente a una pared de guadua"
         }
       },
       "cacao": {
         "ride": "<p>Una <b>vuelta corta, juguetona y con fuerza</b> por las colinas verdes alrededor de Pereira. Caminos curvos pasan junto a pequeñas fincas y casas. La gente saluda y a veces alguien se detiene a conversar un rato. Te llevas una idea de la vida tranquila del campo y de lo unida que está aquí a la naturaleza. Después nos desviamos hacia una finca donde todo empieza con una fruta.</p>",
-        "experience": "<p>En la <b>Finca El Turpial</b>, Pierre y Ana te llevan al mundo del cacao. Descubres cómo una fruta discreta se convierte en chocolate, hueles y pruebas cada paso del proceso y al final haces <b>tu propia barra de chocolate</b>.</p><p>Al mediodía almorzamos en un lugar sencillo al borde de la carretera. En la noche nos volvemos a juntar: empanadas, música e <b>historias alrededor del fuego</b>. Un día que sabe a cacao mucho después de terminar.</p>",
+        "experience": "<p>En la <b>Finca El Turpial</b>, Pierre y Ana te llevan al mundo del cacao. Descubres cómo una fruta discreta se convierte en chocolate, hueles y pruebas cada paso y haces <b>tu propia barra de chocolate</b>. Después jugamos <b>rana</b>, un juego típico colombiano: ¿quién le mete la argolla a la rana?</p><p>Almorzamos en un lugar sencillo junto a la carretera. En la noche nos reunimos: empanadas, música e <b>historias alrededor del fuego</b>. Un día que sabe a cacao mucho después de terminar.</p>",
         "images": {
           "01": "Ciclistas en un camino entre setos, bajo una ladera verde con árboles grandes",
           "02": "Una ciclista llega a lo alto de una cuesta entre plataneras, a contraluz",
@@ -767,11 +778,19 @@
           "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo",
           "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista",
           "14": "Un hombre con gorra sonríe mientras prueba un trozo de cacao",
-          "15": "El fuego arde en un gran cuenco en el jardín y detrás brilla la terraza bajo la luna"
+          "15": "El fuego arde en un gran cuenco en el jardín y detrás brilla la terraza bajo la luna",
+          "16": "Dos ciclistas en un camino destapado frente a una casa con techo de teja y setos verdes",
+          "18": "Una ciclista pasa junto a un portón con letras grandes de colores, más adelante van otros ciclistas",
+          "20": "Una mujer agachada bajo un árbol de cacao fotografía las mazorcas rojas del tronco",
+          "22": "Una flor naranja de jengibre junto al sendero, detrás caminan personas con bastones de guadua por el bosque",
+          "23": "Un hombre lanza una argolla a una mesa de juego con una rana de bronce, arriba cuelgan dos fotos de aves",
+          "24": "Una ciclista pasa junto a una casa sencilla con ropa tendida, detrás una ladera verde",
+          "25": "Dos ciclistas en el pueblo, vistos desde la terraza techada de un local",
+          "26": "Dos personas sentadas en una banca de madera frente a una casa de ladrillo rojo conversan con una mujer de pie"
         }
       },
       "agua": {
-        "ride": "<p>Tras unos 40 minutos en carro llegamos a los <b>bosques de niebla</b> de La Florida. La vegetación se vuelve más espesa, el aire más fresco y de pronto hay agua por todas partes. Subimos por senderos sinuosos, seguimos <b>ríos</b> y cruzamos pequeñas <b>quebradas y puentes</b>. Con algo de suerte, entre los árboles se dejan ver aves. Y al borde del camino crecen cosas que nunca has probado.</p>",
+        "ride": "<p>Tras unos 40 minutos en carro llegamos a los <b>bosques de niebla</b> de La Florida. La vegetación se vuelve más espesa, el aire más fresco y de pronto hay agua por todas partes. Subimos junto a <b>ríos</b> y cruzamos pequeñas <b>quebradas y puentes</b>.</p><p>Esta es <b>la ruta de los pereiranos</b> y aquí se respira MTB. Pasan grupos y familias enteras, y se siente el amor de los colombianos por salir a montar. Con algo de suerte, se dejan ver los monos aulladores. Y al borde del camino crecen cosas que nunca has probado.</p>",
         "experience": "<p>Paramos cuando aparece una fruta especial o alguien ofrece <b>jugos recién exprimidos</b>. Puede que algunos nombres los oigas por primera vez, y algunos sabores también.</p><p>Al almuerzo hay <b>fiambre</b>, comida tradicional de montaña envuelta con cariño en hojas. Lo disfrutamos en medio del verde, en una reserva natural al pie del Parque Nacional de los Nevados. A nuestro alrededor, bosque, agua y la vida callada de la montaña.</p>",
         "images": {
           "01": "Tres ciclistas en una carretera de montaña junto a un cultivo de cebolla larga",
@@ -792,7 +811,19 @@
           "22": "Una persona pasa en bicicleta por un pueblo, en primer plano un cactus grande",
           "23": "Una persona de camiseta blanca avanza hacia el bosque por un camino destapado entre pastos altos",
           "24": "Tres ciclistas hacen una parada frente a una casa amarilla con toldo azul, uno señala el camino",
-          "25": "Unas manos sostienen fiambres envueltos en hojas sobre una bandeja blanca"
+          "25": "Unas manos sostienen fiambres envueltos en hojas sobre una bandeja blanca",
+          "27": "Ciclistas de la zona descansan junto al camino del bosque mientras pasa el grupo",
+          "28": "Un tablero de madera con un ave pintada al borde de una zona protegida, detrás dos ciclistas entran al bosque",
+          "29": "Una ciclista pasa junto a un cultivo de cebolla larga",
+          "30": "Un ciclista pasa junto a una tienda roja y blanca con una estrella azul, otros hacen una parada",
+          "31": "Cuatro ciclistas en un camino destapado entre señales amarillas de bicicleta, al frente montañas verdes",
+          "32": "Dos ciclistas, muy pequeños en una ladera verde y amplia con matas de plátano",
+          "34": "Un puesto callejero lleno de chontaduros rojos y naranjas, arriba los pelados en vasos",
+          "35": "Bicicletas en el pasto frente a una casa verde y blanca con techo de teja, detrás bosque espeso",
+          "36": "Un hombre acostado en una hamaca verde entre los árboles levanta el pulgar",
+          "39": "Cuatro ciclistas hacen una parada con sus bicicletas frente a una cascada entre vegetación espesa",
+          "40": "Un hombre sonríe y muestra a la cámara un vaso de jugo naranja bajo un toldo azul",
+          "41": "Un ciclista de camiseta naranja posa con su bicicleta en un puente, detrás corre un río entre el bosque"
         }
       },
       "volcan": {
@@ -813,7 +844,19 @@
           "12": "Una ciclista cruza un charco grande en el camino de montaña",
           "13": "Un jeep Willys azul junto al camino, al lado pasan ciclistas",
           "14": "Dos terneros echados al borde de la carretera destapada, junto a una persona en bicicleta de montaña",
-          "15": "Una ciclista sonriente en un camino destapado, con laderas verdes y montañas detrás"
+          "15": "Una ciclista sonriente en un camino destapado, con laderas verdes y montañas detrás",
+          "18": "Dos ciclistas chocan la mano con gente en un jeep Willys azul junto al letrero del Alto de La Línea",
+          "19": "Un ciclista avanza hacia un letrero con cabeza de venado que da la bienvenida al Tolima",
+          "21": "Dos jinetes llevan una vaca por el camino del bosque con sus perros mientras pasa un ciclista",
+          "25": "Tres ciclistas en un camino claro entre laderas muy verdes, vistos desde arriba",
+          "26": "Un colibrí verde brillante suspendido entre flores rojas",
+          "29": "Vista desde una tiendita llena de dulces hacia tres ciclistas frente a una casa blanca y verde",
+          "33": "Varias personas miran una cascada que cae entre rocas y vegetación espesa",
+          "34": "Una persona en bicicleta pasa por un camino destapado junto a un viejo portón de madera, al fondo palmas de cera y montañas entre nubes",
+          "35": "El grupo come en una mesa de mantel rojo en una casa de madera llena de plantas y tallas de colores",
+          "36": "Una persona en bicicleta por un camino destapado muy por encima del valle, al frente laderas verdes con bosque",
+          "37": "Tres ciclistas ruedan por un camino húmedo entre bosque verde y espeso",
+          "38": "Un ciclista con la chaqueta salpicada de barro entra a un pueblo con un mural y balcones azules"
         }
       },
       "oro": {
@@ -956,7 +999,8 @@
         "bike": "Una bicicleta de montaña recostada frente a una montaña de guanábanas verdes",
         "home": "Un huésped con el casco en la mano sonríe en el camino de piedra frente a Casa Tacay, con el muro cubierto de enredaderas",
         "culture": "Dos ciclistas abren juntos una fruta de pulpa naranja intensa",
-        "vehicle": "Bajan bicicletas de montaña de una camioneta, con palmas al fondo"
+        "vehicle": "Una camioneta cargada de bicicletas de montaña en un camino entre árboles altos, detrás las montañas",
+        "helmets": "Dos cascos, una botella de agua y un morral listos sobre el pasto"
       },
       "groups": [
         {

@@ -746,12 +746,23 @@
           "23": "Three people eating soup at a table, a bunch of bananas hanging above them",
           "24": "Two people laughing in hammocks, a dog standing below",
           "25": "A woman in an apron smiles at the camera, behind her a brick stove with pots",
-          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo"
+          "26": "A woman laughs among giant leaves beside a banana flower while a man takes her photo",
+          "27": "Large monstera leaves in the foreground, a rider in orange passing behind them",
+          "28": "Five riders from behind on a gravel track between tall walls of monstera",
+          "30": "The group waits with their bikes at a yellow and black barrier beside a red and white booth",
+          "31": "A table of yuca, patacones and guacamole on banana leaves, a bamboo wall behind",
+          "32": "Legs stretched out in a hammock while a smiling woman in an apron walks through the open kitchen",
+          "33": "A man in a hat pollinates a yellow soursop flower with a brush while a rider looks on up close",
+          "36": "A rider in orange passes beneath a long row of tall palms, cattle in the pasture beside them",
+          "38": "A flock of brown hens roaming freely among the banana plants on the farm",
+          "39": "Two riders from behind between fruit trees, colourful fruit crates stacked beside the track",
+          "40": "A man lies on the grass with his arms spread wide while someone squeezes water from a bottle into his mouth",
+          "41": "The group stands by a table laid with banana leaves, the buffet waiting behind it against a bamboo wall"
         }
       },
       "cacao": {
         "ride": "<p>A <b>short, playful and energetic loop</b> through the green hills around Pereira. Winding roads take us past small farms and houses. Along the way, people greet us, and sometimes someone stops for a quick chat. You get a glimpse of the slower pace of rural life and how closely people here are connected to the land. Then we turn off towards a finca where everything begins with a fruit.</p>",
-        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste the different stages of the process, and eventually make <b>your very own chocolate bar</b>.</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that will leave you with the taste of cacao long after it's over.</p>",
+        "experience": "<p>At <b>Finca El Turpial</b>, Pierre and Ana welcome you into the world of cacao. You'll discover how an unassuming fruit becomes chocolate, smell and taste every step, and make <b>your very own chocolate bar</b>. Then we play <b>rana</b>, a classic Colombian game: who can toss the metal ring into the frog's mouth?</p><p>For lunch, we stop at a simple roadside eatery. In the evening, we come together again: empanadas, music and <b>stories around the fire</b>. A day that tastes of cacao long after it's over.</p>",
         "images": {
           "01": "Riders on a farm track between hedges, below a green slope with tall trees",
           "02": "A rider comes over a rise between banana plants, with the sun behind them",
@@ -767,11 +778,19 @@
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
           "13": "Hands holding an opened yellow cacao pod with its white pulp",
           "14": "A man in a cap smiles as he tastes a piece of cacao",
-          "15": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon"
+          "15": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon",
+          "16": "Two riders on a gravel track in front of a house with a tiled roof and green hedges",
+          "18": "A rider passes a gate with big colourful letters, other riders further ahead",
+          "20": "A woman crouches beneath a cacao tree, photographing the dark red pods on its trunk",
+          "22": "A bright orange ginger flower beside the path, people with bamboo sticks walking through the woods behind it",
+          "23": "A man tosses a metal ring at a game table with a brass frog, two bird pictures on the wall above",
+          "24": "A rider passes a simple house with a washing line, a green hillside behind it",
+          "25": "Two riders in the village, seen from the covered terrace of a café",
+          "26": "Two people sit on a wooden bench outside a red-brick house, chatting with a woman standing in front of them"
         }
       },
       "agua": {
-        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb along winding trails through lush greenery, follow <b>rivers</b> and cross little <b>streams and bridges</b>. With a bit of luck, we'll spot birds among the trees. And by the wayside grow things you've never tasted before.</p>",
+        "ride": "<p>After around 40 minutes by car, we reach the <b>cloud forests</b> around La Florida. The vegetation grows denser, the air gets cooler, and suddenly water is everywhere. We climb alongside <b>rivers</b> and cross little <b>streams and bridges</b>.</p><p>For people from Pereira, this is <b>the local ride</b>, and mountain biking is in the air. Groups and whole families are out riding, and you can feel how much Colombians love it. With a bit of luck, the howler monkeys will show themselves. And by the wayside grow things you've never tasted before.</p>",
         "experience": "<p>Along the way, we stop whenever we come across an unusual fruit or someone offering <b>freshly squeezed juices</b>. Some of the names might be new to you, and so might the flavours.</p><p>For lunch, there's <b>fiambre</b>, a traditional mountain meal carefully wrapped in leaves. We enjoy it surrounded by greenery, in a nature reserve at the foot of Parque Nacional de los Nevados. Forest, water and the quiet life of the mountains all around us.</p>",
         "images": {
           "01": "Three riders on a mountain road beside a field of spring onions",
@@ -792,7 +811,19 @@
           "22": "A rider passes through a village, a large cactus in the foreground",
           "23": "A rider in a white shirt heads towards the forest on a gravel track through tall grass",
           "24": "Three riders stop outside a yellow house with a blue awning, one of them pointing the way",
-          "25": "Hands holding fiambres wrapped in leaves on a white tray"
+          "25": "Hands holding fiambres wrapped in leaves on a white tray",
+          "27": "Local cyclists take a break beside the forest road as the group rides past",
+          "28": "A wooden board with a painted bird at the edge of a protected area, two riders heading into the forest behind it",
+          "29": "A rider passes a field of spring onions",
+          "30": "A rider passes a red and white shop with a blue star, others stopping outside",
+          "31": "Four riders on a gravel road between yellow bicycle signs, green mountains ahead",
+          "32": "Two riders, tiny against a wide green hillside with banana plants",
+          "34": "A street stall full of red and orange chontaduro palm fruit, peeled ones in cups above",
+          "35": "Bikes parked on the grass outside a green and white house with a tiled roof, dense forest behind",
+          "36": "A man lies in a green hammock between the trees, giving a thumbs up",
+          "39": "Four riders stop with their bikes in front of a waterfall in dense greenery",
+          "40": "A smiling man holds a cup of orange juice towards the camera beneath a blue awning",
+          "41": "A rider in an orange jersey stands with his bike on a bridge, a river flowing through the forest behind him"
         }
       },
       "volcan": {
@@ -813,7 +844,19 @@
           "12": "A cyclist rides through a big puddle on the mountain road",
           "13": "A blue Willys jeep by the track, with riders passing alongside",
           "14": "Two calves lie beside the gravel road as a mountain biker rides past",
-          "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her"
+          "15": "A smiling cyclist on a gravel track, green slopes and mountain ridges behind her",
+          "18": "Two riders high-five people on a blue Willys jeep beside the Alto de La Línea sign",
+          "19": "A rider heads towards a sign with a deer's head welcoming people to Tolima",
+          "21": "Two horsemen drive a cow along the forest road with their dogs as a rider passes",
+          "25": "Three riders on a pale track between bright green slopes, seen from above",
+          "26": "A shimmering green hummingbird hovers between red flowers",
+          "29": "View from a small shop full of sweets to three riders outside a white and green house",
+          "33": "People looking up at a waterfall that drops between rocks and dense greenery",
+          "34": "A rider on a gravel road passes an old wooden gate, wax palms and cloudy mountains beyond",
+          "35": "The group eats at a table with a red cloth in a wooden house full of plants and colourful carvings",
+          "36": "A rider on a gravel road high above the valley, wooded green slopes opposite",
+          "37": "Three riders roll along a damp track through dense green forest",
+          "38": "A rider with mud on his jacket rolls into a village with a mural and blue balconies"
         }
       },
       "oro": {
@@ -956,7 +999,8 @@
         "bike": "A mountain bike leaning in front of a heap of green soursop fruit",
         "home": "A guest with a helmet in hand smiles on the stone path outside Casa Tacay, its wall covered in vines",
         "culture": "Two riders open a fruit with bright orange flesh together",
-        "vehicle": "Mountain bikes are unloaded from a pickup truck, palm trees behind"
+        "vehicle": "A pickup loaded with mountain bikes on a forest track between tall trees, mountains behind",
+        "helmets": "Two bike helmets, a water bottle and a backpack lie ready on the grass"
       },
       "groups": [
         {

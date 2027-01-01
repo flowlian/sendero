@@ -746,12 +746,23 @@
           "23": "Drei Menschen essen Suppe an einem Tisch, über ihnen hängt eine Bananenstaude",
           "24": "Zwei Menschen liegen lachend in Hängematten, darunter steht ein Hund",
           "25": "Eine Frau mit Schürze lächelt in die Kamera, hinter ihr ein gemauerter Herd mit Töpfen",
-          "26": "Eine Frau lacht zwischen riesigen Blättern neben einer Bananenblüte, ein Mann fotografiert sie"
+          "26": "Eine Frau lacht zwischen riesigen Blättern neben einer Bananenblüte, ein Mann fotografiert sie",
+          "27": "Große Monstera-Blätter im Vordergrund, dahinter fährt ein Radfahrer in Orange vorbei",
+          "28": "Fünf Radfahrende von hinten auf einem Schotterweg zwischen hohen Wänden aus Monstera",
+          "30": "Die Gruppe wartet mit ihren Fahrrädern an einer gelb-schwarzen Schranke neben einem rot-weißen Wachhäuschen",
+          "31": "Ein Tisch mit Yuca, Patacones und Guacamole auf Bananenblättern, dahinter eine Wand aus Bambus",
+          "32": "Ausgestreckte Beine in einer Hängematte, daneben geht eine lächelnde Frau mit Schürze durch die offene Küche",
+          "33": "Ein Mann mit Hut bestäubt eine gelbe Guanábana-Blüte mit dem Pinsel, ein Radfahrer schaut aus der Nähe zu",
+          "36": "Ein Radfahrer in Orange fährt unter einer langen Reihe hoher Palmen, auf der Weide daneben stehen Rinder",
+          "38": "Viele braune Hühner laufen auf der Finca frei zwischen Bananenstauden umher",
+          "39": "Zwei Radfahrende von hinten zwischen Obstbäumen, neben dem Weg stapeln sich bunte Obstkisten",
+          "40": "Ein Mann liegt mit ausgebreiteten Armen im Gras und bekommt Wasser aus einer Trinkflasche in den Mund",
+          "41": "Die Gruppe steht am gedeckten Tisch mit Bananenblättern, dahinter wartet das Buffet vor einer Bambuswand"
         }
       },
       "cacao": {
         "ride": "<p>Eine <b>kurze, verspielte und kraftvolle Runde</b> durch die grünen Hügel rund um Pereira. Auf kurvigen Straßen geht es vorbei an kleinen Höfen und Häusern. Unterwegs wird gegrüßt, manchmal bleibt jemand für ein kurzes Gespräch stehen. Du bekommst einen Eindruck vom ruhigen Alltag auf dem Land und davon, wie eng hier das Leben mit der Natur verbunden ist. Dann biegen wir ab zu einer Finca, auf der alles mit einer Frucht beginnt.</p>",
-        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst die verschiedenen Verarbeitungsschritte und stellst schließlich Deine <b>eigene Schokoladentafel</b> her.</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
+        "experience": "<p>Auf der <b>Finca El Turpial</b> nehmen Dich Pierre und Ana mit in die Welt des Kakaos. Du erfährst, wie aus einer unscheinbaren Frucht Schokolade entsteht, riechst und probierst jeden Schritt und stellst Deine <b>eigene Schokoladentafel</b> her. Danach spielen wir <b>Rana</b>, ein typisch kolumbianisches Spiel: Wer trifft mit dem Metallring ins Maul des Froschs?</p><p>Mittags kehren wir in einem einfachen Lokal am Straßenrand ein. Am Abend kommen wir wieder zusammen: Empanadas, Musik und <b>Geschichten am Feuer</b>. Ein Tag, der noch lange nach Kakao schmeckt.</p>",
         "images": {
           "01": "Radfahrende auf einem Feldweg zwischen Hecken, darüber ein grüner Hang mit großen Bäumen",
           "02": "Eine Radfahrerin kommt über eine Kuppe, links und rechts Bananenstauden im Gegenlicht",
@@ -767,11 +778,19 @@
           "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal",
           "13": "Hände halten eine geöffnete gelbe Kakaofrucht mit weißem Fruchtfleisch",
           "14": "Ein Mann mit Kappe probiert lächelnd ein Stück Kakao",
-          "15": "Ein Feuer brennt in einer großen Schale im Garten, dahinter leuchtet die Terrasse unter dem Mond"
+          "15": "Ein Feuer brennt in einer großen Schale im Garten, dahinter leuchtet die Terrasse unter dem Mond",
+          "16": "Zwei Radfahrer auf einem Schotterweg vor einem Haus mit Ziegeldach und grünen Hecken",
+          "18": "Eine Radfahrerin fährt an einem Tor mit großen bunten Buchstaben vorbei, weitere Radfahrende sind voraus",
+          "20": "Eine Frau hockt unter einem Kakaobaum und fotografiert die dunkelroten Früchte am Stamm",
+          "22": "Eine leuchtend orange Ingwerblüte am Wegrand, dahinter gehen Menschen mit Bambusstöcken durch den Wald",
+          "23": "Ein Mann wirft einen Metallring auf einen Spieltisch mit einem Messingfrosch, darüber hängen zwei Vogelbilder",
+          "24": "Eine Radfahrerin fährt an einem einfachen Haus mit Wäscheleine vorbei, dahinter ein grüner Hang",
+          "25": "Zwei Radfahrende im Dorf, gesehen von der überdachten Terrasse eines Lokals",
+          "26": "Zwei Menschen sitzen auf einer Holzbank vor einem roten Backsteinhaus und unterhalten sich mit einer Frau, die vor ihnen steht"
         }
       },
       "agua": {
-        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir steigen auf gewundenen Trails durch üppige Vegetation, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>. Zwischen den Bäumen zeigen sich mit etwas Glück Vögel. Und am Wegrand wächst so manches, das Du noch nie probiert hast.</p>",
+        "ride": "<p>Nach etwa 40 Minuten im Auto erreichen wir die <b>Nebelwälder</b> rund um La Florida. Hier wird die Landschaft dichter, die Luft kühler und das Wasser ist plötzlich überall. Wir fahren bergauf, folgen <b>Flüssen</b> und überqueren kleine <b>Bäche und Brücken</b>.</p><p>Für die Menschen aus Pereira ist das die <b>Hausstrecke</b>, und Mountainbiken liegt in der Luft. Gruppen und ganze Familien sind unterwegs, und Du spürst, wie gern man in Kolumbien aufs Fahrrad steigt. Mit etwas Glück zeigen sich die Brüllaffen. Und am Wegrand wächst so manches, das Du noch nie probiert hast.</p>",
         "experience": "<p>Unterwegs machen wir Halt, wenn uns eine besondere Frucht begegnet oder jemand <b>frisch gepresste Säfte</b> anbietet. Manche Namen wirst Du vielleicht zum ersten Mal hören, manche Geschmäcker ebenso.</p><p>Zum Mittag gibt es <b>Fiambre</b>, ein traditionelles Essen aus den Bergen, liebevoll in Blätter eingewickelt. Wir genießen es mitten im Grünen, in einem Naturschutzgebiet am Fuß des Parque Nacional de los Nevados. Um uns herum Wald, Wasser und das leise Leben der Berge.</p>",
         "images": {
           "01": "Drei Radfahrende auf einer Bergstraße neben einem Feld mit Frühlingszwiebeln",
@@ -792,7 +811,19 @@
           "22": "Eine Person fährt durch ein Dorf, vorn im Bild ein großer Kaktus",
           "23": "Eine Person in weißem Shirt fährt auf einem Schotterweg zwischen mannshohem Gras auf den Wald zu",
           "24": "Drei Radfahrer machen Halt vor einem gelben Haus mit blauer Markise, einer zeigt den Weg",
-          "25": "Hände halten in Blätter gewickelte Fiambres auf einem weißen Tablett"
+          "25": "Hände halten in Blätter gewickelte Fiambres auf einem weißen Tablett",
+          "27": "Einheimische Radfahrende machen Pause am Waldweg, während die Gruppe an ihnen vorbeifährt",
+          "28": "Eine Holztafel mit einem gemalten Vogel am Rand eines Schutzgebiets, dahinter fahren zwei Personen in den Wald",
+          "29": "Eine Radfahrerin fährt an einem Feld mit Frühlingszwiebeln vorbei",
+          "30": "Ein Radfahrer kommt an einem rot-weißen Laden mit blauem Stern vorbei, andere machen dort Halt",
+          "31": "Vier Radfahrende auf einer Schotterstraße zwischen gelben Fahrradschildern, vor ihnen grüne Berge",
+          "32": "Zwei Radfahrende, ganz klein an einem weiten grünen Hang mit Bananenstauden",
+          "34": "Ein Straßenstand voller rot-oranger Chontaduros, darüber geschälte Früchte in Bechern",
+          "35": "Fahrräder stehen im Gras vor einem grün-weißen Haus mit Ziegeldach, dahinter dichter Wald",
+          "36": "Ein Mann liegt in einer grünen Hängematte zwischen Bäumen und hält den Daumen hoch",
+          "39": "Vier Radfahrer machen mit ihren Fahrrädern Halt vor einem Wasserfall im dichten Grün",
+          "40": "Ein Mann hält lächelnd einen Becher mit orangem Saft in die Kamera, über ihm eine blaue Markise",
+          "41": "Ein Radfahrer in orangem Trikot steht mit seinem Fahrrad auf einer Brücke, hinter ihm fließt ein Fluss durch den Wald"
         }
       },
       "volcan": {
@@ -813,7 +844,19 @@
           "12": "Eine Radfahrerin fährt durch eine große Pfütze auf der Bergstraße",
           "13": "Ein blauer Willys Jeep am Wegrand, daneben kommen Radfahrende den Berg herauf",
           "14": "Zwei Kälber liegen am Rand der Schotterstraße, daneben fährt eine Person auf dem Mountainbike",
-          "15": "Eine lächelnde Radfahrerin auf einem Schotterweg, hinter ihr grüne Hänge und Bergketten"
+          "15": "Eine lächelnde Radfahrerin auf einem Schotterweg, hinter ihr grüne Hänge und Bergketten",
+          "18": "Zwei Radfahrer klatschen am Schild Alto de La Línea mit Leuten auf einem blauen Willys Jeep ab",
+          "19": "Ein Radfahrer fährt auf ein Schild mit einem Hirschkopf zu, das in Tolima willkommen heißt",
+          "21": "Zwei Reiter treiben ein Rind den Waldweg entlang, Hunde laufen mit und ein Radfahrer fährt vorbei",
+          "25": "Drei Radfahrende auf einem hellen Weg zwischen leuchtend grünen Hängen, von oben gesehen",
+          "26": "Ein grün schimmernder Kolibri schwebt zwischen roten Blüten",
+          "29": "Blick aus einem kleinen Laden voller Süßigkeiten auf drei Radfahrer vor einem weiß-grünen Haus",
+          "33": "Menschen blicken auf einen Wasserfall, der zwischen Felsen und dichtem Grün herabstürzt",
+          "34": "Eine Person fährt auf einer Schotterstraße an einem alten Holzgatter vorbei, dahinter Wachspalmen und Berge in den Wolken",
+          "35": "Die Gruppe isst an einem Tisch mit roter Decke in einem Holzhaus voller Pflanzen und bunter Schnitzereien",
+          "36": "Eine Person fährt auf einem Schotterweg hoch über dem Tal, gegenüber bewaldete grüne Hänge",
+          "37": "Drei Radfahrende rollen auf einem feuchten Weg durch dichten, grünen Wald",
+          "38": "Ein Radfahrer mit Schlammspritzern auf der Jacke rollt in ein Dorf mit Wandbild und blauen Balkonen"
         }
       },
       "oro": {
@@ -956,7 +999,8 @@
         "bike": "Ein Mountainbike lehnt vor einem Berg grüner Guanábana-Früchte",
         "home": "Ein Gast mit Helm in der Hand kommt lächelnd über den Steinweg vor der begrünten Casa Tacay",
         "culture": "Zwei Radfahrer öffnen gemeinsam eine Frucht mit leuchtend orangem Fruchtfleisch",
-        "vehicle": "Mountainbikes werden von einem Pick-up geladen, Palmen im Hintergrund"
+        "vehicle": "Ein Pick-up voller Mountainbikes auf einem Waldweg zwischen hohen Bäumen, dahinter die Berge",
+        "helmets": "Zwei Fahrradhelme, eine Trinkflasche und ein Rucksack liegen im Gras bereit"
       },
       "groups": [
         {

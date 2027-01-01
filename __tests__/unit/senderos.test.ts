@@ -42,7 +42,7 @@ describe('sendero data', () => {
   });
 
   it('uses the right card photos for Tigre, Oro and Luminoso', () => {
-    expect(senderos.find((s) => s.key === 'tigre')?.cardImage).toBe('/images/senderos/tigre/02.webp');
+    expect(senderos.find((s) => s.key === 'tigre')?.cardImage).toBe('/images/senderos/tigre/35.webp');
     expect(senderos.find((s) => s.key === 'oro')?.cardImage).toBe('/tours/sendero_luminoso.webp');
     expect(senderos.find((s) => s.key === 'luminoso')?.cardImage).toBe('/images/senderos/luminoso/01.webp');
   });
@@ -146,8 +146,8 @@ describe('sendero data', () => {
     }
   });
 
-  it('shows eight photos per sendero, nine for Cacao, seven for Guadua and three for Luminoso', () => {
-    const own: Record<string, number> = { cacao: 9, guadua: 7, luminoso: 3 };
+  it('shows eight photos per sendero, unless it has its own number', () => {
+    const own: Record<string, number> = { tigre: 16, cacao: 17, agua: 18, volcan: 16, guadua: 7, luminoso: 3 };
     for (const s of senderos.filter((x) => x.hasBlock)) {
       const count = own[s.key] ?? 8;
       expect(s.images).toHaveLength(count);

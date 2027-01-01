@@ -14,7 +14,7 @@ interface TrailTipProps {
  */
 export function TrailTip({ icon: Icon, title, children, details }: TrailTipProps) {
   return (
-    <div className="flex items-start gap-4 rounded-lg bg-accent-400 p-4 text-foreground">
+    <div className="flex items-start gap-4 rounded-lg bg-accent-200 p-4 text-foreground">
       <span className="flex size-11 flex-none items-center justify-center rounded-full bg-lava text-white">
         <Icon className="size-6" strokeWidth={1.5} aria-hidden="true" />
       </span>

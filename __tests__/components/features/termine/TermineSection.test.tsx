@@ -79,10 +79,10 @@ describe('TermineSection', () => {
     const user = userEvent.setup();
     const { container } = render(<TermineSection termine={termine} />);
     await user.click(screen.getByRole('radio', { name: MAY }));
-    const tip = container.querySelector('.bg-accent-400')?.outerHTML;
+    const tip = container.querySelector('.bg-accent-200')?.outerHTML;
 
     await user.click(screen.getByRole('button', { name: 'Kalender' }));
-    expect(container.querySelector('div.bg-accent-400')?.outerHTML).toBe(tip);
+    expect(container.querySelector('div.bg-accent-200')?.outerHTML).toBe(tip);
     const dates = screen.getByRole('group', { name: 'Termine 2027' });
     expect(within(dates).getByText('Mai 2027')).toBeInTheDocument();
     expect(within(dates).getByRole('button', { name: MAY })).toHaveAttribute('aria-pressed', 'true');

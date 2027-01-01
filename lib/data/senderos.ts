@@ -95,21 +95,33 @@ export const senderos: Sendero[] = [
     key: 'tigre',
     anchor: 'sendero-tigre',
     color: landscape.naranjo.lava,
-    // The palm avenue
-    cardImage: '/images/senderos/tigre/02.webp',
-    cardFocus: '30% center',
+    // The palm avenue, cropped so that the rider stays clear of the title
+    cardImage: '/images/senderos/tigre/35.webp',
+    cardFocus: '35% center',
     figures: { distanceKm: 24.9, ascentM: 160 },
     overrides: { distanceKm: 24.9, ascentM: 160, descentM: 160 },
     difficulty: 'easy',
     images: [
+      // The ride: monstera jungle, barrier and palms
+      photo('tigre', '27', { focus: '10%', focusX: '95%' }),
+      photo('tigre', '28', { focus: '60%', focusX: '27%' }),
       photo('tigre', '17', { focus: '36%', focusX: '20%' }),
-      photo('tigre', '19', { focus: 'bottom', focusX: '70%' }),
+      photo('tigre', '30', { focus: '80%', focusX: '32%' }),
       photo('tigre', '21'),
       photo('tigre', '18', { focusX: '65%' }),
-      photo('tigre', '26', { focus: '60%', focusX: '30%' }),
+      // Pollinating the guanábana by hand
+      photo('tigre', '33', { focusX: '15%' }),
+      // The card's photo, uncropped
+      photo('tigre', '36', { focus: '45%', focusX: '30%' }),
+      photo('tigre', '39', { focus: '85%', focusX: '47%' }),
+      // The farm: kitchen, sancocho and hammock
+      photo('tigre', '40', { focus: '40%', focusX: '50%' }),
+      photo('tigre', '41', { focus: '20%', focusX: '100%' }),
       photo('tigre', '25', { focus: '60%' }),
+      photo('tigre', '31', { focus: '80%', focusX: '70%' }),
       photo('tigre', '23', { focusX: '80%' }),
-      photo('tigre', '24', { focusX: '15%' }),
+      photo('tigre', '38', { focus: '70%', focusX: '60%' }),
+      photo('tigre', '32', { focus: '64%' }),
     ],
     hasBlock: true,
   },
@@ -123,14 +135,25 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 11.7, ascentM: 130, descentM: 150 },
     difficulty: 'moderate',
     images: [
+      // The ride
       photo('cacao', '01', { focus: 'bottom' }),
+      photo('cacao', '02', { focus: '70%', focusX: '60%' }),
+      photo('cacao', '24', { focus: 'top', focusX: '100%' }),
+      photo('cacao', '16', { focus: '70%', focusX: '47%' }),
+      photo('cacao', '25', { focus: '65%', focusX: '50%' }),
+      photo('cacao', '18', { focus: '45%', focusX: '47%' }),
       photo('cacao', '03', { focus: '15%', focusX: '15%' }),
+      // Arriving at Finca El Turpial, from the tree to the chocolate
+      photo('cacao', '26', { focus: '60%', focusX: '55%' }),
       photo('cacao', '07', { focus: 'top', focusX: '65%' }),
-      photo('cacao', '13', { focusX: '40%' }),
+      photo('cacao', '22', { focusX: '5%' }),
+      photo('cacao', '20', { focus: '55%', focusX: '26%' }),
       photo('cacao', '09', { focusX: '60%' }),
       photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
       photo('cacao', '11', { focusX: '48%' }),
+      // A round of rana, the frog-toss game
+      photo('cacao', '23', { focus: '60%', focusX: '58%' }),
       // The evening in the copy: stories around the fire
       photo('cacao', '15', { focus: '55%', focusX: '70%' }),
     ],
@@ -147,15 +170,27 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 28.5, ascentM: 800, descentM: 680 },
     difficulty: 'moderate',
     images: [
-      // Cropped on purpose: keep the people on the balcony out of the picture
-      photo('agua', '24', { focusX: '35%' }),
-      photo('agua', '21', { focus: '45%', focusX: '70%' }),
+      // The ride, in Julian's order
       photo('agua', '23', { focus: 'bottom' }),
-      photo('agua', '19', { focus: '70%', focusX: '65%' }),
+      photo('agua', '21', { focus: '45%', focusX: '70%' }),
+      photo('agua', '30', { focus: '55%', focusX: '30%' }),
       photo('agua', '04', { focus: '30%', focusX: '60%' }),
-      photo('agua', '18', { focus: 'top', focusX: '0%' }),
+      photo('agua', '28', { focus: '45%', focusX: '14%' }),
+      photo('agua', '27', { focus: '75%', focusX: '25%' }),
+      photo('agua', '19', { focus: '70%', focusX: '65%' }),
+      photo('agua', '31', { focus: '75%', focusX: '5%' }),
+      photo('agua', '29', { focus: 'top', focusX: '25%' }),
+      photo('agua', '39', { focus: '60%', focusX: '37%' }),
+      photo('agua', '32', { focus: '80%', focusX: '62%' }),
+      // Fruit and juice, fiambre, a hammock and the house
+      photo('agua', '34', { focus: '80%', focusX: '60%' }),
+      photo('agua', '40', { focus: '45%', focusX: '57%' }),
       photo('agua', '25', { focus: '90%', focusX: '60%' }),
       photo('agua', '20', { focus: '70%', focusX: '30%' }),
+      photo('agua', '36', { focus: '80%', focusX: '65%' }),
+      photo('agua', '35', { focus: '70%', focusX: '30%' }),
+      // Ends by the river
+      photo('agua', '41', { focus: '40%', focusX: '58%' }),
     ],
     hasBlock: true,
   },
@@ -183,17 +218,27 @@ export const senderos: Sendero[] = [
     overrides: { distanceKm: 42.7, ascentM: 1030, descentM: 2170 },
     difficulty: 'hard',
     images: [
-      // 02 without the blur
-      photo('volcan', '13'),
       photo('volcan', '01', { focusX: '60%' }),
+      // From Alto de La Línea through La Carbonera
+      photo('volcan', '18', { focus: '30%', focusX: '65%' }),
+      photo('volcan', '19', { focus: '65%', focusX: '60%' }),
+      photo('volcan', '21', { focus: '85%', focusX: '65%' }),
+      photo('volcan', '15', { focusX: '61%' }),
+      photo('volcan', '34', { focus: '85%', focusX: '30%' }),
+      photo('volcan', '13', { focusX: '62%' }),
       // On phones the crop leaves out the motorbike
       photo('volcan', '04', { focus: '60%', focusX: '43%' }),
-      photo('volcan', '15', { focusX: '61%' }),
-      photo('volcan', '08', { focus: 'bottom', focusX: '65%' }),
-      photo('volcan', '09', { focusX: '88%' }),
-      // On phones the calves matter more than the rider
-      photo('volcan', '14', { focus: 'bottom', focusX: '5%' }),
-      photo('volcan', '11', { focusX: '25%' }),
+      photo('volcan', '25', { focus: '60%', focusX: '60%' }),
+      // Lunch, the waterfall, the last stretch and Salento
+      photo('volcan', '26', { focusX: '60%' }),
+      // Cropped as Julian framed it
+      photo('volcan', '35', { focus: '80%', focusX: '80%' }),
+      // On wide screens the people count more than the waterfall
+      photo('volcan', '33', { focus: '66%' }),
+      photo('volcan', '36', { focus: '85%', focusX: '65%' }),
+      photo('volcan', '37', { focus: '85%', focusX: '50%' }),
+      photo('volcan', '38', { focus: 'bottom', focusX: '45%' }),
+      photo('volcan', '29', { focus: '60%', focusX: '55%' }),
     ],
     hasBlock: true,
   },
@@ -225,7 +270,7 @@ export const senderos: Sendero[] = [
     key: 'guadua',
     anchor: 'sendero-guadua',
     color: landscape.verde.musgo,
-    cardImage: '/tours/sendero_guadua.webp',
+    cardImage: '/tours/sendero_guadua_2.webp',
     cardFocus: '82% center',
     figures: { distanceKm: 20.6, ascentM: 220 },
     overrides: { distanceKm: 20.6, ascentM: 220, descentM: 220 },

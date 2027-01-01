@@ -155,7 +155,7 @@ export function TerminPicker({ termine, value, onChange, heading, label, note, d
               <dl className="mt-3.5 grid gap-x-6 gap-y-3 border-t border-foreground/15 pt-3.5 @3xl:auto-cols-fr @3xl:grid-flow-col">
                 {phases.map((phase) => (
                   <div key={phase}>
-                    <dt className="font-bold text-[#b23c00]">{t(`phases.${phase}`)}</dt>
+                    <dt className="font-bold text-lava">{t(`phases.${phase}`)}</dt>
                     <dd>{hints[phase]}</dd>
                   </div>
                 ))}
