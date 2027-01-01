@@ -766,7 +766,8 @@
           "11": "Chocolate hecho a mano con almendras sobre una hoja verde",
           "12": "El grupo degustando en una mesa de una terraza abierta, con el valle verde al fondo",
           "13": "Unas manos sostienen un cacao amarillo abierto, con la pulpa blanca a la vista",
-          "14": "Un hombre con gorra sonríe mientras prueba un trozo de cacao"
+          "14": "Un hombre con gorra sonríe mientras prueba un trozo de cacao",
+          "15": "El fuego arde en un gran cuenco en el jardín y detrás brilla la terraza bajo la luna"
         }
       },
       "agua": {
@@ -893,7 +894,6 @@
           "21": "Una habitación luminosa con cama doble bajo un techo alto de madera y la puerta abierta al jardín",
           "22": "Un camino de piedra lleva de noche a la casa iluminada, con la luna entre las nubes",
           "23": "La terraza de noche, con guirnaldas de luces sobre mecedoras de madera",
-          "24": "El fuego arde en un gran cuenco en el jardín y detrás brilla la terraza bajo la luna",
           "yoga-stretch": "Una persona sentada se estira hacia un lado junto a flores rojas",
           "yoga-three": "Tres personas sentadas en el pasto respiran con calma frente a grandes hojas de plátano",
           "yoga-group": "Un grupo sentado en círculo sobre el pasto bajo árboles altos",
@@ -907,7 +907,8 @@
           "birds-red": "Un pájaro de cabeza roja intensa entre hojas de helecho",
           "birds-rainbow": "Un pájaro verde y azul de cabeza rojiza en una rama curva",
           "birds-hummingbird": "Un colibrí verde bebe de largas flores rojas",
-          "birds-yellow": "Un pájaro amarillo y negro cuelga cabeza abajo de una fruta naranja"
+          "birds-yellow": "Un pájaro amarillo y negro cuelga cabeza abajo de una fruta naranja",
+          "25": "Cielo rosado del atardecer sobre las montañas, con mucho verde y flores blancas delante"
         },
         "paragraphs": [
           "Durante el viaje, la Casa Tacay es nuestra casa compartida: una <b>casa familiar</b> en plena naturaleza, rodeada de montañas verdes y cafetales. La <b>tradición cafetera</b> viene aquí desde 1932.",

@@ -766,7 +766,8 @@
           "11": "Selbst gemachte Schokolade mit Mandeln auf einem grünen Blatt",
           "12": "Die Gruppe probiert am Tisch auf einer offenen Terrasse, dahinter das grüne Tal",
           "13": "Hände halten eine geöffnete gelbe Kakaofrucht mit weißem Fruchtfleisch",
-          "14": "Ein Mann mit Kappe probiert lächelnd ein Stück Kakao"
+          "14": "Ein Mann mit Kappe probiert lächelnd ein Stück Kakao",
+          "15": "Ein Feuer brennt in einer großen Schale im Garten, dahinter leuchtet die Terrasse unter dem Mond"
         }
       },
       "agua": {
@@ -893,7 +894,6 @@
           "21": "Ein helles Schlafzimmer mit Doppelbett unter einer hohen Holzdecke, die Tür zum Garten steht offen",
           "22": "Ein Steinweg führt nachts zum beleuchteten Haus, der Mond steht zwischen den Wolken",
           "23": "Die Terrasse am Abend, Lichterketten über Schaukelstühlen aus Holz",
-          "24": "Ein Feuer brennt in einer großen Schale im Garten, dahinter leuchtet die Terrasse unter dem Mond",
           "yoga-stretch": "Eine Person dehnt sich im Sitzen zur Seite, neben ihr rote Blüten",
           "yoga-three": "Drei Menschen sitzen im Gras vor großen Bananenblättern und atmen ruhig",
           "yoga-group": "Eine Gruppe sitzt im Kreis auf dem Rasen unter hohen Bäumen",
@@ -907,7 +907,8 @@
           "birds-red": "Ein Vogel mit leuchtend rotem Kopf zwischen Farnblättern",
           "birds-rainbow": "Ein grün-blauer Vogel mit rostrotem Kopf auf einem gebogenen Zweig",
           "birds-hummingbird": "Ein grüner Kolibri trinkt an langen roten Blüten",
-          "birds-yellow": "Ein gelb-schwarzer Vogel hängt kopfüber an einer orangen Frucht"
+          "birds-yellow": "Ein gelb-schwarzer Vogel hängt kopfüber an einer orangen Frucht",
+          "25": "Rosa Abendhimmel über den Bergen, davor dichtes Grün und weiße Blüten"
         },
         "paragraphs": [
           "Während der Reise ist die Casa Tacay unser gemeinsames Zuhause: ein <b>Familienhaus</b> mitten in der Natur, umgeben von grünen Bergen und Kaffeesträuchern. Die <b>Kaffeetradition</b> reicht hier bis ins Jahr 1932 zurück.",

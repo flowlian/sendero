@@ -55,9 +55,9 @@ export const accommodations: Accommodation[] = [
       { src: '/images/casa-tacay/18.webp', altKey: '18', focus: '85%', focusX: '25%' },
       { src: '/images/casa-tacay/19.webp', altKey: '19', focus: '60%', focusX: '25%' },
       { src: '/images/casa-tacay/20.webp', altKey: '20', focus: '70%', focusX: '20%' },
+      casaTacay('25', { focus: '70%' }),
       casaTacay('22', { focus: '55%' }),
       casaTacay('23', { focus: '62%' }),
-      casaTacay('24', { focus: '55%', focusX: '70%' }),
       // A portrait photo: keep both faces in the 2:1 crop
       { src: '/images/casa-tacay/16.webp', altKey: '16', focus: '75%' },
     ],

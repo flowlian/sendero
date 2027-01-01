@@ -766,7 +766,8 @@
           "11": "Handmade chocolate with almonds on a green leaf",
           "12": "The group tasting at a table on an open terrace, the green valley behind them",
           "13": "Hands holding an opened yellow cacao pod with its white pulp",
-          "14": "A man in a cap smiles as he tastes a piece of cacao"
+          "14": "A man in a cap smiles as he tastes a piece of cacao",
+          "15": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon"
         }
       },
       "agua": {
@@ -893,7 +894,6 @@
           "21": "A bright bedroom with a double bed under a high wooden ceiling, the door to the garden standing open",
           "22": "A stone path leads to the lit-up house at night, the moon between the clouds",
           "23": "The terrace in the evening, strings of lights above wooden rocking chairs",
-          "24": "A fire burns in a large bowl in the garden, the terrace glowing behind it under the moon",
           "yoga-stretch": "A person sits and stretches to one side beside red flowers",
           "yoga-three": "Three people sit on the grass in front of large banana leaves, breathing calmly",
           "yoga-group": "A group sits in a circle on the lawn under tall trees",
@@ -907,7 +907,8 @@
           "birds-red": "A bird with a bright red head among fern leaves",
           "birds-rainbow": "A green and blue bird with a rust-red head on a curved twig",
           "birds-hummingbird": "A green hummingbird drinks from long red blossoms",
-          "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit"
+          "birds-yellow": "A yellow and black bird hangs upside down from an orange fruit",
+          "25": "A pink evening sky over the mountains, with dense greenery and white blossoms in front"
         },
         "paragraphs": [
           "Throughout the journey, Casa Tacay is our shared home: a <b>family house</b> in the middle of nature, surrounded by green mountains and coffee bushes. The <b>coffee-growing tradition</b> here goes back to 1932.",
