@@ -1181,7 +1181,7 @@
           {
             "question": "¿Y si algo no sale según el plan?",
             "paragraphs": [
-              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si el clima no ayuda o se presenta algo, tenemos otros buenos planes para el día."
+              "Estamos preparados para distintas situaciones. En la zona contamos con una red de socios locales que nos apoyan cuando hace falta. Y si se presenta algo, tenemos otros buenos planes para el día."
             ]
           },
           {
@@ -1199,6 +1199,13 @@
             "question": "¿Cómo es el clima?",
             "paragraphs": [
               "El clima es templado y agradable todo el año. En la montaña la temperatura suele estar entre 16 y 24 °C, y en los valles puede llegar a 28 °C. Sol, neblina y aguaceros cortos se turnan a menudo. A partir de unos 1.800 metros y en las noches puede hacer bastante más frío."
+            ]
+          },
+          {
+            "question": "¿Qué pasa si llueve?",
+            "paragraphs": [
+              "Un aguacero corto es parte de la montaña. Nos ponemos la chaqueta y seguimos. Si llueve más fuerte, cambiamos juntos el plan del día.",
+              "Para eso tenemos otras rutas preparadas, y por eso son de 6 a 7 rodadas, según el clima. O dejamos las bicis y visitamos el Museo del Oro, con oro y cerámica de los Quimbaya."
             ]
           },
           {
