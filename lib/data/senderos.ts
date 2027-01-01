@@ -130,21 +130,19 @@ export const senderos: Sendero[] = [
     difficulty: 'moderate',
     images: [
       // The ride
+      photo('cacao', '01', { focus: 'bottom' }),
       photo('cacao', '02', { focus: '70%', focusX: '60%' }),
       photo('cacao', '16', { focus: '70%', focusX: '47%' }),
-      photo('cacao', '17', { focus: '60%', focusX: '51%' }),
-      photo('cacao', '01', { focus: 'bottom' }),
       photo('cacao', '18', { focus: '45%', focusX: '47%' }),
-      photo('cacao', '19', { focus: '30%', focusX: '30%' }),
       photo('cacao', '03', { focus: '15%', focusX: '15%' }),
       photo('cacao', '07', { focus: 'top', focusX: '65%' }),
       // From the tree to the chocolate
+      photo('cacao', '22', { focusX: '5%' }),
       photo('cacao', '20', { focus: '55%', focusX: '26%' }),
       photo('cacao', '09', { focusX: '60%' }),
       photo('cacao', '14', { focus: 'top', focusX: '75%' }),
       photo('cacao', '10', { focus: 'bottom' }),
       photo('cacao', '11', { focusX: '48%' }),
-      photo('cacao', '21', { focus: '60%', focusX: '53%' }),
       // The evening in the copy: stories around the fire
       photo('cacao', '15', { focus: '55%', focusX: '70%' }),
     ],
