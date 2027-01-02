@@ -96,7 +96,7 @@ export function Header({ overlay = false }: HeaderProps) {
             >
               <LogoMark
                 label={t('logoAlt')}
-                className="h-12 w-12 flex-none rounded-full text-foreground transition-colors group-hover:text-white group-active:text-white group-focus-visible:text-white group-focus-visible:ring-2 group-focus-visible:ring-primary-500 group-focus-visible:ring-offset-2"
+                className="h-12 w-12 flex-none rounded-full text-foreground transition-colors group-hover:text-accent-400 group-active:text-accent-400 group-focus-visible:text-accent-400 group-focus-visible:ring-2 group-focus-visible:ring-primary-500 group-focus-visible:ring-offset-2"
                 circleClassName="fill-transparent group-hover:fill-primary-500 group-hover:stroke-primary-500 group-active:fill-primary-500 group-active:stroke-primary-500 group-focus-visible:fill-primary-500 group-focus-visible:stroke-primary-500"
               />
               {/* Smaller, then hidden, on the narrowest phones so the bar never overflows */}
