@@ -37,8 +37,8 @@ jest.mock('@/components/ui/Container', () => ({
 const STATUS = ['available', 'few', 'soldOut'] as const;
 const termine: Termin[] = upcomingTermine('2027-01-01').map((t, i) => ({ ...t, status: STATUS[i] ?? 'available' }));
 
-const APRIL = '22.04. – 30.04.2027';
-const MAY = /^06\.05\. – 14\.05\.2027/;
+const APRIL = '29.04. – 07.05.2027';
+const MAY = /^13\.05\. – 21\.05\.2027/;
 const cta = () => screen.getByRole('link', { name: 'Weiter zum Formular' });
 
 describe('TermineSection', () => {
@@ -52,7 +52,7 @@ describe('TermineSection', () => {
     expect(screen.getByRole('radio', { name: /Ausgebucht/ })).toBeDisabled();
     expect(screen.getByRole('radio', { name: /Wenige Plätze/ })).toBeEnabled();
     expect(screen.getByText('Hier ist das ganze Jahr Frühling')).toBeInTheDocument();
-    expect(screen.queryByText('Davor')).not.toBeInTheDocument();
+    expect(screen.queryByText('Vor der Reise')).not.toBeInTheDocument();
     expect(cta()).toHaveAttribute('href', '/anfragen');
   });
 
@@ -60,18 +60,19 @@ describe('TermineSection', () => {
     const user = userEvent.setup();
     render(<TermineSection termine={termine} />);
     await user.click(screen.getByRole('radio', { name: MAY }));
-    for (const phase of ['Davor', 'Während der Reise', 'Danach']) expect(screen.getByText(phase)).toBeInTheDocument();
-    expect(screen.getByText(/Christi Himmelfahrt/)).toBeInTheDocument();
-    expect(cta()).toHaveAttribute('href', '/anfragen?termin=2027-05-06#termin');
+    for (const phase of ['Vor der Reise', 'Während der Reise']) expect(screen.getByText(phase)).toBeInTheDocument();
+    expect(screen.queryByText('Nach der Reise')).not.toBeInTheDocument();
+    expect(screen.getByText(/Pfingstmontag/)).toBeInTheDocument();
+    expect(cta()).toHaveAttribute('href', '/anfragen?termin=2027-05-13#termin');
 
     // Another date replaces it; parts without a hint are left out
     await user.click(screen.getByRole('radio', { name: APRIL }));
     expect(screen.getByRole('radio', { name: MAY })).not.toBeChecked();
-    expect(screen.queryByText('Davor')).not.toBeInTheDocument();
-    expect(screen.getByText('Danach')).toBeInTheDocument();
+    expect(screen.queryByText('Vor der Reise')).not.toBeInTheDocument();
+    expect(screen.getByText('Nach der Reise')).toBeInTheDocument();
 
     await user.click(screen.getByRole('radio', { name: 'Ich bin flexibel' }));
-    expect(screen.queryByText('Danach')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nach der Reise')).not.toBeInTheDocument();
     expect(cta()).toHaveAttribute('href', '/anfragen?termin=flexible#termin');
   });
 

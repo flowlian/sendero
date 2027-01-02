@@ -18,8 +18,8 @@ jest.mock('@/lib/data/termine', () => {
   return { ...actual, requestableTermine: () => actual.requestableTermine('2027-01-01') };
 });
 
-const D1 = '22.04. – 30.04.2027';
-const D2 = '06.05. – 14.05.2027';
+const D1 = '29.04. – 07.05.2027';
+const D2 = '13.05. – 21.05.2027';
 
 jest.mock('next-intl', () => {
   const messages = require('@/messages/de.json');
@@ -125,7 +125,7 @@ describe('AnfragenForm', () => {
   });
 
   it('prefills the date from ?termin=', async () => {
-    window.history.replaceState({}, '', '/de/anfragen?termin=2027-05-06');
+    window.history.replaceState({}, '', '/de/anfragen?termin=2027-05-13');
     render(<AnfragenForm />);
 
     await waitFor(() => expect(screen.getByRole('radio', { name: D2 })).toBeChecked());
@@ -195,7 +195,7 @@ describe('AnfragenForm', () => {
     expect(JSON.parse(init.body)).toEqual({
       firstName: 'Anna Maria',
       email: 'anna@example.de',
-      months: ['2027-05-06'],
+      months: ['2027-05-13'],
       travelers: '1',
       level: 'beginner',
       diet: ['vegetarian', 'vegan'],

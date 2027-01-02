@@ -43,10 +43,10 @@ describe('RequestTripCta', () => {
 
   it('takes the picked date to the dates in the form', async () => {
     const user = userEvent.setup();
-    render(<RequestTripCta label="Continue" source="home_termine" termin="2027-04-22" />);
-    expect(screen.getByRole('link')).toHaveAttribute('href', '/anfragen?termin=2027-04-22#termin');
+    render(<RequestTripCta label="Continue" source="home_termine" termin="2027-04-29" />);
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/anfragen?termin=2027-04-29#termin');
 
     await user.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(posthog.capture).toHaveBeenCalledWith('request_trip_cta_clicked', { source: 'home_termine', termin: '2027-04-22' });
+    expect(posthog.capture).toHaveBeenCalledWith('request_trip_cta_clicked', { source: 'home_termine', termin: '2027-04-29' });
   });
 });
