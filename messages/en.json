@@ -1098,26 +1098,26 @@
       "text": "In the mountains it's usually 16 to 24 °C, whichever month you come."
     },
     "phases": {
-      "before": "Before",
+      "before": "Before the trip",
       "during": "During the trip",
-      "after": "After"
+      "after": "After the trip"
     },
     "hints": {
-      "2027-04-22": {
-        "after": "1 May is a public holiday in Colombia and in many European countries. If you stay longer, you'll be there for Colombian Mother's Day on 9 May."
+      "2027-04-29": {
+        "during": "1 May is a public holiday in Colombia and in many European countries. Ascension Day (6 May) is also a holiday in many European countries and saves you a day of leave.",
+        "after": "On 9 May all of Colombia celebrates Mother's Day, and 10 May is a public holiday there: a long weekend, if you'd like to stay on."
       },
-      "2027-05-06": {
-        "before": "1 May is a public holiday in Colombia and in many European countries.",
-        "during": "Ascension Day (6 May) is a holiday in many European countries and saves you a day of leave. On 9 May all of Colombia celebrates Mother's Day, and 10 May is a public holiday there.",
-        "after": "Stay for the Whitsun weekend and fly back on Sunday. Whit Monday (17 May) is a holiday in many European countries."
+      "2027-05-13": {
+        "before": "On 9 May all of Colombia celebrates Mother's Day, and 10 May is a public holiday there: a long weekend, if you come early.",
+        "during": "Whit Monday (17 May) is a holiday in many European countries and saves you a day of leave."
       },
-      "2027-05-20": {
-        "before": "Whit Monday (17 May) is a holiday in many European countries. A good day to travel out early.",
-        "after": "31 May is a public holiday in Colombia: a long weekend, if you'd like to stay on."
+      "2027-05-27": {
+        "during": "Corpus Christi (27 May) is a holiday in Austria and in parts of Germany and Switzerland. 31 May is a public holiday in Colombia.",
+        "after": "7 June is a public holiday in Colombia: a long weekend, if you'd like to stay on."
       },
-      "2027-06-03": {
-        "before": "31 May is a public holiday in Colombia: a long weekend, if you come early.",
-        "during": "7 June is a public holiday in Colombia."
+      "2027-06-10": {
+        "before": "7 June is a public holiday in Colombia: a long weekend, if you come early.",
+        "after": "On 20 June Colombia celebrates Father's Day, if you'd like to stay on for a few days."
       },
       "2027-10-28": {
         "before": "18 October is a public holiday in Colombia.",

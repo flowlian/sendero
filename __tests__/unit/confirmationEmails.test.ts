@@ -7,7 +7,7 @@ import type { BookingFormData } from '@/lib/types/database';
 const request: BookingFormData = {
   firstName: 'Anna Maria',
   email: 'anna@example.de',
-  months: ['2027-05-06', '2027-10-28'],
+  months: ['2027-05-13', '2027-10-28'],
   travelers: '2',
   level: 'beginner',
   diet: ['vegan'],
@@ -52,9 +52,9 @@ describe('generateBookingConfirmationEmail', () => {
     const { html, text } = generateBookingConfirmationEmail(request, 'de');
 
     expect(text).toContain('Hola Anna,');
-    expect(text).toContain('Termine: 06.05. – 14.05.2027, 28.10. – 05.11.2027');
+    expect(text).toContain('Termine: 13.05. – 21.05.2027, 28.10. – 05.11.2027');
     expect(text).toContain('Reisende: 2');
-    expect(html).toContain('06.05. – 14.05.2027<br>28.10. – 05.11.2027');
+    expect(html).toContain('13.05. – 21.05.2027<br>28.10. – 05.11.2027');
   });
 
   it('shows a flexible request in every language', () => {

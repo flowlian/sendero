@@ -1098,26 +1098,26 @@
       "text": "In den Bergen sind es meist 16 bis 24 °C, egal in welchem Monat Du kommst."
     },
     "phases": {
-      "before": "Davor",
+      "before": "Vor der Reise",
       "during": "Während der Reise",
-      "after": "Danach"
+      "after": "Nach der Reise"
     },
     "hints": {
-      "2027-04-22": {
-        "after": "Am 1. Mai ist Feiertag, in Kolumbien und in vielen Ländern Europas. Wenn Du länger bleibst, erlebst Du am 9. Mai den kolumbianischen Muttertag."
+      "2027-04-29": {
+        "during": "Der 1. Mai ist in Kolumbien und in vielen Ländern Europas frei. Christi Himmelfahrt (6.5.) ist in vielen Ländern Europas ebenfalls Feiertag und spart Dir einen Urlaubstag.",
+        "after": "Am 9.5. feiert ganz Kolumbien Muttertag, am 10.5. ist dort Feiertag: ein langes Wochenende, falls Du noch bleibst."
       },
-      "2027-05-06": {
-        "before": "Am 1. Mai ist Feiertag, in Kolumbien und in vielen Ländern Europas.",
-        "during": "Christi Himmelfahrt (6.5.) ist in vielen Ländern Europas frei und spart Dir einen Urlaubstag. Am 9.5. feiert ganz Kolumbien Muttertag, am 10.5. ist dort Feiertag.",
-        "after": "Bleib übers Pfingstwochenende und flieg am Sonntag zurück. Der Pfingstmontag (17.5.) ist in vielen Ländern Europas frei."
+      "2027-05-13": {
+        "before": "Am 9.5. feiert ganz Kolumbien Muttertag, am 10.5. ist dort Feiertag: ein langes Wochenende, falls Du früher kommst.",
+        "during": "Der Pfingstmontag (17.5.) ist in vielen Ländern Europas frei und spart Dir einen Urlaubstag."
       },
-      "2027-05-20": {
-        "before": "Der Pfingstmontag (17.5.) ist in vielen Ländern Europas frei. Ein guter Tag, um schon anzureisen.",
-        "after": "Am 31.5. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du noch bleibst."
+      "2027-05-27": {
+        "during": "Fronleichnam (27.5.) ist in Österreich und in Teilen Deutschlands und der Schweiz frei. Am 31.5. ist in Kolumbien Feiertag.",
+        "after": "Am 7.6. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du noch bleibst."
       },
-      "2027-06-03": {
-        "before": "Am 31.5. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du früher kommst.",
-        "during": "Am 7.6. ist in Kolumbien Feiertag."
+      "2027-06-10": {
+        "before": "Am 7.6. ist in Kolumbien Feiertag: ein langes Wochenende, falls Du früher kommst.",
+        "after": "Am 20.6. feiert Kolumbien Vatertag, falls Du noch ein paar Tage bleibst."
       },
       "2027-10-28": {
         "before": "Am 18.10. ist in Kolumbien Feiertag.",

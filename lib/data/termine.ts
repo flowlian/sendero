@@ -11,10 +11,10 @@
 export const TRIP_DAYS = 9;
 
 export const TERMIN_STARTS = [
-  '2027-04-22',
-  '2027-05-06',
-  '2027-05-20',
-  '2027-06-03',
+  '2027-04-29',
+  '2027-05-13',
+  '2027-05-27',
+  '2027-06-10',
   '2027-10-28',
   '2027-11-11',
   '2027-11-25',
@@ -67,7 +67,8 @@ export function upcomingTermine(today: string | Date = new Date()): Termin[] {
 /**
  * Public holidays and celebrations around the tours, marked with a dot in the calendar.
  * What they are is in the messages (`termine.hints`), per tour. Checked for 2027: Colombian
- * holidays on festivos.com.co; Ascension 6 May, Whit Monday 17 May, first Advent 28 Nov.
+ * holidays on festivos.com.co; Ascension 6 May, Whit Monday 17 May, Corpus Christi
+ * 27 May, Colombian Father's Day 20 June, first Advent 28 Nov.
  */
 export const SPECIAL_DAYS: ReadonlySet<string> = new Set([
   '2027-05-01',
@@ -75,8 +76,10 @@ export const SPECIAL_DAYS: ReadonlySet<string> = new Set([
   '2027-05-09',
   '2027-05-10',
   '2027-05-17',
+  '2027-05-27',
   '2027-05-31',
   '2027-06-07',
+  '2027-06-20',
   '2027-10-18',
   '2027-10-31',
   '2027-11-01',

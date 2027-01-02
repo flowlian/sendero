@@ -28,13 +28,13 @@ describe('LanguageSwitcher', () => {
   });
 
   it('keeps the chosen tour date in the URL when the language changes', () => {
-    window.history.replaceState(null, '', '/de/anfragen?termin=2027-04-22');
+    window.history.replaceState(null, '', '/de/anfragen?termin=2027-04-29');
     render(<LanguageSwitcher />);
 
     fireEvent.click(button());
     fireEvent.click(screen.getByRole('menuitem', { name: 'EN' }));
 
-    expect(mockReplace).toHaveBeenCalledWith('/anfragen?termin=2027-04-22', { locale: 'en' });
+    expect(mockReplace).toHaveBeenCalledWith('/anfragen?termin=2027-04-29', { locale: 'en' });
   });
 
   it('closes on Escape and returns the focus to the button', () => {

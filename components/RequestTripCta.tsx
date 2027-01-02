@@ -11,7 +11,7 @@ interface RequestTripCtaProps {
   label: string;
   /** Where the CTA is placed, sent with the PostHog event */
   source: string;
-  /** Tour start date (or "flexible") to preselect in the form (`/anfragen?termin=2027-04-22#termin`) */
+  /** Tour start date (or "flexible") to preselect in the form (`/anfragen?termin=2027-04-29#termin`) */
   termin?: string;
   /** nav: the header pill, text like the nav links; default: the hero CTA button */
   size?: 'default' | 'nav';

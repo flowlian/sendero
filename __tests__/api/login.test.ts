@@ -31,8 +31,8 @@ describe('POST /api/auth/login', () => {
   });
 
   it('returns to an internal page after login', async () => {
-    const response = await login({ password: 'correct', returnUrl: '/de/anfragen?termin=2027-05-06' });
-    expect((await response.json()).returnUrl).toBe('/de/anfragen?termin=2027-05-06');
+    const response = await login({ password: 'correct', returnUrl: '/de/anfragen?termin=2027-05-13' });
+    expect((await response.json()).returnUrl).toBe('/de/anfragen?termin=2027-05-13');
   });
 
   it('never returns to another site', async () => {

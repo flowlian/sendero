@@ -1098,26 +1098,26 @@
       "text": "En la montaña hace casi siempre entre 16 y 24 °C, vengas en el mes que vengas."
     },
     "phases": {
-      "before": "Antes",
+      "before": "Antes del viaje",
       "during": "Durante el viaje",
-      "after": "Después"
+      "after": "Después del viaje"
     },
     "hints": {
-      "2027-04-22": {
-        "after": "El 1 de mayo es festivo en Colombia y en muchos países de Europa. Si te quedas más días, el 9 de mayo vives el Día de la Madre en Colombia."
+      "2027-04-29": {
+        "during": "El 1 de mayo es festivo en Colombia y en muchos países de Europa. El día de la Ascensión (6 de mayo) también es festivo en muchos países de Europa y te ahorra un día de vacaciones.",
+        "after": "El 9 de mayo toda Colombia celebra el Día de la Madre y el 10 es festivo: un puente, por si te quedas más días."
       },
-      "2027-05-06": {
-        "before": "El 1 de mayo es festivo en Colombia y en muchos países de Europa.",
-        "during": "El día de la Ascensión (6 de mayo) es festivo en muchos países de Europa y te ahorra un día de vacaciones. El 9 de mayo toda Colombia celebra el Día de la Madre y el 10 es festivo.",
-        "after": "Quédate el fin de semana de Pentecostés y vuela el domingo. El lunes 17 de mayo es festivo en muchos países de Europa."
+      "2027-05-13": {
+        "before": "El 9 de mayo toda Colombia celebra el Día de la Madre y el 10 es festivo: un puente, por si llegas antes.",
+        "during": "El lunes de Pentecostés (17 de mayo) es festivo en muchos países de Europa y te ahorra un día de vacaciones."
       },
-      "2027-05-20": {
-        "before": "El lunes de Pentecostés (17 de mayo) es festivo en muchos países de Europa. Un buen día para viajar antes.",
-        "after": "El 31 de mayo es festivo en Colombia: un puente, por si te quedas más días."
+      "2027-05-27": {
+        "during": "El Corpus Christi (27 de mayo) es festivo en Austria y en partes de Alemania y Suiza. El 31 de mayo es festivo en Colombia.",
+        "after": "El 7 de junio es festivo en Colombia: un puente, por si te quedas más días."
       },
-      "2027-06-03": {
-        "before": "El 31 de mayo es festivo en Colombia: un puente, por si llegas antes.",
-        "during": "El 7 de junio es festivo en Colombia."
+      "2027-06-10": {
+        "before": "El 7 de junio es festivo en Colombia: un puente, por si llegas antes.",
+        "after": "El 20 de junio Colombia celebra el Día del Padre, por si te quedas unos días más."
       },
       "2027-10-28": {
         "before": "El 18 de octubre es festivo en Colombia.",

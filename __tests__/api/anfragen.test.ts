@@ -31,7 +31,7 @@ const mockConsoleLog = jest.spyOn(console, 'log').mockImplementation(() => {});
 const validPayload = {
   firstName: ' Anna ',
   email: 'Anna@Example.de',
-  months: ['2027-05-06', '2027-10-28'],
+  months: ['2027-05-13', '2027-10-28'],
   travelers: '1',
   level: 'intermediate-light',
   diet: ['vegetarian', 'other'],
@@ -64,7 +64,7 @@ describe('POST /api/anfragen', () => {
     expect(email.to).toBe('julian@senderobiketrails.com');
     expect(email.replyTo).toBe('anna@example.de');
     expect(email.subject).toBe('Neue Reiseanfrage – Anna');
-    expect(email.text).toContain('Termine: 06.05. – 14.05.2027, 28.10. – 05.11.2027');
+    expect(email.text).toContain('Termine: 13.05. – 21.05.2027, 28.10. – 05.11.2027');
     expect(email.text).toContain('Reisende: 1');
     expect(email.text).toContain('Level: intermediate-light');
     expect(email.text).toContain('Essen: vegetarisch, etwas anderes');
