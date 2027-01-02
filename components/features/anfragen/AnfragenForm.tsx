@@ -56,7 +56,7 @@ export function AnfragenForm() {
   const travelersRef = useRef<ComponentRef<'fieldset'>>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-22
+  // Optional prefill from the dates on the home page, e.g. /anfragen?termin=2027-04-29
   useEffect(() => {
     const prefill = parseRequestDates(new window.URLSearchParams(window.location.search).get('termin'));
     if (prefill.length > 0) setMonths(prefill.slice(0, 1));
