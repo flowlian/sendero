@@ -13,9 +13,10 @@ const { props: widePoster } = getImageProps({ ...POSTER, src: '/images/preise/vi
 const PRELOAD_MARGIN = '600px 0px';
 
 /**
- * A day in the mountains across the full width, decorative: 5:2 on desktop, its own
- * 4:3 cut on phones held upright. The poster shows first; the video only loads once
- * the band is near and when motion is allowed.
+ * A day in the mountains across the full width, decorative: 5:2 on desktop, full
+ * screen with its own portrait cut on phones held upright (PHONE_PORTRAIT). The
+ * poster shows first; the video only loads once the band is near and when motion
+ * is allowed.
  */
 export function PreiseVideo() {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,7 +52,7 @@ export function PreiseVideo() {
       ref={ref}
       aria-hidden="true"
       data-testid="preise-video"
-      className="relative aspect-[4/3] w-full overflow-hidden bg-gray-950 md:aspect-[5/2]"
+      className="relative aspect-[4/3] w-full overflow-hidden bg-gray-950 max-md:portrait:aspect-auto max-md:portrait:h-[100svh] md:aspect-[5/2]"
     >
       <picture>
         <source media={PHONE_PORTRAIT} srcSet={phonePoster.srcSet} sizes={phonePoster.sizes} />
